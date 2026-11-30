@@ -1,5 +1,48 @@
 # 婷听 TingFi 🎵
 
+**[English](#english) · [中文](#chinese)**
+
+<a id="english"></a>
+
+## English
+
+TingFi (formerly QQPlayer) is a fork of [Cosmos Music Player](https://github.com/clquwu/Cosmos-Music-Player) by Raphael Boullay Le Fur, released under GPL-3.0 — see [NOTICE.md](NOTICE.md).
+
+A high-fidelity music player for **iOS and macOS**, built with SwiftUI for audio enthusiasts and language learners.
+
+**Highlights**
+
+- **Wide format support** — FLAC, WAV, M4A, MP3, Opus, OGG, DSD (DoP / PCM conversion) and DSF
+- **Dual-engine decoding** — AVAudioEngine plus SFBAudioEngine for Opus / OGG / DSD, routed automatically by format
+- **ReplayGain** loudness normalization and a built-in **graphic equalizer** (presets, custom sliders, GraphicEQ text editing), applied in real time
+- **Dual-source lyrics** — NetEase Cloud Music and LRCLIB — with **sing-along practice**: speed control and A–B loop
+- **LAN pairing & sync** between Mac and iPhone — QR pairing, end-to-end encrypted session, chunked transfer with checksums
+- **Platform integration** — CarPlay, Siri / App Intents and Widgets on iOS; media keys on macOS
+- **8 UI languages** — English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Русский
+
+**Screenshots**
+
+<img src="assets/screenshots/macos-player.webp" width="420" alt="TingFi for macOS — player">
+<img src="assets/screenshots/ios-player.webp" width="200" alt="TingFi for iOS — player">
+<img src="assets/screenshots/ios-lyrics.webp" width="200" alt="TingFi for iOS — lyrics">
+
+**Build**
+
+Requirements: Xcode 16 or newer (26+ recommended) and Git; Swift packages are pinned. iOS device builds need a valid Apple Developer account (for CarPlay / Siri capability signing) and a physical device.
+
+```bash
+./scripts/build-app.sh            # both platforms (default)
+./scripts/build-app.sh ios        # iOS only (generic simulator, no signing)
+./scripts/build-app.sh macos      # macOS only
+./scripts/build-app.sh --release  # Release configuration
+```
+
+**License & privacy** — GPL-3.0; see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). Network and privacy details: [PRIVACY.md](PRIVACY.md) (Chinese and English).
+
+---
+
+<a id="chinese"></a>
+
 > **fork 声明**：本项目基于 [Cosmos Music Player](https://github.com/clquwu/Cosmos-Music-Player)（GPL-3.0，作者 Raphael Boullay Le Fur）二次开发，详见 [NOTICE.md](NOTICE.md)。本仓库整体以 GPL-3.0 发布。
 
 婷听 TingFi（原 QQPlayer）是一款 **iOS + macOS 双平台高品质音乐播放器**，专为发烧友与外语学习者打造。
