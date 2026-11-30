@@ -313,4 +313,80 @@ struct DisplayScriptNormalizerTests {
         #expect(noAttached.displayRoman == nil)
         #expect(noAttached.displayText == "東京の夜")
     }
+
+    // MARK: - 繁→简补充字形表（OpenCC 未收录的繁体/异体字）
+
+    @Test("补充字形表：单字与组词都归一到简体正字")
+    func supplementMapTranslatesCommonTraditionalForms() {
+        let singleCharacters: [(String, String)] = [
+            ("妳", "你"), ("牠", "它"), ("痺", "痹"), ("揹", "背"), ("甦", "苏"),
+        ]
+        for (traditional, expected) in singleCharacters {
+            #expect(DisplayScriptNormalizer.toSimplified(traditional) == expected, "\(traditional)")
+        }
+        // 组词走同一入口，不是单独的字表查询
+        #expect(DisplayScriptNormalizer.toSimplified("妳好") == "你好")
+        #expect(DisplayScriptNormalizer.toSimplified("牠的") == "它的")
+        #expect(DisplayScriptNormalizer.toSimplified("麻痺") == "麻痹")
+    }
+
+    @Test("「著」读 zhù：词表命中的 著 保持原字形")
+    func zhuKeepWordsStayTraditional() {
+        #expect(DisplayScriptNormalizer.toSimplified("著作等身") == "著作等身")
+        #expect(DisplayScriptNormalizer.toSimplified("著名的歌手") == "著名的歌手")
+        #expect(DisplayScriptNormalizer.toSimplified("顯著") == "显著")
+        #expect(DisplayScriptNormalizer.toSimplified("土著") == "土著")
+        #expect(DisplayScriptNormalizer.toSimplified("原著") == "原著")
+    }
+
+    @Test("「著」读 zhe/zháo/zhuó：词表外的 著 转「着」")
+    func zhuConvertsToZhe() {
+        #expect(DisplayScriptNormalizer.toSimplified("睡著了") == "睡着了")
+        #expect(DisplayScriptNormalizer.toSimplified("他看著我") == "他看着我")
+        #expect(DisplayScriptNormalizer.toSimplified("抱著我哭") == "抱着我哭")
+        #expect(DisplayScriptNormalizer.toSimplified("著急") == "着急")
+        #expect(DisplayScriptNormalizer.toSimplified("著手") == "着手")
+        #expect(DisplayScriptNormalizer.toSimplified("附著") == "附着")
+    }
+
+    @Test("「祇/衹」：神祇义保留，其余转「只」")
+    func deityQiStays() {
+        #expect(DisplayScriptNormalizer.toSimplified("神祇") == "神祇")
+        #expect(DisplayScriptNormalizer.toSimplified("祇是") == "只是")
+        #expect(DisplayScriptNormalizer.toSimplified("祇好") == "只好")
+        #expect(DisplayScriptNormalizer.toSimplified("衹有") == "只有")
+    }
+
+    @Test("已知不转（用户拍板的例外）保持原样")
+    func knownNonConversions() {
+        #expect(DisplayScriptNormalizer.toSimplified("涅槃") == "涅槃")
+        #expect(DisplayScriptNormalizer.toSimplified("桑田佳祐") == "桑田佳祐")
+        #expect(DisplayScriptNormalizer.toSimplified("迺夜市") == "迺夜市")
+    }
+
+    @Test("繁→简幂等：结果二次转换不再变化")
+    func toSimplifiedIsIdempotent() {
+        let samples = [
+            "妳好", "牠的", "麻痺", "著作等身", "著名的歌手", "顯著", "土著", "原著",
+            "睡著了", "他看著我", "抱著我哭", "著急", "著手", "附著",
+            "神祇", "祇是", "祇好", "衹有", "涅槃", "桑田佳祐", "迺夜市",
+            // 重点：简体侧命中保护词的词，不能被二次转成「着」
+            "显著", "专著", "著名", "著作",
+        ]
+        for sample in samples {
+            let once = DisplayScriptNormalizer.toSimplified(sample)
+            #expect(DisplayScriptNormalizer.toSimplified(once) == once, "\(sample)")
+        }
+        // 保护词本身不随语言方向漂移
+        #expect(DisplayScriptNormalizer.toSimplified("显著") == "显著")
+        #expect(DisplayScriptNormalizer.toSimplified("专著") == "专著")
+    }
+
+    @Test("日文豁免不受影响：含假名的串两个方向都原样")
+    func japaneseExemptionUnaffected() {
+        let japanese = "君の名は"
+        #expect(DisplayScriptNormalizer.display(japanese, direction: .toSimplified) == japanese)
+        #expect(DisplayScriptNormalizer.display(japanese, direction: .toTraditional) == japanese)
+        #expect(DisplayScriptNormalizer.toSimplified(japanese) == japanese)
+    }
 }

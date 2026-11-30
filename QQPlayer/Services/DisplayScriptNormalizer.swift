@@ -11,10 +11,11 @@
 //  - 日文豁免：文本含假名（平假名/片假名/半角片假名）视为日文，**两个方向都原样返回**。
 //  - toTraditional：逐字查表后套词级修正（复用歌手名的通用词保护 + 本文件的"干"类语境词条）；
 //    不做姓氏保护——姓氏是"人名"语境，曲名/歌词首字命中姓氏会误伤（如「干杯」）。
-//  - toSimplified：逐字查表（反向）。
+//  - toSimplified：逐字查表（反向）+ 词级保护位（著 zhù / 祇 qí）。
 //
 //  映射表数据只有一份：SimplifiedTraditionalMap.swift（3895 行 OpenCC STCharacters 数据，
 //  Apache-2.0 + 台→台 特例）；繁→简映射由它反转生成，运行时构建一次。
+//  另：除 OpenCC 表外，还有一张 77 条人工校订的补充字形表 + 「著/祇」词级保护（见文件内对应声明处注释）。
 //
 
 import Foundation
@@ -115,6 +116,114 @@ enum DisplayScriptNormalizer {
     static let wordCorrections: [(wrong: String, correct: String)] =
         ArtistNameNormalizer.traditionalWordCorrections + ganWordCorrections
 
+    // MARK: - 繁→简补充字形与词级保护
+
+    /// 繁→简单字补充表（OpenCC TSCharacters.txt 未收录的繁体/异体字形）。
+    ///
+    /// 为什么单独一张表、不进生成的 TSV：
+    /// 1. SimplifiedToTraditional.tsv / TraditionalToSimplified.tsv 是生成产物
+    ///    （scripts/gen-traditional-to-simplified.py，CI 会 --check 比对），手改会被冲掉；
+    /// 2. 这批字的依据不是 OpenCC，而是「Big5 常用字 × 无映射 × 大陆正字」的人工校订，
+    ///    数量小、可枚举，放在唯一的转换入口里最直观。
+    ///
+    /// 收录判据：在 Big5 一级常用字内、OpenCC 无映射、且简体正字明确。
+    /// 明确排除（有真实反例）：迺→乃（迺夜市）、槃→盘（涅槃）、祐→佑（桑田佳祐）、
+    /// 濬→浚 / 珪→圭 / 縯→演（人名）、祂 / 祢（简体基督教文献本来就写）。
+    static let supplementSimplifiedMap: [Character: Character] = [
+        "伕": "夫",   // U+4F15
+        "倣": "仿",   // U+5023
+        "偺": "咱",   // U+507A
+        "傚": "效",   // U+509A
+        "儅": "当",   // U+5105
+        "勗": "勖",   // U+52D7
+        "勣": "绩",   // U+52E3
+        "勦": "剿",   // U+52E6
+        "啗": "啖",   // U+5557
+        "啣": "衔",   // U+5563
+        "妳": "你",   // U+59B3
+        "姪": "侄",   // U+59EA
+        "嬝": "袅",   // U+5B1D
+        "彊": "强",   // U+5F4A
+        "徬": "彷",   // U+5FAC
+        "慇": "殷",   // U+6147
+        "揹": "背",   // U+63F9
+        "搆": "构",   // U+6406
+        "搾": "榨",   // U+643E
+        "撢": "掸",   // U+64A2
+        "暱": "昵",   // U+66B1
+        "暸": "了",   // U+66B8
+        "梱": "捆",   // U+68B1
+        "櫂": "棹",   // U+6AC2
+        "櫺": "棂",   // U+6AFA
+        "毬": "球",   // U+6BEC
+        "沍": "冱",   // U+6C8D
+        "炤": "照",   // U+70A4
+        "煖": "暖",   // U+7156
+        "燄": "焰",   // U+71C4
+        "燐": "磷",   // U+71D0
+        "牠": "它",   // U+7260
+        "玆": "兹",   // U+7386
+        "玨": "珏",   // U+73A8
+        "瑯": "琅",   // U+746F
+        "瓖": "镶",   // U+74D6
+        "甦": "苏",   // U+7526
+        "甽": "畎",   // U+753D
+        "痲": "麻",   // U+75F2
+        "痺": "痹",   // U+75FA
+        "瘉": "愈",   // U+7609
+        "睪": "睾",   // U+776A
+        "瞇": "眯",   // U+7787
+        "瞭": "了",   // U+77AD
+        "砲": "炮",   // U+7832
+        "祇": "只",   // U+7947
+        "箠": "棰",   // U+7BA0
+        "篛": "箬",   // U+7BDB
+        "簷": "檐",   // U+7C37
+        "籐": "藤",   // U+7C50
+        "籣": "兰",   // U+7C63
+        "糢": "模",   // U+7CE2
+        "縯": "演",   // U+7E2F
+        "繈": "襁",   // U+7E48
+        "繙": "翻",   // U+7E59
+        "耑": "专",   // U+8011
+        "蔆": "菱",   // U+8506
+        "藷": "薯",   // U+85F7
+        "衹": "只",   // U+8879
+        "覜": "眺",   // U+899C
+        "觔": "斤",   // U+89D4
+        "譆": "嘻",   // U+8B46
+        "賸": "剩",   // U+8CF8
+        "跼": "局",   // U+8DFC
+        "踡": "蜷",   // U+8E21
+        "踫": "碰",   // U+8E2B
+        "迆": "迤",   // U+8FC6
+        "遝": "沓",   // U+905D
+        "銲": "焊",   // U+92B2
+        "鎗": "枪",   // U+9397
+        "鑤": "刨",   // U+9464
+        "阬": "坑",   // U+962C
+        "隄": "堤",   // U+9684
+        "霤": "溜",   // U+9724
+        "頫": "俯",   // U+982B
+        "餽": "馈",   // U+993D
+        "鼇": "鳌",   // U+9F07
+    ]
+
+    /// 「著」读 zhù（著作/著名/显著…）时简体仍写「著」，其余读音（zhe/zháo/zhuó）写「着」。
+    /// 这是纯词表判定，不做语法分析：zhù 义是封闭集合，可枚举。
+    /// 繁体与简体写法都要列（toSimplified 也作用于已归一的简体文本，必须幂等）。
+    static let zhuKeepWords: Set<String> = [
+        "著作", "著名", "著者", "著書", "著述", "著錄", "著稱", "著文", "著有",
+        "原著", "顯著", "昭著", "卓著", "土著", "遺著", "巨著", "名著",
+        "編著", "論著", "譯著", "專著", "拙著", "合著", "撰著", "鉅著",
+        "新著", "舊著", "近著",
+        // 简体写法
+        "著书", "著录", "著称", "显著", "遗著", "论著", "译著", "专著",
+        "编著", "钜著", "旧著",
+    ]
+
+    /// 「祇」在神祇义（qí）时必须保留，其余场合（zhǐ = 只）转「只」；「衹」同理。
+    static let deityKeepWords: Set<String> = ["神祇", "地祇", "祇園", "祇陀", "祇樹"]
     // MARK: - 日文豁免
 
     /// 文本是否含假名（平假名 U+3041–U+309F、片假名 U+30A0–U+30FF、半角片假名 U+FF66–U+FF9D）。
@@ -133,9 +242,47 @@ enum DisplayScriptNormalizer {
 
     // MARK: - 转换原语
 
-    /// 逐字繁→简（未收录的字形原样保留）
+    /// 逐字繁→简；词内保护位（著 zhù / 祇 qí）保持原字形。
     static func toSimplified(_ text: String) -> String {
-        String(text.map { traditionalToSimplifiedMap[$0] ?? $0 })
+        let chars = Array(text)
+        let kept = protectedPositions(in: chars)
+        var out = String()
+        out.reserveCapacity(chars.count)
+        for (index, character) in chars.enumerated() {
+            if kept.contains(index) {
+                out.append(character)
+            } else if character == "著" {
+                out.append("着")
+            } else {
+                out.append(traditionalToSimplifiedMap[character]
+                    ?? supplementSimplifiedMap[character]
+                    ?? character)
+            }
+        }
+        return out
+    }
+
+    /// 保护词命中的字符下标（只标记词内的 著/祇/衹，词内其它字照常转换）。
+    /// 按首字建索引后再扫描，避免逐词全串扫描。
+    private static let keepWordsByFirstCharacter: [Character: [[Character]]] = {
+        let words = zhuKeepWords.union(deityKeepWords).map(Array.init)
+        return Dictionary(grouping: words, by: { $0[0] })
+    }()
+
+    private static func protectedPositions(in chars: [Character]) -> Set<Int> {
+        guard !chars.isEmpty else { return [] }
+        var positions: Set<Int> = []
+        for (start, character) in chars.enumerated() {
+            guard let candidates = keepWordsByFirstCharacter[character] else { continue }
+            for word in candidates where start + word.count <= chars.count {
+                guard chars[start ..< start + word.count].elementsEqual(word) else { continue }
+                for offset in word.indices
+                    where word[offset] == "著" || word[offset] == "祇" || word[offset] == "衹" {
+                    positions.insert(start + offset)
+                }
+            }
+        }
+        return positions
     }
 
     /// 逐字简→繁（未收录的字形原样保留）+ 词级修正
