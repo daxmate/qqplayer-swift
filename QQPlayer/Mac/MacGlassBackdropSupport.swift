@@ -38,6 +38,9 @@ enum MacGlassStripDecision: Equatable {
     case skipTooDeep
     /// 已经是隐藏态：无需重复写入
     case skipAlreadyHidden
+    /// 材质视图在探针**祖先**链上（macOS 15 侧栏的真实层次）：
+    /// 不能隐藏（会连内容一起抹掉），改为给它设透明 `maskImage` 让背板不绘制
+    case maskApplied
 
     var logCode: String {
         switch self {
@@ -46,6 +49,7 @@ enum MacGlassStripDecision: Equatable {
         case .skipAncestorOfProbe: return "ancestor"
         case .skipTooDeep: return "too-deep"
         case .skipAlreadyHidden: return "already-hidden"
+        case .maskApplied: return "mask-applied"
         }
     }
 }

@@ -524,6 +524,135 @@ check(
 check(NSVisualEffectView.Material.headerView.macGlassBackdropFamily == .headerView, "P7c .headerView 归一")
 check(NSVisualEffectView.Material.contentBackground.macGlassBackdropFamily == nil, "P7d 其他材质不归一")
 
+
+// MARK: - macOS 15 真机层次：祖先背板 ⇒ 透明遮罩
+
+// 为什么在真实 AppKit 树里跑：macOS 15.7.3（x86）真机上侧栏材质是内容的**祖先**
+// （NSSplitView → _NSSplitViewItemViewWrapper → NSVisualEffectView(.sidebar) → 内容），
+// 旧实现只扫祖先的 subviews（兄弟/叔伯）⇒ 永远扫不到，日志 material=none。
+// 祖先又不能 isHidden（会连内容一起抹掉），所以修复是「给祖先背板设 1×1 全透明 maskImage」。
+// 这三条断言锁死：施加 / 被系统清空后复查 / 还原。
+
+section("macOS 15 侧栏祖先背板：透明遮罩（施加 / 复查 / 还原）")
+
+check(
+    MacGlassStripDecision.maskApplied.logCode == "mask-applied",
+    "M0 日志决策码可辨识（mask-applied）"
+)
+
+struct SidebarColumnFixture {
+    let window: NSWindow
+    let backdrop: NSVisualEffectView
+    let content: NSView
+    let stripper: MacSidebarMaterialStripper.StripperView
+}
+
+/// 按真机层次搭一列：window → NSVisualEffectView(.sidebar) → 内容 → stripper。
+func makeSidebarColumn(
+    material: NSVisualEffectView.Material = .sidebar,
+    originalMask: NSImage? = nil
+) -> SidebarColumnFixture {
+    let window = NSWindow(
+        contentRect: NSRect(x: 0, y: 0, width: 480, height: 320),
+        styleMask: [.titled, .resizable],
+        backing: .buffered,
+        defer: false
+    )
+    let root = NSView(frame: NSRect(x: 0, y: 0, width: 480, height: 320))
+    window.contentView = root
+
+    let backdrop = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 220, height: 320))
+    backdrop.material = material
+    backdrop.maskImage = originalMask
+    root.addSubview(backdrop)
+
+    let content = NSView(frame: backdrop.bounds)
+    backdrop.addSubview(content)
+
+    let stripper = MacSidebarMaterialStripper.StripperView(frame: content.bounds)
+    content.addSubview(stripper)
+
+    window.makeKeyAndOrderFront(nil)
+    window.layoutIfNeeded()
+    pump(0.6)
+    return SidebarColumnFixture(window: window, backdrop: backdrop, content: content, stripper: stripper)
+}
+
+do {
+    let column = makeSidebarColumn()
+    check(column.backdrop.maskImage != nil, "M1 祖先背板被施加透明遮罩")
+    check(
+        column.backdrop.maskImage?.size == NSSize(width: 1, height: 1),
+        "M1b 遮罩是 1×1 的图（不是 nil：nil = 正常绘制）"
+    )
+    check(!column.backdrop.isHidden, "M2 背板本身不隐藏（隐藏会连侧栏内容一起消失）")
+    check(
+        !column.content.isHidden && column.stripper.superview === column.content,
+        "M2b 侧栏内容仍在原位且可见"
+    )
+
+    let applied = column.backdrop.maskImage
+    column.stripper.strip()
+    check(column.backdrop.maskImage === applied, "M3 重复 strip 不重复赋值（幂等）")
+
+    // 模拟系统在窗口激活 / 侧栏重建时把 maskImage 清回 nil
+    column.backdrop.maskImage = nil
+    column.stripper.strip()
+    check(column.backdrop.maskImage != nil, "M4 被系统清空后下一轮 strip 重设遮罩（不是一次性）")
+
+    column.stripper.restore()
+    check(column.backdrop.maskImage == nil, "M5 restore 还原原值（原值 nil 就写回 nil）")
+    column.stripper.restore()
+    check(column.backdrop.maskImage == nil, "M5b restore 幂等")
+    column.window.orderOut(nil)
+}
+
+do {
+    let original = NSImage(size: NSSize(width: 2, height: 2))
+    let column = makeSidebarColumn(originalMask: original)
+    check(column.backdrop.maskImage !== original, "M6 原 maskImage 非 nil 时也会被临时替换")
+    check(column.backdrop.maskImage != nil, "M6b 替换成的是透明遮罩（非 nil）")
+    column.stripper.restore()
+    check(column.backdrop.maskImage === original, "M6c restore 还原原 maskImage 实例")
+    column.window.orderOut(nil)
+}
+
+do {
+    let column = makeSidebarColumn(material: .contentBackground)
+    check(column.backdrop.maskImage == nil, "M7 非背板族材质不施加遮罩")
+    check(!column.backdrop.isHidden, "M7b 非背板族材质也不隐藏")
+    column.window.orderOut(nil)
+}
+
+// 兜底路径：材质是兄弟/叔伯视图时仍走旧的整块隐藏（设置窗等非 NSSplitViewItem 结构）
+do {
+    let window = NSWindow(
+        contentRect: NSRect(x: 0, y: 0, width: 480, height: 320),
+        styleMask: [.titled, .resizable],
+        backing: .buffered,
+        defer: false
+    )
+    let root = NSView(frame: NSRect(x: 0, y: 0, width: 480, height: 320))
+    window.contentView = root
+
+    let siblingMaterial = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 220, height: 320))
+    siblingMaterial.material = .sidebar
+    root.addSubview(siblingMaterial)
+
+    let stripper = MacSidebarMaterialStripper.StripperView(frame: NSRect(x: 0, y: 0, width: 220, height: 320))
+    root.addSubview(stripper)
+
+    window.makeKeyAndOrderFront(nil)
+    window.layoutIfNeeded()
+    pump(0.6)
+
+    check(siblingMaterial.isHidden, "M8 兄弟/叔伯材质仍走旧隐藏路径（兜底保留）")
+    check(siblingMaterial.maskImage == nil, "M8b 兜底路径不改 maskImage")
+    stripper.restore()
+    check(!siblingMaterial.isHidden, "M8c restore 恢复兜底路径的可见性")
+    window.orderOut(nil)
+}
+
 // 源码契约：剥离必须每次复查，不能再是「一次性」
 do {
     let repoRoot = URL(fileURLWithPath: #filePath)

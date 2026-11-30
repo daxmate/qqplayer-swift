@@ -89,8 +89,13 @@ struct MacWindowGlass: View {
 ///   ⚠️ 不能换列：换掉第 0 个 item 会破坏 `NSTrackingSeparatorToolbarItem` / 统一标题栏的
 ///   右侧分区，工具栏按钮从最右跑到中间（实测数字见 `detachGlassPanel()` 注释）。
 ///   ⚠️ 也不能把玻璃删出视图树：列折叠/展开会重新激活指向它的约束，直接抛异常。
-/// - **macOS 15 及更早**：侧栏材质来自 `.sidebar` 的 `NSVisualEffectView`（侧栏的兄弟视图），
-///   整块隐藏即可；隐藏祖先会把内容一起抹掉，故只认非祖先的目标。
+/// - **macOS 15 及更早**：侧栏材质来自 `.sidebar` 的 `NSVisualEffectView`。真机视图树
+///   （15.7.3 x86，2026-11-30 探针）里它是侧栏内容的**祖先**：
+///   `NSSplitView` → `_NSSplitViewItemViewWrapper` → `NSVisualEffectView(.sidebar)` → 侧栏内容，
+///   不是兄弟视图。隐藏祖先会把侧栏内容一起抹掉，所以改用「**透明遮罩**」：
+///   给该背板设 1×1 全透明 `maskImage` —— 背板不再绘制，视图与子视图（内容）原样保留；
+///   实测窗口 resize / 失活再激活后遮罩仍生效。兄弟/叔伯材质的整块隐藏保留作兜底
+///   （设置窗等非 `NSSplitViewItem` 侧栏结构仍可能命中）。
 ///
 /// 开关关闭 / 视图离开窗口时**还原**（内容装回玻璃、玻璃装回原位置、材质可见性还原）。
 /// 不改 frame、不改内容、不碰 SwiftUI 布局。
@@ -109,9 +114,14 @@ struct MacSidebarMaterialStripper: NSViewRepresentable {
 
     /// 探针视图：沿 superview 链定位侧栏背板并临时剥离。
     final class StripperView: NSView {
-        /// macOS 15-：被隐藏的 `.sidebar` 材质视图
+        /// macOS 15-：被隐藏的 `.sidebar` 材质视图（兄弟/叔伯兜底路径）
         private weak var strippedMaterial: NSVisualEffectView?
         private var materialWasHidden = false
+        /// macOS 15-：被施加透明遮罩的**祖先**背板（侧栏真实层次；弱引用，重建即失效）
+        private weak var maskedBackdrop: NSVisualEffectView?
+        /// 施加遮罩前的原 `maskImage`（原值可能就是 nil，另用标志位区分）
+        private var maskedBackdropOriginalMask: NSImage?
+        private var maskedBackdropHadOriginalMask = false
         /// 侧栏列表（NSScrollView / NSTableView）的底色兜底：只记原值，关玻璃时逐项还原
         private let backdropAdjustments = MacGlassBackdropAdjustments()
         /// 日志节流：同一种判定结果只记一条（layout 里每帧都会调 strip()）
@@ -209,6 +219,7 @@ struct MacSidebarMaterialStripper: NSViewRepresentable {
                 target.isHidden = materialWasHidden
             }
             strippedMaterial = nil
+            restoreMaskedBackdrop()
             sidebarScrollView = nil
             backdropAdjustments.revert()
             lastStripLogCode = nil
@@ -349,6 +360,11 @@ struct MacSidebarMaterialStripper: NSViewRepresentable {
         /// 系统把背板重新显示（窗口激活 / 侧栏重建 / 全屏切换）后就永久失效。
         /// 现在每轮 `strip()` 都复查：同一个实例被写回可见就再隐藏，换了实例就接管新的。
         private func stripLegacySidebarMaterial() {
+            // ① 真机层次（macOS 15）：材质视图是侧栏内容的祖先 ⇒ 只能施加透明遮罩
+            if applyAncestorBackdropMask() { return }
+            // 祖先路径没命中：上一轮施加过遮罩的实例已不是本视图的祖先背板（侧栏重建 /
+            // 关掉玻璃时 SwiftUI 复用），先把原 maskImage 还回去，再走兄弟/叔伯兜底
+            restoreMaskedBackdrop()
             guard let hit = enclosingSidebarMaterial() else {
                 logStripDecision(.skipNotBackdropMaterial, depth: nil, material: nil)
                 return
@@ -372,6 +388,74 @@ struct MacSidebarMaterialStripper: NSViewRepresentable {
                 target.isHidden = true
             }
             logStripDecision(decision, depth: hit.depth, material: target.material.macGlassBackdropFamily)
+        }
+
+        // MARK: - macOS 15 真机层次：祖先背板 ⇒ 透明遮罩（不隐藏，隐藏会丢内容）
+
+        /// 共享的 1×1 全透明遮罩图（alpha 全 0）。
+        /// 赋给 `NSVisualEffectView.maskImage` 后背板整块不再绘制，而视图本体与子视图
+        /// （侧栏内容）留在原位；`nil` 表示「无遮罩 = 正常绘制」，所以这里必须是真图。
+        private static let transparentBackdropMask: NSImage = NSImage(
+            size: NSSize(width: 1, height: 1),
+            flipped: false
+        ) { rect in
+            NSColor.clear.setFill()
+            rect.fill()
+            return true
+        }
+
+        /// 从 superview 向上找最近的「背板族材质」`NSVisualEffectView`（含深度，便于日志对照真机树）。
+        /// 为什么沿祖先链：macOS 15.7.3 真机上侧栏材质**包着**内容
+        /// （`NSSplitView` → `_NSSplitViewItemViewWrapper` → `NSVisualEffectView(.sidebar)` → 内容），
+        /// 而旧实现只扫祖先的 subviews（兄弟/叔伯），永远扫不到它 ⇒ 日志 `material=none`。
+        private func enclosingBackdropMaterialAncestor()
+            -> (view: NSVisualEffectView, material: MacGlassBackdropMaterial, depth: Int)? {
+            var node = superview
+            var depth = 1
+            while let view = node, depth <= MacGlassBackdropPolicy.maxAncestorDepth {
+                if let effect = view as? NSVisualEffectView,
+                   let family = effect.material.macGlassBackdropFamily {
+                    return (effect, family, depth)
+                }
+                node = view.superview
+                depth += 1
+            }
+            return nil
+        }
+
+        /// 命中祖先背板就施加透明遮罩；返回 true = 命中（本轮不再走兄弟/叔伯隐藏路径）。
+        private func applyAncestorBackdropMask() -> Bool {
+            guard let hit = enclosingBackdropMaterialAncestor() else { return false }
+            applyTransparentMask(to: hit.view)
+            logStripDecision(.maskApplied, depth: hit.depth, material: hit.material)
+            return true
+        }
+
+        /// 施加并复查遮罩。**每轮 `strip()` 都调**：系统在窗口激活 / 侧栏重建时会把
+        /// `maskImage` 清回 nil（不让它变成一次性动作——663039d 的教训）。
+        private func applyTransparentMask(to effect: NSVisualEffectView) {
+            if maskedBackdrop !== effect {
+                // 侧栏重建：先把上一个实例还原，再接管新实例
+                restoreMaskedBackdrop()
+                maskedBackdrop = effect
+                maskedBackdropOriginalMask = effect.maskImage
+                maskedBackdropHadOriginalMask = effect.maskImage != nil
+            }
+            // 幂等：同一实例且已是这张共享图就不重复赋值（layout 每帧会多次进这里）
+            if effect.maskImage !== Self.transparentBackdropMask {
+                effect.maskImage = Self.transparentBackdropMask
+            }
+        }
+
+        /// 还原被遮罩的祖先背板（关闭开关 / dismantle / 窗口重建 / 祖先失效）。
+        /// 原值是 nil 就写回 nil —— 不能沿用别人的遮罩。
+        private func restoreMaskedBackdrop() {
+            if let effect = maskedBackdrop {
+                effect.maskImage = maskedBackdropHadOriginalMask ? maskedBackdropOriginalMask : nil
+            }
+            maskedBackdrop = nil
+            maskedBackdropOriginalMask = nil
+            maskedBackdropHadOriginalMask = false
         }
 
         /// 侧栏列表自身的底色兜底（移植设置窗那套）：
