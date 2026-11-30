@@ -119,25 +119,6 @@ enum MacGlassBackdropSearch {
     }
 }
 
-/// 玻璃模式下「只画滑块、不画槽位」的滚动条（legacy 风格专用）。
-///
-/// **为什么不把 `scrollerStyle` 改成 `.overlay`**：`.overlay` 只对应「滚动时显示」的
-/// 系统偏好；用户在「系统设置 → 外观 → 显示滚动条」选了「始终」时，macOS 15 用 legacy
-/// scroller —— 常驻槽位。改成 `.overlay` 等于替用户改偏好，常驻滚动条会变成浮动细条，
-/// 槽位区域也不再可点，属越权改观感；所以这里的口径是**保留 legacy 的布局与交互，
-/// 只让槽位透明**：白底来自 scroller 自己画的 slot，透明后露出的就是窗底玻璃。
-///
-/// 只覆写 `drawKnobSlot(in:highlight:)`：滑块（`drawKnob()`）、箭头与全部交互仍走系统
-/// 实现；本类不参与布局，滚动条宽度 / 命中区域 / `hasVerticalScroller` /
-/// `autohidesScrollers` 都不受影响。
-final class MacGlassSlotlessScroller: NSScroller {
-    override func drawKnobSlot(in slotRect: NSRect, highlight flag: Bool) {
-        // 故意不画、也不调 super：调用 super 会把系统槽位底色画回来（macOS 15 上为白色）。
-        _ = slotRect
-        _ = flag
-    }
-}
-
 /// 记录「玻璃模式下被改过的 AppKit 属性」，关玻璃 / 视图拆除时逐项还原。
 ///
 /// 设置窗那套兜底（NSTableView.backgroundColor = .clear、NSScrollView / NSClipView
@@ -196,127 +177,164 @@ final class MacGlassBackdropAdjustments {
     /// 已接管的视图数（日志口径）
     var count: Int { entries.count }
 
-    /// 滚动条槽位的接管记录键：一个滚动容器的竖 / 横两条槽位各算一条。
-    private struct ScrollerSlotKey: Hashable {
-        let scrollView: ObjectIdentifier
-        let isVertical: Bool
-    }
-
-    /// 一条槽位的接管记录。
-    private final class ScrollerSlot {
+    /// 一条「滚动条风格接管」记录：一个滚动容器一条（竖 / 横槽位同属一个 scrollView）。
+    ///
+    /// 为什么要**静态**注册表：SwiftUI 重建 backdrop 宿主视图时会复用同一个 NSScrollView，
+    /// 新旧两个 `MacGlassBackdropAdjustments` 实例会短暂并存。谁最后写 `scrollerStyle`
+    /// 必须由 owner 唯一决定，否则旧实例的 revert 会把新实例刚设的 overlay 顶回 legacy
+    /// （macOS 15 实测：白槽位闪回且不再消失）。
+    private final class ScrollerStyleRecord {
         weak var scrollView: NSScrollView?
-        /// 原 scroller 必须**强持有**：给容器赋新 scroller 的瞬间旧实例就被释放，
-        /// 弱引用会让还原永远拿不到原物（与「原实例已释放则不动」的取舍见任务报告）。
-        var original: NSScroller?
-        weak var replaced: MacGlassSlotlessScroller?
+        /// 接管前的原值（只在原值不是 overlay 时建记录，因此这里必然是 `.legacy`）。
+        let originalStyle: NSScroller.Style
+        /// 当前接管者；弱引用，宿主实例被丢掉时条目可回收。
+        weak var owner: MacGlassBackdropAdjustments?
+
+        init(scrollView: NSScrollView, originalStyle: NSScroller.Style, owner: MacGlassBackdropAdjustments) {
+            self.scrollView = scrollView
+            self.originalStyle = originalStyle
+            self.owner = owner
+        }
     }
 
-    /// 一轮「去槽位」扫描的结果（日志口径；overlay 风格下全 0）。
-    struct ScrollerSlotSummary {
-        /// 当前接管中的槽位数
-        var slots = 0
-        /// 本轮新替换的滚动条数（> 0 ⇒ result=replace，否则 result=hit）
-        var replaced = 0
+    /// 一轮「强制 overlay」扫描的结果（日志口径）。
+    struct ScrollerStyleSummary {
+        /// 本轮确认由玻璃接管的滚动容器数（日志 views=N）
+        var views = 0
+        /// 本轮新写入 `.overlay` 的容器数（> 0 ⇒ result=apply，否则 result=hit）
+        var applied = 0
     }
 
-    private var scrollerSlots: [ScrollerSlotKey: ScrollerSlot] = [:]
+    /// `revert()` 的结果：还原条数 / 因所有权已转移而跳过的条数。
+    struct ScrollerStyleRestoreSummary {
+        var restored = 0
+        var skipped = 0
+    }
+
+    /// scrollView → 当前接管者。进程内静态：同一个 NSScrollView 跨宿主重建只有一份真相。
+    /// `nonisolated(unsafe)`：这些属性只在主线程读写；harness 用 swiftc 直编，
+    /// Swift 5 / 6 两种语言模式都要能过。
+    private nonisolated(unsafe) static var scrollerStyleRecords: [ObjectIdentifier: ScrollerStyleRecord] = [:]
+
+    /// 本实例接管过的 scrollView（revert 只碰这些键，别人的记录不动）。
+    private var scrollerKeys: Set<ObjectIdentifier> = []
+
+    /// 注册表条目数（测试口径：revert 后必须归零，证明没有泄漏）。
+    static var scrollerStyleRecordCount: Int {
+        sweepScrollerStyleRecords()
+        return scrollerStyleRecords.count
+    }
 
     /// 从 `root` 起逐层接管背板属性（幂等）。
     func apply(in root: NSView) {
         applyRecursively(root, depth: 0)
     }
 
-    // MARK: 滚动条槽位（legacy 常驻滚动条的白槽位）
+    // MARK: 滚动条风格（legacy 常驻滚动条的白槽位 ⇒ 强制 overlay）
 
-    /// 扫描 `root` 子树，把 legacy 风格的常驻滚动条换成「只画滑块」的子类（幂等）。
+    /// 扫描 `root` 子树，把列表滚动容器强制成 `.overlay`（幂等）。
     ///
-    /// 与 `apply(in:)` 分开的理由：背板剥离侧栏与中栏都要做，去槽位只针对中栏曲目列表
+    /// **为什么是 `.overlay`**：macOS 15 上 legacy 白槽位由 NSScroller 自己绘制；换成
+    /// 「只覆写 drawKnobSlot」的子类后整条 scroller 渲染为透明（opaque=0，滑块也不画，
+    /// 真机像素探针结论），该方案不成立。`.overlay` 直接复用系统实现：细滚动条、无槽位，
+    /// 与触控板机器观感一致。**代价是有意覆盖用户「始终显示滚动条」的系统偏好** ——
+    /// 只发生在玻璃模式内，关玻璃立即还原，非玻璃模式不碰 `scrollerStyle`。
+    ///
+    /// 与 `apply(in:)` 分开的理由：背板剥离侧栏与中栏都要做，滚动条风格只针对中栏曲目列表
     /// （本任务范围）；两者共用一个记录器，关玻璃时 `revert()` 一并还原。
     @discardableResult
-    func stripScrollerSlots(in root: NSView) -> ScrollerSlotSummary {
-        var summary = ScrollerSlotSummary()
-        collectScrollerSlots(in: root, depth: 0, summary: &summary)
+    func applyScrollerOverlay(in root: NSView) -> ScrollerStyleSummary {
+        var summary = ScrollerStyleSummary()
+        collectScrollerStyles(in: root, depth: 0, summary: &summary)
+        Self.sweepScrollerStyleRecords()
         return summary
     }
 
-    private func collectScrollerSlots(in view: NSView, depth: Int, summary: inout ScrollerSlotSummary) {
+    /// 单容器入口（harness 夹具用；不扫子树）。
+    @discardableResult
+    func applyScrollerOverlay(to scrollView: NSScrollView) -> ScrollerStyleSummary {
+        var summary = ScrollerStyleSummary()
+        adoptScrollerStyle(scrollView, summary: &summary)
+        Self.sweepScrollerStyleRecords()
+        return summary
+    }
+
+    private func collectScrollerStyles(in view: NSView, depth: Int, summary: inout ScrollerStyleSummary) {
         guard depth < Self.scanDepthLimit else { return }
         if let scrollView = view as? NSScrollView {
-            adoptScrollers(in: scrollView, summary: &summary)
+            adoptScrollerStyle(scrollView, summary: &summary)
         }
         // 表格行内部没有滚动容器，不再往下走（与背板剥离同口径）
         guard !(view is NSTableView) else { return }
         for subview in view.subviews {
-            collectScrollerSlots(in: subview, depth: depth + 1, summary: &summary)
+            collectScrollerStyles(in: subview, depth: depth + 1, summary: &summary)
         }
     }
 
-    private func adoptScrollers(in scrollView: NSScrollView, summary: inout ScrollerSlotSummary) {
-        // overlay 风格本来就不画槽位：替换只会多一次视图增删，没有收益
-        guard scrollView.scrollerStyle == .legacy else { return }
-        if let vertical = scrollView.verticalScroller {
-            adopt(vertical, in: scrollView, isVertical: true, summary: &summary)
-        }
-        if let horizontal = scrollView.horizontalScroller {
-            adopt(horizontal, in: scrollView, isVertical: false, summary: &summary)
-        }
-    }
-
-    private func adopt(
-        _ scroller: NSScroller,
-        in scrollView: NSScrollView,
-        isVertical: Bool,
-        summary: inout ScrollerSlotSummary
-    ) {
-        let key = ScrollerSlotKey(scrollView: ObjectIdentifier(scrollView), isVertical: isVertical)
-        if let slot = scrollerSlots[key], slot.replaced === scroller {
-            // 已在位：只复查（layout 每帧都会重放），不重建实例
-            summary.slots += 1
+    private func adoptScrollerStyle(_ scrollView: NSScrollView, summary: inout ScrollerStyleSummary) {
+        let id = ObjectIdentifier(scrollView)
+        if let record = Self.scrollerStyleRecords[id], record.scrollView === scrollView {
+            // 已接管（可能是另一个宿主实例写的原值）：只接所有权，不重记原值。
+            record.owner = self
+            scrollerKeys.insert(id)
+            summary.views += 1
+            // 系统把风格改回去时补写（layout 每帧复查的意义所在）
+            if scrollView.scrollerStyle != .overlay {
+                scrollView.scrollerStyle = .overlay
+                summary.applied += 1
+            }
             return
         }
-        let replacement = MacGlassSlotlessScroller(frame: scroller.frame)
-        replacement.controlSize = scroller.controlSize
-        replacement.knobStyle = scroller.knobStyle
-        // autohidesScrollers 时系统会按需隐藏 scroller：先继承当前可见性，避免替换瞬间跳出来
-        replacement.isHidden = scroller.isHidden
-        let slot = ScrollerSlot()
-        slot.scrollView = scrollView
-        slot.original = scroller
-        slot.replaced = replacement
-        scrollerSlots[key] = slot
-        // 只换实例：hasVerticalScroller / autohidesScrollers / scrollerStyle 与布局全不动
-        if isVertical {
-            scrollView.verticalScroller = replacement
-        } else {
-            scrollView.horizontalScroller = replacement
-        }
-        summary.slots += 1
-        summary.replaced += 1
+        // 本来就是 overlay：系统不画槽位，不写也不记录（避免无谓状态与无谓还原）。
+        guard scrollView.scrollerStyle == .legacy else { return }
+        let record = ScrollerStyleRecord(scrollView: scrollView, originalStyle: scrollView.scrollerStyle, owner: self)
+        Self.scrollerStyleRecords[id] = record
+        scrollerKeys.insert(id)
+        // 只改风格：hasVerticalScroller / autohidesScrollers / knobStyle 与布局宽高全不动。
+        scrollView.scrollerStyle = .overlay
+        summary.views += 1
+        summary.applied += 1
     }
 
-    /// 把接管过的槽位换回原实例；只还原「当前仍是我们的替换实例」的槽位。
-    private func restoreScrollerSlots() -> Int {
-        var restored = 0
-        for (key, slot) in scrollerSlots {
-            guard let scrollView = slot.scrollView, let replaced = slot.replaced else { continue }
-            let current = key.isVertical ? scrollView.verticalScroller : scrollView.horizontalScroller
-            guard current === replaced, let original = slot.original else { continue }
-            if key.isVertical {
-                scrollView.verticalScroller = original
-            } else {
-                scrollView.horizontalScroller = original
+    /// 还原本实例接管过的滚动容器；所有权已转移给新实例的条目**跳过**。
+    ///
+    /// 守卫的必要性：SwiftUI 重建宿主时「新实例接管」与「旧实例 dismantle → restore」
+    /// 的先后是竞态的；没有守卫时旧实例会把新实例刚设的 overlay 改回 legacy，
+    /// 白槽位闪回（macOS 15 实测）。
+    private func restoreScrollerStyles() -> ScrollerStyleRestoreSummary {
+        var summary = ScrollerStyleRestoreSummary()
+        for id in scrollerKeys {
+            guard let record = Self.scrollerStyleRecords[id] else { continue }
+            guard record.owner === self else {
+                // 同一个 scrollView 已由新宿主实例接管：不动风格，也不删它的条目。
+                summary.skipped += 1
+                continue
             }
-            restored += 1
+            Self.scrollerStyleRecords.removeValue(forKey: id)
+            guard let scrollView = record.scrollView else { continue }
+            if scrollView.scrollerStyle != record.originalStyle {
+                scrollView.scrollerStyle = record.originalStyle
+                summary.restored += 1
+            }
         }
-        scrollerSlots.removeAll()
-        return restored
+        scrollerKeys.removeAll()
+        Self.sweepScrollerStyleRecords()
+        return summary
+    }
+
+    /// 回收失效条目（视图 / 接管者已释放）。**不**改视图状态：
+    /// 宿主被拆掉后没新宿主接管时保持 overlay，是玻璃模式可接受的观感。
+    private static func sweepScrollerStyleRecords() {
+        scrollerStyleRecords = scrollerStyleRecords.filter { _, record in
+            record.scrollView != nil && record.owner != nil
+        }
     }
 
     /// 还原所有记录过的属性；无记录时是 no-op（关闭玻璃的用户没有任何额外开销）。
-    /// - Returns: 本轮回填的滚动条槽位数（日志口径；overlay 风格 / 未接管时为 0）。
+    /// - Returns: 滚动条风格还原结果（日志口径；overlay 风格 / 未接管时全 0）。
     @discardableResult
-    func revert() -> Int {
-        let restoredScrollers = restoreScrollerSlots()
+    func revert() -> ScrollerStyleRestoreSummary {
+        let restoreSummary = restoreScrollerStyles()
         for id in order {
             guard let entry = entries[id] else { continue }
             guard let view = entry.view else { continue }
@@ -333,7 +351,7 @@ final class MacGlassBackdropAdjustments {
         }
         entries.removeAll()
         order.removeAll()
-        return restoredScrollers
+        return restoreSummary
     }
 
     private func applyRecursively(_ view: NSView, depth: Int) {
@@ -395,10 +413,11 @@ final class MacGlassBackdropAdjustments {
 /// 在表格内容之外（含底部水平滚动条槽位）铺系统背景色。
 /// 这里只改属性并记录原值，玻璃关闭 / 视图拆除时整组还原。
 ///
-/// **为什么不改 `NSScroller` 的 knobStyle / scrollerStyle**：白底来自滚动容器自己的
-/// `drawsBackground`，关掉后滚动条槽位直接继承窗底玻璃；强行改成 `.overlay` 会覆盖
-/// 用户「始终显示滚动条」的系统偏好（macOS 15 那台机器正是常显滚动条），属于越权改观感。
-/// 因此只关背景，不碰滚动条样式。
+/// 背景之外还有一条白色槽位：legacy 风格 `NSScroller` 的 slot 由系统自己画（macOS 15
+/// 真机像素探针：#FBFBFB、7604px 全白）。「覆写 `drawKnobSlot` 的子类」旧方案在该系统上
+/// 整条渲染为透明（opaque=0，连滑块都不画），已被放弃；改为在玻璃模式内对滚动容器强制
+/// `.overlay`：系统自绘细滚动条、无槽位，与触控板机器一致。用户「始终显示滚动条」的偏好
+/// 在玻璃模式内被**有意覆盖**（取舍：玻璃观感优先），关玻璃即还原，非玻璃模式不碰。
 struct MacGlassTableBackdropStripper: NSViewRepresentable {
     /// 玻璃是否生效（唯一入口：`macWindowGlassActive` 环境值；调用点不用重复传参）
     @Environment(\.macWindowGlassActive) private var isWindowGlassActive
@@ -436,18 +455,18 @@ struct MacGlassTableBackdropStripper: NSViewRepresentable {
         }
 
         func restore() {
-            let restoredScrollers = adjustments.revert()
-            logScrollerRestore(restoredScrollers)
+            logScrollerRestore(adjustments.revert())
             lastLogCode = nil
         }
 
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
-            if window == nil {
-                restore()
-            } else {
-                reapply()
-            }
+            // window == nil 只说明 SwiftUI 重建了宿主视图：**不还原**。同一个
+            // NSScrollView 会被新宿主复用，提前还原会把 overlay 顶回 legacy（白槽位闪回）。
+            // 只有显式关闭玻璃（apply(active: false)）或 dismantle 才还原，且还原前有
+            // 所有权守卫，旧宿主的 revert 不会覆盖新宿主刚接管的风格。
+            guard window != nil else { return }
+            reapply()
         }
 
         override func layout() {
@@ -464,7 +483,7 @@ struct MacGlassTableBackdropStripper: NSViewRepresentable {
             }
             adjustments.apply(in: scrollView)
             logOnce("result=hit views=\(adjustments.count)")
-            logScroller(adjustments.stripScrollerSlots(in: scrollView))
+            logScroller(adjustments.applyScrollerOverlay(in: scrollView))
         }
 
         private func logOnce(_ detail: String) {
@@ -473,21 +492,23 @@ struct MacGlassTableBackdropStripper: NSViewRepresentable {
             AppLog.info(.ui, "[glass] table.background \(detail)")
         }
 
-        /// 滚动条槽位日志：overlay 风格（无槽位）不记，避免每次切窗口刷一条全 0。
-        private func logScroller(_ summary: MacGlassBackdropAdjustments.ScrollerSlotSummary) {
-            guard summary.slots > 0 else { return }
-            let result = summary.replaced > 0 ? "replace" : "hit"
-            let detail = "result=\(result) views=\(summary.slots)"
+        /// 滚动条风格日志：玻璃生效时记 apply / hit，同值不刷屏。
+        private func logScroller(_ summary: MacGlassBackdropAdjustments.ScrollerStyleSummary) {
+            guard summary.views > 0 else { return }
+            let result = summary.applied > 0 ? "apply" : "hit"
+            let detail = "result=\(result) views=\(summary.views)"
             guard lastScrollerLogCode != detail else { return }
             lastScrollerLogCode = detail
-            AppLog.info(.ui, "[glass] scroller.slotless \(detail)")
+            AppLog.info(.ui, "[glass] scroller.overlay \(detail)")
         }
 
-        private func logScrollerRestore(_ restored: Int) {
-            if restored > 0 {
-                AppLog.info(.ui, "[glass] scroller.slotless result=restore views=\(restored)")
+        private func logScrollerRestore(_ summary: MacGlassBackdropAdjustments.ScrollerStyleRestoreSummary) {
+            if summary.restored > 0 {
+                AppLog.info(.ui, "[glass] scroller.overlay result=restore views=\(summary.restored)")
+            } else if summary.skipped > 0 {
+                AppLog.info(.ui, "[glass] scroller.overlay result=skip-owner views=\(summary.skipped)")
             }
-            // 还原后清节流：下次开玻璃重新记一条 replace
+            // 还原后清节流：下次开玻璃重新记一条 apply
             lastScrollerLogCode = nil
         }
     }
