@@ -725,6 +725,128 @@ do {
     }
 }
 
+// MARK: - 玻璃滚动条：legacy 白槽位只画滑块（替换 / 幂等 / 还原 / overlay 跳过）
+
+// 为什么在真实 NSScrollView 上跑：白槽位是 legacy `NSScroller` 自己画的 slot，判据只有
+// 「实例类 + scrollerStyle」，纯逻辑抽不出来；渲染观感仍由真机复测，这里只锁行为：
+// 换成槽位透明的子类、每轮复查（系统换回后重新接管）、关玻璃还原、overlay 不碰。
+// 机器偏好可能是 overlay（触控板）或 legacy（鼠标），两种都用**显式** scrollerStyle 造夹具，
+// 不依赖运行 harness 的这台机器的系统偏好。
+
+section("玻璃滚动条：legacy 白槽位 → 只画滑块（替换 / 幂等 / 还原 / overlay 跳过）")
+
+let knobSlotSelector = #selector(NSScroller.drawKnobSlot(in:highlight:))
+check(
+    class_getMethodImplementation(MacGlassSlotlessScroller.self, knobSlotSelector)
+        != class_getMethodImplementation(NSScroller.self, knobSlotSelector),
+    "W0 子类确实覆写了 drawKnobSlot（槽位不画，不走系统实现）"
+)
+
+struct ScrollerFixture {
+    let window: NSWindow
+    let scrollView: NSScrollView
+    let adjustments: MacGlassBackdropAdjustments
+}
+
+func makeScrollerFixture(style: NSScroller.Style, includeHorizontal: Bool) -> ScrollerFixture {
+    let window = NSWindow(
+        contentRect: NSRect(x: 0, y: 0, width: 360, height: 240),
+        styleMask: [.titled],
+        backing: .buffered,
+        defer: false
+    )
+    let scrollView = NSScrollView(frame: NSRect(x: 0, y: 0, width: 360, height: 240))
+    scrollView.hasVerticalScroller = true
+    scrollView.hasHorizontalScroller = includeHorizontal
+    scrollView.scrollerStyle = style
+    scrollView.documentView = NSView(frame: NSRect(x: 0, y: 0, width: 360, height: 1600))
+    window.contentView = scrollView
+    window.orderFront(nil)
+    pump(0.1)
+    return ScrollerFixture(window: window, scrollView: scrollView, adjustments: MacGlassBackdropAdjustments())
+}
+
+do {
+    let fixture = makeScrollerFixture(style: .legacy, includeHorizontal: true)
+    let scrollView = fixture.scrollView
+    let originalVertical = scrollView.verticalScroller
+    let originalHorizontal = scrollView.horizontalScroller
+    check(scrollView.scrollerStyle == .legacy, "W1 legacy 夹具已生效（显式 style 未被系统改写）")
+    check(originalVertical != nil && originalHorizontal != nil, "W1b legacy 夹具竖 / 横槽位都在")
+    let contentSizeBefore = scrollView.contentSize
+
+    let first = fixture.adjustments.stripScrollerSlots(in: scrollView)
+    check(scrollView.verticalScroller is MacGlassSlotlessScroller, "W2 legacy 竖槽位换成只画滑块的子类")
+    check(scrollView.horizontalScroller is MacGlassSlotlessScroller, "W2b legacy 横槽位同样换掉")
+    check(scrollView.verticalScroller !== originalVertical, "W2c 换掉的是原实例")
+    check(first.replaced == 2 && first.slots == 2, "W2d 首轮两条都替换（replaced=\(first.replaced) slots=\(first.slots)）")
+    check(scrollView.hasVerticalScroller, "W3 hasVerticalScroller 未被改动（用户「始终显示」偏好保留）")
+    check(scrollView.scrollerStyle == .legacy, "W3b scrollerStyle 仍为 legacy（不改用户偏好）")
+    check(
+        scrollView.verticalScroller?.controlSize == originalVertical?.controlSize,
+        "W3c controlSize 继承原实例（不改滚动条尺寸）"
+    )
+    check(
+        scrollView.verticalScroller?.frame.width == originalVertical?.frame.width,
+        "W3d 槽位宽度不变（\(scrollView.verticalScroller?.frame.width ?? -1)pt）"
+    )
+    check(scrollView.contentSize == contentSizeBefore, "W3e 内容区尺寸不变（不改布局）")
+    check(
+        scrollView.verticalScroller?.target === scrollView && scrollView.verticalScroller?.action != nil,
+        "W3f 替换后滚动条仍接在滚动容器上（target/action 由 AppKit 重连）"
+    )
+
+    let replacedVertical = scrollView.verticalScroller
+    let second = fixture.adjustments.stripScrollerSlots(in: scrollView)
+    check(scrollView.verticalScroller === replacedVertical, "W4 重复 strip 不重建实例（幂等）")
+    check(second.replaced == 0 && second.slots == 2, "W4b 第二轮记 hit（replaced=0 slots=2）")
+
+    // 模拟系统在窗口激活 / 滚动条重建时把实例换回普通 NSScroller
+    scrollView.verticalScroller = NSScroller(frame: .zero)
+    let third = fixture.adjustments.stripScrollerSlots(in: scrollView)
+    check(scrollView.verticalScroller is MacGlassSlotlessScroller, "W5 系统换回普通类后下一轮重新接管")
+    check(third.replaced == 1 && third.slots == 2, "W5b 只重替换被换掉的那条（replaced=1）")
+
+    let hiddenPlain = NSScroller(frame: .zero)
+    hiddenPlain.isHidden = true
+    scrollView.verticalScroller = hiddenPlain
+    _ = fixture.adjustments.stripScrollerSlots(in: scrollView)
+    check(scrollView.verticalScroller?.isHidden == true, "W3g 重新接管时继承当前可见性（不把隐藏的滚动条蹦出来）")
+    scrollView.verticalScroller?.isHidden = false
+
+    fixture.window.orderOut(nil)
+}
+
+do {
+    let fixture = makeScrollerFixture(style: .legacy, includeHorizontal: false)
+    let scrollView = fixture.scrollView
+    let original = scrollView.verticalScroller
+    _ = fixture.adjustments.stripScrollerSlots(in: scrollView)
+    check(scrollView.verticalScroller is MacGlassSlotlessScroller, "W6 还原夹具已接管")
+
+    let restored = fixture.adjustments.revert()
+    check(scrollView.verticalScroller === original, "W6b revert 把原 scroller 实例写回")
+    check(restored == 1, "W6c revert 报告还原条数（\(restored)）")
+    check(!(scrollView.verticalScroller is MacGlassSlotlessScroller), "W6d 还原后不再是替换类")
+    check(fixture.adjustments.revert() == 0, "W6e revert 幂等（无接管时 no-op）")
+    check(scrollView.verticalScroller === original, "W6f 二次 revert 不改实例")
+
+    fixture.window.orderOut(nil)
+}
+
+do {
+    let fixture = makeScrollerFixture(style: .overlay, includeHorizontal: false)
+    let scrollView = fixture.scrollView
+    let original = scrollView.verticalScroller
+    let summary = fixture.adjustments.stripScrollerSlots(in: scrollView)
+    check(summary.slots == 0 && summary.replaced == 0, "W7 overlay 风格不接管任何槽位")
+    check(scrollView.verticalScroller === original, "W7b overlay 滚动条实例不动")
+    check(!(scrollView.verticalScroller is MacGlassSlotlessScroller), "W7c overlay 不换成替换类")
+    check(fixture.adjustments.revert() == 0, "W7d overlay 无接管时 revert 是 no-op")
+
+    fixture.window.orderOut(nil)
+}
+
 // MARK: - 汇总
 
 print("\n================ 结果 ================")
