@@ -123,6 +123,8 @@ echo "preflight ($MODE) @ $(git rev-parse --short HEAD 2>/dev/null || echo '?') 
 # ---- quick ----
 run_step "swiftlint lint（全量）" swiftlint lint || fail_fast
 run_step "swiftformat --lint ." swiftformat --lint . || fail_fast
+# AOCI 索引曾把段根写死成生成机的绝对路径（worktree 一删就全指空），这里守住。
+run_step "aoci 索引绝对路径检查" bash scripts/check-aoci-abs-paths.sh || fail_fast
 
 if git rev-parse --verify -q HEAD~1 >/dev/null 2>&1; then
   # 与 CI 一致：只看相对上一提交新增的文件是否登记了 target 归属

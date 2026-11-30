@@ -19,6 +19,17 @@ concurrency:
 # runner 选型（安全口径）：qqplayer-swift 是公开仓库，pull_request 一律走 GitHub 托管
 # runner；只有 push 到 main 才走自托管（xmini）。否则任何人开 PR 都能在本机执行代码。
 jobs:
+  aoci-index-hygiene:
+    name: AOCI index hygiene (no machine absolute paths)
+    # 索引（aoci.txt + 两卷）随仓库版本化；段根必须是 ===/<repository>/...，
+    # 不许写生成机的绝对路径 —— 2026-11-30 事故：68 处 ===/Users/dax/...=== 指向
+    # 已删除的隔离 worktree，索引与磁盘全对不上。零依赖 bash，秒级。
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/check-aoci-abs-paths.sh
+
   swift:
     name: Swift (swiftlint + swiftformat + xcodebuild test)
     # 单元测试（Swift Testing，QQPlayerTests target）+ lint/format 检查。
