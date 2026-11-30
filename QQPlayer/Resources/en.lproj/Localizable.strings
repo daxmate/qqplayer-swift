@@ -765,6 +765,8 @@
 "desktop_lyric_font_size" = "Desktop lyric font size";
 "desktop_lyric_translation_hint" = "The translation line on the desktop lyric follows the “Show translation” switch in the Lyrics category.";
 "mini_restore" = "Back to main window";
+"window_menu_mini_player" = "Mini Player";
+"window_menu_desktop_lyrics" = "Desktop Lyrics";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Nothing Playing";
 

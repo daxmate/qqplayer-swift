@@ -769,6 +769,8 @@
 "desktop_lyric_font_size" = "桌面歌词字号";
 "desktop_lyric_translation_hint" = "桌面歌词的译文行显示跟随「歌词」分类中的「显示译文」开关。";
 "mini_restore" = "返回主窗口";
+"window_menu_mini_player" = "迷你播放器";
+"window_menu_desktop_lyrics" = "桌面歌词";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "未在播放";
 

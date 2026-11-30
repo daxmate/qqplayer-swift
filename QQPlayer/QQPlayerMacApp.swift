@@ -329,6 +329,25 @@ struct QQPlayerMacApp: App {
                 }
                 .keyboardShortcut("k", modifiers: .command)
             }
+            // 窗口菜单（2026-11-30）：追加到系统自带「窗口」菜单内（最小化 / 缩放 /
+            // 前置全部窗口 / 窗口列表都由系统提供，这里只补两项切换）。
+            // 不新建第二个「窗口」菜单 —— CommandMenu("窗口") 会出现重名菜单。
+            CommandGroup(after: .windowArrangement) {
+                Divider()
+                Button {
+                    DesktopWindowsManager.shared.toggleMiniPlayer()
+                } label: {
+                    Text("window_menu_mini_player".localized)
+                }
+                .keyboardShortcut("m", modifiers: [.command, .option])
+
+                Button {
+                    DesktopWindowsManager.shared.toggleDesktopLyrics()
+                } label: {
+                    Text("window_menu_desktop_lyrics".localized)
+                }
+                .keyboardShortcut("l", modifiers: [.command, .shift])
+            }
             // 播放（App 级音量，2026-11-13）：动作与播放条 / 全局快捷键共用 PlayerEngine 入口。
             // 菜单项故意不挂 .keyboardShortcut —— 组合键由 MacKeyboardShortcuts 的 NSEvent
             // 监听统一消费（匹配即 return nil）；两处都挂会让 ⌘↑ 一次加两档。

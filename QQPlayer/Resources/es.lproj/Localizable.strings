@@ -765,6 +765,8 @@
 "desktop_lyric_font_size" = "Tamaño de letra en el escritorio";
 "desktop_lyric_translation_hint" = "La línea de traducción de la letra de escritorio sigue el interruptor «Mostrar traducción» de la categoría Letras.";
 "mini_restore" = "Volver a la ventana principal";
+"window_menu_mini_player" = "Mini reproductor";
+"window_menu_desktop_lyrics" = "Letra de escritorio";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Nada en reproducción";
 

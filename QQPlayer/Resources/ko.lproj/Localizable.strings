@@ -765,6 +765,8 @@
 "desktop_lyric_font_size" = "데스크톱 가사 글자 크기";
 "desktop_lyric_translation_hint" = "데스크톱 가사의 번역 줄은 가사 카테고리의 '번역 표시' 스위치를 따릅니다.";
 "mini_restore" = "메인 창으로 돌아가기";
+"window_menu_mini_player" = "미니 플레이어";
+"window_menu_desktop_lyrics" = "데스크톱 가사";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "재생 중인 항목 없음";
 

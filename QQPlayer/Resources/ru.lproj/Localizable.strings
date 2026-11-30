@@ -760,6 +760,8 @@
 "desktop_lyric_font_size" = "Размер текста на рабочем столе";
 "desktop_lyric_translation_hint" = "Строка перевода настольных текстов следует за переключателем «Показывать перевод» в категории «Текст».";
 "mini_restore" = "Вернуться в главное окно";
+"window_menu_mini_player" = "Мини-плеер";
+"window_menu_desktop_lyrics" = "Тексты на рабочем столе";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Ничего не играет";
 

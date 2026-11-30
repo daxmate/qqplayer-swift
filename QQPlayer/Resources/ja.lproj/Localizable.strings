@@ -765,6 +765,8 @@
 "desktop_lyric_font_size" = "デスクトップ歌詞の文字サイズ";
 "desktop_lyric_translation_hint" = "デスクトップ歌詞の翻訳行は、歌詞カテゴリの「翻訳を表示」スイッチに従います。";
 "mini_restore" = "メインウィンドウに戻る";
+"window_menu_mini_player" = "ミニプレイヤー";
+"window_menu_desktop_lyrics" = "デスクトップ歌詞";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "再生中の曲はありません";
 

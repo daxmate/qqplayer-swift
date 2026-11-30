@@ -146,6 +146,39 @@ final class DesktopWindowsManager {
         settings.save()
     }
 
+    // MARK: - 窗口菜单入口（2026-11-30）
+    //
+    // 系统「窗口」菜单里的两个切换项。与主窗工具栏迷你按钮 / 迷你窗封面 /
+    // 迷你窗歌词按钮 / 设置页开关**共用同一入口与同一设置键**（miniLyricsEnabled），
+    // 不引入第二套状态；窗口副作用仍只在本类落地。
+
+    /// 「迷你播放器」菜单项：切换迷你模式。
+    /// 迷你态 → 返回主窗；主窗态 → 进入迷你模式（复用 enterMiniMode / showMainWindow）。
+    func toggleMiniPlayer() {
+        if isMiniActive {
+            showMainWindow()
+        } else {
+            enterMiniMode()
+        }
+    }
+
+    /// 「桌面歌词」菜单项：切换桌面歌词显隐。
+    /// 主窗态（此时不存在桌面歌词）→ 先确保 miniLyricsEnabled = true，再进入迷你模式；
+    /// 迷你态 → 直接翻转现有开关——setMiniLyricsEnabled 内 save() 会 post
+    /// .qqplayerSettingsDidChange，reconcile() 负责收敛歌词窗，与迷你窗按钮同一条路径。
+    func toggleDesktopLyrics() {
+        guard isMiniActive else {
+            var settings = DeleteSettings.load()
+            if !settings.miniLyricsEnabled {
+                settings.miniLyricsEnabled = true
+                settings.save()
+            }
+            enterMiniMode()
+            return
+        }
+        setMiniLyricsEnabled(!DeleteSettings.load().miniLyricsEnabled)
+    }
+
     // MARK: - 收敛（歌词窗显隐 = 迷你模式激活 && miniLyricsEnabled）
 
     private func reconcile() {
