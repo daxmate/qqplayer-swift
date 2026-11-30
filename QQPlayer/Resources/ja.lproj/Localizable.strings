@@ -198,6 +198,9 @@
 "remove_from_library_only" = "ライブラリからのみ削除";
 "remove_from_library_only_description" = "有効にすると、曲を削除してもライブラリから取り除かれるだけになります。元のファイルは完全には削除されず、アプリの復元領域に移動してライブラリに表示されなくなります。";
 "player_controls" = "プレイヤー操作";
+"playback_menu" = "再生";
+"playback_order" = "再生順序";
+"playback_equalizer" = "イコライザー…";
 "show_sleep_timer_button" = "スリープタイマーボタンを表示";
 "show_sleep_timer_button_description" = "プレイヤーの歌詞ボタンをスリープタイマーボタンに置き換えます。";
 

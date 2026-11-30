@@ -304,6 +304,23 @@
             AppLog.info(.general, "⏸️ macOS paused at \(playbackTime)s")
         }
 
+        /// 播放/暂停统一入口：播放条、全局快捷键、菜单共用（行为单一事实源）。
+        func togglePlayPause() {
+            if isPlaying {
+                pause()
+            } else {
+                play()
+            }
+        }
+
+        /// 相对跳转（菜单 ⌥⌘←/→ 与快捷键 ←/→ 共用）：边界钳制后复用 seek(to:)，
+        /// 不再各消费点各写一份 clamp。
+        func seek(by delta: TimeInterval) async {
+            guard currentTrack != nil, duration > 0 else { return }
+            let target = min(max(playbackTime + delta, 0), duration)
+            await seek(to: target)
+        }
+
         func seek(to time: TimeInterval) async {
             if usingSFBEngine {
                 let clamped = min(max(time, 0), duration)

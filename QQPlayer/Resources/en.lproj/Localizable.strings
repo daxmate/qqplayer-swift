@@ -198,6 +198,9 @@
 "remove_from_library_only" = "Remove from library only";
 "remove_from_library_only_description" = "When enabled, deleting a track only removes it from the library. The original file is not permanently deleted: it is moved to the app's reclaim area and no longer appears in the library.";
 "player_controls" = "Player Controls";
+"playback_menu" = "Playback";
+"playback_order" = "Playback Order";
+"playback_equalizer" = "Equalizer…";
 "show_sleep_timer_button" = "Show Sleep Timer Button";
 "show_sleep_timer_button_description" = "Replace the lyrics button in the player with a sleep timer button.";
 

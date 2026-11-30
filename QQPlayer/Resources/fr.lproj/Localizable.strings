@@ -182,6 +182,9 @@
 "remove_from_library_only" = "Supprimer de la bibliothèque uniquement";
 "remove_from_library_only_description" = "Lorsque cette option est activée, la suppression d'une piste la retire uniquement de la bibliothèque. Le fichier d'origine n'est pas supprimé définitivement : il est déplacé vers la zone de récupération de l'application et n'apparaît plus dans la bibliothèque.";
 "player_controls" = "Contrôles du lecteur";
+"playback_menu" = "Lecture";
+"playback_order" = "Ordre de lecture";
+"playback_equalizer" = "Égaliseur…";
 "show_sleep_timer_button" = "Afficher la minuterie de sommeil";
 "show_sleep_timer_button_description" = "Remplace le bouton des paroles dans le lecteur par une minuterie de sommeil.";
 

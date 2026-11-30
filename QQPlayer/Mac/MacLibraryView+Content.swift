@@ -250,10 +250,6 @@ extension MacLibraryView {
 
     /// 分片：跨文件可见（原 private）
     func togglePlayPause() {
-        if player.isPlaying {
-            player.pause()
-        } else {
-            player.play()
-        }
+        player.togglePlayPause()
     }
 }

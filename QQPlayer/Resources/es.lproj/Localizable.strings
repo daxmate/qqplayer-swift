@@ -198,6 +198,9 @@
 "remove_from_library_only" = "Quitar solo de la biblioteca";
 "remove_from_library_only_description" = "Si se activa, eliminar una pista solo la quita de la biblioteca. El archivo original no se borra de forma permanente: se mueve al área de recuperación de la app y deja de aparecer en la biblioteca.";
 "player_controls" = "Controles del reproductor";
+"playback_menu" = "Reproducción";
+"playback_order" = "Orden de reproducción";
+"playback_equalizer" = "Ecualizador…";
 "show_sleep_timer_button" = "Mostrar botón de temporizador";
 "show_sleep_timer_button_description" = "Sustituye el botón de letras del reproductor por un botón de temporizador.";
 

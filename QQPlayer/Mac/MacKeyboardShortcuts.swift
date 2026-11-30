@@ -78,12 +78,7 @@ enum MacKeyboardShortcuts {
             id: "playPause", labelKey: "shortcut_play_pause",
             defaultCombo: ShortcutCombo(keyCode: 49, flags: 0, display: "Space")
         ) {
-            let player = PlayerEngine.shared
-            if player.isPlaying {
-                player.pause()
-            } else {
-                player.play()
-            }
+            PlayerEngine.shared.togglePlayPause()
         },
         MacShortcutDef(
             id: "seekBack", labelKey: "shortcut_seek_back",
@@ -342,10 +337,7 @@ enum MacKeyboardShortcuts {
     // MARK: - Actions
 
     private static func seekRelative(_ delta: TimeInterval) {
-        let player = PlayerEngine.shared
-        guard player.currentTrack != nil, player.duration > 0 else { return }
-        let target = min(max(player.playbackTime + delta, 0), player.duration)
-        Task { @MainActor in await player.seek(to: target) }
+        Task { @MainActor in await PlayerEngine.shared.seek(by: delta) }
     }
 
     /// [ / ]：倍速降/升一档（speedLevels 0.5-1.0；web slower/faster 对齐）

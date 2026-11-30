@@ -117,7 +117,35 @@ struct QQPlayerMacApp: App {
         appLanguageRaw.isEmpty ? "system" : appLanguageRaw
     }
 
+    /// 打开设置场景的唯一支持入口（macOS 14+）：字符串 selector showSettingsWindow:
+    /// 在 macOS 26 实测静默失效，仓库契约测试明令禁止（MacSettingsSearchContractTests）。
+    @Environment(\.openSettings) private var openSettings
+
     /// 「静音」菜单项的勾选状态 ⇄ 引擎：勾选即静音，动作走与播放条/快捷键同一个 toggleMute 入口。
+    /// 「播放顺序」子菜单的勾选状态 ⇄ 引擎：四态互斥，只由当前计算出的模式决定。
+    /// 取消勾选不切走（总有一态生效），所以 set 里只在 isOn == true 时应用。
+    @MainActor
+    private static func orderBinding(_ mode: PlaybackOrderMode) -> Binding<Bool> {
+        Binding(
+            get: { PlayerEngine.shared.playbackOrderMode == mode },
+            set: { isOn in
+                guard isOn, PlayerEngine.shared.playbackOrderMode != mode else { return }
+                PlayerEngine.shared.applyPlaybackOrderMode(mode)
+            }
+        )
+    }
+
+    /// 播放顺序四态的菜单文案：复用设置/播放条同一批本地化 key，不新造文案。
+    @MainActor
+    private static func playOrderLabel(_ mode: PlaybackOrderMode) -> String {
+        switch mode {
+        case .sequential: return Localized.playOrderSequential
+        case .shuffle: return Localized.playOrderShuffle
+        case .repeatAll: return Localized.playOrderRepeatAll
+        case .repeatOne: return Localized.playOrderRepeatOne
+        }
+    }
+
     @MainActor
     private static var muteBinding: Binding<Bool> {
         Binding(
@@ -348,18 +376,49 @@ struct QQPlayerMacApp: App {
                 }
                 .keyboardShortcut("l", modifiers: [.command, .shift])
             }
-            // 播放（App 级音量，2026-11-13）：动作与播放条 / 全局快捷键共用 PlayerEngine 入口。
-            // 菜单项故意不挂 .keyboardShortcut —— 组合键由 MacKeyboardShortcuts 的 NSEvent
-            // 监听统一消费（匹配即 return nil）；两处都挂会让 ⌘↑ 一次加两档。
-            CommandMenu("player_controls".localized) {
+            // 播放菜单（2026-12-01 v1）：动作全部走 PlayerEngine / 设置路由的唯一入口。
+            // 菜单项故意**不挂**已被 MacKeyboardShortcuts NSEvent 消费的组合键
+            // （Space / ⌘←→ / ⌘↑↓ / M / R / ←→）——匹配即 return nil，两处都挂会一次触发两次。
+            // 仅 ⌥⌘← / ⌥⌘→ 是本次新增、NSEvent 未消费（flags 精确比较，⌥⌘≠无修饰），由菜单独占。
+            CommandMenu("playback_menu".localized) {
+                Button("shortcut_play_pause".localized) {
+                    PlayerEngine.shared.togglePlayPause()
+                }
+                Button("shortcut_prev_track".localized) {
+                    Task { @MainActor in await PlayerEngine.shared.previousTrack() }
+                }
+                Button("shortcut_next_track".localized) {
+                    Task { @MainActor in await PlayerEngine.shared.nextTrack() }
+                }
+                Divider()
+                Button("shortcut_seek_back".localized) {
+                    Task { @MainActor in await PlayerEngine.shared.seek(by: -10) }
+                }
+                .keyboardShortcut(.leftArrow, modifiers: [.command, .option])
+                Button("shortcut_seek_forward".localized) {
+                    Task { @MainActor in await PlayerEngine.shared.seek(by: 10) }
+                }
+                .keyboardShortcut(.rightArrow, modifiers: [.command, .option])
+                Divider()
                 Button("volume_up".localized) {
                     PlayerEngine.shared.adjustVolume(by: PlayerVolumeModel.step)
                 }
                 Button("volume_down".localized) {
                     PlayerEngine.shared.adjustVolume(by: -PlayerVolumeModel.step)
                 }
-                Divider()
                 Toggle("mute".localized, isOn: Self.muteBinding)
+                Divider()
+                Menu("playback_order".localized) {
+                    ForEach(PlaybackOrderMode.allCases, id: \.rawValue) { mode in
+                        Toggle(Self.playOrderLabel(mode), isOn: Self.orderBinding(mode))
+                    }
+                }
+                Button("playback_equalizer".localized) {
+                    // 先开窗再投递定位请求（与 ⌘K 同一路径）：窗口没建好时通知无订阅者，
+                    // 由 MacSettingsRouter.pending 在设置页 onAppear 兜底。
+                    openSettings()
+                    MacSettingsRouter.open(.init(category: .playback, itemID: "settings.playback.equalizer"))
+                }
             }
         }
     }

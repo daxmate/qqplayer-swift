@@ -198,6 +198,9 @@
 "remove_from_library_only" = "仅从媒体库中移除";
 "remove_from_library_only_description" = "开启后，删除操作只会将曲目从媒体库中移除；原文件不会永久删除，而是移入应用回收区（不再出现在曲库里）。";
 "player_controls" = "播放器控制";
+"playback_menu" = "播放";
+"playback_order" = "播放顺序";
+"playback_equalizer" = "均衡器…";
 "show_sleep_timer_button" = "显示睡眠定时按钮";
 "show_sleep_timer_button_description" = "用睡眠定时按钮替换播放器中的歌词按钮。";
 

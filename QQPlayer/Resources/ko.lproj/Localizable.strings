@@ -198,6 +198,9 @@
 "remove_from_library_only" = "라이브러리에서만 제거";
 "remove_from_library_only_description" = "켜면 곡을 삭제해도 라이브러리에서만 제거됩니다. 원본 파일은 완전히 삭제되지 않고 앱의 복원 영역으로 이동하며 라이브러리에 더 이상 표시되지 않습니다.";
 "player_controls" = "플레이어 컨트롤";
+"playback_menu" = "재생";
+"playback_order" = "재생 순서";
+"playback_equalizer" = "이퀄라이저…";
 "show_sleep_timer_button" = "수면 타이머 버튼 표시";
 "show_sleep_timer_button_description" = "플레이어의 가사 버튼을 수면 타이머 버튼으로 바꿉니다.";
 
