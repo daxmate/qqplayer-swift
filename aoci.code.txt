@@ -1,6 +1,6 @@
 #AOCI-CODE-VOLUME: 1
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/===
+===/<repository>/===
 .env.template[FC4T]: F:Spotify 与 Discogs 第三方 API 凭据的占位模板，供复制为 .env 后填入真实密钥 | R:- | A:- | S:真实 .env 由 .gitignore 排除，禁止提交填入真实密钥的文件
 .gitattributes[FV3T]: F:仓库级 Git 文本属性，* text=auto 统一按 LF 归一化文本文件 | R:- | A:- | S:-
 .gitignore[FV4S]: F:Git 忽略清单：Xcode/SwiftPM 产物、密钥文件、.worktrees/、docs/、__pycache__、/AGENTS.md | R:- | A:- | S:AGENTS.md 只本机保留不入库；.worktrees/、docs/、xcodecloud/ 亦不入库
@@ -14,12 +14,12 @@ PlayerWidgetExtension.entitlements[FI4T]: F:PlayerWidgetExtension target 的 ent
 QQPlayerMac-Info.plist[FN5T]: F:macOS target 的 Info.plist 补充片段：用显式 plist 承载数组型键 NSBonjourServices（_qqplayer-sync._tcp） | R:code:QQPlayer/Info.plist,code:QQPlayer/Sync/SyncListener.swift,code:QQPlayer/Sync/SyncBrowser.swift | A:NSBonjourServices | S:INFOPLIST_KEY_NSBonjourServices 不被 Xcode 支持，须显式 plist 合并；服务类型三处必须一致
 README.md[SZ7L]: F:项目总览：现名「婷听 TingFi」（原 QQPlayer）、平台矩阵与版号口径（见 CHANGELOG/tag）、双端功能清单、局域网配对与同步、目录/脚本清单、测试与构建（CI 四job）；8 语言本地化（ja/ko/es 已全量）；含标签刮削与下载后自动刮削；产品页截图（macOS/iPhone/CarPlay） | R:code:docs/logging.md,code:scripts/build-app.sh | A:- | S:功能矩阵须与 target 能力同步；CI main 走自托管 qqplayer-macos、PR 走 macos-latest；批量刮削取首候选写全字段且不改名，下载后自动刮削默认关；图只放 assets/screenshots（docs/ gitignore）；改名后文案统一「婷听 TingFi」，引导路径「我的 iPhone → 婷听」与显示名一致；倍速上限 1.0x；跨端续播默认开
 QQPlayerMac.entitlements[FS8T]: F:macOS 授权：App Group B6FA37AYT5.dsqcommon（共享资源根）＋ network.client；未声明 App Sandbox（非沙盒，便于共享根与旧路径 symlink） | R:code:QQPlayer/Services/DSQSharedPaths.swift, code:QQPlayer/QQPlayer.entitlements | A:com.apple.security.application-groups | S:App Group ID 必须与 DSQSharedLocations.appGroupIdentifier 一致；删 network.client → 在线搜索/模型下载全断
-CHANGELOG.md[SV6L]: F:版本变更记录（Keep a Changelog / 中文）：按版本分节记 ✨新增 / ⚙️改进 / 🐛修复 / 🔧工程；最新 2.3.0（2026-11-30：macOS 应用内更新 + 国内镜像兜底） | R:- | A:- | S:发版时与版本号同批更新；开发中条目先落「未发布」段，发版时并入版本节并保留 compare 链接；每条只写能对上真实提交的事实，tag 必须已存在
+CHANGELOG.md[SV6L]: F:版本变更记录（Keep a Changelog / 中文）：按版本分节记 ✨新增 / ⚙️改进 / 🐛修复 / 🔧工程；最新 2.3.1（2026-11-30：macOS 文件菜单 v1 / 刷新排队 / 繁简字形） | R:- | A:- | S:发版时与版本号同批更新；开发中条目先落「未发布」段，发版时并入版本节并保留 compare 链接；每条只写能对上真实提交的事实，tag 必须已存在
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/.github/workflows/===
+===/<repository>/.github/workflows/===
 ci.yml[OQ7L]: F:GitHub Actions CI 四 job：Swift（设备判据/lint/format/成员校验/iOS 单测/零警告）、local-harness（同步与 DSQ）、macOS（构建 Mac 端 + 版号资源断言 + 窗口 chrome 与列宽持久化 harness）、Siri（运行时门控） | R:code:scripts/xcbuild.sh,code:.swiftlint.yml,code:scripts/run-local-sync-tests.sh,code:scripts/run-dsq-shared-tests.sh,code:scripts/run-mac-column-width-tests.sh | A:jobs Swift,local-harness,macOS,Siri | S:push main 走自托管 qqplayer-macos、PR 回落 macos-latest；iOS 测试按 UDID 选设备；不要再加 actions/cache；警告零容忍
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/PlayerWidget/===
+===/<repository>/PlayerWidget/===
 Info.plist[FV4T]: F:Widget 扩展 Info.plist，声明 NSExtensionPointIdentifier 为 com.apple.widgetkit-extension | R:- | A:- | S:-
 PlayerWidget.entitlements[FI4T]: F:Widget target 的 entitlements，声明 App Group group.com.daxmate.qqplayer.ios | R:code:PlayerWidgetExtension.entitlements | A:- | S:主 App 与 Widget 必须共用同一 App Group，Widget 才能读取共享容器中的封面文件
 PlayerWidget.swift[AU7M]: F:正在播放中尺寸 Widget：时间线播放中每 15s、空闲每 60s 刷新，展示封面+曲名+播放状态，仅支持 systemMedium | R:- | A:PlayerWidgetProvider,PlayerWidget | S:封面从 App Group 共享容器按文件读取，刻意规避 UserDefaults 4MB 上限
@@ -27,35 +27,35 @@ PlayerWidgetBundle.swift[AU4T]: F:WidgetBundle 入口，@main 注册 PlayerWidge
 PlaylistWidget.swift[AU7M]: F:我的歌单中尺寸 Widget：最多展示 3 个歌单卡片，封面用自定义图或 2x2 拼图，点击经 URL scheme 跳转 | R:code:PlayerWidget/PlayerWidget.swift | A:PlaylistWidgetProvider,PlaylistWidget | S:Widget 不支持滚动，故采用固定 3 卡横向布局；封面从 App Group 容器按文件名读取；卡片以 qqplayer://playlist/<id> 跳转
 PrivacyInfo.xcprivacy[FS5T]: F:PlayerWidget 扩展的隐私清单：不追踪、不采集数据，声明 UserDefaults 与文件时间戳访问理由 | R:code:QQPlayer/PrivacyInfo.xcprivacy | A:NSPrivacyAccessedAPICategoryUserDefaults CA92.1 | S:新增 Accessed API 必须同步声明理由码
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/PlayerWidget/Assets.xcassets/AccentColor.colorset/===
+===/<repository>/PlayerWidget/Assets.xcassets/AccentColor.colorset/===
 Contents.json[FU2T]: F:Widget 资源目录的 AccentColor 颜色集声明（universal，无显式色值） | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/PlayerWidget/Assets.xcassets/AppIcon.appiconset/===
+===/<repository>/PlayerWidget/Assets.xcassets/AppIcon.appiconset/===
 Contents.json[FU3T]: F:Widget 应用图标集声明，含 iOS 1024x1024 及 dark/tinted 外观变体 | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/PlayerWidget/Assets.xcassets/===
+===/<repository>/PlayerWidget/Assets.xcassets/===
 Contents.json[FU2T]: F:PlayerWidget 资源目录（Assets.xcassets）的根声明 | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/PlayerWidget/Assets.xcassets/WidgetBackground.colorset/===
+===/<repository>/PlayerWidget/Assets.xcassets/WidgetBackground.colorset/===
 Contents.json[FU2T]: F:Widget 背景颜色集声明（universal，无显式色值） | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer.xcodeproj/===
-project.pbxproj[FV8L]: F:Xcode 工程：target 成员、build settings、资源/SPM；版号 2.3.0/97；显示名 TingFi；推荐 v4 起注销 7 个推荐服务与 3 个测试；文件菜单 v1 已把 Mac/MacFileMenuCommands.swift 登记进 iOS 例外与 Mac 白名单 | R:- | A:- | S:target 归属由 scripts/pbxproj-membership.py 维护；新增测试用 scripts/add-test-file.py；CarPlay 标 ios-only；Mac 专属新文件与主窗测试要同时进 ios-exceptions 与 mac-whitelist
+===/<repository>/QQPlayer.xcodeproj/===
+project.pbxproj[FV8L]: F:Xcode 工程：target 成员、build settings、资源/SPM；版号 2.3.1/98；显示名 TingFi；推荐 v4 起注销 7 个推荐服务与 3 个测试；文件菜单 v1 已把 Mac/MacFileMenuCommands.swift 登记进 iOS 例外与 Mac 白名单 | R:- | A:- | S:target 归属由 scripts/pbxproj-membership.py 维护；新增测试用 scripts/add-test-file.py；CarPlay 标 ios-only；Mac 专属新文件与主窗测试要同时进 ios-exceptions 与 mac-whitelist
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer.xcodeproj/project.xcworkspace/===
+===/<repository>/QQPlayer.xcodeproj/project.xcworkspace/===
 contents.xcworkspacedata[FV2T]: F:Xcode workspace 元数据，仅自引用 container:QQPlayer.xcodeproj | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/===
+===/<repository>/QQPlayer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/===
 Package.resolved[LV6S]: F:SPM 依赖锁定：21 个 pin，含 sbooth 音频包（SFBAudioEngine）与 GRDB.swift 6.29.3；推荐 v3 移除 MLX 后已无 mlx-swift / mlx-swift-examples | R:code:QQPlayer.xcodeproj/project.pbxproj | A:- | S:CI 缓存 key 绑定本文件内容；仓库改名会让缓存内 XCFramework 绝对路径失效
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer.xcodeproj/xcshareddata/xcschemes/===
+===/<repository>/QQPlayer.xcodeproj/xcshareddata/xcschemes/===
 QQPlayer.xcscheme[FV6T]: F:主 App scheme：构建 QQPlayer.app，唯一 Testable 为 QQPlayerTests，测试配置为 Debug、自动生成 test plan | R:- | A:- | S:QQPlayerSiriTests 不在 Testables 中（工具链缺 AppIntentsTesting，无法编译）
 Share.xcscheme[FV6T]: F:Share 扩展 scheme：构建 Share.appex 及其宿主 QQPlayer.app，无 Testable | R:- | A:- | S:-
 SiriIntentsExtension.xcscheme[FV6S]: F:Siri 扩展 scheme：构建 SiriIntentsExtension.appex 与宿主，LaunchAction 含真机 RemoteRunnable | R:- | A:- | S:-
 QQPlayerMac.xcscheme[FV6T]: F:macOS 运行/测试 scheme，BuildableReference 指向 QQPlayerMac.app | R:code:QQPlayer.xcodeproj/project.pbxproj | A:QQPlayerMac | S:构建 macOS 端用此 scheme
 QQPlayerSiri.xcscheme[FV6S]: F:QQPlayerSiri 共享 scheme：构建 QQPlayer.app 与 QQPlayerSiriTests.xctest，TestAction 只挂 Siri 测试 bundle，供 CI siri job 执行 | R:code:QQPlayer.xcodeproj/xcshareddata/xcschemes/QQPlayer.xcscheme | A:TestAction, BuildActionEntry | S:与 QQPlayer scheme 分离（单测/构建不混入 Siri bundle）；托管 runner 无 AppIntentsTesting.framework，故只在自托管 + 运行时匹配时跑
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/AppIntents/===
+===/<repository>/QQPlayer/AppIntents/===
 AppIntentsDependencies.swift[IU6T]: F:意图层唯一装配点，进程启动时向 AppDependencyManager 注册 @Dependency 服务（IntentPlaybackService，以及 iOS 27 且 MediaIntents 可用时的 IntentEntityStore、IntentArtworkService） | R:code:QQPlayer/AppIntents/IntentPlaybackService.swift,code:QQPlayer/AppIntents/IntentEntityStore.swift,code:QQPlayer/AppIntents/IntentArtworkService.swift | A:AppIntentsDependencies.register() | S:必须进程启动即注册——意图可在 UI 从未出现时执行；后两项注册受 canImport(MediaIntents)+iOS 27 双重门控
 IntentArtworkService.swift[IU5T]: F:意图层读取封面的唯一入口（@MainActor），仅转发 ArtworkManager 缩略图，不改缓存/像素语义 | R:code:QQPlayer/Services/ArtworkManager.swift,code:QQPlayer/AppIntents/AppIntentsDependencies.swift | A:IntentArtworkService.thumbnail(for:maxPixelSize:) | S:意图没有 SwiftUI 环境链，@Dependency 服务是唯一通道；本文件刻意不声明 View，以避开 ViewSharedSingletonContractTests 的扫描范围
 IntentEntityStore.swift[ID7S]: F:把 GRDB 模型构建为 App 实体（歌曲/专辑/艺术家/歌单）的只读存储，供实体查询与 Spotlight 索引使用，数据全部来自 DatabaseManager | R:code:QQPlayer/Services/DatabaseManager.swift,code:QQPlayer/AppIntents/Entities/SongEntity.swift,code:QQPlayer/AppIntents/Entities/AlbumEntity.swift,code:QQPlayer/AppIntents/Entities/ArtistEntity.swift,code:QQPlayer/AppIntents/Entities/PlaylistEntity.swift | A:IntentEntityStore | S:只读；建议值收藏优先；艺术家身份是姓名（artistEntities(for:) 按姓名匹配）；歌单 trackCount/totalDuration 实时遍历 playlist items 计算
@@ -63,7 +63,7 @@ IntentPlaybackService.swift[IB7S]: F:意图层播放与资料库的唯一界面�
 QQPlayerAppShortcuts.swift[FU7T]: F:AppShortcutsProvider：向 Siri 预注册免配置口令（Resume Playback、Favorite Current Song、Generate Mix），无需用户配置快捷指令 | R:code:QQPlayer/AppIntents/Intents/ResumePlaybackIntent.swift,code:QQPlayer/AppIntents/Intents/FavoriteCurrentSongIntent.swift,code:QQPlayer/AppIntents/Intents/GenerateMixIntent.swift | A:QQPlayerAppShortcuts | S:短语目前仅英文，法语本地化推迟到 Phase 5；口令以 \(.applicationName) 变量化；Generate Mix 条目受 FoundationModels 门控
 SpotlightLibraryIndexer.swift[ID7T]: F:把资料库 App 实体（歌曲/专辑/艺术家/歌单）索引进 Spotlight，供 Siri 与 Apple Intelligence 按名解析；单例，activate() 后监听索引完成事件并防抖 3s 全量重建 | R:code:QQPlayer/AppIntents/IntentEntityStore.swift,code:QQPlayer/Services/LibraryIndexer.swift,code:QQPlayer/AppIntents/Intents/DebugIntents.swift | A:SpotlightLibraryIndexer | S:索引用具名 index「QQPlayerLibrary」（.default() 不支持批量 client state）；每批新建 CSSearchableIndex（句柄非 Sendable，复用触 Swift 6 region isolation）；按 500 条分批
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/AppIntents/Entities/===
+===/<repository>/QQPlayer/AppIntents/Entities/===
 AlbumEntity.swift[IU6S]: F:Assistant-schema 专辑实体（@AppEntity(schema:.audio.album)），由 GRDB Album 构建；含 AlbumQuery 的 EntityQuery/EntityStringQuery/IndexedEntityQuery（Spotlight 重索引） | R:code:QQPlayer/AppIntents/IntentEntityStore.swift,code:QQPlayer/Models/DatabaseModels.swift,code:QQPlayer/AppIntents/SpotlightLibraryIndexer.swift | A:AlbumEntity,AlbumQuery | S:浅路径下 songs 留空以规避 song/album 循环引用；实体 id 为 album.id 字符串
 ArtistEntity.swift[IU6S]: F:Assistant-schema 艺术家实体（schema:.audio.artist），身份即姓名；含 ArtistQuery 的查询与 Spotlight 重索引 | R:code:QQPlayer/AppIntents/IntentEntityStore.swift,code:QQPlayer/Models/DatabaseModels.swift | A:ArtistEntity,ArtistQuery | S:@AppEntity 宏为标量 schema 属性生成读取实体数组存储的 init 访问器，故 albums/songs 必须在 name 之前初始化
 AudioEntity.swift[IU6T]: F:@UnionValue 联合类型，让单个 PlayAudioIntent 同时表达「播放歌曲/专辑/艺术家/歌单」，并暴露统一 title | R:code:QQPlayer/AppIntents/Intents/PlayAudioIntent.swift | A:AudioEntity | S:-
@@ -71,15 +71,15 @@ PlaylistEntity.swift[IU6S]: F:Assistant-schema 歌单实体（schema:.audio.play
 SongEntity.swift[IU6S]: F:Assistant-schema 歌曲实体（schema:.audio.song），由 GRDB Track 构建；含 SongQuery 的查询与 Spotlight 重索引 | R:code:QQPlayer/AppIntents/IntentEntityStore.swift,code:QQPlayer/Models/DatabaseModels.swift | A:SongEntity,SongQuery | S:实体 id 取 track.stableId 而非自增 id，数据库重建后仍稳定；duration 须先于宏生成访问器初始化
 WarmupAudioQueueResult.swift[IU2T]: F:audio-domain warmup 契约的标记实体（schema:.audio.warmupAudioQueueResult，TransientAppEntity），无载荷，仅作 PlayAudioIntent 可选参数 | R:code:QQPlayer/AppIntents/Intents/PlayAudioIntent.swift | A:WarmupAudioQueueResult | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/AppIntents/Enums/===
+===/<repository>/QQPlayer/AppIntents/Enums/===
 AffinityState.swift[FU4T]: F:@AppEnum(schema:.audio.affinityState)：like/dislike/unset 三态及本地化标签 | R:code:QQPlayer/AppIntents/Intents/UpdateAudioAffinityIntent.swift | A:AffinityState | S:QQPlayer 只有收藏语义：like=加收藏，dislike/unset=移除（映射在 UpdateAudioAffinityIntent）
 PlaybackAttributes.swift[FU4T]: F:@AppEnum(schema:.audio.playbackAttributes)：shuffle 与 repeat 两个播放修饰符，供 PlayAudioIntent 接收「打乱/循环」短语 | R:code:QQPlayer/AppIntents/Intents/PlayAudioIntent.swift | A:PlaybackAttributes | S:-
 QueueInsertionLocation.swift[FU4T]: F:@AppEnum(schema:.audio.queueInsertionLocation)：next（插到当前曲后）与 tail（追加队尾） | R:code:QQPlayer/AppIntents/Intents/PlayAudioIntent.swift | A:QueueInsertionLocation | S:tail 的显示标签刻意用「Last」，与 case 名不一致
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/AppIntents/FoundationModels/===
+===/<repository>/QQPlayer/AppIntents/FoundationModels/===
 MixGenerator.swift[KA7M]: F:端上 Foundation Models 混音生成：从编号候选列表（请求命中优先→收藏→其余，上限 120）中选 10–25 首；模型不可用或输出无效时回退 token 匹配 | R:code:QQPlayer/AppIntents/Intents/GenerateMixIntent.swift | A:MixGenerator,GeneratedMixSelection,MixGenerationError | S:模型只能从候选编号中选（不会发明歌曲）；选曲 <3 首即判无效走 fallback；候选上限 120 以适配端上上下文窗口；空库抛 emptyLibrary；请求为空时歌单名取 Localized.qqplayerName + " Mix"（不走文案表，改品牌须改此处）
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/AppIntents/Intents/===
+===/<repository>/QQPlayer/AppIntents/Intents/===
 AddToPlaylistIntent.swift[IU6T]: F:schema:.audio.addToPlaylist 意图：把歌曲加入指定歌单；非歌曲目标报 unsupportedTarget，重复加入报 alreadyInPlaylist，成功后返回 PlaylistCardSnippetIntent | R:code:QQPlayer/AppIntents/Intents/PlayAudioIntent.swift,code:QQPlayer/AppIntents/Snippets/PlaylistCardSnippetIntent.swift | A:AddToPlaylistIntent | S:-
 DebugIntents.swift[TQ3T]: F:DEBUG 专用意图：ClearSpotlightIntent 清空 Spotlight 索引、ReindexSpotlightIntent 全量重建，供 AppIntentsTesting 把索引置为已知状态 | R:code:QQPlayer/AppIntents/SpotlightLibraryIndexer.swift | A:ClearSpotlightIntent,ReindexSpotlightIntent | S:#if DEBUG 门控，不进 release；isDiscoverable=false 不可发现
 FavoriteCurrentSongIntent.swift[IU6T]: F:无参数 App Shortcut：把当前播放曲加入收藏；已收藏时提示不重复操作，无播放曲目时抛 nothingPlaying | R:code:QQPlayer/AppIntents/IntentPlaybackService.swift,code:QQPlayer/AppIntents/QQPlayerAppShortcuts.swift | A:FavoriteCurrentSongIntent,FavoriteCurrentSongError | S:无参数是刻意设计——Siri 无法稳定把「this song」绑定到当前曲，此意图使该用法确定化；openAppWhenRun=false
@@ -89,32 +89,32 @@ ResumePlaybackIntent.swift[IU6T]: F:恢复播放意图（新 App Intents 栈的�
 SnippetActionIntents.swift[IU6S]: F:交互式结果卡片按钮背后的隐藏意图：ToggleFavoriteIntent 切换收藏、EnqueueTrackIntent 播放下一首/加入队列、PlayPlaylistIntent 播放歌单 | R:code:QQPlayer/AppIntents/IntentPlaybackService.swift,code:QQPlayer/AppIntents/Intents/PlayAudioIntent.swift | A:ToggleFavoriteIntent,EnqueueTrackIntent,PlayPlaylistIntent | S:三者均 isDiscoverable=false；按钮点击后系统会重跑展示它的 SnippetIntent 以刷新卡片状态
 UpdateAudioAffinityIntent.swift[IU6T]: F:schema:.audio.updateAudioAffinity 意图：like 加收藏、dislike/unset 移除收藏（QQPlayer 只有收藏语义），非歌曲目标报 unsupportedTarget | R:code:QQPlayer/AppIntents/Enums/AffinityState.swift,code:QQPlayer/AppIntents/IntentPlaybackService.swift | A:UpdateAudioAffinityIntent | S:语义映射在此：仅 .like 设 isFavorite=true，dislike 与 unset 都设 false
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/AppIntents/Queries/===
+===/<repository>/QQPlayer/AppIntents/Queries/===
 AudioIntentValueQuery.swift[KU7T]: F:AudioEntity 的 IntentValueQuery：把开放式 Siri 请求解析为音频实体——搜索词按 token 命中数排序歌曲（标题次级），未指定则收藏优先 | R:code:QQPlayer/AppIntents/Entities/AudioEntity.swift,code:QQPlayer/AppIntents/IntentEntityStore.swift | A:AudioEntity.AudioIntentValueQuery | S:搜索时专辑/艺术家/歌单不排序、直接追加为备选解释；url 及其他 criteria 返回空
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/AppIntents/Snippets/===
+===/<repository>/QQPlayer/AppIntents/Snippets/===
 PlaylistCardSnippetIntent.swift[IU6T]: F:交互式歌单结果卡片：展示标题/曲数/时长与播放按钮，按钮触发 PlayPlaylistIntent | R:code:QQPlayer/AppIntents/Intents/SnippetActionIntents.swift | A:PlaylistCardSnippetIntent,PlaylistCardSnippetView | S:卡片含 SwiftUI View（PlaylistCardSnippetView）；时长显示为整分钟（向下取整）
 SongCardSnippetIntent.swift[IU7S]: F:交互式歌曲结果卡片（Siri/快捷指令）：封面 + 曲名/歌手 + 播下一首/加入队列/收藏三按钮，点击后系统重跑本意图以刷新状态 | R:code:QQPlayer/AppIntents/Intents/SnippetActionIntents.swift,code:QQPlayer/AppIntents/IntentPlaybackService.swift,code:QQPlayer/AppIntents/IntentEntityStore.swift,code:QQPlayer/AppIntents/IntentArtworkService.swift | A:SongCardSnippetIntent,SongCardSnippetView | S:isDiscoverable=false，仅作结果卡片；标题/歌手渲染前经 DisplayScriptNormalizer/ArtistNameNormalizer 归一（实体属性保留原文供 Spotlight 索引/匹配）；含 SwiftUI View
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Assets.xcassets/AccentColor.colorset/===
+===/<repository>/QQPlayer/Assets.xcassets/AccentColor.colorset/===
 Contents.json[FU2T]: F:QQPlayer 主资源目录（Assets.xcassets）的根声明 | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Assets.xcassets/AppIcon.appiconset/===
+===/<repository>/QQPlayer/Assets.xcassets/AppIcon.appiconset/===
 Contents.json[FU3T]: F:QQPlayer 应用图标集声明：mac 16/32/128/256/512（1x/2x）与 iOS 1024 universal | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Assets.xcassets/AppLogo.imageset/===
+===/<repository>/QQPlayer/Assets.xcassets/AppLogo.imageset/===
 Contents.json[FU2T]: F:AppLogo 图片集声明：亮色 AppLogo.png 与暗色 AppLogo-dark.png | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Assets.xcassets/===
+===/<repository>/QQPlayer/Assets.xcassets/===
 Contents.json[FU2T]: F:Assets.xcassets 资源目录（含 iOS AppIcon 与品牌图）的索引 | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Assets.xcassets/SpotifyBlack.imageset/===
+===/<repository>/QQPlayer/Assets.xcassets/SpotifyBlack.imageset/===
 Contents.json[FU2T]: F:Spotify 黑色 Logo 图片集（1x 提供 PNG，2x/3x 空缺） | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Assets.xcassets/SpotifyWhite.imageset/===
+===/<repository>/QQPlayer/Assets.xcassets/SpotifyWhite.imageset/===
 Contents.json[FU2T]: F:Spotify 白色 Logo 图片集（1x 提供 PNG，2x/3x 空缺） | R:- | A:- | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/===
+===/<repository>/QQPlayer/===
 CarPlay+Lyrics.swift[DU7S]: F:CarPlay 歌词内容纯逻辑：把播放态映射成「当前句 + 后续句」行窗口（CarPlay 无歌词控件，用列表行实现自动滚屏） | R:code:QQPlayer/CarPlay+PlayerPage.swift,code:QQPlayer/Services/DisplayScriptNormalizer.swift | A:CarPlayLyricRow,CarPlayLyricsPlaceholder,CarPlayLyricsContent,CarPlayLyricsBuilder | S:行数由消费方给（upcoming/plainLineLimit）；占位四态、简繁归一、译文/罗马音取舍都在此，页面层不得另写一套；副行优先罗马音、无则译文；行号判定走 LyricTiming.activeLineIndex
 CarPlay+Playback.swift[IU6T]: F:CarPlay 播放 helper（CarPlaySceneDelegate 扩展）：队列构建/分页、格式兼容过滤、右上角「正在播放」按钮与自建播放页推入 | R:code:QQPlayer/CarPlaySceneDelegate.swift,code:QQPlayer/CarPlay+PlayerPage.swift | A:addNowPlayingButton,showNowPlaying,queueForAllSongs,forwardQueue,isCompatible,getCompatibleTracks | S:任何情况下都不推系统 CPNowPlayingTemplate.shared（系统屏不接受歌词注入）；控制器缺失就地重建；队列上限 maxQueueItems=5000；不兼容格式由 incompatibleFormats 名单过滤
 CarPlay+PlayerPage.swift[IU7L]: F:CarPlay 自建播放页：页头（封面+歌名/歌手/控制键+自绘进度条）+ 三行歌词；纯函数 Builder 与控制器；仅在可见时 2s 刷新，页头封面有界重试并支持真图晚到补画 | R:code:QQPlayer/CarPlay+Lyrics.swift,code:QQPlayer/CarPlaySceneDelegate.swift,code:QQPlayer/CarPlay+PlayerPageCache.swift,code:QQPlayer/CarPlay+PlayerPageThumbnail.swift | A:CarPlayPlayerPageController,CarPlayPlayerPageBuilder,CarPlayPlayerPageContent,setVisible | S:不占 tab 位、右上角按钮推入；<iOS26.4 退化为三行歌词；进度 30s 量化；不可见停刷；上屏那次无图而后来有图必须补画一次
@@ -130,14 +130,14 @@ CarPlay+PlayerPageCache.swift[IP6S]: F:CarPlay 播放页渲染缓存：缩略图
 CarPlay+PlayerPageThumbnail.swift[IU6T]: F:CarPlay 页头缩略图绘制：封面/占位 + 底部进度条与时间文案；从 PlayerPage 拆出以控单文件体积；另导出统一裁剪 resizeArtworkForPlayerPage | R:code:QQPlayer/CarPlay+PlayerPage.swift | A:headerThumbnail,drawPlaceholderFill,drawProgressFooter,resizeArtworkForPlayerPage | S:进度与文案都画在图上，量化步长变化会直接改变重建频率；裁剪只此一份实现，别处不得自建
 CarPlay+SmartPlaylists.swift[IU7S]: F:CarPlay 歌单页自动歌单区（扩展）：快照组装、最近添加/最近播放/常听排行直进曲目、年代二级列表、可播过滤与计数；条目图标用歌单内前 4 首封面拼贴 | R:code:QQPlayer/CarPlaySceneDelegate.swift,code:QQPlayer/Services/SmartPlaylistSections.swift,code:QQPlayer/Services/SmartPlaylistStore.swift,code:QQPlayer/CarPlay+Playback.swift | A:SmartPlaylistSnapshot,makeSmartPlaylistSnapshot,smartPlaylistItems,showSmartPlaylist,pushDecadeList,pushTrackList | S:曲目与计数按 isCompatible 过滤；年代只列可播数>0 的桶；曲目行复用 makeSongItems；封面只从快照取不二次查库；拼不出时保留 kind symbol 占位
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Helpers/===
+===/<repository>/QQPlayer/Helpers/===
 EnvironmentLoader.swift[CS5S]: F:API 密钥/配置的环境变量加载器（单例）：先读 bundle 内 .env，再读系统环境变量（后者覆盖），只收 SPOTIFY_/DISCOGS_ 前缀 | R:code:.env.template | A:EnvironmentLoader | S:已移除「bundlePath/../../../.env」死路径（DerivedData 下解析到构建产物内部，2026-08-30 审计清尾）；密钥缺失只禁用对应功能，绝不崩
 LocalizationHelper.swift[CL7L]: F:字符串本地化唯一入口：String.localized/localized(with:) 按当前选择查 lproj Bundle，缺 key 回退 NSLocalizedString；Localized 全为计算属性（333 项，Mac 文件菜单文案在 MacFileMenuCommands 的 extension） | R:code:QQPlayer/Helpers/AppLanguage.swift,code:QQPlayer/Resources/en.lproj/Localizable.strings,code:QQPlayer/Mac/MacFileMenuCommands.swift | A:String.localized,Localized | S:Localized 条目必须用 static var，改回 static let 会在首次访问时冻结语言
 ObjCExceptionCatcher.h[CR4T]: F:Objective-C 异常捕获桥头文件：声明 +tryCatch:error:，供 Swift 调用捕获 Swift 无法处理的 NSException | R:code:QQPlayer/Helpers/ObjCExceptionCatcher.m | A:ObjCExceptionCatcher | S:-
 ObjCExceptionCatcher.m[CR4T]: F:Objective-C 异常捕获实现：@try/@catch 包裹块，捕获 NSException 并转成 NSError（含 name/reason）并打日志 | R:code:QQPlayer/Helpers/ObjCExceptionCatcher.h | A:ObjCExceptionCatcher | S:成功返回 YES，捕获到异常返回 NO 并回填 NSError（domain ObjCException、code -1）
 AppLanguage.swift[CL8S]: F:App 内语言选择与热切换：持久化 qqplayer.appLanguage、按语言码缓存 lproj Bundle、写 AppleLanguages 供下次启动、切换后 post .qqplayerLanguageDidChange | R:code:QQPlayer/Helpers/LocalizationHelper.swift,code:QQPlayer/Models/AppNotifications.swift,code:QQPlayer/Resources/en.lproj/Localizable.strings | A:AppLanguage,AppLanguageResources,apply | S:Bundle 走 Bundle(path:xx.lproj) 且按语言码缓存；AppleLanguages 对当前进程无效，热切换只靠自定义 Bundle；system 存空串；apply 先写存储再 post 通知，通知层不引用 DB/Player
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Mac/===
+===/<repository>/QQPlayer/Mac/===
 MacAlbumArtistViews.swift[AU6L]: F:macOS 专辑网格 / 艺术家列表 / 歌单列表内容列（专辑、艺术家、播放列表分区），含专辑详情与艺术家详情 sheet；头像统一走 MacArtistAvatar（列表 40pt、详情头图 96pt、行高 48）；玻璃生效时内容 List 自清底让窗底透出 | R:code:QQPlayer/Mac/MacArtworkThumbnail.swift,code:QQPlayer/Services/MacLibraryFactsStore.swift,code:QQPlayer/Mac/MacArtistAvatar.swift,code:QQPlayer/Mac/MacWindowGlass.swift | A:MacAlbumGridView,MacArtistListView,MacArtistDetailSheet | S:分区列只读展示、点击进 sheet；行内图标必须用合法 SF Symbol（非法符号名只在运行期静默丢图标）；头像缺失一律交给 MacArtistAvatar 回退，勿在此自拼占位图；列表玻璃让路统一走 .macGlassListBackground()；详情 sheet 根亦接整窗玻璃；专辑/歌手 sheet 用 .sheet(item:) 驱动（禁 isPresented 判空）
 MacAppearance.swift[FC5T]: F:macOS 外观应用：三态主题（system/dark/light → NSApp.appearance）与强调色 6 预设（色值对齐 web ACCENT_OPTIONS） | R:code:QQPlayer/Models/AppearanceTheme.swift | A:MacAppearance | S:强调色读取唯一入口 currentAccentKey/currentAccentColor（不得直读 DeleteSettings.accentColorName）；主题用 NSApp.appearance（preferredColorScheme 只作用于挂载视图且 .dark→nil 不重解析）
 MacArtworkThumbnail.swift[AU6M]: F:macOS 可复用封面视图：MacArtworkThumbnail（异步缩略图+占位）、MacArtworkThumbnailFill/CollageFill（宽度自适应）、MacArtworkCollage（最多 4 张 2x2 拼贴）；含 MacArtworkResolver 代表曲目解析 | R:code:QQPlayer/Mac/MacAlbumArtistViews.swift,code:QQPlayer/Services/ArtworkManager.swift | A:MacArtworkThumbnail,MacArtworkCollage,MacArtworkResolver | S:监听 .qqplayerArtworkRefreshed 重拉（stableId 不变时 .task(id:) 不重跑）；拼贴加载传显式 ArtworkManager（静态方法无环境链）；@Environment(AppServices.self) 已改可选回退 AppServices.live，未注入宿主不再 fatal（2026-11-17 崩溃）
@@ -256,7 +256,7 @@ MacTrackColumnFit.swift[AU7S]: F:曲目列表列宽口径唯一真相源与渲�
 MacTrackListToolbarLabel.swift[AU5T]: F:「定位当前播放」按钮标题：整句单行，空间不足退化纯图标 | R:code:QQPlayer/Mac/MacTrackListView.swift, code:QQPlayerTests/MacTrackListChromeContractTests.swift | A:MacTrackListToolbarLabel | S:lineLimit(1)+fixedSize(horizontal:) 缺一不可：Label 是工具栏唯一可压缩项，会被压成一字宽竖排；ViewThatFits 第二分支退化为图标，语义靠外层 .help
 MacFileMenuCommands.swift[EU6T]: F:macOS 文件菜单动作层：导入 ⌘O（NSOpenPanel 过滤全支持格式 → MacImportService.importFiles）、新建播放列表 ⌘N（AppCoordinator.createPlaylist）、刷新 requestScan；末尾 extension Localized 承载文案访问器 | R:code:QQPlayer/Services/MacImportService.swift,code:QQPlayer/Services/AppCoordinator+ImportExport.swift,code:QQPlayer/Services/LibraryIndexer.swift,code:QQPlayer/Models/SettingsModels.swift | A:MacFileMenuCommands,importMusicFiles,newPlaylist,refreshLibrary,LibraryAudioFormats | S:菜单动作不依赖 View 状态，只走单例入口；刷新必须 requestScan()（start() 扫描中静默 no-op）；新建失败要弹 playlist_create_failed；文案访问器留在本文件以免顶破 LocalizationHelper 600 行棘轮
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Models/===
+===/<repository>/QQPlayer/Models/===
 AppNotifications.swift[CM6T]: F:全 App 通知名唯一入口：Notification.Name 常量（曲库/歌单/收藏/设置/同步/导航/歌词变更/语言切换/定位当前播放），退役项在注释登记 | R:code:QQPlayer/Models/SettingsModels.swift | A:Notification.Name.libraryNeedsRefresh,playlistsChanged,qqplayerSettingsDidChange,qqplayerLanguageDidChange,lyricsDidChange | S:其它文件只能引用 .xxx 常量，禁再写 Notification.Name 字面量（契约测试守）；字符串值必须与历史字面量逐字相同；新通知必须同时进契约测试白名单两处（原始字符串 + 枚举分支）
 AppearanceTheme.swift[CG7M]: F:外观三态（system/dark/light）+唯一 hex→Color 解析+唯一强调色环境值 appAccentColor，以及全仓圆角/字号/间距令牌 DesignTokens | R:code:QQPlayer/Mac/MacAppearance.swift,code:QQPlayer/Models/SettingsModels.swift | A:AppearanceTheme,AppAccentColorKey,DesignTokens | S:强调色值不在此定，只定传递机制（两端根视图各注入一次）；令牌按值命名且名字解出的数须等于值；QQPlayer/** 禁再出现裸 cornerRadius/字号数值
 DatabaseModels.swift[PD8M]: F:曲库 GRDB 记录模型：Artist/Album/Track/Favorite/Playlist/PlaylistItem/PlayHistoryEntry/EQ 系列，Track 含 ReplayGain gain/peak 与来源·状态·时间戳；含 CodingKeys 与 IdentifiedTrackRow | R:code:QQPlayer/Services/DatabaseManager.swift, code:QQPlayer/AppIntents/Entities/SongEntity.swift | A:Track,Album,Artist,Playlist,PlaylistItem,IdentifiedTrackRow | S:stableId 是跨设备歌曲身份、contentHash（文件 SHA-256）是同步对账键；modificationDate/contentHash 可空以安全解码旧库；ForEach 行标识须用 uniquelyIdentifiedRows 防重复 id；ReplayGain 字段重扫按 stableId 逐字段合并（新值优先、缺失继承），直接覆盖会清掉分析结果
@@ -270,41 +270,41 @@ RecommendationV3Settings.swift[FC6S]: F:推荐 v3 设置模型：通道开关、
 PlayerGlassSetting.swift[CC7T]: F:播放页封面毛玻璃背景开关的单一事实源（iOS+macOS 共用）：唯一 storageKey qqplayer.playerGlassBackground、enabledByDefault=true、registerDefaults，isActive 把「开关关/无封面/降低透明度」三条件合成纯函数 | R:- | A:PlayerGlassBackground | S:两端 App 的 init 各调一次 registerDefaults，禁止各处 @AppStorage 再写一套默认值；漏注册会让未写过键的用户读到关
 ReplayGainModels.swift[DC6S]: F:ReplayGain 设置与曲目合并模型：Mode 三态、分析来源/状态枚举、Track 逐字段合并、UserDefaults 持久化 | R:code:QQPlayer/Models/DatabaseModels.swift, code:QQPlayer/Services/ReplayGainManager.swift | A:ReplayGainMode,ReplayGainAnalysisSource,ReplayGainAnalysisState,ReplayGainSettings,mergingReplayGainFromExisting | S:重扫曲库必须走 mergingReplayGainFromExisting 逐字段合并（新解析值优先、缺失继承旧值），直接覆盖会清掉后台分析结果；关模式前记 lastActiveMode 以便下次恢复，默认按曲目开启
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/===
+===/<repository>/QQPlayer/Resources/===
 SimplifiedToTraditional.tsv[CL6L]: F:简体→繁体字形映射表（TSV 逐字一行，\t 分隔；由 scripts/gen-character-maps.sh 生成，显示字形归一用） | R:code:QQPlayer/Services/SimplifiedTraditionalMap.swift,code:QQPlayer/Resources/TraditionalToSimplified.tsv | A:- | S:生成物，勿手改（baseline sha256 契约测试比对）；只影响显示字形，不改 DB/同步载荷
 TraditionalToSimplified.tsv[CL6L]: F:繁体→简体字形映射表（TSV 逐字一行；由 scripts/gen-traditional-to-simplified.py 生成，显示字形归一用） | R:code:QQPlayer/Services/TraditionalToSimplifiedMap.swift,code:QQPlayer/Resources/SimplifiedToTraditional.tsv | A:- | S:生成物，勿手改（baseline sha256 契约测试比对）；与简→繁表互为反向但非严格对称（多对一/异体字）
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/en.lproj/===
+===/<repository>/QQPlayer/Resources/en.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:英文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句内品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:QQPlayer/QQPlayerApp.swift | A:- | S:IntentName 须为系统 INIntent 类名；词表仅辅助识别，不改 Intent 路由
 AppShortcuts.strings[FL4T]: F:英文 App Shortcuts Siri 调用短语（key 即短语，${applicationName} 为 App 名占位符） | R:code:QQPlayer/Resources/zh-Hans.lproj/AppShortcuts.strings | A:- | S:key 必须与 QQPlayerAppShortcuts.swift 的短语逐字一致，否则 Siri 认不出
 InfoPlist.strings[FL3T]: F:英文 Info.plist 本地化：CFBundleDisplayName 与 CFBundleName 均为 TingFi，另含权限文案（相机=扫码配对、本地网络=发现同网设备） | R:code:QQPlayer/Resources/zh-Hans.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致（改单边会静默回退 base 文案）
 Localizable.strings[FL6L]: F:en 界面文案表（1147 键，2.3.0 新增 34 条 update.*）；文件菜单 v1 新增 file_menu_import_music / file_menu_new_playlist；键集与其余 7 语种逐一相等；产品名 key "qqplayer"=TingFi | R:- | A:- | S:增删键必须 8 语同步；键集一致性由本地化契约测试校验（基准 en，扫全部 lproj）
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/fr.lproj/===
+===/<repository>/QQPlayer/Resources/fr.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:法文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:QQPlayer/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:法文 App Shortcuts Siri 调用短语（key 同英文短语，${applicationName} 占位符） | R:code:QQPlayer/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（仅 value 本地化）
 InfoPlist.strings[FL3T]: F:法文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:QQPlayer/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
 Localizable.strings[FL6L]: F:fr 界面文案表（1147 键，2.3.0 新增 34 条 update.*）；文件菜单 v1 新增 file_menu_import_music / file_menu_new_playlist；键集与其余 7 语种逐一相等；产品名 key "qqplayer"=TingFi | R:code:QQPlayer/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/ru.lproj/===
+===/<repository>/QQPlayer/Resources/ru.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:俄文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:QQPlayer/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:俄文 App Shortcuts Siri 调用短语（key 同英文短语，${applicationName} 占位符） | R:code:QQPlayer/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（仅 value 本地化）
 InfoPlist.strings[FL3T]: F:俄文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:QQPlayer/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
 Localizable.strings[FL6L]: F:ru 界面文案表（1147 键，2.3.0 新增 34 条 update.*）；文件菜单 v1 新增 file_menu_import_music / file_menu_new_playlist；键集与其余 7 语种逐一相等；产品名 key "qqplayer"=TingFi | R:code:QQPlayer/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/zh-Hans.lproj/===
+===/<repository>/QQPlayer/Resources/zh-Hans.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:简体中文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 婷听（不用 ${applicationName} 占位） | R:code:QQPlayer/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:简体中文 App Shortcuts Siri 调用短语（key 为英文短语，仅 value 本地化） | R:code:QQPlayer/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（${applicationName} 占位符保留）
 InfoPlist.strings[FL3T]: F:简体中文 Info.plist 权限文案本地化（相机扫码配对、本地网络发现设备）；CFBundleDisplayName/CFBundleName=婷听 | R:code:QQPlayer/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
 Localizable.strings[FL6L]: F:zh-Hans 界面文案表（1147 键，2.3.0 新增 34 条 update.*），其余语种键集与它相等；文件菜单 v1 新增 file_menu_import_music / file_menu_new_playlist；设置分类标签统一「外观」；产品名 key "qqplayer"=婷听 | R:code:QQPlayer/Resources/en.lproj/Localizable.strings | A:- | S:新增 key 先落这里再等量同步其余 7 语种；%d%% 的 %% 不能省；lyrics_display 与 settings_category_lyrics 同为「歌词」是有意
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/zh-Hant.lproj/===
+===/<repository>/QQPlayer/Resources/zh-Hant.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:繁体中文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 婷聽（不用 ${applicationName} 占位） | R:code:QQPlayer/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:繁体中文 App Shortcuts Siri 调用短语（key 为英文短语，仅 value 本地化） | R:code:QQPlayer/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致
 InfoPlist.strings[FL3T]: F:繁体中文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=婷聽 | R:code:QQPlayer/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
 Localizable.strings[FL6L]: F:zh-Hant 界面文案表（1147 键，2.3.0 新增 34 条 update.*），键集与 zh-Hans 相等；文件菜单 v1 新增 file_menu_import_music / file_menu_new_playlist；产品名 key "qqplayer"=婷聽 | R:code:QQPlayer/Resources/zh-Hans.lproj/Localizable.strings | A:- | S:译文手工维护，别整份重跑 gen-zh-hant.py（会覆盖润色）；引导文案里的文件夹名随显示名同步
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Services/===
+===/<repository>/QQPlayer/Services/===
 AlignedLyricsStore.swift[PB7M]: F:局域网同步 aligned 歌词库唯一入口（docs/lan-sync-design §6.3）：写/读/删/枚举 + 接收侧安装；一歌一文件裸 Lyrics JSON、键=本端 stableId | R:code:QQPlayer/Sync/SyncAlignedLyrics.swift,code:QQPlayer/Services/LyricsManager.swift,code:QQPlayer/Services/LibraryRoot.swift | A:LyricsStoreKind,AlignedLyricsEntry,read,write,entries,install | S:install 移动原文件而非重编码，保字节原样使两侧 SHA-256 对得上；新位置=LibraryRoot.alignedLyricsDirectoryURL，旧 Documents/lyrics-aligned 只读兜底；只有 aligned 参与同步
 AppCoordinator+ImportExport.swift[AA7M]: F:歌单数据层（增删改查/改名/自定义封面）+ 索引后置维护（DB 关系校验、孤儿清理、缓存修剪）+ moveTrack 迁移与 followRenamedTrack 播放上下文跟随（唯一入口） | R:code:QQPlayer/Services/AppCoordinator.swift,code:QQPlayer/Services/DatabaseManager.swift,code:QQPlayer/Services/ArtworkManager.swift | A:deletePlaylist,scheduleDeferredPostIndexMaintenance,moveTrack,followRenamedTrack | S:整库为空时跳过封面缓存修剪，防扫描失败误删全部缓存；deletePlaylist 幂等并清本地镜像 JSON；followRenamedTrack 幂等（同 stableId 或三处都无旧 id = no-op），未改名也须调；后置维护延迟 15s 启动
 AppCoordinator+Siri.swift[AA6M]: F:Siri 播放/加入收藏·歌单意图处理（iOS 专属代码路径） | R:code:QQPlayer/Services/AppCoordinator.swift,code:QQPlayer/Services/PlayerEngine.swift,code:QQPlayer/Services/DatabaseManager.swift | A:handleSiriPlaybackIntent 按 identifier 前缀分派；播前先 prepareSiriAudioSession | S:isFavoritesDestination 把「my favourites」等歌单名映射到收藏，不建歌单
@@ -539,7 +539,7 @@ RecommendationSeedSampler.swift[KA7T]: F:推荐 v4 种子抽样：在亲和度�
 RecommendationSelectionV4.swift[KA7S]: F:推荐 v4 批次选择：通道下限 2/2/1（目标<5 按比例缩）、其余按分数全局竞争、MMR 0.7/0.3、批级艺人≤2/专辑≤1、已下载保留≤3 | R:code:QQPlayer/Services/RecommendationV3Types.swift | A:RecommendationSelectionV4 | S:下限先选不吃 MMR，其余再按 MMR；某通道候选不足自动让位，不得少发；同输入同输出
 MacMainWindowSelection.swift[KU7T]: F:主窗候选选择纯逻辑（不依赖 AppKit，iOS 测试可编可跑）：按 ① 视图侧登记弱引用 → ② identifier → ③ canBecomeMain 三级判据挑主窗，返回下标与命中来源 | R:code:QQPlayer/Mac/MacMainWindowResolver.swift,code:QQPlayer/Mac/MacMainWindowRegistration.swift,code:QQPlayerTests/MacMainWindowSelectionTests.swift | A:MacMainWindowCandidate,MacMainWindowMatchSource,MacMainWindowPick,MacMainWindowSelection | S:标题天生不是身份（显示名改「婷听 / TingFi」后按标题必落空且失败静默）；①② 不看 isVisible（迷你态主窗是 orderOut，正是要恢复的那个）；同级多候选取数组顺序第一个
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Sync/===
+===/<repository>/QQPlayer/Sync/===
 DeviceID.swift[KI6S]: F:Device ID = Ed25519 公钥 SHA-256 指纹：base32 全量值、7 字符分组展示格式、手输规范化与校验 | R:code:QQPlayer/Sync/PairingModels.swift | A:DeviceID,make,normalized,formatted,base32Encode | S:本地最小 RFC4648 base32 编解码（系统无 base32、禁引新 SPM）；全量值用于 QR/存储/协议
 DeviceStore.swift[PI5S]: F:已配对设备 PeerDevice 的 CRUD（GRDB sync_device 表，iOS+Mac 同库幂等迁移） | R:code:QQPlayer/Sync/PairingModels.swift | A:DeviceStore,upsert,remove,updateDisplayName,byPeerID | S:走 DatabaseManager 读写缝（shared 生产/注入内存库测试）；重复配对 upsert 整体替换旧记录
 PairingModels.swift[FN5T]: F:配对协议消息模型（纯 Codable）：PairQRPayload/PairRequest/PairResponse/PeerDevice | R:code:QQPlayer/Sync/DeviceStore.swift,code:QQPlayer/Sync/DeviceID.swift | A:PairQRPayload,PairRequest,PairResponse,PeerDevice,PeerRole | S:base64 一律 standard 非 url-safe；时间字段 Int64 epoch 秒；PeerDevice 落 sync_device
@@ -629,21 +629,21 @@ SyncRxKeepalive.swift[MP8M]: F:接收端上行 keep-alive：收文件期间每 1
 SyncTransferTiming.swift[OO5S]: F:同步传输分段计时埋点（纯函数+单调时钟）：把 rx/rxp/tx/chunk/send 五类行按固定字段拼成可解析文本，不改时序行为 | R:code:QQPlayer/Sync/SyncListener.swift, code:QQPlayer/Sync/SyncFileReceiver.swift, code:QQPlayer/Sync/SyncFileSender+Timing.swift | A:SyncTransferTiming, SyncInboundTiming | S:毫秒统一 1 位小数且手工格式化（避开 locale 把小数点变逗号/异体数字）；字段顺序即解析契约，不能漂；首帧 dt 写 '-' 以区别「无上一帧」与「间隔 0」
 SyncCollectionSelection+Bundle.swift[DD6S]: F:playlistBundle 形态的派生与纯转移：合法歌单/智能源校验、路径与快照归一（SyncFetchRequest.normalize）、settingSmartSnapshot/removingSmartSnapshot、以及请求形态映射里的 bundle 分支 | R:code:QQPlayer/Sync/SyncCollectionSelection.swift,code:QQPlayer/Sync/SyncCollectionSyncCoordinator.swift | A:SyncCollectionSelection.normalizeBundlePlaylistIDs,normalizeSmartSnapshots,settingSmartSnapshot,removingSmartSnapshot | S:@smart:* 只能进 smartSnapshots，bundle.playlists 校验直接拒绝；空快照整键丢弃、两者皆空回落 .playlists([])；bundle×download 只按真实歌单收口（快照对端表达不了），只有快照时回空集合，绝不放大成全库
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/ViewModels/===
+===/<repository>/QQPlayer/ViewModels/===
 TutorialViewModel.swift[AU4T]: F:引导流程视图模型，维护当前步骤并提供前进/后退/完成动作（步骤计数当前恒为 0） | R:- | A:TutorialViewModel,currentStep,nextStep,previousStep,completeTutorial | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/Albums/===
+===/<repository>/QQPlayer/Views/Albums/===
 AlbumViews+AlbumDetail.swift[AU6M]: F:专辑详情页：多碟分组曲目列表、多选模式与收藏/删除操作，含封面与艺术家名加载；页面底接 ArtworkGlassScreenBackground 封面毛玻璃 | R:code:QQPlayer/Views/Albums/AlbumViews+TrackRow.swift, code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:AlbumDetailScreen,filteredAlbumTracks,groupedByDisc,hasMultipleDiscs,beginSelection,loadAlbumTracks | S:-
 AlbumViews+TrackRow.swift[AU5M]: F:专辑曲目行视图（长按菜单进多选）与艺术家详情包装视图 | R:code:QQPlayer/Views/Albums/AlbumViews+AlbumDetail.swift | A:AlbumTrackRowView,ArtistDetailScreenWrapper,checkFavoriteStatus,formatDuration,deleteFile | S:行根为 Button 时长按不可靠，多选入口以 Menu 为准
 AlbumViews.swift[AU5S]: F:专辑页，按 albumId 预取曲目索引的卡片列表与空态视图，替代逐卡片线性过滤；装饰底包 ArtworkGlassScreenBackground 接封面毛玻璃（节点原位保留） | R:code:QQPlayer/Views/Library/LibraryView.swift | A:AlbumsScreen,rebuildAlbumTrackIndex,albumTracks,loadAlbums,EmptyAlbumsView,AlbumCardView | S:玻璃底必须走 .background 修饰器接法；作 ZStack 子节点会取 scaledToFill 的超额布局尺寸把整页撑宽后居中裁切（2026-11-23 真机回归）
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/Artists/===
+===/<repository>/QQPlayer/Views/Artists/===
 ArtistDetailScreen.swift[AU6L]: F:艺术家详情页：归一歌手曲目/专辑缓存、多选模式、丰富版与简版布局及头部信息；无远程照时头部 96pt 封面头像；页面底接 ArtworkGlassScreenBackground 封面毛玻璃 | R:code:QQPlayer/Views/Artists/ArtistRowViews.swift,code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift,code:QQPlayer/Views/Artists/ArtistAvatarView.swift | A:ArtistDetailScreen,loadArtistTracks,loadArtistAlbums,richArtistView,headerSection,avatarTracks | S:artistTracks/artistAlbums 缓存，LibraryNeedsRefresh 时刷新，避免 body 反复查库；远程 artistImage 优先，无则拼贴，再无则首字母；玻璃底必须走 .background 修饰器
 ArtistRowViews.swift[AU5M]: F:艺术家曲目行与专辑卡片视图，含收藏状态、封面加载与时长格式化 | R:code:QQPlayer/Views/Artists/ArtistDetailScreen.swift | A:ArtistTrackRowView,ArtistAlbumCardView,checkFavoriteStatus,loadArtwork,formatDuration,deleteFile | S:-
 ArtistsScreen.swift[AU5S]: F:艺术家列表页，加载并展示归一后的艺术家（行内 40pt 封面头像），进入详情；装饰底包 ArtworkGlassScreenBackground 接封面毛玻璃（节点原位保留） | R:code:QQPlayer/Views/Artists/ArtistDetailScreen.swift,code:QQPlayer/Views/Artists/ArtistAvatarView.swift | A:ArtistsScreen,body,loadArtists,artworkTracks | S:头像代表曲目由 allTracks 一次内存分组（MacLibraryFactsStore.artistArtworkGroups），行内只查字典；玻璃底必须走 .background 修饰器接法，作 ZStack 子节点会把整页撑宽后居中裁切（2026-11-23 真机回归）
 ArtistAvatarView.swift[AU6M]: F:iOS 艺人头像视图：本地照片 → ≤4 张代表曲目封面拼贴（圆形）→ 首字母色块；含封面拼贴、调色板、本地照片定位与组内代表曲目挑选 | R:code:QQPlayer/Services/ArtistAvatarStyle.swift,code:QQPlayer/Services/MacLibraryFactsStore.swift,code:QQPlayer/Services/ArtworkManager.swift,code:QQPlayer/Services/LibraryRoot.swift | A:ArtistAvatarView,ArtistCoverCollage,ArtistAvatarPalette,ArtistPhotoLookup,ArtistAvatarTracks.tracks | S:代表曲目必须由调用方批量预取后传入，禁 body 每行查库；缩略图按 size*displayScale 取像素；监听 .qqplayerArtworkRefreshed 重拉（stableId 不变时 .task(id:) 不重跑）
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/Library/===
+===/<repository>/QQPlayer/Views/Library/===
 BulkPlaylistSelectionView.swift[AU5S]: F:批量加入歌单视图，选歌单、新建歌单并把所选曲目批量加入 | R:- | A:BulkPlaylistSelectionView,loadPlaylists,createPlaylist,addToPlaylist | S:-
 LibraryScreens.swift[AU6S]: F:曲库列表页（所有歌曲 / 我喜欢）：排序、多选、随机播放与定位滚动；两页均以 ArtworkGlassScreenBackground 接封面毛玻璃 | R:code:QQPlayer/Views/Library/LibraryView.swift, code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:AllSongsScreen,LikedSongsScreen,TrackSortOption,shuffleAllSongs,shuffleLikedSongs,loadLikedTracks | S:locateTrackId 为 nil 时不滚动也不 toast（普通进入）；toast 由 task 2 秒自动收起，连续定位重开 task、旧计时随取消结束
 LibraryView+ImportSupport.swift[AU5S]: F:曲库导入支持分片：导入结果分桶 ImportOutcomeTally（计数/摘要/图标色）与外部文件书签落库 storeBookmarkData（经 ExternalFileBookmarkStore 原子写） | R:code:QQPlayer/Views/Library/LibraryView.swift | A:ImportOutcomeTally(record/isEmpty/changedLibrary/summary/icon/color),storeBookmarkData | S:分桶只信唯一入口 processExternalFileOutcome 的结果，不在此重复判定；书签走原子写（原地截断写被杀即整份不可解析）
@@ -664,7 +664,7 @@ TrackBulkSelection.swift[AU6S]: F:可复用的多选工具栏修饰符，含全�
 TrackListView.swift[AU6L]: F:曲库曲目列表：排序、多选批量操作、歌手名缓存与内容渲染；支持 locateTrackId 定位（窗口外先扩 displayLimit，数据提交后再滚动） | R:code:QQPlayer/Views/Library/TrackBulkSelection.swift | A:TrackListView,sortedTracks,selectedTracksInListOrder,loadSortPreference,revealTrack,revealPendingRowIfPossible | S:批量收藏幂等（加入喜欢=全设已喜欢）；选中按列表顺序不依赖 Set；行未进视图树时 scrollTo 会落空 → 扩窗口与滚动分属两次已提交的更新，由 onChange(of: displayLimit) 推进；目标不在列表只入栈不滚动
 LibraryPullToRefreshPlan.swift[AW4T]: F:首页下拉刷新编排决策（纯逻辑）：有已配对桌面端 → 先握手连接再全库重扫；无 → 跳过握手只重读本机曲库（可单测） | R:code:QQPlayer/Views/Library/LibraryView+SyncFeedback.swift | A:LibraryPullToRefreshPlan,make | S:抽纯函数以便 iOS 测试 target 锁死「无配对跳过握手」分支（下拉手势依赖真机）
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/Player/===
+===/<repository>/QQPlayer/Views/Player/===
 CollapsiblePlayerControls.swift[AU6M]: F:播放页折叠控制容器，常驻进度条、上一首/播放暂停/下一首三键与上滑展开的工具行；图标色用系统 .primary，激活态仍用强调色 | R:code:QQPlayer/Views/Player/PlayerView+PageGestures.swift | A:CollapsiblePlayerControls,threeButtonRow,playPauseButton,expandedSection,mainToolRow | S:展开/收起由整页手势驱动，容器内不得再挂 DragGesture（两套阈值冲突）；删除按钮并入主工具行四项均分，二次确认后走 TrackDeletionService 唯一入口；已不读 playerSurfaceStyle
 KaraokeControlBar.swift[AU5M]: F:跟唱模式控制条：句级播放控制、倍速菜单、单句循环与 AB 循环切换，第 4 个模式按钮进歌词对齐（44pt 可点）；已对齐显示 checkmark，入口提示为一行胶囊 | R:- | A:KaraokeControlBar,currentLineIndex,isWaitingABEnd,abLabel,speedButton,lyricAlignmentButton | S:状态全部读自 KaraokeController，本组件只消费不做决策；AB 用单击切换而非长按；入口提示读 controller.entryNotice，不本地持状态；lyricsLoading 用来区分「还没加载完」与「没有歌词」
 LyricsSearchView.swift[AU5L]: F:歌词搜索页：搜索栏、结果列表、来源着色与选中候选应用或恢复自动；页面底接 ArtworkGlassScreenBackground 封面毛玻璃 | R:code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:LyricsSearchView,doSearch,apply,resultRow,sourceColor | S:-
@@ -684,7 +684,7 @@ QueueManagementView.swift[AU6M]: F:播放队列管理：曲目重排、删除、
 TrackRowView.swift[AU6M]: F:通用曲目行视图，含播放态、归一歌手名、收藏、封面、删除、移出歌单 + 歌词时间轴对齐与恢复（iOS 26+） | R:code:QQPlayer/Services/LyricsAlignment/LyricAlignmentFeature.swift,code:QQPlayer/Services/LyricsAlignment/LyricAlignmentActions.swift | A:TrackRowView,isCurrentlyPlaying,resolvedArtistName,deleteFile,startLyricAlignment,revertLyricAlignment | S:对齐/恢复项按 canOfferAlignment/isAligned 判据整项隐藏（不置灰），进度 sheet 由根视图统一弹；audioExists 经 LibraryRoot.absolutePath(forStoredPath:) 解析（iOS 存相对路径）
 LyricAlignmentProgressSheet.swift[AU6S]: F:歌词对齐进度/结果 sheet（iOS/macOS 共用）：阶段文案 + 进度条 + 取消/关闭；完成显示识别覆盖率与命中/总行数，低质给「可用歌词太少」提示（已应用，不自动回退），可一键恢复原时间轴 | R:code:QQPlayer/Services/LyricsAlignment/LyricAlignmentController.swift,code:QQPlayer/Services/LyricsAlignment/LyricAlignmentActions.swift | A:LyricAlignmentProgressSheet,lyricAlignmentSheet,revertAlignment | S:百分比一律取 report.coverage，别再拿 matchedCount/lineCount 当质量；文案键 success 需传 3 个参数（覆盖率、命中、总行）
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/Playlists/===
+===/<repository>/QQPlayer/Views/Playlists/===
 PlaylistCardView.swift[AU6M]: F:歌单卡片视图，含封面拼图、自定义封面读取与保存及 Widget 刷新 | R:- | A:PlaylistCardView,artworkView,loadArtworks,loadCustomCover,saveCustomCover | S:自定义封面读取失败必须登记（INV-22），读不到不得静默
 PlaylistDetailScreen+CustomCover.swift[AU5S]: F:歌单详情自定义封面分片，含封面渲染、失败读取态与加载/保存/移除自定义封面 | R:code:QQPlayer/Views/Playlists/PlaylistCardView.swift | A:artworkView,customCoverFailure,loadCustomCover,saveCustomCover,removeCustomCover | S:customCoverFailure 为 nil 表示未配封面或读取成功，非 nil 才是读取失败
 PlaylistDetailScreen+DataLoading.swift[AU5T]: F:歌单详情数据分片，含曲目加载、歌手名缓存与封面批量加载 | R:- | A:buildArtistCache,loadPlaylistTracks,loadArtworks,loadArtistNameCache | S:-
@@ -699,10 +699,10 @@ PlaylistsScreen.swift[AU6L]: F:歌单列表主屏，网格展示普通歌单与�
 SmartPlaylistCardView.swift[AU5S]: F:自动歌单固定卡片视图，含 SmartPlaylistUILogic 纯决策（图标/副标题/封面布局） | R:code:QQPlayer/Views/Playlists/PlaylistsScreen.swift | A:SmartPlaylistUILogic,SmartPlaylistCardView | S:自动歌单卡片固定不可编辑；『最近播放』图标改用合法 SF Symbol（非法符号名只在运行期静默丢图标，靠符号合法性守卫测试兜）
 SmartPlaylistDetailScreen.swift[AU6M]: F:自动歌单详情页：展示曲目列表或年代桶列表，含空态与错误态；页面底接 ArtworkGlassScreenBackground 封面毛玻璃 | R:code:QQPlayer/Views/Playlists/PlaylistTrackRowView.swift, code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:SmartPlaylistDetailScreen,SmartPlaylistDecadeScreen,SmartPlaylistArtistCache | S:曲目行复用 PlaylistTrackRowView 以保持高亮/封面/菜单一致
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/===
+===/<repository>/QQPlayer/Views/===
 TutorialView.swift[AU4S]: F:首启教程流程，引导用户把音乐放入本地沙盒 Documents | R:code:QQPlayer/Views/Utility/SettingsView.swift | A:TutorialView,MusicFilesStepView | S:音乐存储为本地沙盒 Documents（已退役 iCloud）
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/Utility/===
+===/<repository>/QQPlayer/Views/Utility/===
 ArtworkGlassBackdrop.swift[AU6M]: F:封面毛玻璃唯一视觉实现（iOS 播放页/库列表/设置页共用）：ArtworkBlurBackground→外观自适应雾面→暗角；含生效判定、列表页容器、设置页分组列表接法与 glassClearRowBackground | R:code:QQPlayer/Views/Utility/ArtworkBlurBackground.swift, code:QQPlayer/Models/PlayerGlassSetting.swift | A:ArtworkGlassBackdrop,ArtworkGlassScreenActivation,ArtworkGlassScreenBackground,artworkGlassScreen,artworkGlassGroupedList,glassClearRowBackground | S:装饰底生效时只 .opacity(0) 不删节点；判定复用 PlayerGlassBackground.isActive，不另写开关；取图 .task(id: stableId) 须查 Task.isCancelled 且 stableId 未变
 BackgroundTextureView.swift[CU4M]: F:按屏幕类型提供背景纹理/渐变，含 BackgroundDesign 设计枚举 | R:- | A:BackgroundDesign,ScreenType,BackgroundTextureView | S:BackgroundDesign 为 Int+Codable，原始值顺序参与持久化
 EQImportViews.swift[AU4S]: F:图形 EQ 预设导入视图，支持文件选择与文本粘贴导入 | R:code:QQPlayer/Views/Utility/EQSettingsView.swift | A:GraphicEQImportView,TextImportView | S:-
@@ -723,13 +723,13 @@ WhatsNewView.swift[AU4T]: F:新版功能全屏 sheet 弹窗，展示当前版本
 ArtworkBlurBackground.swift[AU6S]: F:播放页封面毛玻璃背景（双端共用）：黑底→预渲染模糊封面（scaleEffect1.15 盖边）→暗色渐变遮罩（顶28%/35%最亮/底42%），不参与命中与无障碍；首次显示直接满不透明，切歌仍 0.45s 交叉淡入；.frame(max∞) 钳制超额布局尺寸 | R:code:QQPlayer/Services/ArtworkBlurCache.swift | A:ArtworkBlurBackground | S:取图走注入的 AppServices.artworkBlurCache，直连 .shared 被注入契约拦；.task(id:) id 含 key+封面身份，封面变即取消重启，await 后须查 Task.isCancelled（比 self.artwork 无效，闭包持快照）；current==nil 首帧不走淡入，否则黑底透出成闪灰
 PlayerSurfaceStyle.swift[AU6T]: F:播放页表面样式环境值 + 玻璃面板修饰器：PlayerSurfaceStyle 给主/次文字、未高亮歌词、进度底轨四色；GlassPanelBackground = ultraThinMaterial + 6% 白叠层 + 1px 高光描边，降低透明度时退化为黑 28% | R:- | A:PlayerSurfaceStyle,EnvironmentValues.playerSurfaceStyle,GlassPanelBackground | S:播放页只在这一个环境值里决定文字亮度并顶层注入一次，子视图不许自己读毛玻璃开关（否则开关第二实现会散落各视图）；默认值 .fallback 保证未注入时观感不变
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayerSiriTests/===
+===/<repository>/QQPlayerSiriTests/===
 BaseTestCase.swift[TQ4S]: F:Siri 真机测试共享基类：经 AppIntentsTesting 暴露 intents/entities/enums 类型化访问器，曲库为空时优雅跳过 | R:code:QQPlayer/AppIntents/AppIntentsDependencies.swift | A:BaseTestCase,entitiesWithRetry,indexedSongs,requireAnySong | S:SiriTests 不在 CI/本地编译，仅由 siri-tests-guard.py 结构守护
 EntityQueryTests.swift[TD4T]: F:Siri 实体查询测试：歌曲/专辑/艺术家/歌单的字符串查询执行与 identifier 往返 | R:code:QQPlayer/AppIntents/IntentEntityStore.swift | A:EntityQueryTests,testSongStringQueryExecutes,testSongIdentifierQueryRoundTrip | S:-
 IntentExecutionTests.swift[TB4T]: F:Siri 意图执行测试：恢复播放、收藏当前曲、播放、下一首插入、收藏往返、加入歌单、生成混音 | R:code:QQPlayer/AppIntents/IntentPlaybackService.swift | A:IntentExecutionTests,testResumePlayback,testPlaySong,testGenerateMix | S:-
 SpotlightTests.swift[TD4T]: F:Spotlight 索引测试：清空后重新索引的往返（复用 IntentEntityStore 实体） | R:code:QQPlayer/AppIntents/SpotlightLibraryIndexer.swift | A:SpotlightTests,testClearAndReindexRoundTrip | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayerTests/===
+===/<repository>/QQPlayerTests/===
 AlignedLyricsSyncTests.swift[TN7L]: F:aligned 歌词随歌同步回归：歌词库单一入口写/读/删/枚举与接收侧安装、wire 命名空间与 manifest、多根应答与 content_hash 映射落盘 | R:code:QQPlayer/Sync/SyncAlignedLyrics.swift,code:QQPlayer/Services/DatabaseManager.swift | A:AlignedLyricsSyncTests,storeRoundTrip,namespaceRoundTrip,lyricsFollowSong,orphanLyricsDiscarded | S:歌词只补不删——删除不跨端传播
 AppLogShapeContractTests.swift[TQ7L]: F:日志治理 fail-closed 形状守卫+自证测试：AppLog 出口形状、分类级别映射、轮转与昂贵消息拦截 | R:code:QQPlayer/Services/AppLog.swift, code:docs/logging.md | A:AppLogShapeContract, AppLogBehaviorTests | S:守卫必须随实现变化同步改，不得放宽断言
 AppNotificationContractTests.swift[TM7L]: F:通知名唯一入口+形状契约：扫描 Notification.Name 字面量、post/subscribe 点与常量形状，白名单 fail-closed（含 LyricsDidChange/locateCurrentTrack/qqplayerLanguageDidChange） | R:code:QQPlayer/Models/AppNotifications.swift | A:AppNotificationContractTests,AppNotificationContract | S:唯一入口文件外任何 Notification.Name("…") 都算违规；新增通知必须同时进白名单两处（原始字符串 + 枚举分支），否则测试红
@@ -971,7 +971,7 @@ MacUpdateVersionTests.swift[TQ7T]: F:版本比较单测：数字段序、语义�
 MacUpdatePolicyTests.swift[TQ7S]: F:切源与缓存/偏好/SHA 单测：6s/80KB/s、12s 无数据、只切一次、7 天清理 | R:code:QQPlayer/Mac/Update/UpdateDownloadPolicy.swift, code:QQPlayer/Mac/Update/UpdateSchedulePolicy.swift | A:- | S:样本注入代替 sleep；边界 5.9s 不切、6.2s 切；文件摘要与内存摘要一致
 MacUpdateFeedTests.swift[TQ7S]: F:更新源解析单测（全 fixture 不联网）：站点/GitHub JSON、sha256 旁文本、合并与回退 | R:code:QQPlayer/Mac/Update/UpdateFeedParser.swift, code:QQPlayer/Mac/Update/UpdateFeedClient.swift | A:- | S:覆盖 GitHub 缺架构资产报错、两路皆失败报 network、最高版本不高于当前判 upToDate
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayerTests/Fixtures/===
+===/<repository>/QQPlayerTests/Fixtures/===
 README.md[TQ3T]: F:测试夹具目录说明：棘轮基线只减不增、已清理无 target 归属的音频夹具 | R:- | A:- | S:音频夹具唯一来源是 TestAudioFixtures.swift（内嵌 base64）
 character-maps.baseline.sha256[TQ4T]: F:简繁映射表基线哈希（两个 baseline.tsv 的 sha256），由 CharacterMapResourceTests 守住 | R:code:QQPlayerTests/CharacterMapResourceTests.swift | A:- | S:哈希 = 改造前字面量 dump；由 gen-character-maps.sh --ref HEAD 生成
 dangerous-operators-baseline.tsv[TQ5T]: F:「一崩了之」操作存量清单（try!/as!/fatalError(）棘轮基线 | R:code:QQPlayerTests/DangerousOperatorContractTests.swift | A:- | S:只减不增；新增写法或计数回涨即红
@@ -986,24 +986,24 @@ track-deletion-shape.tsv[TQ4T]: F:曲目删除语义文件动作调用点白名�
 traditional-to-simplified.baseline.tsv[TQ5L]: F:繁→简映射表逐键基线（码点升序，键与值 TSV），下沉改造前 dump | R:code:QQPlayerTests/CharacterMapResourceTests.swift | A:- | S:字节不可改；运行期表与 bundle 资源都须与此基线一致
 view-data-access-baseline.tsv[TQ4T]: F:视图层 DatabaseManager 直连存量棘轮基线 | R:code:QQPlayerTests/ViewDataAccessContractTests.swift | A:- | S:只减不增；整改到 0 或文件消失必须删本行
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/Share/Base.lproj/===
+===/<repository>/Share/Base.lproj/===
 MainInterface.storyboard[FU5T]: F:分享扩展 UI 定义：承载 SLComposeServiceViewController 的 storyboard，作为 Share 扩展入口界面 | R:code:Share/ShareViewController.swift | A:MainInterface | S:-
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/Share/===
+===/<repository>/Share/===
 Info.plist[FE5T]: F:分享扩展配置：NSExtensionPointIdentifier=com.apple.share-services，声明接收的音频类型与激活规则 | R:code:QQPlayer.xcodeproj/project.pbxproj | A:com.apple.share-services | S:版本号走 $(MARKETING_VERSION)，勿写死
 Share.entitlements[FS5T]: F:分享扩展授权：只声明 App Group group.com.daxmate.qqplayer.ios | R:- | A:com.apple.security.application-groups | S:-
 ShareViewController.swift[EU5M]: F:分享扩展控制器：接收音频文件与文件夹、复制到共享容器、记录共享 URL（App Group）、完成并唤起主 App | R:code:Share/Info.plist | A:ShareViewController,processAudioFiles,copyFileToSharedContainer,storeSharedURL | S:只处理音频文件，跨进程经 App Group 共享容器传递
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/SiriIntentsExtension/===
+===/<repository>/SiriIntentsExtension/===
 Info.plist[FU5T]: F:Siri 意图扩展清单：intents-service 扩展点、支持 INPlayMediaIntent 与 INAddMediaIntent、媒体类别限音乐、principal class IntentHandler | R:code:SiriIntentsExtension/IntentHandler.swift | A:NSExtension,IntentsSupported | S:仅支持播放与添加媒体意图，且媒体类别限音乐
 IntentHandler.swift[EU6L]: F:Siri 意图处理：播放与添加媒体意图、模糊搜索排序（levenshtein 相似度与 siriSearchScore）、扩展内数据库访问、诊断日志 | R:- | A:IntentHandler,ExtensionDatabaseAccess,levenshteinDistance,siriSearchScore,RankedSimpleTrack | S:扩展须自建数据库访问，不得依赖主 App 进程
 SiriIntentsExtension.entitlements[FS5T]: F:Siri 意图扩展授权：只声明 App Group group.com.daxmate.qqplayer.ios | R:- | A:com.apple.security.application-groups | S:-
 PrivacyInfo.xcprivacy[FS5T]: F:Siri Intents 扩展的隐私清单：不追踪、不采集数据，声明 UserDefaults 访问理由 CA92.1 | R:code:QQPlayer/PrivacyInfo.xcprivacy | A:NSPrivacyAccessedAPICategoryUserDefaults CA92.1 | S:扩展与主 App 的理由码必须一致
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/docs/compliance/===
+===/<repository>/docs/compliance/===
 upstream-permission.md[SS7T]: F:GPLv3 §7 附加许可凭据，授权 QQPlayer 经 Apple App Store 分发（授权人 Raphael Boullay Le Fur / clquwu） | R:- | A:- | S:引文原文禁止删除或修改，授权仅覆盖与 GPL-3.0 冲突的平台条款
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/docs/===
+===/<repository>/docs/===
 lan-sync-design.md[SN7M]: F:iOS↔macOS 局域网配对与同步 v1 设计（Ed25519 TOFU + QR 扫码，Host-Client 模型），§5.1 传输加速（滑动窗口 8 / 二进制块 / 诊断键），§6.1 覆盖判定 7 条与台账状态机 | R:code:docs/sync-contract.md,code:docs/sync-invariants.md,code:docs/sync-matrix.md | A:- | S:移动端为瘦客户端，无下载/刮削 UI；协议层平台无关，为 Windows/Android/web(NAS) 预留插槽；kept 语义以 2026-10-17 拍板为准
 library-storage-contract.md[SD7M]: F:曲库存储/扫描决策文字契约（iOS 隐藏布局 + macOS App Support 布局，2026-10-10）：布局、曲库判定、扫描时机、真删除、旧位置；每条规则附唯一实现处+行号+守护测试 | R:code:docs/sync-contract.md,code:docs/sync-invariants.md,code:docs/logging.md | A:- | S:每条规则附唯一实现处+行号+守护测试；只写 origin/main 查得到的，未定义入 §6 不臆造；docs/ 在 .gitignore 需 git add -f 强制入库
 logging.md[SO8S]: F:日志与同步状态可见规范：AppLog 统一出口、分类级别映射、落点与体积上限、读取方法、迁移守卫与计数口径 | R:code:QQPlayer/Services/AppLog.swift, code:QQPlayerTests/AppLogShapeContractTests.swift | A:AppLog 统一出口 | S:新增日志必须按此文档分类，不各自发挥
@@ -1018,7 +1018,7 @@ lyrics-alignment.md[SG6T]: F:歌词时间轴自动对齐设计文档：文件分
 recommendation-v4.md[SA7S]: F:推荐 v4 说明书：每次刷新重抽、画像行为化（半衰+完成率）、通道下限+MMR、已下载保留与归一化匹配、移除输入框；含参数、验收与回滚 | R:code:QQPlayer/Services/RecommendationV3Engine.swift | A:- | S:文中参数（下限 2/2/1、MMR 0.7/0.3、池级 4/2、已下载保留 3）与代码同源，改代码要同步本文
 mac-update.md[SV7S]: F:macOS 应用内更新设计：检查/下载/校验/打开、两源优先级与切源阈值、缓存调度、发版清单 | R:code:QQPlayer/Mac/Update/MacUpdateController.swift | A:- | S:发版后必须重跑站点 gen_update_manifest.py 更新 latest.json；改字段即破坏客户端，先改客户端
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/scripts/===
+===/<repository>/scripts/===
 add-test-file.py[XV5M]: F:把新测试文件注册进 QQPlayerTests target 的 pbxproj（4 处插入） | R:- | A:- | S:任何定位锚点找不到即报错退出绝不写坏文件；写回前必须 plutil -lint 否则回滚
 check-structural-budget.sh[XQ5T]: F:结构预算棘轮本地校验/生成入口（check/selftest/emit/emit-prints） | R:code:scripts/structural-budget-tool.swift,code:QQPlayerTests/StructuralBudgetRule.swift | A:- | S:不复制计数逻辑，口径在 StructuralBudgetRule.swift，仓库根由其 #filePath 推出
 check-target-membership.py[XQ6S]: F:Xcode 工程文件到 target 成员一致性守卫（名单完整性/Mac 自有文件/归属决策门） | R:- | A:- | S:混合目录新文件必须三选一表态否则红；可在文件头 40 行内加 // target: ios-only
@@ -1040,11 +1040,11 @@ run-mac-window-chrome-tests.sh[TQ6T]: F:跑 macOS 窗口 chrome harness：swiftc
 run-mac-column-width-tests.sh[TQ6T]: F:跑列宽持久化 harness：swiftc 直编 MacTrackColumnWidthStore/Resizer/TrackColumnFit 生产源码 + 夹具，跑 30 项持久化断言 + 6 项渲染期收敛断言，失败 exit 1；CI macOS job 调用 | R:code:scripts/mac-column-width-harness/main.swift,code:scripts/mac-column-width-harness/Stubs.swift,code:QQPlayer/Mac/MacTrackColumnWidthStore.swift | A:- | S:仓库没有 macOS 单测 target（Mac/* 不进 iOS 测试）所以走 swiftc 直编；产物落 /tmp；不启模拟器；PROD_SOURCES 随生产文件拆分同步加项（2026-11-25 加 MacTrackColumnFit.swift）
 run-reco-v4-tests.sh[OQ7T]: F:推荐 v4 测试入口：swiftc 编译生产源码+harness 到 /tmp 并执行，失败打印编译日志 | R:code:scripts/reco-v4-harness/main.swift | A:- | S:只许直编生产源码，不许复制一份实现；编译集变更要同步 comment
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/scripts/git-hooks/===
+===/<repository>/scripts/git-hooks/===
 pre-commit[XQ6S]: F:提交前钩子：swiftformat/swiftlint 加编译警告零容忍加 target 成员检查 | R:code:scripts/git-hooks/pre-push | A:- | S:构建一律走 scripts/xcbuild.sh 禁裸 xcodebuild；环境问题可 SKIP_WARNING_CHECK=1 绕过 CI 兜底
 pre-push[XQ6S]: F:推送前门禁：main 禁 merge 提交加 swiftformat/swiftlint 加 target 成员归属加非 main 分支拦截加 tag 分型放行 | R:code:scripts/git-hooks/pre-commit | A:- | S:只允许直推 main，候选分支不可绕过（ALLOW_BRANCH_PUSH 例外已拆）；refs/tags/v* 发版 tag 直接放行，其他 tag 一律拒绝（tag 无分支语义，不参与线性历史与文件范围检查）；本地 sha 全零的删除分支/删 tag 不拦；不跑编译测试
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/scripts/sync-harness/===
+===/<repository>/scripts/sync-harness/===
 GRDBShim.swift[TN4T]: F:harness 专用最小 GRDB 模块桩（两个 Record 协议）不参与 App target | R:- | A:- | S:只给出同名空协议即可编译未改动的生产源码；单独编为 module GRDB 后 link
 HarnessSupport.swift[TN7L]: F:harness 共享支撑：LockedBox、内存信任表、回环通道、双 ready 会话、DeferredTransport（手动投递/延迟 ack）、R3a/R3b 曲库与携带事实桩、VirtualDeadlineScheduler 虚拟时钟 | R:- | A:HarnessSupport, LockedBox, MemoryTrustStore, LoopbackTransport, DeferredTransport, VirtualDeadlineScheduler | S:去掉 @testable import QQPlayer 以便 swiftc 直编，不参与 App target 编译；超时用例必须 advance 虚拟时钟，禁止真实 sleep 猜时间（否则慢机误判「无进展超时」）
 Stubs.swift[TN4M]: F:本地 harness 专用桩：Track/DatabaseManager/DeviceStore 等最小替身，含 Notification.Name.qqplayerLanguageDidChange 同名桩 | R:- | A:Stubs | S:被测逻辑全部是真实源码文件；harness 行一律无 id 故内容哈希兜底回填分支恒不触发；通知桩只在 harness 生效、同名同值，不参与 App target
@@ -1052,16 +1052,16 @@ blacklist.txt[TN4T]: F:本地 harness 编译集黑名单（只放确实编不进
 closure_resolver.py[TN5L]: F:本地 harness 编译集依赖闭包解析器（自动发现+补闭包+缓存）；剔除基文件被黑名单的伴生扩展 | R:code:scripts/sync-harness/blacklist.txt, code:scripts/run-local-sync-tests.sh | A:- | S:四条硬约束：不静默降级、不悄悄漏文件、桩优先黑名单自带守卫；按内容哈希缓存；伴生扩展自身无顶层声明，基类型被黑名单排除后必须一并剔除，否则编译报找不到提供者
 main.swift[TN5L]: F:无模拟器 harness 主体（swiftc 直编生产源码+夹具）：帧 12/13 与 15/16 编解码、路径解析、控制器状态机、拉取/删除/越界/歌词/歌单补齐、覆盖判定 ㊽、传输提速 ㊾（虚拟时钟）、文件并发 ㊿、INV-35 游标、帧链换装、S52 keep-alive 判据、S53 预热与启动门控 | R:code:scripts/run-local-sync-tests.sh, code:scripts/sync-harness/HarnessSupport.swift | A:- | S:启动即用 directoryOverride 把歌词库改到临时目录（真实 ~/Documents 枚举可能挂死）；不参与 App target；台账存储层不进本编译集；㊾ 用例靠 scheduler.advance 推进，禁止 sleep 猜时间；S53 用注入假 pacer 断言门控；当前 718 断言 / 0 失败
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/Shared/===
+===/<repository>/QQPlayer/Views/Shared/===
 ActionFeedback.swift[CU5S]: F:曲目行滑动操作反馈唯一入口：ActionFeedbackCenter（轻震 + 顶部提示条，约 2s 自动隐藏）+ .actionFeedbackToast() 唯一呈现点 + ActionFeedbackHaptics 轻震唯一出口 | R:code:QQPlayer/Views/Library/TrackListView.swift,code:QQPlayer/Views/Playlists/PlaylistDetailScreen.swift,code:QQPlayer/Views/Library/SearchResultsViews+SongRow.swift,code:QQPlayer/QQPlayerApp.swift | A:ActionFeedbackCenter,TrackActionFeedback,ActionFeedbackHaptics,actionFeedbackToast | S:iOS 根视图挂一次 toast；三处滑动消费点只调 didPlayNext()/didAddToQueue()，不得各写 overlay；连续操作重置隐藏计时；只管曲目行滑动反馈，不含同步结果 toast
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/scripts/dsq-shared/migrate/===
+===/<repository>/scripts/dsq-shared/migrate/===
 main.swift[XV7T]: F:迁移命令行入口：解析 --dry-run/--apply/--help，装配 public-resources 与推荐模型两项迁移，调用 DSQSharedMigrator；默认 dry-run | R:code:scripts/dsq-shared-migrate.sh, code:QQPlayer/Services/DSQSharedMigrator.swift, code:QQPlayer/Services/DSQSharedPaths.swift | A:usage, apply | S:默认 apply=false，只有显式 --apply 才动盘
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/scripts/dsq-shared/selftest/===
+===/<repository>/scripts/dsq-shared/selftest/===
 main.swift[XQ7M]: F:DSQShared 无模拟器自检（swiftc 直编生产源码）：环境变量覆盖、无容器回落、dry-run 零变更、迁移幂等、目标非空不覆盖、空目标、同卷 move、跨卷 copy | R:code:QQPlayer/Services/DSQSharedPaths.swift, code:QQPlayer/Services/DSQSharedMigrator.swift | A:expect, expectEqual | S:失败汇总后以非零退出；通过时打印断言总数
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Views/Utility/Settings/===
+===/<repository>/QQPlayer/Views/Utility/Settings/===
 SettingsAboutView.swift[AU3T]: F:设置→关于子页：版本号、App 名称与 GitHub 仓库链接；接封面毛玻璃 | R:code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:SettingsAboutView | S:仓库链接经 UIApplication.shared.open 打开，URL 非法时只写日志不提示
 SettingsAppearanceView.swift[AU5S]: F:设置→外观子页：极简资料库图标、强制深色、主题色预设、播放页毛玻璃开关，顶部语言选择（跟随系统/8 语种）；接封面毛玻璃 | R:code:QQPlayer/Helpers/AppLanguage.swift, code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:SettingsAppearanceView | S:语言切换靠 @AppStorage 写 qqplayer.appLanguage，由上层 .id 重建视图树；开关与配色点选后必须即时 save
 SettingsAudioView.swift[AU5T]: F:设置→音频子页：图形均衡器入口、音量归一化（ReplayGain）入口、DSD 播放模式选择与播放器控件开关；接封面毛玻璃 | R:code:QQPlayer/Views/Utility/EQSettingsView.swift, code:QQPlayer/Views/Utility/Settings/ReplayGainSettingsView.swift, code:QQPlayer/Models/SettingsModels.swift, code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:SettingsAudioView | S:DSD 模式与控件开关改动必须即时 save，否则本次改动丢失
@@ -1069,10 +1069,10 @@ SettingsLibraryView.swift[AU5T]: F:设置→资料库子页：仅从资料库删
 SettingsLyricsView.swift[AU5T]: F:设置→歌词显示子页：罗马音/翻译等显示开关与歌词延迟校准；接封面毛玻璃 | R:code:QQPlayer/Services/LyricOffsetStore.swift, code:QQPlayer/Models/SettingsModels.swift, code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:SettingsLyricsView | S:歌词延迟按输出路由存储；LyricOffsetStore 由组合根环境注入，Preview 需显式装配
 ReplayGainSettingsView.swift[AU6S]: F:ReplayGain 设置控件（两端共用 ReplayGainSettingsControls）：三态模式、预放大滑杆、防削波、自动补算与进度、当前增益；iOS 推入页接封面毛玻璃、macOS 嵌 Section | R:code:QQPlayer/Services/ReplayGainManager.swift, code:QQPlayer/Services/ReplayGainAnalysisQueue.swift, code:QQPlayer/Views/Utility/ArtworkGlassBackdrop.swift | A:ReplayGainSettingsControls,ReplayGainSettingsView | S:依赖必须从环境注入（@Environment），别直连 .shared——组合根在 App 入口登记，ViewSharedSingletonContractTests 会拦
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Assets.xcassets/AppIconRounded.appiconset/===
+===/<repository>/QQPlayer/Assets.xcassets/AppIconRounded.appiconset/===
 Contents.json[FU3T]: F:圆角 App 图标集声明：iOS 1024 universal 与 mac 16/32/128/256/512（1x/2x），供 x86_64 产物直接使用预烘焙圆角图 | R:- | A:- | S:x86_64 构建的圆角由 Asset 预烘焙保证，运行期不再对 AppIcon 做合成
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Services/LyricsAlignment/===
+===/<repository>/QQPlayer/Services/LyricsAlignment/===
 LyricAlignmentActions.swift[AU6T]: F:视图层歌词对齐动作入口：取歌词 → 复核判据 → 交 controller；供按钮可用性 canOfferTimelineAnalysis、点击入口 openEntry（先即时提示，准备中才开跑）、isAligned(for:) | R:code:QQPlayer/Services/LyricsAlignment/LyricAlignmentFeature.swift,code:QQPlayer/Services/LyricsAlignment/LyricAlignmentController.swift,code:QQPlayer/Services/LyricsManager.swift | A:LyricAlignmentActions,startAlignment,revertAlignment,canOfferTimelineAnalysis,openEntry,isAligned | S:视图不得直连单例（ViewSharedSingletonContractTests 守），sheet 宿主只从本文件拿 controller；openEntry 判据唯一来源是 LyricAlignmentFeature.entryNotice，只有 .preparing 继续开跑；判音频存在必须经 LibraryRoot.absolutePath(forStoredPath:)
 LyricAlignmentAligner.swift[KB8L]: F:歌词行↔ASR 字符级单调 DP 对齐：NW 打分 10/−5/−6（Int32×10），行相似度≥0.6 才算命中，有先验时限 ±8s 窄带；未命中行走常数偏移(MAD≤0.4)或邻位插值，末端单调化；Result 带 matchedCharacters/characterCount 供算覆盖率 | R:code:QQPlayer/Services/LyricsAlignment/LyricAlignmentTypes.swift,code:QQPlayer/Services/LyricsAlignment/LyricAlignmentTextNormalizer.swift,code:docs/lyrics-alignment.md | A:LyricAlignmentAligner,align,matchThreshold,lowCoverage,minAnchors | S:低质判据=覆盖率<0.45 或锚点<3（不是行命中率，行命中率会误杀长行密集歌）；禁 import Speech/AVFoundation；网格>8e6 抛 alignmentFailed；阈值改动须同步 docs/lyrics-alignment.md
 LyricAlignmentController.swift[AU8M]: F:歌词对齐 UI 状态机与编排（双端共用）：idle/running/finished/failed 四态 + 三阶段进度；动作 start/cancel/revert/dismiss；持有 entryNotice 供入口即时提示 | R:code:QQPlayer/Services/LyricsAlignment/LyricAlignmentService.swift,code:QQPlayer/Services/AlignedLyricsStore.swift,code:QQPlayer/Services/LyricsAlignment/LyricAlignmentTypes.swift | A:LyricAlignmentController,shared,start,cancel,revert,entryNotice | S:低质=锚点<3 或覆盖率<45%，阈值单一真相在 Aligner，Controller 不自留常量；entryNotice 在起跑时立刻清空（sheet 接管），其余由 3s/2.4s 兜底；runGeneration 递增作废旧进度；低质也照常写库，不自动回退
@@ -1084,38 +1084,38 @@ LyricsSpeechEngine.swift[IG8S]: F:语音识别引擎抽象 + Apple SpeechAnalyze
 LyricsAlignmentAudioFile.swift[DU5S]: F:歌词对齐音频转码：任意源音频 → 临时 16k 单声道 Int16 WAV；AVAssetReader 解码 + AVAudioFile 落盘，暴露进度，成功/失败/取消都删临时文件 | R:code:QQPlayer/Services/LyricsAlignment/LyricsSpeechEngine.swift | A:LyricsAlignmentAudioFile,makeTemporaryWav,remove,AVAssetReader | S:必须用 AVAssetReader 解码；AVAudioFile 逐块读压缩音频在 macOS 26.x 抛 _GenericObjCError、27.2 抛 -39；outputProvider(for:) 必须先于 start()，否则 NSInternalInconsistencyException；临时文件落 NSTemporaryDirectory，remove() 幂等
 SpeechAssetInstallPlanner.swift[IG6S]: F:语音模型资产安装的纯决策层：SpeechAssetStatus→SpeechAssetStep 映射与预算判断（pollInterval 0.5s、budget 120s），不依赖 Speech 运行时，任意 iOS 版本可单测 | R:code:QQPlayer/Services/LyricsAlignment/LyricsSpeechEngine.swift | A:SpeechAssetStatus,SpeechAssetStep,step,hasBudgetRemaining | S:nil 安装请求必须映射为 wait（系统正在下载/排队），不得当失败；预算按严格小于判断，elapsed==budget 即放弃
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/es.lproj/===
+===/<repository>/QQPlayer/Resources/es.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:es Siri 词汇表（意图名词与例句），品牌名按语种写字面量 TingFi | R:code:QQPlayer/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:es Siri 短语（11 条，含占位符） | R:code:QQPlayer/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语用口语形，识别依赖固定结构，不要改成书面体
 InfoPlist.strings[FL5T]: F:es Info.plist 本地化：CFBundleDisplayName 与 CFBundleName 均为 TingFi，另含权限提示（相机/本地网络） | R:code:QQPlayer/Info.plist | A:- | S:键必须与 Info.plist 完全一致，不一致会静默回退基串
 Localizable.strings[FL6L]: F:es 界面文案表（1147 键，2.3.0 新增 34 条 update.*），中性拉美西语；文件菜单 v1 新增 file_menu_import_music / file_menu_new_playlist；键集与其余 7 语种相等；产品名 key "qqplayer"=TingFi | R:code:QQPlayer/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/ja.lproj/===
+===/<repository>/QQPlayer/Resources/ja.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:ja Siri 词汇表（意图名词与例句），例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:QQPlayer/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:ja Siri 短语（11 条，含占位符） | R:code:QQPlayer/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语用口语形，与主 UI 敬体不同是刻意的，别统一
 InfoPlist.strings[FL5T]: F:ja Info.plist 权限提示（相机/本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:QQPlayer/Info.plist | A:- | S:键必须与 Info.plist 完全一致，否则静默回退基串
 Localizable.strings[FL6L]: F:ja 界面文案表（1147 键，2.3.0 新增 34 条 update.*），です・ます体；文件菜单 v1 新增 file_menu_import_music / file_menu_new_playlist；键集与其余语种相等；产品名 key "qqplayer"=TingFi | R:code:QQPlayer/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Resources/ko.lproj/===
+===/<repository>/QQPlayer/Resources/ko.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:ko Siri 词汇表（意图名词与例句），例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:QQPlayer/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:ko Siri 短语（11 条，含占位符） | R:code:QQPlayer/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语结构与识别绑定，不要改语序
 InfoPlist.strings[FL5T]: F:ko Info.plist 权限提示（相机/本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:QQPlayer/Info.plist | A:- | S:键必须与 Info.plist 完全一致，否则静默回退基串
 Localizable.strings[FL6L]: F:ko 界面文案表（1147 键，2.3.0 新增 34 条 update.*），陈述句 합니다 体、命令句 하세요 体；文件菜单 v1 新增 file_menu_import_music / file_menu_new_playlist；键集与其余语种相等 | R:code:QQPlayer/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/scripts/mac-chrome-harness/===
+===/<repository>/scripts/mac-chrome-harness/===
 HarnessSupport.swift[TQ5M]: F:窗口 chrome harness 夹具：真 NSWindow + NavigationSplitView（侧栏 210）+ 4 个 ToolbarItem，布局泵、视图树计数、断言与失败明细助手 | R:- | A:- | S:断言只做结构与几何；不截图；停放在 1×1 容器的玻璃计为不可见；每轮 flip 需等布局稳定再采样
 Stubs.swift[TQ2T]: F:harness 的最小桩（ArtworkImage / ArtworkBlurBackground / AppLog 同形桩），只为让生产文件独立编译，不参与任何断言 | R:- | A:- | S:桩要与生产签名一致；改签名这里必须编译失败（fail-closed），禁止静默跳过
 main.swift[TQ7L]: F:窗口 chrome 断言主程序：玻璃开/关、10 轮翻转、冷启动；覆盖侧栏玻璃数/列宽/sidebar behavior/platter/按钮贴右；另断言背板剥离判据、mask 决策与滚动条强制 overlay 的接管/还原/所有权守卫 | R:code:QQPlayer/Mac/MacGlassBackdropSupport.swift, code:QQPlayer/Mac/MacWindowGlass.swift | A:- | S:platter 口径「基线−1」；失败 exit 1；2026-11-30 加 M0 mask-applied 与 S1–S13 滚动条风格（legacy→overlay、幂等、所有权守卫、window=nil、还原）；渲染观感靠真机复测
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/scripts/mac-column-width-harness/===
+===/<repository>/scripts/mac-column-width-harness/===
 Stubs.swift[TQ3T]: F:列宽 harness 的最小桩：给 MacHostScrollView.enclosing 返回 nil，让 resizer 生产源码在无窗口的 swiftc 断言里编译通过；不参与 App target | R:code:QQPlayer/Mac/MacTrackColumnResizer.swift | A:MacHostScrollView | S:生产签名漂移必须编译失败（fail-closed），禁止改成静默跳过
 main.swift[TQ7M]: F:列宽持久化 swiftc 断言：round-trip、缺键回落、min/4000 夹紧、NaN/∞、字符串与布尔脏值、单列隔离、写盘唯一入口源码契约、渲染期收敛 F1–F6（只压不放/保底/脏值不产 NaN）、分组列表必须挂背板剥离器的接线契约；每节独立 UserDefaults suite | R:code:QQPlayer/Mac/MacTrackColumnWidthStore.swift,code:QQPlayer/Mac/MacTrackColumnResizer.swift,code:QQPlayer/Mac/MacTrackColumnFit.swift,code:scripts/mac-column-width-harness/Stubs.swift | A:freshDefaults,section,expect,expectEqual | S:直编生产源码不复制实现；用例后必须 removePersistentDomain，否则跨用例串味；生产签名漂移要编译失败；收敛断言直调 MacTrackColumnFit.fitted，脏值不许把结果变 NaN；源码契约靠文本匹配，改接线就红
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/scripts/reco-v4-harness/===
+===/<repository>/scripts/reco-v4-harness/===
 main.swift[TQ7M]: F:推荐 v4 本地 harness：直编生产源码跑 75 条断言，注入最小繁简折叠与网络桩，无模拟器/无网络 | R:code:QQPlayer/Services/RecommendationLibraryMatcher.swift,code:QQPlayer/Services/RecommendationSelectionV4.swift | A:- | S:折叠注入只为离线跑通，生产默认仍走 CharacterMapResourceLoader；新增断言要和 QQPlayerTests 同构
 shims.swift[TQ5T]: F:推荐 harness 的最小网络类型桩：只补齐编译依赖，不进 App target | R:- | A:- | S:桩不得复制生产逻辑，否则会掩盖真实行为差异
 
-===/Users/dax/codes/qqplayer-swift/.worktrees/aoci-index/QQPlayer/Mac/Update/===
+===/<repository>/QQPlayer/Mac/Update/===
 MacUpdateController.swift[AW8M]: F:更新功能唯一状态机：检查/下载/校验/就绪/失败相位与自动检查调度，App 级注入 | R:code:QQPlayer/Mac/Update/UpdateFeedClient.swift, code:QQPlayer/Mac/Update/MacUpdateDownloader.swift, code:QQPlayer/Mac/Update/MacUpdateVerifier.swift | A:MacUpdateController | S:自动检查只在启动注册一次（24h 门控+5s 延迟），失败静默回 idle；跳过版本只抑制自动弹窗；下载器回调里延后一拍释放
 MacUpdateView.swift[AU7M]: F:更新窗内容：七相位视图、Markdown 更新说明、进度与底栏按钮（稍后/跳过/下载） | R:code:QQPlayer/Mac/Update/MacUpdateController.swift, code:QQPlayer/Mac/Update/MacUpdateWindowController.swift | A:MacUpdateView | S:视图只投影控制器状态不自持下载；说明只解析标题/列表/段落三类块；缺 environment 注入会崩
 MacUpdateWindowController.swift[AU6T]: F:更新窗 AppKit 单例（560×620）：显式注入控制器与强调色，present/dismiss 只管开窗 | R:code:QQPlayer/Mac/Update/MacUpdateView.swift | A:MacUpdateWindowController | S:手动 hosting 根不继承 App 场景环境，environment 必须在这里补；窗口只由 present() 创建，init(coder:) 返回 nil

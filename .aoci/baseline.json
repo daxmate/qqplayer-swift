@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-11-30T14:14:30Z",
+  "updated_at": "2026-11-30T14:43:23Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -53,9 +53,9 @@
     },
     "CHANGELOG.md": {
       "role": "index",
-      "sha256": "212dbfd014cc742932a01f1f1b5c8631cfc46ce3c4b6ccae27de56d2c9e66ef1",
-      "size": 29590,
-      "normalized_sha256": "212dbfd014cc742932a01f1f1b5c8631cfc46ce3c4b6ccae27de56d2c9e66ef1"
+      "sha256": "d4c3516fec20375944ccded5d29f6e74b1b4a9162963092467af18368f0c8f8d",
+      "size": 30285,
+      "normalized_sha256": "d4c3516fec20375944ccded5d29f6e74b1b4a9162963092467af18368f0c8f8d"
     },
     "LICENSE": {
       "role": "index",
@@ -143,9 +143,9 @@
     },
     "QQPlayer.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "6752548ec1cac217617ff015d01f5eda3c55a9600ba623ea985fb7660cc24fe4",
+      "sha256": "37e29aeb11d97d782fa3596c23c295957d93381a46acc7787063190d41bf54f6",
       "size": 205336,
-      "normalized_sha256": "6752548ec1cac217617ff015d01f5eda3c55a9600ba623ea985fb7660cc24fe4"
+      "normalized_sha256": "37e29aeb11d97d782fa3596c23c295957d93381a46acc7787063190d41bf54f6"
     },
     "QQPlayer.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -5876,15 +5876,15 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "25433ed2b6b4e43c3f5fce22f3c65b8c776191d01fd2a0cf0e36d8b661aaf298",
-      "size": 473603,
-      "normalized_sha256": "25433ed2b6b4e43c3f5fce22f3c65b8c776191d01fd2a0cf0e36d8b661aaf298"
+      "sha256": "282842106f4d645809fa1f6f070b66d664d1c94c6cfe5b1ed2ac73ee9661b6a8",
+      "size": 470892,
+      "normalized_sha256": "282842106f4d645809fa1f6f070b66d664d1c94c6cfe5b1ed2ac73ee9661b6a8"
     },
     "aoci.meta.txt": {
       "role": "index",
-      "sha256": "fbc304fa05182547e96f1f8404c7c30ad6c366bba9589523f1019c2c1da0427c",
-      "size": 1989,
-      "normalized_sha256": "fbc304fa05182547e96f1f8404c7c30ad6c366bba9589523f1019c2c1da0427c"
+      "sha256": "5ccd06dd2198435423141174e4f3eaed7e7645644070e0b5cc2e20dbc889172a",
+      "size": 2187,
+      "normalized_sha256": "5ccd06dd2198435423141174e4f3eaed7e7645644070e0b5cc2e20dbc889172a"
     },
     "aoci.txt": {
       "role": "index",
