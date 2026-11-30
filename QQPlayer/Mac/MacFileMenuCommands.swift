@@ -90,3 +90,10 @@ enum MacFileMenuCommands {
         AppLog.info(.general, "🔄 文件菜单刷新音乐库")
     }
 }
+
+// MARK: - 文件菜单文案访问器（Mac 专属；不放进 LocalizationHelper 以免顶破 600 行棘轮）
+
+extension Localized {
+    static var fileMenuImportMusic: String { "file_menu_import_music".localized }
+    static var fileMenuNewPlaylist: String { "file_menu_new_playlist".localized }
+}

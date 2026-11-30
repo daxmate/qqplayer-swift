@@ -29,17 +29,11 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
     var currentlyProcessing: String = ""
     var queuedFiles: [String] = []
     private var hasPendingLibraryRefresh = false
-    /// 排队补扫标记：`requestScan()` 在扫描进行中置位，`markScanEnded()` 消费后自动补一轮。
-    /// 唯一读写入口 = `requestScan()` / `markScanEnded()`（`stop()` 先清位，免取消扫描被拉起）。
-    /// 视图不再各自维护 `rescanWhenIdle`——全 App 只有这一份排队状态。
+    /// 排队补扫标记：唯一读写入口 = requestScan() / markScanEnded()（stop() 先清位）。
     private(set) var pendingRescanRequested = false
-    /// Bumped by stop(), so work deferred by an in-flight start() can tell that
-    /// it belongs to a run that has since been cancelled.
-    /// 分片：跨文件可见（原 private）
+    /// stop() 自增：让在途 start() 延迟的工作知道自己那一轮已被取消。分片：跨文件可见（原 private）。
     var indexingGeneration = 0
-    /// 在途扫描任务（start/startOfflineMode 注册，stop 取消）：generation 只让闭包
-    /// 提前 return，任务组仍会等已入队文件跑完；cancel 才能让取消传播（审计 🔵-9）。
-    /// 分片：跨文件可见（原 private(set)）
+    /// 在途扫描任务（start/startOfflineMode 注册，stop 取消）：generation 只让闭包提前 return，cancel 才让取消传播（审计 🔵-9）。分片：跨文件可见（原 private(set)）。
     var activeScanTask: Task<Void, Never>?
 
     // MARK: - 曲库索引终态（changeLog 同步前置门的事实位）
@@ -77,10 +71,9 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
         isIndexing = false
         isIndexingSubject.send(false)
 
-        // 排队补扫的唯一消费点：正常结束 / 失败 / 取消（`stop()` 已先清位）都走这里。
+        // 排队补扫唯一消费点（正常结束 / 失败 / 取消；`stop()` 已先清位）。
         if pendingRescanRequested {
             pendingRescanRequested = false
-            AppLog.info(.general, "🔁 LibraryIndexer: 消费排队补扫请求，立即再扫一轮")
             start()
         }
     }
@@ -138,16 +131,13 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
         super.init()
     }
 
-    /// 刷新曲库的**唯一入口**（侧栏按钮 / 文件菜单 / 各通知处理器共用）：
-    /// 空闲 → 立即开扫；正在扫描 → 记一笔排队，本轮 `markScanEnded()` 后自动补扫。
-    /// 旧写法 `guard !isIndexing` 会静默 no-op，视图另存 `rescanWhenIdle` 又多一套排队状态。
+    /// 刷新曲库**唯一入口**（侧栏 / 文件菜单 / 通知共用）：空闲直接开扫，扫描中排队补扫。
     func requestScan() {
-        guard !isIndexing else {
+        if isIndexing {
             pendingRescanRequested = true
-            AppLog.info(.general, "⏳ LibraryIndexer: 扫描进行中，排队补扫一次")
-            return
+        } else {
+            start()
         }
-        start()
     }
 
     func start() {

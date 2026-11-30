@@ -37,9 +37,6 @@ struct Localized {
     static var addToPlaylist: String { "add_to_playlist".localized }
     static var createNewPlaylist: String { "create_new_playlist".localized }
     static var createPlaylist: String { "create_playlist".localized }
-    /// macOS 文件菜单 v1（QQPlayerMac）：导入音乐文件… / 新建播放列表…
-    static var fileMenuImportMusic: String { "file_menu_import_music".localized }
-    static var fileMenuNewPlaylist: String { "file_menu_new_playlist".localized }
     static var playlistNamePlaceholder: String { "playlist_name_placeholder".localized }
     static var aiPlaylistTitle: String { "ai_playlist_title".localized }
     static var aiPlaylistDescription: String { "ai_playlist_description".localized }
