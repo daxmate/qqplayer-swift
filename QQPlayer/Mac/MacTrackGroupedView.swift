@@ -234,6 +234,9 @@ struct MacTrackGroupedListView: View {
             .onChange(of: tracks) { _, _ in rebuildSections() }
             .onChange(of: dimension) { _, _ in rebuildSections() }
             .onChange(of: locateRequestID) { _, _ in locateActiveTrack(using: proxy) }
+            // 玻璃生效时剥掉滚动容器背板（白底 + legacy 滚动条槽位）：与中栏 Table 同一剥离器，
+            // 挂在 ScrollView 上（不是 LazyVStack），让它上探到的滚动容器就是本视图这一个。
+            .background(MacGlassTableBackdropStripper())
         }
     }
 

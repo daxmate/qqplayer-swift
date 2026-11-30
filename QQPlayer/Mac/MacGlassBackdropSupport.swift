@@ -117,6 +117,66 @@ enum MacGlassBackdropSearch {
         }
         return nil
     }
+
+    /// 探针身后真正承载它的滚动容器：表格内核优先（Table / List 的历史口径），
+    /// 否则退回到「最近的、与探针重叠的滚动容器」。
+    ///
+    /// 为什么要退回：中栏分组模式是 SwiftUI `ScrollView` + `LazyVStack`，滚动容器的
+    /// `documentView` 不是 `NSTableView`，`tableScrollView(above:)` 恒为 nil；但白槽位
+    /// 同样是 `NSScrollView` / legacy `NSScroller` 自己画的，需要同一套剥离。
+    /// 表格口径先做几何校验，避免上探到分栏层时把**别栏**的表格认成自己。
+    static func hostingScrollView(above probe: NSView) -> NSScrollView? {
+        if let table = tableScrollView(above: probe), overlapArea(probe, table) > 0 {
+            return table
+        }
+        return nearbyScrollView(above: probe)
+    }
+
+    /// 从探针向上找最近的、与探针矩形**重叠面积最大**的滚动容器（不限 `NSTableView` 内核）。
+    /// `.background` 宿主与滚动容器是兄弟关系，靠几何过滤避免抓到同栏其它滚动容器。
+    static func nearbyScrollView(
+        above probe: NSView,
+        maxAncestorDepth: Int = MacGlassBackdropPolicy.maxAncestorDepth,
+        maxSubtreeDepth: Int = 6
+    ) -> NSScrollView? {
+        var node = probe.superview
+        var depth = 0
+        while let view = node, depth < maxAncestorDepth {
+            var candidates: [NSScrollView] = []
+            collectScrollViews(in: view, depthLeft: maxSubtreeDepth, into: &candidates)
+            if let best = candidates.max(by: { overlapArea(probe, $0) < overlapArea(probe, $1) }),
+               overlapArea(probe, best) > 0 {
+                return best
+            }
+            node = view.superview
+            depth += 1
+        }
+        return nil
+    }
+
+    private static func collectScrollViews(
+        in view: NSView,
+        depthLeft: Int,
+        into result: inout [NSScrollView]
+    ) {
+        // 候选数上限：`layout()` 每帧都会走到这里，防止病态层级下的重复扫描
+        guard result.count < 16 else { return }
+        if let scroll = view as? NSScrollView { result.append(scroll) }
+        // 表格行里没有滚动容器，不再往下走（与 tableScrollView 同口径）
+        guard depthLeft > 0, !(view is NSTableView) else { return }
+        for subview in view.subviews {
+            collectScrollViews(in: subview, depthLeft: depthLeft - 1, into: &result)
+        }
+    }
+
+    /// 探针与滚动容器在窗口坐标系里的重叠面积（>0 才认作「这个滚动容器在我身后」）。
+    private static func overlapArea(_ probe: NSView, _ scrollView: NSScrollView) -> CGFloat {
+        guard let window = probe.window, scrollView.window === window else { return 0 }
+        let overlap = probe.convert(probe.bounds, to: nil)
+            .intersection(scrollView.convert(scrollView.bounds, to: nil))
+        guard !overlap.isNull else { return 0 }
+        return overlap.width * overlap.height
+    }
 }
 
 /// 记录「玻璃模式下被改过的 AppKit 属性」，关玻璃 / 视图拆除时逐项还原。
@@ -477,7 +537,7 @@ struct MacGlassTableBackdropStripper: NSViewRepresentable {
 
         private func reapply() {
             guard active, window != nil else { return }
-            guard let scrollView = MacGlassBackdropSearch.tableScrollView(above: self) else {
+            guard let scrollView = MacGlassBackdropSearch.hostingScrollView(above: self) else {
                 logOnce("result=miss")
                 return
             }

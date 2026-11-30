@@ -319,6 +319,42 @@ do {
     }
 }
 
+// MARK: - 源码契约：分组列表（SwiftUI ScrollView）的玻璃背板剥离接线
+
+section("接线契约（分组列表 ScrollView 必须挂背板剥离器）")
+do {
+    let repoRoot = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent()  // mac-column-width-harness
+        .deletingLastPathComponent()  // scripts
+        .deletingLastPathComponent()  // 仓库根
+    let groupedPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacTrackGroupedView.swift").path
+    let supportPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacGlassBackdropSupport.swift").path
+    if let groupedSource = try? String(contentsOfFile: groupedPath, encoding: .utf8) {
+        // 缩进 12 空格 = ScrollView 收尾处的修饰符层级（LazyVStack 是 16 空格）：
+        // 断言同时锁住「挂了」和「挂在 ScrollView 上」两件事。
+        expect(
+            groupedSource.contains("\n            .background(MacGlassTableBackdropStripper())"),
+            "MacTrackGroupedView.swift 的 ScrollView 必须挂 MacGlassTableBackdropStripper()（防漏接白槽位）"
+        )
+        expect(
+            countOccurrences(of: ".background(MacGlassTableBackdropStripper())", in: groupedSource) == 1,
+            "分组列表只允许一处背板剥离器接线"
+        )
+    } else {
+        expect(false, "读不到 MacTrackGroupedView.swift：\(groupedPath)")
+    }
+    if let supportSource = try? String(contentsOfFile: supportPath, encoding: .utf8) {
+        // 分组列表是纯 ScrollView（documentView 不是 NSTableView），剥离器必须走
+        // 「表格口径 + 最近滚动容器」的统一入口，否则接线后仍是 result=miss。
+        expect(
+            supportSource.contains("MacGlassBackdropSearch.hostingScrollView(above: self)"),
+            "背板剥离器应通过 hostingScrollView 定位滚动容器（兼容非 NSTableView 的 ScrollView）"
+        )
+    } else {
+        expect(false, "读不到 MacGlassBackdropSupport.swift：\(supportPath)")
+    }
+}
+
 // MARK: - 汇总
 
 print("\n\(checks) 项断言，\(failures.count) 项失败")
