@@ -4,6 +4,8 @@
 "create_playlists_instruction" = "Créez des playlist en y ajoutant des musiques depuis la bibliothèque";
 "add_to_playlist" = "Ajouter à la playlist";
 "create_new_playlist" = "Créer une nouvelle playlist";
+"file_menu_import_music" = "Importer des musiques…";
+"file_menu_new_playlist" = "Nouvelle playlist…";
 "create_playlist" = "Créer une playlist";
 "playlist_name_placeholder" = "Nom de la playlist";
 "enter_playlist_name" = "Entrez un nom pour votre nouvelle playlist";

@@ -29,6 +29,10 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
     var currentlyProcessing: String = ""
     var queuedFiles: [String] = []
     private var hasPendingLibraryRefresh = false
+    /// 排队补扫标记：`requestScan()` 在扫描进行中置位，`markScanEnded()` 消费后自动补一轮。
+    /// 唯一读写入口 = `requestScan()` / `markScanEnded()`（`stop()` 先清位，免取消扫描被拉起）。
+    /// 视图不再各自维护 `rescanWhenIdle`——全 App 只有这一份排队状态。
+    private(set) var pendingRescanRequested = false
     /// Bumped by stop(), so work deferred by an in-flight start() can tell that
     /// it belongs to a run that has since been cancelled.
     /// 分片：跨文件可见（原 private）
@@ -72,6 +76,13 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
     func markScanEnded() {
         isIndexing = false
         isIndexingSubject.send(false)
+
+        // 排队补扫的唯一消费点：正常结束 / 失败 / 取消（`stop()` 已先清位）都走这里。
+        if pendingRescanRequested {
+            pendingRescanRequested = false
+            AppLog.info(.general, "🔁 LibraryIndexer: 消费排队补扫请求，立即再扫一轮")
+            start()
+        }
     }
 
     /// 本启动主扫跑完：**唯一**把终态 latch 置 true 的入口。
@@ -127,6 +138,18 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
         super.init()
     }
 
+    /// 刷新曲库的**唯一入口**（侧栏按钮 / 文件菜单 / 各通知处理器共用）：
+    /// 空闲 → 立即开扫；正在扫描 → 记一笔排队，本轮 `markScanEnded()` 后自动补扫。
+    /// 旧写法 `guard !isIndexing` 会静默 no-op，视图另存 `rescanWhenIdle` 又多一套排队状态。
+    func requestScan() {
+        guard !isIndexing else {
+            pendingRescanRequested = true
+            AppLog.info(.general, "⏳ LibraryIndexer: 扫描进行中，排队补扫一次")
+            return
+        }
+        start()
+    }
+
     func start() {
         guard !isIndexing else { return }
 
@@ -178,6 +201,8 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
 
     func stop() {
         indexingGeneration &+= 1
+        // 停扫 = 用户/系统主动终止：排队请求作废，避免 markScanEnded 又拉起一轮。
+        pendingRescanRequested = false
         markScanEnded()
         // 取消在途扫描：generation 只让任务组内的 guard 提前 return，任务组仍会
         // 等已入队文件跑完（审计 🔵-9）；cancel 让取消向子任务传播，配合扫描内

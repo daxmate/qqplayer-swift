@@ -88,9 +88,6 @@ struct MacLibraryView: View {
     @State var newPlaylistName = ""
     /// 新建歌单失败提示（与 MacPlaylistListView 同款）
     @State var sidebarCreateError: String?
-    /// 曲库文件夹在扫描中变更 → 索引结束后自动补扫
-    /// 分片：跨文件可见（原 private）
-    @State var rescanWhenIdle = false
     /// 索引中增量刷新任务（防抖）
     @State private var libraryRefreshTask: Task<Void, Never>?
     /// 曲库全量重载任务句柄（审计 M2：四表读移出主线程，prev 同名任务作废）
@@ -320,22 +317,14 @@ struct MacLibraryView: View {
             // 同款语义：reload 立即对齐 DB + 启动/排队重扫
             MacScanLogger.log("LibraryFolderContentChanged received, isIndexing=\(indexer.isIndexing)")
             reloadLibrary()
-            if indexer.isIndexing {
-                rescanWhenIdle = true
-            } else {
-                indexer.start()
-            }
+            // 排队/启动统一走唯一入口（扫描中自动补扫，不再各自记 rescanWhenIdle）
+            indexer.requestScan()
         }
         .onChange(of: indexer.isIndexing) { _, isIndexing in
             if !isIndexing {
                 reloadLibrary()
                 if !debouncedSearchText.isEmpty {
                     performSearch(query: debouncedSearchText)
-                }
-                // 曲库文件夹在扫描中变更：索引结束后补一次重扫
-                if rescanWhenIdle {
-                    rescanWhenIdle = false
-                    indexer.start()
                 }
             }
         }
@@ -400,22 +389,16 @@ struct MacLibraryView: View {
             // 监控根变化 → 重启 FSEvents（旧根目录已不在监听集合）
             startFolderMonitoring()
             reloadLibrary()
-            if indexer.isIndexing {
-                rescanWhenIdle = true
-            } else {
-                indexer.start()
-            }
+            // 排队/启动统一走唯一入口（扫描中自动补扫，不再各自记 rescanWhenIdle）
+            indexer.requestScan()
         }
         .onReceive(NotificationCenter.default.publisher(for: Notification.Name.libraryScanCriteriaChanged)) { _ in
             // 设置页「文件类型」改动后重扫曲库（取消的格式由 reconcile 收尾移除，
             // 与 LibraryFoldersChanged 同款排队语义：扫描中则标记等索引结束补扫）。
             MacScanLogger.log("libraryScanCriteriaChanged received, isIndexing=\(indexer.isIndexing)")
             reloadLibrary()
-            if indexer.isIndexing {
-                rescanWhenIdle = true
-            } else {
-                indexer.start()
-            }
+            // 排队/启动统一走唯一入口（扫描中自动补扫，不再各自记 rescanWhenIdle）
+            indexer.requestScan()
         }
         // 文件拖入导入（web 版拖拽对齐，B 组）：
         // 全窗口 drop 目标——Finder 音频文件拖进窗口任意位置 → 复制入曲库

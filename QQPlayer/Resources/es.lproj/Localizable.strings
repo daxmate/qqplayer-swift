@@ -4,6 +4,8 @@
 "create_playlists_instruction" = "Crea listas de reproducción añadiendo canciones desde la biblioteca";
 "add_to_playlist" = "Añadir a la lista";
 "create_new_playlist" = "Crear lista nueva";
+"file_menu_import_music" = "Importar archivos de música…";
+"file_menu_new_playlist" = "Nueva lista…";
 "create_playlist" = "Crear lista de reproducción";
 "playlist_name_placeholder" = "Nombre de la lista";
 "enter_playlist_name" = "Escribe un nombre para tu nueva lista";

@@ -8,6 +8,8 @@
 "add_to_playlist" = "添加到播放列表";
 
 "create_new_playlist" = "新建播放列表";
+"file_menu_import_music" = "匯入音樂檔案…";
+"file_menu_new_playlist" = "新建播放列表…";
 
 "create_playlist" = "建立播放列表";
 

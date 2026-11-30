@@ -113,15 +113,9 @@ extension MacLibraryView {
                         // 或启动被吞时列表不重读 DB，用户观感"点刷新没反应"；若曲库
                         // 数据已被其它路径改掉（删除/回收站/iCloud），点一下立刻对齐。
                         reloadLibrary()
-                        // 2026-09-02 A4 修复：dataless 自动补扫在跑时 start() 会被
-                        // guard !isIndexing 静默吞掉 → 手动刷新"没反应"。改为排队：
-                        // 扫描结束后由 onReceive(isIndexing) 补一次重扫
-                        if indexer.isIndexing {
-                            MacScanLogger.log("手动刷新时正在扫描，标记排队（rescanWhenIdle）")
-                            rescanWhenIdle = true
-                        } else {
-                            indexer.start()
-                        }
+                        // 2026-11-30 文件菜单 v1：排队语义下沉到 LibraryIndexer.requestScan()
+                        // （唯一入口：空闲开扫、扫描中排队补扫；视图不再维护第二份排队状态）。
+                        indexer.requestScan()
                     } label: {
                         Label("refresh_library".localized, systemImage: "arrow.clockwise")
                     }

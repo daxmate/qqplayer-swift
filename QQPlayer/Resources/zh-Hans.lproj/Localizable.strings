@@ -4,6 +4,8 @@
 "create_playlists_instruction" = "请从媒体库中选择歌曲来创建你的播放列表";
 "add_to_playlist" = "添加到播放列表";
 "create_new_playlist" = "新建播放列表";
+"file_menu_import_music" = "导入音乐文件…";
+"file_menu_new_playlist" = "新建播放列表…";
 "create_playlist" = "创建播放列表";
 "playlist_name_placeholder" = "播放列表名称";
 "enter_playlist_name" = "请输入新播放列表的名称";

@@ -4,6 +4,8 @@
 "create_playlists_instruction" = "라이브러리에서 곡을 추가하여 재생목록을 만드세요";
 "add_to_playlist" = "재생목록에 추가";
 "create_new_playlist" = "새 재생목록 만들기";
+"file_menu_import_music" = "음악 파일 가져오기…";
+"file_menu_new_playlist" = "새 재생목록…";
 "create_playlist" = "재생목록 만들기";
 "playlist_name_placeholder" = "재생목록 이름";
 "enter_playlist_name" = "새 재생목록의 이름을 입력하세요";

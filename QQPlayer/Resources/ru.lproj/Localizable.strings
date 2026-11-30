@@ -4,6 +4,8 @@
 "create_playlists_instruction" = "Создавайте плейлисты, добавляя в них песни из медиатеки";
 "add_to_playlist" = "Добавить в плейлист";
 "create_new_playlist" = "Создать новый плейлист";
+"file_menu_import_music" = "Импортировать музыкальные файлы…";
+"file_menu_new_playlist" = "Новый плейлист…";
 "create_playlist" = "Создать плейлист";
 "playlist_name_placeholder" = "Название плейлиста";
 "enter_playlist_name" = "Введите название нового плейлиста";

@@ -4,6 +4,8 @@
 "create_playlists_instruction" = "ライブラリから曲を追加してプレイリストを作成します";
 "add_to_playlist" = "プレイリストに追加";
 "create_new_playlist" = "新規プレイリストを作成";
+"file_menu_import_music" = "音楽ファイルを読み込む…";
+"file_menu_new_playlist" = "新規プレイリスト…";
 "create_playlist" = "プレイリストを作成";
 "playlist_name_placeholder" = "プレイリスト名";
 "enter_playlist_name" = "新しいプレイリストの名前を入力してください";

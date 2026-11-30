@@ -287,6 +287,32 @@ struct QQPlayerMacApp: App {
         }
         // search anything（C 组②）：⌘K 唤起全屏搜索层（web SearchAnything 快捷键同键）
         .commands {
+            // 文件菜单 v1（2026-11-30）：单主窗架构下多开主窗没有意义 → 整组替换默认项。
+            // 导入 / 新建播放列表占 .newItem 位（File 菜单顶部）；「刷新音乐库」单独一组
+            // 跟在后面（前加分隔线）。「关闭 ⌘W」由系统默认提供，这里不重复添加。
+            CommandGroup(replacing: .newItem) {
+                Button {
+                    MacFileMenuCommands.importMusicFiles()
+                } label: {
+                    Text("file_menu_import_music".localized)
+                }
+                .keyboardShortcut("o", modifiers: .command)
+
+                Button {
+                    MacFileMenuCommands.newPlaylist()
+                } label: {
+                    Text("file_menu_new_playlist".localized)
+                }
+                .keyboardShortcut("n", modifiers: .command)
+            }
+            CommandGroup(after: .newItem) {
+                Divider()
+                Button {
+                    MacFileMenuCommands.refreshLibrary()
+                } label: {
+                    Text("refresh_library".localized)
+                }
+            }
             // 更新：App 菜单 → 检查更新…（手动检查忽略 24h 与跳过记录）
             CommandGroup(after: .appInfo) {
                 Button {
