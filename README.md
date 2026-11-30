@@ -127,7 +127,7 @@ Requirements: Xcode 16 or newer (26+ recommended) and Git; Swift packages are pi
 **工程**
 - 共享 Core 层：`Services` / `Models` / `Helpers` / `Sync` 由双平台共享（少量 iOS 专属 Core 文件——沙盒迁移执行器、中断恢复策略、iOS 同步浏览 / 被动应答——不进 macOS 构建；共享文件内的平台分支以 `#if os(iOS)` 隔离）
 - **自动化测试**（Swift Testing）：覆盖双平台核心逻辑的 Swift Testing 测试套件（含 Fixtures / Mock 等辅助文件，全部注册进 QQPlayerTests target 的 Sources phase）。用例与 suite 数以 CI 最新日志为准；CI 为 GitHub Actions（lint/format + iOS 单测 + macOS 构建与资源断言 + 编译警告零容忍）
-- 5 语言本地化：简体中文 / 繁体中文 / English / Français / Русский
+- 8 语言本地化：简体中文 / 繁体中文 / English / 日本語 / 한국어 / Español / Français / Русский
 
 ---
 
@@ -177,7 +177,7 @@ Requirements: Xcode 16 or newer (26+ recommended) and Git; Swift packages are pi
 - AppIntents + 意图扩展：支持「播放我的音乐 / 收藏 / 歌单 / 指定歌曲」等命令，名称模糊匹配（示例：*"Hey Siri, play my favorites on TingFi"* / *"Dis Siri, joue mes favoris sur TingFi"*）
 
 **🌍 国际化与存储**
-- 5 语言本地化；音乐存本地沙盒（无需 iCloud 登录）；无网络完整可用（本地文件）
+- 8 语言本地化；音乐存本地沙盒（无需 iCloud 登录）；无网络完整可用（本地文件）
 
 **🧩 系统集成**
 - 主屏幕小组件（PlayerWidget）、分享扩展（Share）、CarPlay、Siri
@@ -483,7 +483,7 @@ QQPlayer/
 ├── Views/                    # iOS SwiftUI 视图（Library / Player / Playlists / Artists / Albums / Utility）
 ├── ViewModels/               # TutorialViewModel 等
 ├── Helpers/                  # EnvironmentLoader / LocalizationHelper / ObjCExceptionCatcher
-├── Resources/                # 5 语言本地化（zh-Hans / zh-Hant / en / fr / ru）
+├── Resources/                # 8 语言本地化（zh-Hans / zh-Hant / en / ja / ko / es / fr / ru）
 ├── Assets.xcassets
 └── QQPlayer.entitlements
 PlayerWidget/                 # iOS 主屏幕小组件
@@ -518,7 +518,7 @@ LICENSE / NOTICE.md / PRIVACY.md
 - **测试**：共享逻辑与双平台决策逻辑必须配 Swift Testing 单测；新测试文件用 `python3 scripts/add-test-file.py <文件>` 注册进 QQPlayerTests target；涉及共享 Services 新文件时同步登记 QQPlayerMac target 文件白名单（pbxproj membershipExceptions）与 iOS 侧（synchronized folder 自动包含）
 - **改动范围**：macOS 新 UI 文件放 `QQPlayer/Mac/`；iOS 专属放 `Views/` 或扩展 target；共享逻辑放 `Services/`；局域网同步协议层放 `Sync/`（双平台共享，注意线上帧类型 10–13 已冻结、新增从 14 起）
 - **本地验证**：构建统一走 `scripts/xcbuild.sh`（共享 SPM 缓存 + 隔离 DerivedData）；同步纯逻辑改动可先跑 `scripts/run-local-sync-tests.sh` 无模拟器真跑断言
-- **本地化**：新 UI 文案补全 5 语言 key（zh-Hans / zh-Hant / en / fr / ru）
+- **本地化**：新 UI 文案补全 8 语言 key（zh-Hans / zh-Hant / en / ja / ko / es / fr / ru）
 - 注意：GitHub Actions 的 iOS 单测在模拟器运行；涉及局域网同步 / CarPlay / 真机行为请在真机验证，并在 PR 描述注明（若有 PR）
 
 ---
