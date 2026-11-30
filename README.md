@@ -22,9 +22,22 @@ A high-fidelity music player for **iOS and macOS**, built with SwiftUI for audio
 
 **Screenshots**
 
-<img src="assets/screenshots/macos-player.webp" width="420" alt="TingFi for macOS — player">
-<img src="assets/screenshots/ios-player.webp" width="200" alt="TingFi for iOS — player">
-<img src="assets/screenshots/ios-lyrics.webp" width="200" alt="TingFi for iOS — lyrics">
+<p align="center">
+  <img src="assets/screenshots/macos-player.webp" width="32%" alt="macOS player: library, artwork and lyrics over a blurred cover background">
+  <img src="assets/screenshots/macos-lyrics.webp" width="32%" alt="macOS full-screen lyrics with bilingual lines and per-line highlighting">
+  <img src="assets/screenshots/macos-settings.webp" width="32%" alt="macOS settings: theme, accent color and cover blur">
+</p>
+<p align="center">
+  <img src="assets/screenshots/ios-player.webp" width="23%" alt="iPhone player">
+  <img src="assets/screenshots/ios-lyrics.webp" width="23%" alt="iPhone lyrics">
+  <img src="assets/screenshots/ios-playlists.webp" width="23%" alt="iPhone playlists">
+  <img src="assets/screenshots/ios-library.webp" width="23%" alt="iPhone library">
+</p>
+<p align="center">
+  <img src="assets/screenshots/carplay.webp" width="64%" alt="CarPlay playback">
+</p>
+
+> Screenshots from <https://www.daxmate.cn/products/qqplayer> (real macOS, iPhone and CarPlay UI).
 
 **Build**
 
