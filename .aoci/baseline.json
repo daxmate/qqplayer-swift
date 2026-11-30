@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-11-25T11:19:47Z",
+  "updated_at": "2026-11-30T03:26:38Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -143,9 +143,9 @@
     },
     "QQPlayer.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "3b6a9c70aaba10650f76770cfbd9de7ac6308dfe26b6e9d8ee533c8b789c1073",
-      "size": 202282,
-      "normalized_sha256": "3b6a9c70aaba10650f76770cfbd9de7ac6308dfe26b6e9d8ee533c8b789c1073"
+      "sha256": "48af617cb8c621de628d350864eb9577bcb6c80691a74c857848eff9f3484bb6",
+      "size": 202938,
+      "normalized_sha256": "48af617cb8c621de628d350864eb9577bcb6c80691a74c857848eff9f3484bb6"
     },
     "QQPlayer.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -644,9 +644,9 @@
     },
     "QQPlayer/Mac/MacGlassBackdropSupport.swift": {
       "role": "index",
-      "sha256": "95fecc1c34830a07a22eb32beb9315af8a33c5225297288406d49711f70451eb",
-      "size": 13091,
-      "normalized_sha256": "95fecc1c34830a07a22eb32beb9315af8a33c5225297288406d49711f70451eb"
+      "sha256": "ec0bfab0c586c0646a3c72f7ed0dbadbe1cc387cc81302f910be027c2f11a56b",
+      "size": 20956,
+      "normalized_sha256": "ec0bfab0c586c0646a3c72f7ed0dbadbe1cc387cc81302f910be027c2f11a56b"
     },
     "QQPlayer/Mac/MacGraphicEQ10BandEditorView.swift": {
       "role": "index",
@@ -1172,9 +1172,15 @@
     },
     "QQPlayer/Mac/MacTrackGroupedView.swift": {
       "role": "index",
-      "sha256": "61823f478d2b99857ebc9e7c242ec6a665ccce7c97ce15c6b2ea0db789e75dbb",
-      "size": 16600,
-      "normalized_sha256": "61823f478d2b99857ebc9e7c242ec6a665ccce7c97ce15c6b2ea0db789e75dbb"
+      "sha256": "b708d6bd0eb157d55fcd838da47278b05ed8271e9f6e3c96d3991a8ab03c55e3",
+      "size": 18082,
+      "normalized_sha256": "b708d6bd0eb157d55fcd838da47278b05ed8271e9f6e3c96d3991a8ab03c55e3"
+    },
+    "QQPlayer/Mac/MacTrackListToolbarLabel.swift": {
+      "role": "index",
+      "sha256": "7fe8f462642e913be520863ed8fbfed29e80c4c768703914dd29319b1ada9a0d",
+      "size": 1663,
+      "normalized_sha256": "7fe8f462642e913be520863ed8fbfed29e80c4c768703914dd29319b1ada9a0d"
     },
     "QQPlayer/Mac/MacTrackListView+LocateScroll.swift": {
       "role": "index",
@@ -1184,9 +1190,9 @@
     },
     "QQPlayer/Mac/MacTrackListView.swift": {
       "role": "index",
-      "sha256": "bb98304bb3ce3525e5832f4338dddd8df4025ce10e193d4c5f23e3e000d8e966",
-      "size": 29961,
-      "normalized_sha256": "bb98304bb3ce3525e5832f4338dddd8df4025ce10e193d4c5f23e3e000d8e966"
+      "sha256": "e496c72a0c03b4fa4686d734acacc8e01235d170dd34993cf0decff6e5ba0618",
+      "size": 29939,
+      "normalized_sha256": "e496c72a0c03b4fa4686d734acacc8e01235d170dd34993cf0decff6e5ba0618"
     },
     "QQPlayer/Mac/MacTrackSortMenu.swift": {
       "role": "index",
@@ -1220,9 +1226,9 @@
     },
     "QQPlayer/Mac/MacWindowGlass.swift": {
       "role": "index",
-      "sha256": "0c61e888258ea27f2ee7f70918df2ea40c11827b005ce980e74c048632bdf13f",
-      "size": 19894,
-      "normalized_sha256": "0c61e888258ea27f2ee7f70918df2ea40c11827b005ce980e74c048632bdf13f"
+      "sha256": "6675efc39ff0082416f96511c6e28a3c7e162c80ae2b458a90b60e0914425199",
+      "size": 24900,
+      "normalized_sha256": "6675efc39ff0082416f96511c6e28a3c7e162c80ae2b458a90b60e0914425199"
     },
     "QQPlayer/Mac/MacWindowGlassChrome.swift": {
       "role": "index",
@@ -4842,6 +4848,12 @@
       "size": 9962,
       "normalized_sha256": "dce3afe2690eb997a77be0978a5c2350a01d52feeb9239c0bdb2ba180e06f82f"
     },
+    "QQPlayerTests/MacTrackListChromeContractTests.swift": {
+      "role": "index",
+      "sha256": "2d672692bf2fe21e0857cda74e41260a5e5c2efd592eb551af4e04a57d0d54db",
+      "size": 8957,
+      "normalized_sha256": "2d672692bf2fe21e0857cda74e41260a5e5c2efd592eb551af4e04a57d0d54db"
+    },
     "QQPlayerTests/MacTrackListViewLocateScrollTests.swift": {
       "role": "index",
       "sha256": "f718f3143c57455c3178cffbcd5a8a39b41c04e0a88b205d8f676b99e43dfb6b",
@@ -5756,9 +5768,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "86ff515ea37f215ef44404bb1094a8a91979a49370416823c8c4f3a0e31bbc26",
-      "size": 465033,
-      "normalized_sha256": "86ff515ea37f215ef44404bb1094a8a91979a49370416823c8c4f3a0e31bbc26"
+      "sha256": "bdc32490b7d4316ad40e2351fb08b74aff4a8dba4b3721f6d32beb49c49bc05a",
+      "size": 464822,
+      "normalized_sha256": "bdc32490b7d4316ad40e2351fb08b74aff4a8dba4b3721f6d32beb49c49bc05a"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -5966,9 +5978,9 @@
     },
     "scripts/mac-chrome-harness/main.swift": {
       "role": "index",
-      "sha256": "0c755bab1372b77b223c745a49532a180401c96fde1e416bcb40c6967631e49a",
-      "size": 27274,
-      "normalized_sha256": "0c755bab1372b77b223c745a49532a180401c96fde1e416bcb40c6967631e49a"
+      "sha256": "d80f98a716c90bd5ce954e88cb886643287c93c1ec16fe68d9e2b66370d799e2",
+      "size": 39094,
+      "normalized_sha256": "d80f98a716c90bd5ce954e88cb886643287c93c1ec16fe68d9e2b66370d799e2"
     },
     "scripts/mac-column-width-harness/Stubs.swift": {
       "role": "index",
