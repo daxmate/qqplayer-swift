@@ -92,6 +92,8 @@ private enum TrackFileRenameContract {
         "QQPlayer/Services/LyricsSearchCache.swift",
         "QQPlayer/Services/MacDocumentsStorageRelocation.swift",
         "QQPlayer/Services/MacOnlineDownloadService.swift",
+        // 更新包下载落盘（临时下载文件 → 缓存 dmg；非用户音乐文件改名，不进库）
+        "QQPlayer/Mac/Update/MacUpdateDownloader.swift",
         "QQPlayer/Services/NeteaseOnlineClient+Transport.swift",
         "QQPlayer/Services/QuarkCookieStore.swift",
         "QQPlayer/Services/ReclaimRestoreService.swift",

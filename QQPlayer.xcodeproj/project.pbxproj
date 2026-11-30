@@ -269,6 +269,9 @@
 		35F7CD13AB6B4F1A975F7C6D /* MacMainWindowSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4323B5D44747F4B389B86A /* MacMainWindowSelectionTests.swift */; };
 		00F46980BF684F8698DEE559 /* MacMainWindowLookupContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DA557B4D3D477A9FC6F869 /* MacMainWindowLookupContractTests.swift */; };
 		BF05944A844E4CF29AED2DE8 /* MacTrackListChromeContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D53DABA3DCF41A5A1AF369E /* MacTrackListChromeContractTests.swift */; };
+		9ACE0FC7C4E54D9F971AA679 /* MacUpdateVersionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84F746AEDC5741A5AEA7047B /* MacUpdateVersionTests.swift */; };
+		818445582DEA460D9F4BECE1 /* MacUpdateFeedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236A1560AEA74752B7BC348E /* MacUpdateFeedTests.swift */; };
+		4762EBCDEB5E4DE09369338C /* MacUpdatePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -587,6 +590,9 @@
 		7B4323B5D44747F4B389B86A /* MacMainWindowSelectionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacMainWindowSelectionTests.swift; sourceTree = "<group>"; };
 		E6DA557B4D3D477A9FC6F869 /* MacMainWindowLookupContractTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacMainWindowLookupContractTests.swift; sourceTree = "<group>"; };
 		3D53DABA3DCF41A5A1AF369E /* MacTrackListChromeContractTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacTrackListChromeContractTests.swift; sourceTree = "<group>"; };
+		84F746AEDC5741A5AEA7047B /* MacUpdateVersionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacUpdateVersionTests.swift; sourceTree = "<group>"; };
+		236A1560AEA74752B7BC348E /* MacUpdateFeedTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacUpdateFeedTests.swift; sourceTree = "<group>"; };
+		811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacUpdatePolicyTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -703,6 +709,12 @@
 				Mac/SyncDevicePane.swift,
 				Mac/SyncHostCenter.swift,
 				Mac/SyncTracksPane.swift,
+				Mac/Update/MacUpdateCache.swift,
+				Mac/Update/MacUpdateController.swift,
+				Mac/Update/MacUpdateDownloader.swift,
+				Mac/Update/MacUpdateVerifier.swift,
+				Mac/Update/MacUpdateView.swift,
+				Mac/Update/MacUpdateWindowController.swift,
 				QQPlayerMacApp.swift,
 				Mac/MacRecommendationSettingsView.swift,
 				Mac/RecommendationPlannerFactory.swift,
@@ -878,6 +890,20 @@
 				Mac/SyncHostCenter.swift,
 				Mac/SyncProbeRowView.swift,
 				Mac/SyncTracksPane.swift,
+				Mac/Update/MacUpdateCache.swift,
+				Mac/Update/MacUpdateController.swift,
+				Mac/Update/MacUpdateDownloader.swift,
+				Mac/Update/MacUpdateVerifier.swift,
+				Mac/Update/MacUpdateView.swift,
+				Mac/Update/MacUpdateWindowController.swift,
+				Mac/Update/UpdateDownloadPolicy.swift,
+				Mac/Update/UpdateFeedClient.swift,
+				Mac/Update/UpdateFeedModels.swift,
+				Mac/Update/UpdateFeedParser.swift,
+				Mac/Update/UpdatePreferences.swift,
+				Mac/Update/UpdateSHA256.swift,
+				Mac/Update/UpdateSchedulePolicy.swift,
+				Mac/Update/UpdateVersion.swift,
 				Models/AccentStore.swift,
 				Models/AppearanceTheme.swift,
 				Models/AppNotifications.swift,
@@ -1625,6 +1651,9 @@
 				7B4323B5D44747F4B389B86A /* MacMainWindowSelectionTests.swift */,
 				E6DA557B4D3D477A9FC6F869 /* MacMainWindowLookupContractTests.swift */,
 				3D53DABA3DCF41A5A1AF369E /* MacTrackListChromeContractTests.swift */,
+				84F746AEDC5741A5AEA7047B /* MacUpdateVersionTests.swift */,
+				236A1560AEA74752B7BC348E /* MacUpdateFeedTests.swift */,
+				811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */,
 			);
 			path = QQPlayerTests;
 			sourceTree = "<group>";
@@ -2195,6 +2224,9 @@
 				35F7CD13AB6B4F1A975F7C6D /* MacMainWindowSelectionTests.swift in Sources */,
 				00F46980BF684F8698DEE559 /* MacMainWindowLookupContractTests.swift in Sources */,
 				BF05944A844E4CF29AED2DE8 /* MacTrackListChromeContractTests.swift in Sources */,
+				9ACE0FC7C4E54D9F971AA679 /* MacUpdateVersionTests.swift in Sources */,
+				818445582DEA460D9F4BECE1 /* MacUpdateFeedTests.swift in Sources */,
+				4762EBCDEB5E4DE09369338C /* MacUpdatePolicyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -39,6 +39,8 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
         // 主窗帧变化诊断（只读观察器，全生命周期只注册一次）：复现「关掉设置窗后主窗上跳」时，
         // 由它把携带调用栈的那一行打进日志 —— 谁 post 的通知一目了然（详见 MacMainWindowFrameWatch）。
         MacMainWindowFrameWatch.shared.start()
+        // 更新：启动后延迟约 5s 静默检查（24h 一次；失败只记日志，不打扰用户）
+        MacUpdateController.shared.scheduleAutomaticCheckIfNeeded()
 
         // 启动瞬间 SwiftUI 常常还没把主窗建出来（WindowGroup 异步装配），直接取窗口会落空；
         // 所以主路径是「窗口成为 key」时再兜一次 —— 幂等：尺寸够大就直接返回。
@@ -236,6 +238,8 @@ struct QQPlayerMacApp: App {
             .environment(SyncHostCenter.shared)
             .environment(SyncWiringFactsStore.shared)
             .environment(MacLyricsResendFactsStore.shared)
+            // 更新状态机（App 级）：主窗与设置窗两个场景根都要显式装配（独立场景不继承）
+            .environment(MacUpdateController.shared)
             // MAS 批 2B：曲库根授权状态（门视图 + 设置页读同一份）。
             .environment(MacLibraryRootAccess.shared)
             .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
@@ -279,9 +283,18 @@ struct QQPlayerMacApp: App {
             .environment(SyncHostCenter.shared)
             .environment(SyncWiringFactsStore.shared)
             .environment(MacLyricsResendFactsStore.shared)
+            .environment(MacUpdateController.shared)
         }
         // search anything（C 组②）：⌘K 唤起全屏搜索层（web SearchAnything 快捷键同键）
         .commands {
+            // 更新：App 菜单 → 检查更新…（手动检查忽略 24h 与跳过记录）
+            CommandGroup(after: .appInfo) {
+                Button {
+                    MacUpdateController.shared.checkManually()
+                } label: {
+                    Text("update.check_now".localized)
+                }
+            }
             CommandGroup(after: .toolbar) {
                 Button {
                     MacSearchAnythingState.shared.isOpen.toggle()

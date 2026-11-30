@@ -414,8 +414,11 @@ private struct MacAppearanceSettingsView: View {
 
 // MARK: - 关于
 
-/// 关于分类：版本 / 应用名 / GitHub。
+/// 关于分类：版本 / 检查更新 / 应用名 / GitHub。
 private struct MacAboutSettingsView: View {
+    /// App 级更新状态机（组合根注入见 QQPlayerMacApp；本视图只读状态 + 触发检查）。
+    @Environment(MacUpdateController.self) private var updateController
+
     var body: some View {
         Form {
             Section(Localized.information) {
@@ -426,6 +429,19 @@ private struct MacAboutSettingsView: View {
                         .foregroundColor(.secondary)
                 }
                 .settingsAnchor(MacSettingsCatalog.aboutVersion)
+
+                HStack(spacing: DesignTokens.space8) {
+                    Button("update.check_now".localized) {
+                        updateController.checkManually()
+                    }
+                    .controlSize(.small)
+                    Spacer(minLength: DesignTokens.space8)
+                    Text(updateStatusText)
+                        .font(.system(size: DesignTokens.font12))
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                }
+                .settingsAnchor(MacSettingsCatalog.aboutCheckUpdate)
 
                 HStack {
                     Text(Localized.appName)
@@ -456,6 +472,28 @@ private struct MacAboutSettingsView: View {
         }
         .formStyle(.grouped)
         .macSettingsGlassListBackground()
+    }
+
+    /// 关于页的更新状态文案（手动检查的失败也在这里可见，可再点按钮重试）。
+    private var updateStatusText: String {
+        switch updateController.phase {
+        case .idle:
+            return "update.not_checked".localized
+        case .checking:
+            return "update.checking".localized
+        case .upToDate:
+            return "update.up_to_date".localized
+        case .available(let release):
+            return "update.available_short_format".localized(with: release.version.displayString)
+        case .downloading:
+            return "update.downloading".localized
+        case .verifying:
+            return "update.verifying_checksum".localized
+        case .ready:
+            return "update.ready_title".localized
+        case .failed:
+            return "update.check_failed".localized
+        }
     }
 }
 

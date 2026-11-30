@@ -369,6 +369,13 @@ enum MacSettingsCatalog {
         aliases: ["github", "仓库", "源码", "开源", "repository", "source"]
     )
 
+    static let aboutCheckUpdate = Item(
+        id: "settings.about.checkUpdate",
+        category: .about,
+        titleKey: "update.check_now",
+        aliases: ["更新", "检查更新", "升级", "update", "upgrade"]
+    )
+
     /// 全部条目（顺序 = ⌘K 结果里同分类内的展示顺序）。
     static let items: [Item] = [
         playbackEqualizer,
@@ -405,6 +412,7 @@ enum MacSettingsCatalog {
         aboutVersion,
         aboutAppName,
         aboutGitHub,
+        aboutCheckUpdate,
     ]
 
     static func item(withID id: String) -> Item? {
