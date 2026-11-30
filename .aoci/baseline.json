@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-11-30T15:19:16Z",
+  "updated_at": "2026-11-30T23:39:46Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -680,9 +680,9 @@
     },
     "QQPlayer/Mac/MacKeyboardShortcuts.swift": {
       "role": "index",
-      "sha256": "da8ed83829e1197a52c1a1d3f64161659e8b888411299a1c00dd4546c6de946e",
-      "size": 17155,
-      "normalized_sha256": "da8ed83829e1197a52c1a1d3f64161659e8b888411299a1c00dd4546c6de946e"
+      "sha256": "328d412fe5c48d28c8c3cca95fe253cc7bb039be477f3dbaefcce36f26377821",
+      "size": 16844,
+      "normalized_sha256": "328d412fe5c48d28c8c3cca95fe253cc7bb039be477f3dbaefcce36f26377821"
     },
     "QQPlayer/Mac/MacLegacyLibraryImporter.swift": {
       "role": "index",
@@ -716,9 +716,9 @@
     },
     "QQPlayer/Mac/MacLibraryView+Content.swift": {
       "role": "index",
-      "sha256": "2b70bdca695c5c4e251b08f91ba2049e3976b6c6f73fe9ebadd51416db5e51b9",
-      "size": 10468,
-      "normalized_sha256": "2b70bdca695c5c4e251b08f91ba2049e3976b6c6f73fe9ebadd51416db5e51b9"
+      "sha256": "0bd028ab8a3272e6b368c56b7e092bc13d8c2cbe4a1917f1eb25d06b80035f74",
+      "size": 10391,
+      "normalized_sha256": "0bd028ab8a3272e6b368c56b7e092bc13d8c2cbe4a1917f1eb25d06b80035f74"
     },
     "QQPlayer/Mac/MacLibraryView+Data.swift": {
       "role": "index",
@@ -1460,9 +1460,9 @@
     },
     "QQPlayer/QQPlayerMacApp.swift": {
       "role": "index",
-      "sha256": "da41d53f4563b22d2483ad4fbf1014eb6b7e01b6b5cbea26f9eeaa05b0dd2af2",
-      "size": 21478,
-      "normalized_sha256": "da41d53f4563b22d2483ad4fbf1014eb6b7e01b6b5cbea26f9eeaa05b0dd2af2"
+      "sha256": "47996200c7086a870a9463303d2f1838f63d626257f4940b3bba08c57234e7cf",
+      "size": 24667,
+      "normalized_sha256": "47996200c7086a870a9463303d2f1838f63d626257f4940b3bba08c57234e7cf"
     },
     "QQPlayer/Resources/SimplifiedToTraditional.tsv": {
       "role": "index",
@@ -1496,9 +1496,9 @@
     },
     "QQPlayer/Resources/en.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "9f35f0ad4f9d8d9fd45674c61377777ce3074d3628164b37d6da9ae45916dec4",
-      "size": 72000,
-      "normalized_sha256": "9f35f0ad4f9d8d9fd45674c61377777ce3074d3628164b37d6da9ae45916dec4"
+      "sha256": "affacfef475e8e5a7ef092d0c01b60ee619f7730e39a8b14a9f06b55da66bd66",
+      "size": 72106,
+      "normalized_sha256": "affacfef475e8e5a7ef092d0c01b60ee619f7730e39a8b14a9f06b55da66bd66"
     },
     "QQPlayer/Resources/es.lproj/AppIntentVocabulary.plist": {
       "role": "index",
@@ -1520,9 +1520,9 @@
     },
     "QQPlayer/Resources/es.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "9df116b088102dc992c1b0c271c12052bd54fcd11387d891aac2970a4e05f8b9",
-      "size": 80132,
-      "normalized_sha256": "9df116b088102dc992c1b0c271c12052bd54fcd11387d891aac2970a4e05f8b9"
+      "sha256": "78d9aed3b615a0b26c2adf71fae0c27dfe0c18583b446c563da0c3a07131147d",
+      "size": 80253,
+      "normalized_sha256": "78d9aed3b615a0b26c2adf71fae0c27dfe0c18583b446c563da0c3a07131147d"
     },
     "QQPlayer/Resources/fr.lproj/AppIntentVocabulary.plist": {
       "role": "index",
@@ -1544,9 +1544,9 @@
     },
     "QQPlayer/Resources/fr.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "7c839f17e3aa9aa7bb7801c8b4d7126ec9e8ce05fcb603392dfff5b98ae92640",
-      "size": 81169,
-      "normalized_sha256": "7c839f17e3aa9aa7bb7801c8b4d7126ec9e8ce05fcb603392dfff5b98ae92640"
+      "sha256": "d86a4679aed43ff690de610d4b940c716edf487b186ac10b96ce566e6dcffbf2",
+      "size": 81277,
+      "normalized_sha256": "d86a4679aed43ff690de610d4b940c716edf487b186ac10b96ce566e6dcffbf2"
     },
     "QQPlayer/Resources/ja.lproj/AppIntentVocabulary.plist": {
       "role": "index",
@@ -1568,9 +1568,9 @@
     },
     "QQPlayer/Resources/ja.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "d7d24ef8cd67b75dd022f421c30caf36f83485cf53ca229c24294baa659ff39a",
-      "size": 88677,
-      "normalized_sha256": "d7d24ef8cd67b75dd022f421c30caf36f83485cf53ca229c24294baa659ff39a"
+      "sha256": "cb7c9b7f16349d369840765704eb7b9c5b803d8155e3ec8c194d6e5e1ef9985a",
+      "size": 88788,
+      "normalized_sha256": "cb7c9b7f16349d369840765704eb7b9c5b803d8155e3ec8c194d6e5e1ef9985a"
     },
     "QQPlayer/Resources/ko.lproj/AppIntentVocabulary.plist": {
       "role": "index",
@@ -1592,9 +1592,9 @@
     },
     "QQPlayer/Resources/ko.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "3f26194eed623eca766cd1d90bc3137b4d17c5586543c1f50ad05b02662bfb9f",
-      "size": 81847,
-      "normalized_sha256": "3f26194eed623eca766cd1d90bc3137b4d17c5586543c1f50ad05b02662bfb9f"
+      "sha256": "23e2ad24f84a76f32fa01e964a09ff60e4491ab734080c173ddb2132a6fc5cc4",
+      "size": 81956,
+      "normalized_sha256": "23e2ad24f84a76f32fa01e964a09ff60e4491ab734080c173ddb2132a6fc5cc4"
     },
     "QQPlayer/Resources/ru.lproj/AppIntentVocabulary.plist": {
       "role": "index",
@@ -1616,9 +1616,9 @@
     },
     "QQPlayer/Resources/ru.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "9378144d9ae0e1a3f6ccd945d573480fa39297ffd20327b9569495ca21742405",
-      "size": 105518,
-      "normalized_sha256": "9378144d9ae0e1a3f6ccd945d573480fa39297ffd20327b9569495ca21742405"
+      "sha256": "bf817901ebdf9d49a068554fefa9a6aeea9e87b508cec4f51adb4c3006530777",
+      "size": 105688,
+      "normalized_sha256": "bf817901ebdf9d49a068554fefa9a6aeea9e87b508cec4f51adb4c3006530777"
     },
     "QQPlayer/Resources/zh-Hans.lproj/AppIntentVocabulary.plist": {
       "role": "index",
@@ -1640,9 +1640,9 @@
     },
     "QQPlayer/Resources/zh-Hans.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "d4966bc7036c36a215374339238550a9c37b37305ba27240a7937e8903a930aa",
-      "size": 70927,
-      "normalized_sha256": "d4966bc7036c36a215374339238550a9c37b37305ba27240a7937e8903a930aa"
+      "sha256": "5279968a14602599800ed75cbd6415cf4789af33a781aadbff2b9fcbbd90fbfc",
+      "size": 71029,
+      "normalized_sha256": "5279968a14602599800ed75cbd6415cf4789af33a781aadbff2b9fcbbd90fbfc"
     },
     "QQPlayer/Resources/zh-Hant.lproj/AppIntentVocabulary.plist": {
       "role": "index",
@@ -1664,9 +1664,9 @@
     },
     "QQPlayer/Resources/zh-Hant.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "24620c57f3d410ebf4e876967bb2c0ee06624b402536218e3107ec2424e4d005",
-      "size": 71401,
-      "normalized_sha256": "24620c57f3d410ebf4e876967bb2c0ee06624b402536218e3107ec2424e4d005"
+      "sha256": "1ab05b92dec1923824895d4e03ccbb8ef4f7987bff5b11749cbb2165a8d6b648",
+      "size": 71503,
+      "normalized_sha256": "1ab05b92dec1923824895d4e03ccbb8ef4f7987bff5b11749cbb2165a8d6b648"
     },
     "QQPlayer/Services/AlignedLyricsStore.swift": {
       "role": "index",
@@ -2600,9 +2600,9 @@
     },
     "QQPlayer/Services/PlayerEngine+PlaybackControl+Mac.swift": {
       "role": "index",
-      "sha256": "e37a3f5808a3877456bbd268c0ee48cd84b50e1d24f3ec815491636f0ad6f219",
-      "size": 23740,
-      "normalized_sha256": "e37a3f5808a3877456bbd268c0ee48cd84b50e1d24f3ec815491636f0ad6f219"
+      "sha256": "335d33ffd9828b32f8a9e7a99606f5c0ad7b578cdd5709517a3a711243bf024b",
+      "size": 24407,
+      "normalized_sha256": "335d33ffd9828b32f8a9e7a99606f5c0ad7b578cdd5709517a3a711243bf024b"
     },
     "QQPlayer/Services/PlayerEngine+PlaybackControl+Seek.swift": {
       "role": "index",
@@ -5876,9 +5876,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "081fbc9960c6175b24da7e1222bd15223bf66f3f96354e47c1bb898a7a9ac0c3",
-      "size": 471722,
-      "normalized_sha256": "081fbc9960c6175b24da7e1222bd15223bf66f3f96354e47c1bb898a7a9ac0c3"
+      "sha256": "bc1cb6bdb747e5d5b448c331776645ede360565a784285b26ce61575973305d7",
+      "size": 471975,
+      "normalized_sha256": "bc1cb6bdb747e5d5b448c331776645ede360565a784285b26ce61575973305d7"
     },
     "aoci.meta.txt": {
       "role": "index",
