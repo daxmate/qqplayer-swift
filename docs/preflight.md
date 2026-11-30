@@ -35,6 +35,7 @@ scripts/preflight.sh --full     # quick + iOS / macOS 编译级验证，目标 <
 |---|---|---|
 | quick | `swiftlint lint`（全量，只报不修） | Swift job「Lint (swiftlint)」 |
 | quick | `swiftformat --lint .` | Swift job「Format (swiftformat --lint)」 |
+| quick | `bash scripts/check-aoci-abs-paths.sh`（AOCI 索引段根/机器绝对路径） | AOCI index hygiene job |
 | quick | `python3 scripts/check-target-membership.py`（有 `HEAD~1` 时带 `--base HEAD~1`） | Swift job「Target membership (guard)」 |
 | quick | `bash scripts/run-local-sync-tests.sh` | local-harness job（swiftc 直编，无模拟器） |
 | full | `xcbuild.sh build -scheme QQPlayer -destination 'generic/platform=iOS Simulator' -configuration Debug` | Swift job 的编译面（不含 test） |
