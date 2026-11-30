@@ -2,6 +2,19 @@
 
 本文件记录 QQPlayer 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.3.0] - 2026-11-30
+
+### ✨ 新功能
+
+- **macOS 应用内更新**：新增「检查更新」（App 菜单与「关于」页），启动后按 24 小时间隔静默检查；发现新版本时在应用内展示更新说明与下载进度，校验 SHA-256 与 Gatekeeper 后打开安装包，指引拖入「应用程序」覆盖旧版。支持「稍后」与「跳过此版本」。
+- **国内下载兜底**：更新检查与下载默认走 GitHub；GitHub 不可用或下载速度持续过低时自动切换到 daxmate.cn 镜像，两个来源都校验 SHA-256。
+
+### ⚙️ 其他
+
+- 官网新增 `downloads/latest.json` 更新清单，随每次发版更新，供客户端获取版本号、更新说明与双架构下载地址。
+
+[2.3.0]: https://github.com/daxmate/qqplayer-swift/compare/v2.2.4...v2.3.0
+
 ## [2.2.4] - 2026-11-30
 
 ### 🐛 修复
