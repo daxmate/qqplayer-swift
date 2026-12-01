@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T06:22:43Z",
+  "updated_at": "2026-12-01T07:19:11Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -5906,9 +5906,9 @@
     },
     "TingFi.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "94f12429ac50e66c9b37646c2564564404df5018b2293aeb308101ace71b5b8a",
-      "size": 206221,
-      "normalized_sha256": "94f12429ac50e66c9b37646c2564564404df5018b2293aeb308101ace71b5b8a"
+      "sha256": "fa35f1ba7b97049b8ed14fc5e4a375b3fa3feb4fff9b91265dec970bfaaa2096",
+      "size": 206271,
+      "normalized_sha256": "fa35f1ba7b97049b8ed14fc5e4a375b3fa3feb4fff9b91265dec970bfaaa2096"
     },
     "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -6380,9 +6380,9 @@
     },
     "TingFi/Mac/MacLibraryRoot.swift": {
       "role": "index",
-      "sha256": "1056f30b1ca7136dff59e38d68945ed5762dc704bec94963ef066223816239a5",
-      "size": 11074,
-      "normalized_sha256": "1056f30b1ca7136dff59e38d68945ed5762dc704bec94963ef066223816239a5"
+      "sha256": "9fbb147b874960b7b5ef42aeed3b7b92116cd7bbf656983544a210a3bec1559a",
+      "size": 12314,
+      "normalized_sha256": "9fbb147b874960b7b5ef42aeed3b7b92116cd7bbf656983544a210a3bec1559a"
     },
     "TingFi/Mac/MacLibraryRootAccess.swift": {
       "role": "index",
@@ -7622,9 +7622,9 @@
     },
     "TingFi/Services/DatabaseManager.swift": {
       "role": "index",
-      "sha256": "4f7454a2007c128b527817653dd9f01533fee6235c2e72091cf0645447fc27fd",
-      "size": 31022,
-      "normalized_sha256": "4f7454a2007c128b527817653dd9f01533fee6235c2e72091cf0645447fc27fd"
+      "sha256": "ae6236f8d916be7a44f0bb823168b0d68eea3411fc44c64dad7ec10648836bb6",
+      "size": 30255,
+      "normalized_sha256": "ae6236f8d916be7a44f0bb823168b0d68eea3411fc44c64dad7ec10648836bb6"
     },
     "TingFi/Services/DatabaseMigrationSupport.swift": {
       "role": "index",
@@ -8066,9 +8066,9 @@
     },
     "TingFi/Services/MacLegacyDataDirectoryMigrator.swift": {
       "role": "index",
-      "sha256": "8e3e7780e864cfafd27315225f8a25c35632226a9cfcfbe726f952d53fcde3d5",
-      "size": 3853,
-      "normalized_sha256": "8e3e7780e864cfafd27315225f8a25c35632226a9cfcfbe726f952d53fcde3d5"
+      "sha256": "74cf2b63a3729c1341e8651d592f884c531b2f7103a4f96e8500d1cd96f56f0b",
+      "size": 5074,
+      "normalized_sha256": "74cf2b63a3729c1341e8651d592f884c531b2f7103a4f96e8500d1cd96f56f0b"
     },
     "TingFi/Services/MacLibraryFactsStore.swift": {
       "role": "index",
@@ -8090,9 +8090,9 @@
     },
     "TingFi/Services/MacOnlineDownloadService.swift": {
       "role": "index",
-      "sha256": "4082e01b25e19db9b83fa38b541d91ed937c09285a0fa04bf5d3c9c4ea4ec715",
-      "size": 17405,
-      "normalized_sha256": "4082e01b25e19db9b83fa38b541d91ed937c09285a0fa04bf5d3c9c4ea4ec715"
+      "sha256": "c0d1fd866b01cf8272c52b6806baa7117d00afa131a5af6e896cd4fa1653f825",
+      "size": 17401,
+      "normalized_sha256": "c0d1fd866b01cf8272c52b6806baa7117d00afa131a5af6e896cd4fa1653f825"
     },
     "TingFi/Services/MacPlaybackGate.swift": {
       "role": "index",
@@ -8156,9 +8156,15 @@
     },
     "TingFi/Services/MusicFolderResolver.swift": {
       "role": "index",
-      "sha256": "bfa22ca9e6f9e2a85f2bb4ca0e132002989be15dfe8438f5194893bda7334282",
-      "size": 5860,
-      "normalized_sha256": "bfa22ca9e6f9e2a85f2bb4ca0e132002989be15dfe8438f5194893bda7334282"
+      "sha256": "b249f3b864f71e70ae225c5bac625bda25c75380c49980838ddb7a79faba2595",
+      "size": 7237,
+      "normalized_sha256": "b249f3b864f71e70ae225c5bac625bda25c75380c49980838ddb7a79faba2595"
+    },
+    "TingFi/Services/MusicLibraryDirectoryMigrator.swift": {
+      "role": "index",
+      "sha256": "400f46b07479f7c3ec49f8e8ed4a5f5fe12002e325c2252defbb93ee8acc5f54",
+      "size": 2930,
+      "normalized_sha256": "400f46b07479f7c3ec49f8e8ed4a5f5fe12002e325c2252defbb93ee8acc5f54"
     },
     "TingFi/Services/NeteaseLyricsProvider.swift": {
       "role": "index",
@@ -10346,9 +10352,9 @@
     },
     "TingFiTests/LibraryRootAccessPlanTests.swift": {
       "role": "index",
-      "sha256": "2202a7d16e9dbf475cca716c7463aceebf1d12ed272c700f0fdc2fc941110b34",
-      "size": 3348,
-      "normalized_sha256": "2202a7d16e9dbf475cca716c7463aceebf1d12ed272c700f0fdc2fc941110b34"
+      "sha256": "3124500aa95ca8e9aab13d564620a8314fb939fd056fd1935fb21918a27b7844",
+      "size": 3346,
+      "normalized_sha256": "3124500aa95ca8e9aab13d564620a8314fb939fd056fd1935fb21918a27b7844"
     },
     "TingFiTests/LibraryScanGateTests.swift": {
       "role": "index",
@@ -10586,9 +10592,9 @@
     },
     "TingFiTests/MacUpdateFeedTests.swift": {
       "role": "index",
-      "sha256": "01938697fc23ea9a86d141af852a3603eef56f58f2b363925a2b4f1e2e23dabc",
-      "size": 9475,
-      "normalized_sha256": "01938697fc23ea9a86d141af852a3603eef56f58f2b363925a2b4f1e2e23dabc"
+      "sha256": "1a55a1c06af62d2f9ee816e9d4f575074e3e39bd9fee16df01f7c82ab7d5220d",
+      "size": 9471,
+      "normalized_sha256": "1a55a1c06af62d2f9ee816e9d4f575074e3e39bd9fee16df01f7c82ab7d5220d"
     },
     "TingFiTests/MacUpdatePolicyTests.swift": {
       "role": "index",
@@ -10646,9 +10652,9 @@
     },
     "TingFiTests/MusicFolderResolverTests.swift": {
       "role": "index",
-      "sha256": "e1b467a602345a86ae240e5bdbebc9819ad115c9ff02e5bc1dda5e91c5531e3e",
-      "size": 6809,
-      "normalized_sha256": "e1b467a602345a86ae240e5bdbebc9819ad115c9ff02e5bc1dda5e91c5531e3e"
+      "sha256": "b9265099a22c45a7a6d5faa9f19fdb5fa428a42af2e14700c6e4e315866c92fe",
+      "size": 9518,
+      "normalized_sha256": "b9265099a22c45a7a6d5faa9f19fdb5fa428a42af2e14700c6e4e315866c92fe"
     },
     "TingFiTests/NeteaseLyricsTests.swift": {
       "role": "index",
@@ -11210,9 +11216,9 @@
     },
     "TingFiTests/SyncManifestTests.swift": {
       "role": "index",
-      "sha256": "ff3f3f0cb68b324f3a4fba65809ee781a85c056dbc0fdaaac09424e36769686a",
-      "size": 9963,
-      "normalized_sha256": "ff3f3f0cb68b324f3a4fba65809ee781a85c056dbc0fdaaac09424e36769686a"
+      "sha256": "a1280e1fccb035614287ad91af8e84bb9996b74821e27d874dfb9b5d4250e14c",
+      "size": 9961,
+      "normalized_sha256": "a1280e1fccb035614287ad91af8e84bb9996b74821e27d874dfb9b5d4250e14c"
     },
     "TingFiTests/SyncPairingApprovalModelTests.swift": {
       "role": "index",
@@ -11354,9 +11360,9 @@
     },
     "TingFiTests/TingFiRenameMigrationTests.swift": {
       "role": "index",
-      "sha256": "bbd5378b28df62229d0c1be78cf4cea0dd5cbcc4fb495223031adfcc371df8f5",
-      "size": 7577,
-      "normalized_sha256": "bbd5378b28df62229d0c1be78cf4cea0dd5cbcc4fb495223031adfcc371df8f5"
+      "sha256": "d9ee57ac054644330c938f71415d31000152efd6496a1d9f51be5886d0e902f6",
+      "size": 12673,
+      "normalized_sha256": "d9ee57ac054644330c938f71415d31000152efd6496a1d9f51be5886d0e902f6"
     },
     "TingFiTests/TrackContentHashTests.swift": {
       "role": "index",
@@ -11384,9 +11390,9 @@
     },
     "TingFiTests/TrackFileRenameServiceContractTests.swift": {
       "role": "index",
-      "sha256": "f153c57d87fdb063df57a99156bb20239166f6d686b47a07082ae410a544e75b",
-      "size": 14632,
-      "normalized_sha256": "f153c57d87fdb063df57a99156bb20239166f6d686b47a07082ae410a544e75b"
+      "sha256": "ced61c9de29d2cd10f4c75af579b6c51a16467c22117744d97e0ac3210d9733a",
+      "size": 14885,
+      "normalized_sha256": "ced61c9de29d2cd10f4c75af579b6c51a16467c22117744d97e0ac3210d9733a"
     },
     "TingFiTests/TrackIdentityFileMigrationTests.swift": {
       "role": "index",
@@ -11432,9 +11438,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "d5ef23626b337cd48e5713b592c2694addc572e2b974aefa07019c30d164a040",
-      "size": 473266,
-      "normalized_sha256": "d5ef23626b337cd48e5713b592c2694addc572e2b974aefa07019c30d164a040"
+      "sha256": "e12462b64c87b06c151b9f878aeb171d83aa6f0374ce19009fed4980cff91af4",
+      "size": 473733,
+      "normalized_sha256": "e12462b64c87b06c151b9f878aeb171d83aa6f0374ce19009fed4980cff91af4"
     },
     "aoci.meta.txt": {
       "role": "index",
