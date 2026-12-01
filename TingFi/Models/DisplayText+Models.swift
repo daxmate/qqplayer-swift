@@ -46,3 +46,20 @@ extension LyricsLine {
         roman.map { DisplayScriptNormalizer.display($0) }
     }
 }
+
+extension DuplicateCandidate {
+    /// 曲名（按当前 UI 语言归一字形）
+    var displayTitle: String {
+        DisplayScriptNormalizer.display(title)
+    }
+
+    /// 歌手（按当前 UI 语言归一字形）
+    var displayArtist: String {
+        DisplayScriptNormalizer.display(artistName)
+    }
+
+    /// 专辑名（可空；空值与原始字段一致为 nil）
+    var displayAlbumTitle: String? {
+        albumTitle.map { DisplayScriptNormalizer.display($0) }
+    }
+}

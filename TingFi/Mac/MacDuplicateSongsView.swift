@@ -16,6 +16,7 @@ import SwiftUI
 
 struct MacDuplicateSongsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appAccentColor) private var appAccentColor
 
     @State private var groups: [DuplicateGroup] = []
     @State private var selectedStableIds = Set<String>()
@@ -26,7 +27,7 @@ struct MacDuplicateSongsView: View {
     @State private var failureMessage: String?
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: DesignTokens.space0) {
             header
             Divider()
             content
@@ -152,14 +153,14 @@ struct MacDuplicateSongsView: View {
 
             VStack(alignment: .leading, spacing: DesignTokens.space2) {
                 HStack(spacing: DesignTokens.space8) {
-                    Text(track.title)
+                    Text(track.displayTitle)
                         .lineLimit(1)
                     if track.stableId == group.keeper?.stableId {
                         Text("duplicates_keep".localized)
                             .font(.caption2)
                             .padding(.horizontal, DesignTokens.space4)
-                            .padding(.vertical, 1)
-                            .background(Capsule().fill(Color.accentColor.opacity(0.18)))
+                            .padding(.vertical, DesignTokens.space2)
+                            .background(Capsule().fill(appAccentColor.opacity(0.18)))
                     }
                 }
                 Text(subtitle(for: track))
@@ -196,7 +197,7 @@ struct MacDuplicateSongsView: View {
                 toggleSelection(track)
             } label: {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(isSelected ? .accentColor : .secondary)
+                    .foregroundColor(isSelected ? appAccentColor : .secondary)
             }
             .buttonStyle(.plain)
             .help("duplicates_select_hint".localized)
@@ -223,8 +224,8 @@ struct MacDuplicateSongsView: View {
 
     private func subtitle(for track: DuplicateCandidate) -> String {
         var parts: [String] = []
-        if !track.artistName.isEmpty { parts.append(track.artistName) }
-        if let album = track.albumTitle, !album.isEmpty { parts.append(album) }
+        if !track.displayArtist.isEmpty { parts.append(track.displayArtist) }
+        if let album = track.displayAlbumTitle, !album.isEmpty { parts.append(album) }
         if let format = track.formatLabel { parts.append(format) }
         if let bitrate = track.bitrateKbps { parts.append("\(bitrate) kbps") }
         if let duration = track.formattedDuration { parts.append(duration) }
@@ -242,7 +243,7 @@ struct MacDuplicateSongsView: View {
     }
 
     private func reveal(_ track: DuplicateCandidate) {
-        NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: track.path)])
+        MacUpdateVerifier.revealInFinder(LibraryRoot.absoluteURL(forStoredPath: track.path))
     }
 
     private func scan() async {

@@ -81,13 +81,13 @@ struct DuplicateSongsView: View {
     private func row(_ track: DuplicateCandidate, in group: DuplicateGroup) -> some View {
         VStack(alignment: .leading, spacing: DesignTokens.space4) {
             HStack(spacing: DesignTokens.space8) {
-                Text(track.title)
+                Text(track.displayTitle)
                     .lineLimit(1)
                 if track.stableId == group.keeper?.stableId {
                     Text("duplicates_keep".localized)
                         .font(.caption2)
                         .padding(.horizontal, DesignTokens.space4)
-                        .padding(.vertical, 1)
+                        .padding(.vertical, DesignTokens.space2)
                         .background(Capsule().fill(Color.accentColor.opacity(0.18)))
                 }
                 Spacer()
@@ -107,8 +107,8 @@ struct DuplicateSongsView: View {
 
     private func subtitle(for track: DuplicateCandidate) -> String {
         var parts: [String] = []
-        if !track.artistName.isEmpty { parts.append(track.artistName) }
-        if let album = track.albumTitle, !album.isEmpty { parts.append(album) }
+        if !track.displayArtist.isEmpty { parts.append(track.displayArtist) }
+        if let album = track.displayAlbumTitle, !album.isEmpty { parts.append(album) }
         if let format = track.formatLabel { parts.append(format) }
         if let bitrate = track.bitrateKbps { parts.append("\(bitrate) kbps") }
         if let duration = track.formattedDuration { parts.append(duration) }
