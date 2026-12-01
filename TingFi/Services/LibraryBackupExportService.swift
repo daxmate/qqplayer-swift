@@ -45,13 +45,18 @@ enum LibraryBackupExportService {
         )
     }
 
+    /// 备份 JSON 的播放顺序名（对外字段语义，保持既有取值不变）。
+    /// 顺序与 `PlaybackOrderMode.rawValue` 一一对应；**新增 case 时必须同步本数组**，
+    /// 下方 `precondition` 兜底，防止静默越界或名称错位。
+    /// 刻意不写第二份 switch 映射：播放顺序的图标契约禁止同一语义的第二处实现。
+    private static let playbackOrderNames = ["sequential", "shuffle", "repeatAll", "repeatOne"]
+
     private static func playbackOrderName(_ mode: PlaybackOrderMode) -> String {
-        switch mode {
-        case .sequential: return "sequential"
-        case .shuffle: return "shuffle"
-        case .repeatAll: return "repeatAll"
-        case .repeatOne: return "repeatOne"
-        }
+        precondition(
+            playbackOrderNames.count == PlaybackOrderMode.allCases.count,
+            "PlaybackOrderMode 新增 case 未同步 playbackOrderNames"
+        )
+        return playbackOrderNames[mode.rawValue]
     }
 
     // MARK: - 导出

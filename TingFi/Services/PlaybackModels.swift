@@ -254,7 +254,8 @@ enum GaplessFormatCompatibility {
 enum GaplessNextIndex {
     /// - Returns: 可预载的下一首下标；`nil` 表示不预排（空队列 / 单曲循环 / 队列末尾且未开重复）。
     static func next(queueCount: Int, currentIndex: Int, isRepeating: Bool, isLoopingSong: Bool) -> Int? {
-        guard queueCount > 0, !isLoopingSong else { return nil }
+        // 单曲队列不预排：同曲循环由曲终重载处理，预排回队首只会重复调度同一首。
+        guard queueCount > 1, !isLoopingSong else { return nil }
         if currentIndex < queueCount - 1 {
             return currentIndex + 1
         }
