@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T03:23:32Z",
+  "updated_at": "2026-12-01T04:30:56Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -17,15 +17,15 @@
     },
     ".github/workflows/ci.yml": {
       "role": "index",
-      "sha256": "43aceb1dce1730820d27c06d2aa8852a9123d3d48a3feb1d7b53e956439b0d7b",
-      "size": 28275,
-      "normalized_sha256": "43aceb1dce1730820d27c06d2aa8852a9123d3d48a3feb1d7b53e956439b0d7b"
+      "sha256": "32e2d0fc0d4b542dee8e9865c616bebcd732195f2a62b6a8692f88003d36f41b",
+      "size": 28598,
+      "normalized_sha256": "32e2d0fc0d4b542dee8e9865c616bebcd732195f2a62b6a8692f88003d36f41b"
     },
     ".gitignore": {
       "role": "index",
-      "sha256": "574ca37dee8a9d5d9b4ce30908ab24370f2dcb047c1431da350305a459bc8b6a",
-      "size": 2814,
-      "normalized_sha256": "574ca37dee8a9d5d9b4ce30908ab24370f2dcb047c1431da350305a459bc8b6a"
+      "sha256": "76dbc9c197c0576b00528af967fa10f35a446d3d610385b4934968141cc0b21a",
+      "size": 2812,
+      "normalized_sha256": "76dbc9c197c0576b00528af967fa10f35a446d3d610385b4934968141cc0b21a"
     },
     ".swiftformat": {
       "role": "index",
@@ -35,9 +35,9 @@
     },
     ".swiftlint.yml": {
       "role": "index",
-      "sha256": "5f2902d0d60fd51b6081a4b04d55f6e818540bf8c0d91b645bd90ea33017a6e6",
-      "size": 1367,
-      "normalized_sha256": "5f2902d0d60fd51b6081a4b04d55f6e818540bf8c0d91b645bd90ea33017a6e6"
+      "sha256": "c67436aebc31d9f8b46b7dc473c8c0c16cde942b604bd5b7c4c6677f1d26d0c9",
+      "size": 1365,
+      "normalized_sha256": "c67436aebc31d9f8b46b7dc473c8c0c16cde942b604bd5b7c4c6677f1d26d0c9"
     },
     "AGENTS.md": {
       "role": "index",
@@ -683,6 +683,12 @@
       "sha256": "328d412fe5c48d28c8c3cca95fe253cc7bb039be477f3dbaefcce36f26377821",
       "size": 16844,
       "normalized_sha256": "328d412fe5c48d28c8c3cca95fe253cc7bb039be477f3dbaefcce36f26377821"
+    },
+    "QQPlayer/Mac/MacLegacyAppCleanup.swift": {
+      "role": "index",
+      "sha256": "f2614451241a5a900a9f028c6364976a5f4ad0e5a3dac41813580e6223949036",
+      "size": 8051,
+      "normalized_sha256": "f2614451241a5a900a9f028c6364976a5f4ad0e5a3dac41813580e6223949036"
     },
     "QQPlayer/Mac/MacLegacyLibraryImporter.swift": {
       "role": "index",
@@ -1484,9 +1490,9 @@
     },
     "QQPlayer/QQPlayerMacApp.swift": {
       "role": "index",
-      "sha256": "e81c974e84c8dab59606d3f071f5b9a043f431e4cfad9072dc5c9853435ed4f6",
-      "size": 26226,
-      "normalized_sha256": "e81c974e84c8dab59606d3f071f5b9a043f431e4cfad9072dc5c9853435ed4f6"
+      "sha256": "92e953d62ddccabb22b7656447efdfc1acc1e8145f865ff0d5097f7febf5724a",
+      "size": 26494,
+      "normalized_sha256": "92e953d62ddccabb22b7656447efdfc1acc1e8145f865ff0d5097f7febf5724a"
     },
     "QQPlayer/Resources/SimplifiedToTraditional.tsv": {
       "role": "index",
@@ -5846,9 +5852,9 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "959fa81511e62122e2e826e28a53ad958c89e346b816f6e1166aff0e71789711",
-      "size": 42914,
-      "normalized_sha256": "959fa81511e62122e2e826e28a53ad958c89e346b816f6e1166aff0e71789711"
+      "sha256": "f64a6de1296010cf98f0792e72024ef18812a00292d022667359eb5fec5027f3",
+      "size": 42882,
+      "normalized_sha256": "f64a6de1296010cf98f0792e72024ef18812a00292d022667359eb5fec5027f3"
     },
     "Share/Base.lproj/MainInterface.storyboard": {
       "role": "index",
@@ -5898,11 +5904,59 @@
       "size": 307,
       "normalized_sha256": "ce6bf4b83e6df67b4aa4ac29726bbcd7617b3e62d7c7b0dfad6a9d2c8430ba28"
     },
+    "TingFi.xcodeproj/project.pbxproj": {
+      "role": "index",
+      "sha256": "01862cc24773c53768a0f11bc3194b6003960f6bf9af69d00676449c1d360ebf",
+      "size": 205710,
+      "normalized_sha256": "01862cc24773c53768a0f11bc3194b6003960f6bf9af69d00676449c1d360ebf"
+    },
+    "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
+      "role": "index",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+      "size": 135,
+      "normalized_sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    "TingFi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "role": "index",
+      "sha256": "5e8d7ffa2e52536f26da8375fb0ab63ebc319d97f9dfaacee8c3263a4f99e8c6",
+      "size": 5971,
+      "normalized_sha256": "5e8d7ffa2e52536f26da8375fb0ab63ebc319d97f9dfaacee8c3263a4f99e8c6"
+    },
+    "TingFi.xcodeproj/xcshareddata/xcschemes/Share.xcscheme": {
+      "role": "index",
+      "sha256": "d5972bc79d0cd43e3527ea660cd47e28bd038e9e8191981987e19a4e4b0acbee",
+      "size": 3550,
+      "normalized_sha256": "d5972bc79d0cd43e3527ea660cd47e28bd038e9e8191981987e19a4e4b0acbee"
+    },
+    "TingFi.xcodeproj/xcshareddata/xcschemes/SiriIntentsExtension.xcscheme": {
+      "role": "index",
+      "sha256": "9a4380fa995cf1034edd71386d7c93f47c8865bc5d2f7d0d7e8979d80e892316",
+      "size": 3806,
+      "normalized_sha256": "9a4380fa995cf1034edd71386d7c93f47c8865bc5d2f7d0d7e8979d80e892316"
+    },
+    "TingFi.xcodeproj/xcshareddata/xcschemes/TingFi.xcscheme": {
+      "role": "index",
+      "sha256": "7fde9316cd0427a2e5b2f5f1de523365107c35ce0e21f37a8c75c063e7e5f372",
+      "size": 3336,
+      "normalized_sha256": "7fde9316cd0427a2e5b2f5f1de523365107c35ce0e21f37a8c75c063e7e5f372"
+    },
+    "TingFi.xcodeproj/xcshareddata/xcschemes/TingFiMac.xcscheme": {
+      "role": "index",
+      "sha256": "2db86a75a27f10f2d6b434a5dea7e0e03c44c4702cf076641f1339bfb9bf708b",
+      "size": 2881,
+      "normalized_sha256": "2db86a75a27f10f2d6b434a5dea7e0e03c44c4702cf076641f1339bfb9bf708b"
+    },
+    "TingFi.xcodeproj/xcshareddata/xcschemes/TingFiSiri.xcscheme": {
+      "role": "index",
+      "sha256": "051a1288f7d384724033c701af0bef971a56db85c8deb41ba1ca189deb68ab16",
+      "size": 3932,
+      "normalized_sha256": "051a1288f7d384724033c701af0bef971a56db85c8deb41ba1ca189deb68ab16"
+    },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "239c5503cec6754a8fa30e31d9bc07e3e8180395a347b0bf2b2fbabd3c30d63e",
-      "size": 474007,
-      "normalized_sha256": "239c5503cec6754a8fa30e31d9bc07e3e8180395a347b0bf2b2fbabd3c30d63e"
+      "sha256": "ede69a989ee69d6695cbea8f9d5d9c68f609728207f871e142864852817d0404",
+      "size": 475071,
+      "normalized_sha256": "ede69a989ee69d6695cbea8f9d5d9c68f609728207f871e142864852817d0404"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -5954,21 +6008,21 @@
     },
     "docs/mac-update.md": {
       "role": "index",
-      "sha256": "4444f64fc3faa37a4562a4683892b0319d411c3bf77007581092a22fbe3f3971",
-      "size": 8806,
-      "normalized_sha256": "4444f64fc3faa37a4562a4683892b0319d411c3bf77007581092a22fbe3f3971"
+      "sha256": "5f016f49b8a0127cb84ab701ddde462fde964a792a4778a3ac95b8964ce1fd42",
+      "size": 8802,
+      "normalized_sha256": "5f016f49b8a0127cb84ab701ddde462fde964a792a4778a3ac95b8964ce1fd42"
     },
     "docs/preflight.md": {
       "role": "index",
-      "sha256": "c1449cfc6837b6a999820ca182ddc571d308ee4be47a479ebc0a9f5888c7eb03",
-      "size": 5212,
-      "normalized_sha256": "c1449cfc6837b6a999820ca182ddc571d308ee4be47a479ebc0a9f5888c7eb03"
+      "sha256": "19ba1a03e760c189405ce0da1fa2b7a235aee8a0fda5181e69cde6c33c3e9ecc",
+      "size": 5208,
+      "normalized_sha256": "19ba1a03e760c189405ce0da1fa2b7a235aee8a0fda5181e69cde6c33c3e9ecc"
     },
     "docs/recommendation-p2.md": {
       "role": "index",
-      "sha256": "a6ae1ff529656ed5b95d40cf0cfbaf1ac80324dc013266a88dbdc3c44a3f0cde",
-      "size": 9109,
-      "normalized_sha256": "a6ae1ff529656ed5b95d40cf0cfbaf1ac80324dc013266a88dbdc3c44a3f0cde"
+      "sha256": "98cf37f934568620b6cef2f98af9439bdfc90b2525a64a2e63f6441c0fb5b434",
+      "size": 9107,
+      "normalized_sha256": "98cf37f934568620b6cef2f98af9439bdfc90b2525a64a2e63f6441c0fb5b434"
     },
     "docs/recommendation-v4.md": {
       "role": "index",
@@ -6008,21 +6062,21 @@
     },
     "scripts/add-test-file.py": {
       "role": "index",
-      "sha256": "a3e3fa0257060005537ab30cea08a03bc2f2fc3a585bae41bccdf80a7845f038",
-      "size": 8983,
-      "normalized_sha256": "a3e3fa0257060005537ab30cea08a03bc2f2fc3a585bae41bccdf80a7845f038"
+      "sha256": "ee92ca1101707d0bcd58a71e5bc29a1e6749487f91d5c57ecf19283e4669bd91",
+      "size": 8971,
+      "normalized_sha256": "ee92ca1101707d0bcd58a71e5bc29a1e6749487f91d5c57ecf19283e4669bd91"
     },
     "scripts/build-app.sh": {
       "role": "index",
-      "sha256": "2d8902302ddf3926e3e74c1d04f7cbe925e7be92e87f670274639ade2b3e1930",
-      "size": 14986,
-      "normalized_sha256": "2d8902302ddf3926e3e74c1d04f7cbe925e7be92e87f670274639ade2b3e1930"
+      "sha256": "908443b609635c1395d964a09c149fff4f1dddaca112971862822065b6ad8914",
+      "size": 14985,
+      "normalized_sha256": "908443b609635c1395d964a09c149fff4f1dddaca112971862822065b6ad8914"
     },
     "scripts/bump-version.sh": {
       "role": "index",
-      "sha256": "f10eb3aa71aa49f1ccf58ad7eeae05376b93f161b88739a3adda18564290a280",
-      "size": 7623,
-      "normalized_sha256": "f10eb3aa71aa49f1ccf58ad7eeae05376b93f161b88739a3adda18564290a280"
+      "sha256": "bfdd487c300dd4ea42e7e79d52b41cf0c94a7a91d44e435fd53ee336ac2df952",
+      "size": 7619,
+      "normalized_sha256": "bfdd487c300dd4ea42e7e79d52b41cf0c94a7a91d44e435fd53ee336ac2df952"
     },
     "scripts/check-aoci-abs-paths.sh": {
       "role": "index",
@@ -6038,9 +6092,9 @@
     },
     "scripts/check-target-membership.py": {
       "role": "index",
-      "sha256": "a75e44c52dd6151af755528882f98706290741428cf28a83d26b43b7dacb79f8",
-      "size": 9065,
-      "normalized_sha256": "a75e44c52dd6151af755528882f98706290741428cf28a83d26b43b7dacb79f8"
+      "sha256": "3cfe80f1318a651bc6af29fdf83ce613c47852e1c9f3dac9e06ae103deed1db4",
+      "size": 9055,
+      "normalized_sha256": "3cfe80f1318a651bc6af29fdf83ce613c47852e1c9f3dac9e06ae103deed1db4"
     },
     "scripts/detect-device-test.py": {
       "role": "index",
@@ -6092,9 +6146,9 @@
     },
     "scripts/git-hooks/pre-commit": {
       "role": "index",
-      "sha256": "d2c13fba7026fc5c51b1ca971cda157acdbfe0ddc7ceac02c27459c42c462119",
-      "size": 5961,
-      "normalized_sha256": "d2c13fba7026fc5c51b1ca971cda157acdbfe0ddc7ceac02c27459c42c462119"
+      "sha256": "4fb6383c0b225f85c66a1979cd7587869025ce0e16d1e2494aa69cfea3368ef7",
+      "size": 5972,
+      "normalized_sha256": "4fb6383c0b225f85c66a1979cd7587869025ce0e16d1e2494aa69cfea3368ef7"
     },
     "scripts/git-hooks/pre-push": {
       "role": "index",
@@ -6138,6 +6192,12 @@
       "size": 15914,
       "normalized_sha256": "ae4f8ca0dfc83810457f540292286198e820afaa4035164224ee017cd8b8db4f"
     },
+    "scripts/mac-legacy-cleanup-harness/main.swift": {
+      "role": "index",
+      "sha256": "5b5e1a5dd54374ac527803f043e30013d00ae021aa62f5e7e73152b01496e53b",
+      "size": 5207,
+      "normalized_sha256": "5b5e1a5dd54374ac527803f043e30013d00ae021aa62f5e7e73152b01496e53b"
+    },
     "scripts/mac-view-menu-harness/main.swift": {
       "role": "index",
       "sha256": "82d13e9c55aec3066faee8d23f23905b6acf90d933383a0d7584ecd6c1118aa0",
@@ -6146,15 +6206,15 @@
     },
     "scripts/pbxproj-membership.py": {
       "role": "index",
-      "sha256": "b24daf1d2ac24cbe44dfe67c346692a246e6b32c7eab57d23cce09b49e17ab80",
-      "size": 8197,
-      "normalized_sha256": "b24daf1d2ac24cbe44dfe67c346692a246e6b32c7eab57d23cce09b49e17ab80"
+      "sha256": "30e9138eb796ba181fee68b050d3a69fd322cfb4eb1d92a580afeca1f9d9ddc0",
+      "size": 8187,
+      "normalized_sha256": "30e9138eb796ba181fee68b050d3a69fd322cfb4eb1d92a580afeca1f9d9ddc0"
     },
     "scripts/preflight.sh": {
       "role": "index",
-      "sha256": "98142227ac322abf3796556901cd47cfd916e965d4a3362c500538d156d72c47",
-      "size": 5595,
-      "normalized_sha256": "98142227ac322abf3796556901cd47cfd916e965d4a3362c500538d156d72c47"
+      "sha256": "28e9f52fa9fb19aeeeb33a67530e4f3dfd8685f3355b7b223eb5472aa17ca633",
+      "size": 5585,
+      "normalized_sha256": "28e9f52fa9fb19aeeeb33a67530e4f3dfd8685f3355b7b223eb5472aa17ca633"
     },
     "scripts/reco-v4-harness/main.swift": {
       "role": "index",
@@ -6174,6 +6234,12 @@
       "size": 656,
       "normalized_sha256": "d610270c103c48c3b240ad487bdecbb4ff745885245946d78f50b4f514074eab"
     },
+    "scripts/run-legacy-cleanup-tests.sh": {
+      "role": "index",
+      "sha256": "31c5d9079db84ac4a3034028e2ad318b348a9641811e105d0878e95af9ec8aae",
+      "size": 1570,
+      "normalized_sha256": "31c5d9079db84ac4a3034028e2ad318b348a9641811e105d0878e95af9ec8aae"
+    },
     "scripts/run-local-sync-tests.sh": {
       "role": "index",
       "sha256": "be65dfc6546238bb62920e6f97dbcff0ae58005c83723ed9ec214c6ca7fbf206",
@@ -6188,15 +6254,15 @@
     },
     "scripts/run-mac-view-menu-tests.sh": {
       "role": "index",
-      "sha256": "8e0cd112b81d4968ba14e15531f17eb5faac16f1fb33920db53fd37c44bee61e",
-      "size": 1678,
-      "normalized_sha256": "8e0cd112b81d4968ba14e15531f17eb5faac16f1fb33920db53fd37c44bee61e"
+      "sha256": "6688d3f95f2f467a25c75d581fa2c0d4988b7bcdbc94ac0c0653b306ab6f2baf",
+      "size": 1676,
+      "normalized_sha256": "6688d3f95f2f467a25c75d581fa2c0d4988b7bcdbc94ac0c0653b306ab6f2baf"
     },
     "scripts/run-mac-window-chrome-tests.sh": {
       "role": "index",
-      "sha256": "85e3adda74b0e5483bedde976d429537ca4442762ade65a8b81b8947b1894417",
-      "size": 3946,
-      "normalized_sha256": "85e3adda74b0e5483bedde976d429537ca4442762ade65a8b81b8947b1894417"
+      "sha256": "2865ac95fbf2d1c342694fbebf8144ba482963ad8ca358b328c76f3ddb0b6aa6",
+      "size": 3973,
+      "normalized_sha256": "2865ac95fbf2d1c342694fbebf8144ba482963ad8ca358b328c76f3ddb0b6aa6"
     },
     "scripts/run-reco-v4-tests.sh": {
       "role": "index",
@@ -6254,9 +6320,9 @@
     },
     "scripts/xcbuild.sh": {
       "role": "index",
-      "sha256": "8db2615ce416d9ee4afecc08325a3e04c53f6227484fe07a297045eb7b106199",
-      "size": 12808,
-      "normalized_sha256": "8db2615ce416d9ee4afecc08325a3e04c53f6227484fe07a297045eb7b106199"
+      "sha256": "3e2b9c700ededeae43609010d7ec5cf14cc55c0a9b2c29687bfcbe8f2710872d",
+      "size": 12850,
+      "normalized_sha256": "3e2b9c700ededeae43609010d7ec5cf14cc55c0a9b2c29687bfcbe8f2710872d"
     }
   },
   "managed_scope": {

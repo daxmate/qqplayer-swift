@@ -3,7 +3,7 @@
 ===/<repository>/===
 .env.template[FC4T]: F:Spotify 与 Discogs 第三方 API 凭据的占位模板，供复制为 .env 后填入真实密钥 | R:- | A:- | S:真实 .env 由 .gitignore 排除，禁止提交填入真实密钥的文件
 .gitattributes[FV3T]: F:仓库级 Git 文本属性，* text=auto 统一按 LF 归一化文本文件 | R:- | A:- | S:-
-.gitignore[FV4S]: F:Git 忽略清单：Xcode/SwiftPM 产物、密钥文件、.worktrees/、docs/、__pycache__、/AGENTS.md | R:- | A:- | S:AGENTS.md 只本机保留不入库；.worktrees/、docs/、xcodecloud/ 亦不入库
+.gitignore[FV4S]: F:Git 忽略清单：Xcode/SwiftPM 产物、密钥文件、.worktrees/、docs/、__pycache__、/AGENTS.md | R:- | A:- | S:AGENTS.md 只本机保留不入库；.worktrees/、docs/、xcodecloud/ 亦不入库；忽略规则针对 TingFi.xcodeproj
 .swiftformat[FQ4T]: F:SwiftFormat 配置，--disable all 白名单模式只启用格式类规则（缩进、import 排序、尾逗号等），不碰结构与逻辑 | R:code:.swiftlint.yml | A:- | S:Swift 6.0、indent 4；trailingCommas 与 .swiftlint.yml 的 trailing_comma 规则冲突，故 lint 侧禁用该规则
 .swiftlint.yml[FQ5T]: F:SwiftLint 配置，保守口径：禁用结构性/命名/强制解包类规则，只保留纯质量问题检查 | R:code:.swiftformat | A:- | S:刻意保留既有短变量风格；Discogs API 契约字段（masterID/masterUrl）导致 inclusive_language 被禁用
 ANALYSIS.md[SD5S]: F:2026-08-29 只读架构分析：技术栈、轻 MVVM 架构、15 个 Service 职责、数据模型与歌词/播放引擎要点 | R:- | A:- | S:快照式分析（基于当时单 commit），统计与结论会随代码演进而过期，引用前须复核现状
@@ -12,12 +12,12 @@ NOTICE.md[SG6T]: F:来源声明：QQPlayer 是 Cosmos Music Player 的 GPL-3.0 �
 PRIVACY.md[SG6S]: F:中英双语《婷听 TingFi 隐私政策》（原 QQPlayer）：不收集个人数据；音乐文件仅本地/iCloud；歌词请求会向第三方发送曲名与艺术家 | R:- | A:- | S:歌词功能联网向网易云音乐与 LRCLIB 发送歌曲标题与歌手名（政策已披露），新增联网或数据功能须同步更新本政策
 PlayerWidgetExtension.entitlements[FI4T]: F:PlayerWidgetExtension target 的 entitlements，App Group group.com.daxmate.qqplayer.ios | R:code:PlayerWidget/PlayerWidget.entitlements | A:- | S:App Group 必须与主 App 一致，否则 Widget 扩展无法访问共享容器
 QQPlayerMac-Info.plist[FN5T]: F:macOS target 的 Info.plist 补充片段：用显式 plist 承载数组型键 NSBonjourServices（_qqplayer-sync._tcp） | R:code:QQPlayer/Info.plist,code:QQPlayer/Sync/SyncListener.swift,code:QQPlayer/Sync/SyncBrowser.swift | A:NSBonjourServices | S:INFOPLIST_KEY_NSBonjourServices 不被 Xcode 支持，须显式 plist 合并；服务类型三处必须一致
-README.md[SZ7L]: F:项目总览：现名「婷听 TingFi」（原 QQPlayer）、平台矩阵与版号口径（见 CHANGELOG/tag）、双端功能清单、局域网配对与同步、目录/脚本清单、测试与构建（CI 四job）；8 语言本地化（ja/ko/es 已全量）；含标签刮削与下载后自动刮削；产品页截图（macOS/iPhone/CarPlay） | R:code:docs/logging.md,code:scripts/build-app.sh | A:- | S:功能矩阵须与 target 能力同步；CI main 走自托管 qqplayer-macos、PR 走 macos-latest；批量刮削取首候选写全字段且不改名，下载后自动刮削默认关；图只放 assets/screenshots（docs/ gitignore）；改名后文案统一「婷听 TingFi」，引导路径「我的 iPhone → 婷听」与显示名一致；倍速上限 1.0x；跨端续播默认开
+README.md[SZ7L]: F:项目总览：现名「婷听 TingFi」（原 QQPlayer）、平台矩阵与版号口径、双端功能清单、局域网配对与同步、目录/脚本清单、测试与构建；8 语言本地化；含标签刮削与下载后自动刮削 | R:code:docs/logging.md,code:scripts/build-app.sh | A:- | S:功能矩阵须与 target 能力同步；CI main 走自托管、PR 走 macos-latest；批量刮削取首候选写全字段且不改名，下载后自动刮削默认关；图只放 assets/screenshots；倍速上限 1.0x；跨端续播默认开；工程与 target 已改名 TingFi
 QQPlayerMac.entitlements[FS8T]: F:macOS 授权：App Group B6FA37AYT5.dsqcommon（共享资源根）＋ network.client；未声明 App Sandbox（非沙盒，便于共享根与旧路径 symlink） | R:code:QQPlayer/Services/DSQSharedPaths.swift, code:QQPlayer/QQPlayer.entitlements | A:com.apple.security.application-groups | S:App Group ID 必须与 DSQSharedLocations.appGroupIdentifier 一致；删 network.client → 在线搜索/模型下载全断
 CHANGELOG.md[SL5L]: F:版本变更日志（Keep a Changelog + 语义化版本，中文）：每版一节，含新功能/改进/修复与对比链接；2.3.2 收录播放菜单、显示菜单、播放器栏版式、窗口菜单与移除标签页项 | R:- | A:- | S:CHANGELOG 只写中文，英文只进 GitHub Release 正文；发版必带 patch 升号 + 本节 + 对比链接行；节末紧跟 [x.y.z]: compare 链接再进上一版
 
 ===/<repository>/.github/workflows/===
-ci.yml[OQ7L]: F:GitHub Actions CI 五 job：AOCI 索引守卫、Swift（lint/格式/成员/iOS 单测/零警告）、local-harness、macOS（构建+资源断言+三种 swiftc harness）、Siri | R:code:scripts/xcbuild.sh, code:scripts/check-aoci-abs-paths.sh, code:scripts/run-local-sync-tests.sh, code:scripts/run-dsq-shared-tests.sh, code:scripts/run-mac-column-width-tests.sh, code:scripts/run-mac-view-menu-tests.sh | A:jobs aoci-index-hygiene,Swift,local-harness,macOS,Siri | S:push main 走自托管 runner、PR 回落 macos-latest；iOS 测试按 UDID 选设备；不得再加 actions/cache；警告零容忍
+ci.yml[OQ7L]: F:GitHub Actions CI 五 job：AOCI 索引守卫、Swift（lint/格式/成员/iOS 单测/零警告）、local-harness、macOS（构建+资源断言+四种 swiftc harness）、Siri | R:code:scripts/xcbuild.sh, code:scripts/check-aoci-abs-paths.sh, code:scripts/run-local-sync-tests.sh, code:scripts/run-dsq-shared-tests.sh, code:scripts/run-mac-column-width-tests.sh, code:scripts/run-mac-view-menu-tests.sh, code:scripts/run-legacy-cleanup-tests.sh | A:jobs aoci-index-hygiene,Swift,local-harness,macOS,Siri | S:push main 走自托管 runner、PR 回落 macos-latest；iOS 测试按 UDID 选设备；不得再加 actions/cache；警告零容忍；工程 TingFi.xcodeproj、Mac scheme TingFiMac、产物 TingFi.app
 
 ===/<repository>/PlayerWidget/===
 Info.plist[FV4T]: F:Widget 扩展 Info.plist，声明 NSExtensionPointIdentifier 为 com.apple.widgetkit-extension | R:- | A:- | S:-
@@ -38,22 +38,6 @@ Contents.json[FU2T]: F:PlayerWidget 资源目录（Assets.xcassets）的根声�
 
 ===/<repository>/PlayerWidget/Assets.xcassets/WidgetBackground.colorset/===
 Contents.json[FU2T]: F:Widget 背景颜色集声明（universal，无显式色值） | R:- | A:- | S:-
-
-===/<repository>/QQPlayer.xcodeproj/===
-project.pbxproj[FV8L]: F:Xcode 工程：target 成员、build settings、资源/SPM；版号 2.3.2/99；显示名 TingFi；Mac 专属新文件要同进 ios-exceptions 与 mac-whitelist | R:- | A:- | S:版号只用 scripts/bump-version.sh 改（项目级 + 跟随 target）；归属由 scripts/pbxproj-membership.py 维护；CarPlay 标 ios-only；测试 target 1.0/1 不动
-
-===/<repository>/QQPlayer.xcodeproj/project.xcworkspace/===
-contents.xcworkspacedata[FV2T]: F:Xcode workspace 元数据，仅自引用 container:QQPlayer.xcodeproj | R:- | A:- | S:-
-
-===/<repository>/QQPlayer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/===
-Package.resolved[LV6S]: F:SPM 依赖锁定：21 个 pin，含 sbooth 音频包（SFBAudioEngine）与 GRDB.swift 6.29.3；推荐 v3 移除 MLX 后已无 mlx-swift / mlx-swift-examples | R:code:QQPlayer.xcodeproj/project.pbxproj | A:- | S:CI 缓存 key 绑定本文件内容；仓库改名会让缓存内 XCFramework 绝对路径失效
-
-===/<repository>/QQPlayer.xcodeproj/xcshareddata/xcschemes/===
-QQPlayer.xcscheme[FV6T]: F:主 App scheme：构建 QQPlayer.app，唯一 Testable 为 QQPlayerTests，测试配置为 Debug、自动生成 test plan | R:- | A:- | S:QQPlayerSiriTests 不在 Testables 中（工具链缺 AppIntentsTesting，无法编译）
-Share.xcscheme[FV6T]: F:Share 扩展 scheme：构建 Share.appex 及其宿主 QQPlayer.app，无 Testable | R:- | A:- | S:-
-SiriIntentsExtension.xcscheme[FV6S]: F:Siri 扩展 scheme：构建 SiriIntentsExtension.appex 与宿主，LaunchAction 含真机 RemoteRunnable | R:- | A:- | S:-
-QQPlayerMac.xcscheme[FV6T]: F:macOS 运行/测试 scheme，BuildableReference 指向 QQPlayerMac.app | R:code:QQPlayer.xcodeproj/project.pbxproj | A:QQPlayerMac | S:构建 macOS 端用此 scheme
-QQPlayerSiri.xcscheme[FV6S]: F:QQPlayerSiri 共享 scheme：构建 QQPlayer.app 与 QQPlayerSiriTests.xctest，TestAction 只挂 Siri 测试 bundle，供 CI siri job 执行 | R:code:QQPlayer.xcodeproj/xcshareddata/xcschemes/QQPlayer.xcscheme | A:TestAction, BuildActionEntry | S:与 QQPlayer scheme 分离（单测/构建不混入 Siri bundle）；托管 runner 无 AppIntentsTesting.framework，故只在自托管 + 运行时匹配时跑
 
 ===/<repository>/QQPlayer/AppIntents/===
 AppIntentsDependencies.swift[IU6T]: F:意图层唯一装配点，进程启动时向 AppDependencyManager 注册 @Dependency 服务（IntentPlaybackService，以及 iOS 27 且 MediaIntents 可用时的 IntentEntityStore、IntentArtworkService） | R:code:QQPlayer/AppIntents/IntentPlaybackService.swift,code:QQPlayer/AppIntents/IntentEntityStore.swift,code:QQPlayer/AppIntents/IntentArtworkService.swift | A:AppIntentsDependencies.register() | S:必须进程启动即注册——意图可在 UI 从未出现时执行；后两项注册受 canImport(MediaIntents)+iOS 27 双重门控
@@ -124,7 +108,7 @@ Info.plist[FC7S]: F:iOS 主 App 配置声明：显示名 TingFi（中文由各�
 QQPlayer-Bridging-Header.h[IG3T]: F:Objective-C 桥接头：把 Helpers/ObjCExceptionCatcher.h 暴露给 Swift（唯一 import） | R:code:QQPlayer/Helpers/ObjCExceptionCatcher.h | A:- | S:-
 QQPlayer.entitlements[FS7T]: F:iOS 主 App 授权：CarPlay 音频、Siri、App Group group.com.daxmate.qqplayer.ios | R:code:QQPlayer/PrivacyInfo.xcprivacy | A:com.apple.security.application-groups | S:App Group id 必须与数据库/同步路径一致
 QQPlayerApp.swift[EG8L]: F:iOS App 入口（@main）：AppDelegate（隐藏布局预占、App Group 语言、Siri 词表）+场景环境注入组合根+scene/前后台/URL/Siri 处理与 SFB 缓冲优化；注入 ReplayGainManager 与分析队列；启动执行跨端续播默认开迁移 | R:code:QQPlayer/Services/AppCoordinator.swift, code:QQPlayer/Services/PlayerEngine.swift, code:QQPlayer/Services/MemoryDiagnostics.swift, code:QQPlayer/Services/IOSPassiveSyncCenter.swift | A:QQPlayerApp,AppDelegate | S:INVocabulary 需 Siri entitlement，模拟器/CI 调用会崩故跳过；隐藏布局预占必须是 launch 首句且同步；CarPlay/scene 切换后强制主窗重布局；ActionFeedbackCenter 必须在内层注入；迁移须早于同步协调器构造
-QQPlayerMacApp.swift[EB7L]: F:macOS 入口：@main SwiftUI App + MacAppDelegate；启动注册更新；主窗按语言重建注入 Locale；文件/窗口/播放/显示菜单 | R:code:QQPlayer/Services/AppCoordinator.swift, code:QQPlayer/Helpers/AppLanguage.swift, code:QQPlayer/Mac/MacMainWindowResolver.swift, code:QQPlayer/Mac/Update/MacUpdateController.swift, code:QQPlayer/Mac/MacViewMenuState.swift | A:QQPlayerMacApp,MacAppDelegate,MacFileMenuCommands | S:仅 Mac target 编译；更新检查 5s 延迟一次；主窗查找走 MacMainWindowResolver；菜单一律追加到系统落点、不建重复菜单；显示菜单两项 Toggle 读 MacViewMenuState.shared
+QQPlayerMacApp.swift[EB7L]: F:macOS 入口：@main SwiftUI App + MacAppDelegate；启动注册更新；主窗按语言重建注入 Locale；文件/窗口/播放/显示菜单 | R:code:QQPlayer/Services/AppCoordinator.swift, code:QQPlayer/Helpers/AppLanguage.swift, code:QQPlayer/Mac/MacMainWindowResolver.swift, code:QQPlayer/Mac/Update/MacUpdateController.swift, code:QQPlayer/Mac/MacViewMenuState.swift, code:QQPlayer/Mac/MacLegacyAppCleanup.swift | A:QQPlayerMacApp,MacAppDelegate,MacFileMenuCommands | S:仅 Mac target 编译；更新检查 5s 延迟一次；主窗查找走 MacMainWindowResolver；菜单一律追加到系统落点、不建重复菜单；旧版清理提示在主窗出现后异步触发
 PrivacyInfo.xcprivacy[FS7T]: F:iOS 主 App 隐私清单：不追踪、不采集数据，声明 UserDefaults(CA92.1) 与文件时间戳(C617.1) 访问理由 | R:code:PlayerWidget/PrivacyInfo.xcprivacy | A:NSPrivacyAccessedAPICategoryFileTimestamp C617.1 | S:新增 Accessed API 必须同步声明理由码
 CarPlay+PlayerPageCache.swift[IP6S]: F:CarPlay 播放页渲染缓存：缩略图按 (artworkKey,时间文案桶,封面就绪) LRU 8 复用；CPButton 按 (播放态,播放顺序) 复用；另含页头封面加载器（0/300ms/1s 重试 + 强制刷新） | R:code:QQPlayer/CarPlay+PlayerPage.swift | A:CarPlayPlayerPageThumbnailCache,CarPlayPlayerPageButtonCache,CarPlayPlayerPageArtworkLoader | S:容量必须有限；切歌/断开必须清空；缩略图键必须含时间文案桶；封面重试有界、禁止每 tick 重取；abandoned 结果不得上屏
 CarPlay+PlayerPageThumbnail.swift[IU6T]: F:CarPlay 页头缩略图绘制：封面/占位 + 底部进度条与时间文案；从 PlayerPage 拆出以控单文件体积；另导出统一裁剪 resizeArtworkForPlayerPage | R:code:QQPlayer/CarPlay+PlayerPage.swift | A:headerThumbnail,drawPlaceholderFill,drawProgressFooter,resizeArtworkForPlayerPage | S:进度与文案都画在图上，量化步长变化会直接改变重建频率；裁剪只此一份实现，别处不得自建
@@ -259,6 +243,7 @@ MacLyricsOverlay.swift[AU6T]: F:主窗内歌词覆盖层：半透明遮罩 + 居
 MacPlayerBar.swift[AU7S]: F:底部播放条（仅在「播放器栏」模式出现，safeAreaInset 挂整窗）：封面（点击回默认三栏）、曲名（开歌词浮层）、上一首/播放暂停/下一首、可拖进度、音量、歌词 | R:code:QQPlayer/Services/PlayerEngine.swift, code:QQPlayer/Mac/MacVolumeControl.swift, code:QQPlayer/Mac/MacHelpers.swift | A:MacPlayerBar,height,onShowPlayerPanel | S:不写播放逻辑、不碰 UserDefaults；拖动显示 dragTime 松手才 seek；无曲目按钮禁用且时间走 MacTimeFormat；材质只按 isGlassActive 选
 MacViewMenuState.swift[AU7T]: F:「显示」菜单与主窗共用的版式状态（@MainActor @Observable 单例）：isPlayerBarVisible=底部条模式（默认 false）、侧栏档位按模式解释、切模式归一与持久化 | R:code:QQPlayer/Mac/MacLibraryView.swift, code:QQPlayer/QQPlayerMacApp.swift | A:MacViewMenuState,toggleSidebar,togglePlayerBar,showPlayerPanel | S:菜单在环境树外读不到 @Environment→唯一事实源在此；三栏 .all⇄.doubleColumn、两栏 .all⇄.detailOnly；切模式先按旧模式取侧栏态再归一；键 QQPlayer.macPlayerBarVisible 默认 false
 MacLibraryView+Layout.swift[AU6T]: F:MacLibraryView 版式分片（extension）：columnVisibilityBinding、splitLayout 两版式二选一、threeColumnLayout 三栏、playerBarLayout 两栏+底部条、contentColumn 共用内容列 | R:code:QQPlayer/Mac/MacLibraryView.swift, code:QQPlayer/Mac/MacViewMenuState.swift, code:QQPlayer/Mac/MacPlayerBar.swift | A:splitLayout,threeColumnLayout,playerBarLayout,contentColumn,columnVisibilityBinding | S:分片约定：body 要引用的成员必须 internal、不能 private；为结构预算 600 行而拆，纯搬家不许改行为；三栏内容列保 600 上限、两栏不给 max
+MacLegacyAppCleanup.swift[AU5S]: F:macOS 启动后检测旧版 QQPlayer.app（/Applications 与 ~/Applications）并提示移到废纸篓，同版本只打扰一次 | R:code:QQPlayer/QQPlayerMacApp.swift | A:MacLegacyAppCleanupLogic,MacLegacyAppCleanupPresenter,MacLegacyAppCleanupPrompt | S:只对真实存在且非当前 bundle 的旧版提示；仅移入废纸篓可恢复；删除失败必须可见反馈；路径用 homeDirectoryForCurrentUser 推导，禁硬编码用户目录
 
 ===/<repository>/QQPlayer/Models/===
 AppNotifications.swift[CM6T]: F:全 App 通知名唯一入口：Notification.Name 常量（曲库/歌单/收藏/设置/同步/导航/歌词变更/语言切换/定位当前播放），退役项在注释登记 | R:code:QQPlayer/Models/SettingsModels.swift | A:Notification.Name.libraryNeedsRefresh,playlistsChanged,qqplayerSettingsDidChange,qqplayerLanguageDidChange,lyricsDidChange | S:其它文件只能引用 .xxx 常量，禁再写 Notification.Name 字面量（契约测试守）；字符串值必须与历史字面量逐字相同；新通知必须同时进契约测试白名单两处（原始字符串 + 枚举分支）
@@ -1015,28 +1000,28 @@ sync-contract.md[SN7S]: F:局域网同步 L0 需求真相（逐实体六列承�
 sync-invariants.md[SN7L]: F:局域网同步不变量清单（每条附现有守护与建议守护形式），INV-8/9/34/35/37/38 已落地守护；INV-26 跨端续播默认开+一次性迁移 | R:code:QQPlayer/Sync/SyncDiag.swift, code:QQPlayerTests/SyncProtocolHardeningTests.swift | A:INV-36, INV-37, INV-38 | S:标「无守护」的不变量只活在文档或注释里，是事故高发类；INV-9 形态=iOS 显式不支持重置；INV-35 剩余边界=协议无反向回执；INV-37 只允许 -1/unknown 缺省，不许编造；INV-38 测速必须稳态口径——热身结果一律丢弃、取成功次最快、分母只用被选中那次 pass；INV-26 默认开口径 2026-11-25 覆盖旧默认关
 sync-matrix.md[SN6M]: F:局域网同步能力矩阵（实体乘协议/实现/装配/测试/披露五列），含文件覆盖确认行；跨端续播行标注默认开 | R:code:docs/sync-invariants.md | A:- | S:五件事不是一回事，装配与披露是最常见缺口；能力行须与契约/不变量同步更新
 ui-design-tokens.md[SU6M]: F:macOS/iOS UI 设计令牌 L0 契约表（强调色/几何/排版唯一入口） | R:- | A:- | S:跨端色值不做对拍；两端共享字段 DeleteSettings.accentColorName 但色表各自解析
-recommendation-p2.md[SA7S]: F:P2 设计文档（历史）：画像→摘要→planner（规则/MLX）→引擎链路、选型实测、hf-mirror 清单与续传、共享根模型布局与回退验收 | R:code:QQPlayer/Services/RecommendationPlanning.swift | A:- | S:本地模型（MLX/ModelManager）已于 2026-11-13 推荐 v3 整体下线，本文只作历史沿革，别按文中的模型链路实现新功能
+recommendation-p2.md[SA7S]: F:P2 设计文档（历史）：画像→摘要→planner（规则/MLX）→引擎链路、选型实测、镜像清单与续传、共享根模型布局与回退验收 | R:code:QQPlayer/Services/RecommendationPlanning.swift | A:- | S:本地模型链路已于 2026-11-13 推荐 v3 整体下线，本文只作历史沿革，别按文中链路实现新功能
 sync-slo.md[SN7T]: F:同步 SLO 与失败分类（T1）：验收硬门禁（同 5GHz WiFi、0 可见失败、吞吐 ≥85% 实测极值）、缺陷判定与失败必须可见 | R:code:QQPlayer/Sync/SyncDataSyncCoordinator.swift, code:QQPlayer/Sync/SyncPullRetryPolicy.swift | A:- | S:口径由用户 2026-11-12 拍板；双向并发写明确不做；探针报稳态峰值=8 MiB + 真实窗口 + 热身（≤6 秒或 ≤6 次，丢弃）+ 连测 2 次取最快、整轮 30 秒上限；probeMBps 只作诊断不是门禁，未测/失败写 -1 不编造
-preflight.md[SQ6T]: F:preflight 使用说明：为什么需要（CI 一轮实测 16m54、当天 12 次 push 中 7 次被 cancel）、步骤↔CI 映射、覆盖边界与退出码约定 | R:code:scripts/preflight.sh,code:scripts/check-aoci-abs-paths.sh | A:preflight | S:文档明确『本地绿 ≠ 提交绿』，单测只在 CI 跑；不要拿本地 preflight 结果替代 CI 结论
+preflight.md[SQ6T]: F:preflight 使用说明：为什么需要、步骤与 CI 映射、覆盖边界与退出码约定 | R:code:scripts/preflight.sh,code:scripts/check-aoci-abs-paths.sh | A:preflight | S:文档明确『本地绿 ≠ 提交绿』，单测只在 CI 跑；不要拿本地 preflight 结果替代 CI 结论
 lyrics-alignment.md[SG6T]: F:歌词时间轴自动对齐设计文档：文件分工、五步流水线、阈值一览（相似度 0.6/窄带 ±8s/MAD 0.4/每字 0.22s/低质判据 覆盖率 0.45+锚点 3）、音频管线、资产等待口径、落库与展示优先级 | R:code:QQPlayer/Services/LyricsAlignment/LyricAlignmentAligner.swift,code:QQPlayer/Services/LyricsAlignment/LyricsAlignmentAudioFile.swift | A:- | S:改阈值必须同步本表与 Aligner 常量（文档即契约）；质量判据用识别覆盖率不用行命中率；assetInstallationRequest 返回 nil 只表示系统已在下载/排队
 recommendation-v4.md[SA7S]: F:推荐 v4 说明书：每次刷新重抽、画像行为化（半衰+完成率）、通道下限+MMR、已下载保留与归一化匹配、移除输入框；含参数、验收与回滚 | R:code:QQPlayer/Services/RecommendationV3Engine.swift | A:- | S:文中参数（下限 2/2/1、MMR 0.7/0.3、池级 4/2、已下载保留 3）与代码同源，改代码要同步本文
 mac-update.md[SV7S]: F:macOS 应用内更新设计：检查/下载/校验/打开、两源优先级与切源阈值、缓存调度、发版清单 | R:code:QQPlayer/Mac/Update/MacUpdateController.swift | A:- | S:发版后必须重跑站点 gen_update_manifest.py 更新 latest.json；改字段即破坏客户端，先改客户端；资产名改 TingFi-版本-架构.dmg 后客户端仍须兼容旧 QQPlayer- 前缀
 
 ===/<repository>/scripts/===
-add-test-file.py[XV5M]: F:把新测试文件注册进 QQPlayerTests target 的 pbxproj（4 处插入） | R:- | A:- | S:任何定位锚点找不到即报错退出绝不写坏文件；写回前必须 plutil -lint 否则回滚
+add-test-file.py[XV5M]: F:把新测试文件注册进 TingFiTests target 的 pbxproj（4 处插入） | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:任何定位锚点找不到即报错退出绝不写坏文件；写回前必须 plutil -lint 否则回滚；target 名已改 TingFiTests，脚本按新名定位
 check-structural-budget.sh[XQ5T]: F:结构预算棘轮本地校验/生成入口（check/selftest/emit/emit-prints） | R:code:scripts/structural-budget-tool.swift,code:QQPlayerTests/StructuralBudgetRule.swift | A:- | S:不复制计数逻辑，口径在 StructuralBudgetRule.swift，仓库根由其 #filePath 推出
-check-target-membership.py[XQ6S]: F:Xcode 工程文件到 target 成员一致性守卫（名单完整性/Mac 自有文件/归属决策门） | R:- | A:- | S:混合目录新文件必须三选一表态否则红；可在文件头 40 行内加 // target: ios-only
+check-target-membership.py[XQ6S]: F:Xcode 工程文件到 target 成员一致性守卫（名单完整性/Mac 自有文件/归属决策门） | R:- | A:- | S:混合目录新文件必须三选一表态否则红；可在文件头 40 行内加 // target: ios-only；target 已改名 TingFi/TingFiMac/TingFiTests
 detect-device-test.py[TH4S]: F:detect-device.py 选择判据的自测（纯 stdlib 无需真机） | R:code:scripts/detect-device.py | A:- | S:fixture 取 2026-09-20 真机实测形状；含模拟器拒绝/字段缺失放行用例
 detect-device.py[XH5T]: F:从 devicectl list 输出挑出可用于构建/安装的 iOS 真机 | R:- | A:- | S:不能只认 tunnelState 等于 connected（按需建立会误报）；字段缺失一律放行、仅已知坏值才拒；模拟器 reality=simulated 必须排除，否则真机构建落到模拟器产物（2026-11-10 事故）
 gen-character-maps.sh[XL5S]: F:由 Swift 字面量映射表 dump 出简繁 TSV 资源与基线夹具的唯一生成器 | R:- | A:- | S:--ref 必须是还没下沉的版本；资源与夹具同一次 dump 写出保证字节一致；键值须单一 Unicode 标量
 gen-traditional-to-simplified.py[XL5S]: F:由 OpenCC TSCharacters.txt 生成繁到简单字映射 Swift 源 | R:code:QQPlayer/Services/TraditionalToSimplifiedMap.swift | A:- | S:必须用 OpenCC 权威繁到简数据，禁止由简到繁表反转（反转会因哈希序产生豆腐块）
 gen-zh-hant.py[XL5M]: F:由 zh-Hans Localizable.strings 生成台湾繁体 zh-Hant（简到繁单字映射） | R:code:QQPlayer/Services/CharacterMapResourceLoader.swift | A:- | S:单字表无法处理词组级差异，脚本输出台湾用词校对候选需人工过一遍再提交
-pbxproj-membership.py[XV5S]: F:把新文件登记进 QQPlayer.xcodeproj folder-sync 例外表 | R:- | A:- | S:只改指定 target 的 membershipExceptions 块；字母序插入已存在幂等跳过写回前 plutil -lint 失败回滚
+pbxproj-membership.py[XV5S]: F:把新文件登记进 TingFi.xcodeproj folder-sync 例外表 | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:只改指定 target 的 membershipExceptions 块；字母序插入已存在幂等跳过；写回前 plutil -lint 失败回滚
 run-local-sync-tests.sh[OQ6S]: F:无模拟器本地 harness：swiftc 直编 Sync 生产源码+夹具，跑帧编解码/路径/应答器/控制器与端到端场景断言 | R:code:QQPlayer/Sync/SyncDataSyncCoordinator.swift, code:QQPlayer/Sync/SyncChangeLogPeer.swift | A:脚本内断言集与测试套件同构 | S:编不过就是真红，别手工枚举文件清单
 structural-budget-tool.swift[XQ5S]: F:结构预算棘轮本地工具（check/selftest/emit/emit-prints） | R:code:QQPlayerTests/StructuralBudgetRule.swift | A:- | S:直接编译口径实现不重写计数逻辑；重新生成基线只允许收紧不得顺手登记新违规
-xcbuild.sh[OV7S]: F:xcodebuild 包装器：注入共享 SourcePackages，DerivedData 落 <worktree>/build/DerivedData，build 后按 sdk/config 汇总 .app 到 build/Products；缓存解析走候选链，复制失败不再假报成功 | R:code:build.sh, code:scripts/build-app.sh | A:scripts/xcbuild.sh <xcodebuild 参数> | S:禁止裸 xcodebuild；worktree 各自 build/，SPM 缓存回退主仓；空壳 DerivedData 目录不再被选中
-build-app.sh[OV7M]: F:统一 app 构建入口（契约 v2）：all/ios/macos + --release/--arch/--install/--open，委托 xcbuild.sh；--install 时 macOS 装到 /Applications、iOS 真机 devicectl 安装；成品在 build/Products | R:code:scripts/xcbuild.sh,code:scripts/detect-device.py | A:all,ios,macos | S:不启动模拟器；安装前退出运行中实例、旧包移到 /tmp 时间戳备份；构建一律走 xcbuild 包装器（裸 xcodebuild 会重 clone SPM 包）
-bump-version.sh[OV6M]: F:升版脚本：改项目级 Debug/Release 的 MARKETING_VERSION 与 CURRENT_PROJECT_VERSION，并把值等于旧版的 target 级覆盖跟随同步，最后解析 pbxproj 打印各 target 取值 | R:code:QQPlayer.xcodeproj/project.pbxproj | A:./scripts/bump-version.sh <marketing> <build> | S:target 级只跟随等于旧版的覆盖（SiriTests 的 1.0/1 保持不动，不维护例外表）；同值重跑幂等；核对不再依赖 xcodebuild -list/-showBuildSettings
+xcbuild.sh[OV7S]: F:xcodebuild 包装器：注入共享 SourcePackages，DerivedData 落 <worktree>/build/DerivedData，build 后按 sdk/config 汇总 .app（现为 TingFi.app）到 build/Products | R:code:build.sh, code:scripts/build-app.sh | A:scripts/xcbuild.sh <xcodebuild 参数> | S:禁止裸 xcodebuild；worktree 各自 build/；SPM 缓存回退主仓；工程已改名 TingFi.xcodeproj，scheme 为 TingFi/TingFiMac
+build-app.sh[OV7M]: F:统一 app 构建入口（契约 v2）：all/ios/macos + --release/--arch/--install/--open，委托 xcbuild.sh；--install 时 macOS 装到 /Applications/TingFi.app、iOS 真机 devicectl 安装 | R:code:scripts/xcbuild.sh, code:scripts/detect-device.py | A:all,ios,macos | S:不启动模拟器；安装前退出运行中实例、旧包移到 /tmp 时间戳备份；构建一律走 xcbuild 包装器；工程 TingFi.xcodeproj、scheme TingFiMac/TingFi、产物 TingFi.app
+bump-version.sh[OV6M]: F:升版脚本：改项目级 Debug/Release 的 MARKETING_VERSION 与 CURRENT_PROJECT_VERSION，并把值等于旧版的 target 级覆盖跟随同步，最后解析 pbxproj 打印各 target 取值 | R:code:TingFi.xcodeproj/project.pbxproj | A:./scripts/bump-version.sh <marketing> <build> | S:target 级只跟随等于旧版的覆盖（SiriTests 的 1.0/1 保持不动）；同值重跑幂等；核对不再依赖 xcodebuild -list/-showBuildSettings
 dsq-shared-migrate.sh[XV7T]: F:共享资源迁移 CLI 包装：swiftc 直编 DSQSharedPaths/Migrator 与 migrate/main.swift，默认 dry-run，--apply 才动盘，--help 打印用法 | R:code:scripts/dsq-shared/migrate/main.swift, code:QQPlayer/Services/DSQSharedMigrator.swift | A:--dry-run, --apply | S:未知参数以退出码 2 失败，不静默忽略
 run-dsq-shared-tests.sh[XQ7T]: F:DSQ 共享资源自检脚本：swiftc -O 直编解析层/迁移器与 selftest，跑完即退出；不启动模拟器、不依赖 Xcode 工程 | R:code:scripts/dsq-shared/selftest/main.swift, code:QQPlayer/Services/DSQSharedPaths.swift | A:- | S:断言失败即非零退出，CI local-harness 直接依赖该退出码
 preflight.sh[XQ7S]: F:推送前本地预检脚本：quick（静态检查 + AOCI 索引段根守卫）/ full（加两端编译级验证），失败即停并打印每步耗时 | R:code:docs/preflight.md,code:scripts/xcbuild.sh,code:scripts/check-aoci-abs-paths.sh | A:preflight | S:不是 CI 替代品：不跑 xcodebuild test、不起模拟器；xcodebuild 必须走 scripts/xcbuild.sh
@@ -1045,6 +1030,7 @@ run-mac-column-width-tests.sh[TQ6T]: F:跑列宽持久化 harness：swiftc 直�
 run-reco-v4-tests.sh[OQ7T]: F:推荐 v4 测试入口：swiftc 编译生产源码+harness 到 /tmp 并执行，失败打印编译日志 | R:code:scripts/reco-v4-harness/main.swift | A:- | S:只许直编生产源码，不许复制一份实现；编译集变更要同步 comment
 check-aoci-abs-paths.sh[XQ7S]: F:AOCI 索引结构位守卫：段标题必须是 ===/<repository>/...，R 引用不得为绝对路径；正文里 /tmp 或主目录的示例不误报；命中打 文件:行号:原文 并退出 1 | R:code:scripts/preflight.sh,code:.github/workflows/ci.yml | A:preflight,CI aoci-index-hygiene | S:根因：索引曾在隔离 worktree 生成，段根写死生成机绝对路径，worktree 一删 68 处全指空；只能用 aoci index relocate 修；只查结构位避免正文误报
 run-mac-view-menu-tests.sh[TQ6T]: F:跑 MacViewMenuState 的 swiftc harness（无模拟器/DerivedData）：直编生产源码 + 夹具，输出断言结果供 CI macOS 通道 | R:code:scripts/mac-view-menu-harness/main.swift, code:QQPlayer/Mac/MacViewMenuState.swift | A:- | S:与 run-mac-column-width-tests.sh 同策略；源码清单变了要同步；失败必须非零退出，不许静默跳过
+run-legacy-cleanup-tests.sh[TQ6T]: F:跑 MacLegacyAppCleanup 的 swiftc harness（无模拟器/DerivedData）：直编生产源码 + 夹具，输出断言结果供 CI macOS 通道 | R:code:scripts/mac-legacy-cleanup-harness/main.swift, code:QQPlayer/Mac/MacLegacyAppCleanup.swift | A:- | S:与 view-menu/column-width harness 同策略；源码清单变了要同步；失败必须非零退出
 
 ===/<repository>/scripts/git-hooks/===
 pre-commit[XQ6S]: F:提交前钩子：swiftformat/swiftlint 加编译警告零容忍加 target 成员检查 | R:code:scripts/git-hooks/pre-push | A:- | S:构建一律走 scripts/xcbuild.sh 禁裸 xcodebuild；环境问题可 SKIP_WARNING_CHECK=1 绕过 CI 兜底
@@ -1139,4 +1125,23 @@ UpdateVersion.swift[KG7T]: F:版本号解析与比较（纯逻辑）：容忍 v 
 
 ===/<repository>/scripts/mac-view-menu-harness/===
 main.swift[TQ6S]: F:MacViewMenuState 的 swiftc 断言主程序：默认三栏、两模式侧栏档位解释、切模式归一、播放条持久化（写盘/新实例读回） | R:code:QQPlayer/Mac/MacViewMenuState.swift | A:checks,expectTrue,expectEqual | S:仓库无 macOS 单测 target→沿用 swiftc 直编生产源码；断言用独立 UserDefaults suite，不污染真实域；档位断言要覆盖两套模式
+
+===/<repository>/TingFi.xcodeproj/===
+project.pbxproj[FV8L]: F:Xcode 工程定义：target TingFi/TingFiMac/Share/SiriIntentsExtension/PlayerWidgetExtension/TingFiTests/TingFiSiriTests 与共享 scheme、构建配置、SwiftPM 依赖 | R:code:TingFi.xcodeproj/xcshareddata/xcschemes/TingFiMac.xcscheme | A:targets TingFi,TingFiMac | S:target 与工程名已改 TingFi，但 Bundle Identifier 全为 com.daxmate.qqplayer.* 未改（升级连续性），源码目录仍是 QQPlayer/；PRODUCT_MODULE_NAME 保持 QQPlayer/QQPlayerMac，别按 target 名改 import
+
+===/<repository>/TingFi.xcodeproj/project.xcworkspace/===
+contents.xcworkspacedata[FV5T]: F:工作区声明：仅自引用 TingFi.xcodeproj | R:- | A:- | S:-
+
+===/<repository>/TingFi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/===
+Package.resolved[FV6S]: F:SwiftPM 依赖锁定文件（版本与 revision 固定） | R:- | A:- | S:随 xcodeproj 目录迁移，不要手改版本；升级依赖用 Xcode 解析后整体提交
+
+===/<repository>/TingFi.xcodeproj/xcshareddata/xcschemes/===
+Share.xcscheme[FV5T]: F:Share 扩展 scheme：构建 Share target 并挂载到 TingFi 宿主 App | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:宿主 BuildableName 为 TingFi.app
+SiriIntentsExtension.xcscheme[FV5S]: F:SiriIntentsExtension scheme：构建扩展并挂载到 TingFi 宿主 App | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:宿主 BuildableName 为 TingFi.app
+TingFi.xcscheme[FV5T]: F:iOS 主 App scheme：构建 TingFi 并跑 TingFiTests 测试计划 | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:BuildableName 为 TingFi.app；容器 container:TingFi.xcodeproj
+TingFiMac.xcscheme[FV5T]: F:macOS scheme：构建 TingFiMac target，产物 TingFi.app（可执行 TingFi） | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:scheme 名 TingFiMac 与产物名 TingFi 不同，脚本按 scheme 调用、按 TingFi.app 取件
+TingFiSiri.xcscheme[FV5S]: F:Siri 测试 scheme：构建 TingFiSiriTests 并挂载 TingFi 宿主 | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:-
+
+===/<repository>/scripts/mac-legacy-cleanup-harness/===
+main.swift[TQ5S]: F:旧版清理逻辑的 swiftc 夹具与断言：候选路径、同版本只提示一次、跳过记忆、trash 成功与失败 | R:code:QQPlayer/Mac/MacLegacyAppCleanup.swift | A:- | S:不依赖模拟器与 Xcode 工程，直编生产源码；断言失败必须非零退出
 
