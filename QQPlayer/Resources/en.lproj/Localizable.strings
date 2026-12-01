@@ -773,6 +773,7 @@
 /* View menu (C layout, 2026-12-01) */
 "view_menu_sidebar" = "Sidebar";
 "view_menu_player_bar" = "Player Bar";
+"player_bar_show_player" = "Show player panel";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Nothing Playing";
 

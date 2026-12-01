@@ -773,6 +773,7 @@
 /* View menu (C layout, 2026-12-01) */
 "view_menu_sidebar" = "Barra lateral";
 "view_menu_player_bar" = "Barra del reproductor";
+"player_bar_show_player" = "Mostrar panel del reproductor";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Nada en reproducción";
 

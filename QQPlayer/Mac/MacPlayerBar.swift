@@ -4,6 +4,9 @@
 //
 //  主窗底部播放条（2026-12-01「显示菜单 C 版」，QQPlayerMac target only）。
 //
+//  **只在「播放器栏」模式（两栏 + 底部条）出现**；默认三栏模式由右栏 MacPlayerView
+//  承担播放控制，没有本视图。左下封面上点一下 = 切回默认三栏（右栏播放区）。
+//
 //  为什么挂 safeAreaInset 而不是放进分栏：播放条是**整窗**级常驻控件，横跨侧栏与列表；
 //  挂在 NavigationSplitView 外层（`.safeAreaInset(edge: .bottom)`）既不吃分栏宽度，
 //  又让列表/网格自动给条子让出高度。挂进某一栏会被栏宽裁切。
@@ -26,6 +29,8 @@ struct MacPlayerBar: View {
     let isGlassActive: Bool
     /// 曲名区 / 「歌词」按钮 → 打开歌词覆盖层
     let onShowLyrics: () -> Void
+    /// 左下封面 → 恢复默认三栏（右栏播放区）
+    let onShowPlayerPanel: () -> Void
 
     /// 拖动进度时的临时值（nil = 未拖动，跟随播放进度）
     @State private var dragTime: TimeInterval?
@@ -56,12 +61,19 @@ struct MacPlayerBar: View {
         .overlay(alignment: .top) { Divider() }
     }
 
-    // MARK: - 左：曲名区（点击开歌词覆盖层）
+    // MARK: - 左：封面（回默认三栏）+ 曲名区（开歌词覆盖层）
 
     private var trackSection: some View {
-        Button(action: onShowLyrics) {
-            HStack(spacing: DesignTokens.space10) {
+        HStack(spacing: DesignTokens.space10) {
+            // 封面 = 切回默认三栏（右栏播放区）；曲名区仍是歌词入口，两个用途分开。
+            Button(action: onShowPlayerPanel) {
                 MacArtworkThumbnail(track: track, size: Self.artworkSize)
+            }
+            .buttonStyle(.plain)
+            .help("player_bar_show_player".localized)
+            .accessibilityLabel("player_bar_show_player".localized)
+
+            Button(action: onShowLyrics) {
                 VStack(alignment: .leading, spacing: DesignTokens.space2) {
                     Text(track?.displayTitle ?? "not_playing".localized)
                         .font(.system(size: DesignTokens.font14, weight: .medium))
@@ -73,12 +85,13 @@ struct MacPlayerBar: View {
                             .lineLimit(1)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .help("lyrics_display".localized)
+            .accessibilityLabel("lyrics_display".localized)
         }
-        .buttonStyle(.plain)
-        .help("lyrics_display".localized)
-        .accessibilityLabel("lyrics_display".localized)
     }
 
     // MARK: - 中：传输控制 + 进度

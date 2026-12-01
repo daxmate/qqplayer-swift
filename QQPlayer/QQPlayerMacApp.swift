@@ -15,10 +15,12 @@ import SwiftUI
 /// 也无 `.defaultSize`。外层 flexible frame 把窗口最小尺寸压到 760，内层三栏溢出后被
 /// 窗口裁掉（左栏标签、右栏播放器控制条被切）——「设了 1000 却不生效」的形态。
 enum MacMainWindowMetrics {
-    /// 已授权（两栏主界面 + 底部播放条）的最小内容尺寸：sidebar 180 + 内容区 320 之外，
-    /// 播放条中区（控制 + 进度 400）两侧还要放得下曲名区 / 音量区，toolbar 也不能开始挤叠。
-    /// （三栏时代是 1100 —— 右栏播放页要放封面与控制条；2026-12-01 播放页改浮层后按 900 起。）
-    static let minWidth: CGFloat = 900
+    /// 已授权的最小内容尺寸（默认三栏 = 侧栏 180 + 内容 320 + 右栏播放区，
+    /// 播放页要放得下封面/控制条、toolbar 也不能开始挤叠）。
+    /// 底部条模式（两栏）本身 900 就够，但两种版式**共用**一个最小尺寸 ——
+    /// 否则「两栏缩到 900 再切回三栏」会被系统按新最小值强制放大，
+    /// 正是 MacMainWindowFrameWatch 记录的那类窗口帧跳动。
+    static let minWidth: CGFloat = 1100
     static let minHeight: CGFloat = 720
     /// 首次启动（无历史 frame）时的窗口尺寸：比最小尺寸留出余量。
     static let defaultWidth: CGFloat = 1280
@@ -279,7 +281,7 @@ struct QQPlayerMacApp: App {
         }
         .windowStyle(.titleBar)
         .windowToolbarStyle(.unified)
-        // 窗口最小尺寸由内容决定（两栏主界面 = MacMainWindowMetrics.minWidth×minHeight）。
+        // 窗口最小尺寸由内容决定（默认三栏 = MacMainWindowMetrics.minWidth×minHeight）。
         // 少了这条，macOS 只在首次给 defaultSize，之后用户能一路拖到内容被裁。
         .windowResizability(.contentMinSize)
         // 首次启动（无历史 frame）的窗口尺寸；有历史 frame 时由 MacAppDelegate 启动兜底修正。

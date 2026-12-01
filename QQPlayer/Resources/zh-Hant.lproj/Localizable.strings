@@ -1098,6 +1098,7 @@
 /* View menu (C layout, 2026-12-01) */
 "view_menu_sidebar" = "側欄";
 "view_menu_player_bar" = "播放器欄";
+"player_bar_show_player" = "顯示右側播放區";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "未在播放";
 

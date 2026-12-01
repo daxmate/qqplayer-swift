@@ -771,6 +771,7 @@
 /* View menu (C layout, 2026-12-01) */
 "view_menu_sidebar" = "Barre latérale";
 "view_menu_player_bar" = "Barre du lecteur";
+"player_bar_show_player" = "Afficher le panneau du lecteur";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Aucune lecture";
 

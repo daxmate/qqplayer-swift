@@ -773,6 +773,7 @@
 /* View menu (C layout, 2026-12-01) */
 "view_menu_sidebar" = "사이드바";
 "view_menu_player_bar" = "플레이어 바";
+"player_bar_show_player" = "플레이어 패널 표시";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "재생 중인 항목 없음";
 

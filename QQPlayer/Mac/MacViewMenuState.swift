@@ -2,13 +2,16 @@
 //  MacViewMenuState.swift
 //  QQPlayer
 //
-//  macOS「显示」菜单与两栏主窗的共享版式状态（QQPlayerMac target only，2026-12-01）。
+//  macOS「显示」菜单与主窗版式的共享状态（QQPlayerMac target only，2026-12-01）。
 //
-//  为什么需要单独一份状态：侧栏显隐由主窗 NavigationSplitView 绑定、由「显示」菜单切换；
-//  播放条显隐由主窗布局决定、同样由菜单切换。菜单（`.commands`）不在视图环境树里，
-//  读不到 `@Environment` —— 两处必须共享同一实例，故在此做**唯一事实源**：
-//  视图侧仍走 `@Environment` 注入（见 ViewSharedSingletonContractTests 的「视图不直连 .shared」口径），
-//  组合根只有 `.environment(MacViewMenuState.shared)` 一处装配。
+//  **两种版式**（「显示 → 播放器栏」勾选 = 底部条模式，默认关闭 = 改版前的三栏）：
+//  - 默认（false）：侧栏 + 列表 + 右栏 MacPlayerView（上控制、下歌词），没有底部条；
+//  - 勾选（true）：侧栏 + 列表（全宽）+ 底部 MacPlayerBar，歌词改由覆盖层提供。
+//
+//  为什么需要单独一份状态：分栏可见性与版式模式既要被主窗 NavigationSplitView 绑定，
+//  又要被「显示」菜单切换，而菜单（.commands）不在视图环境树里、读不到 @Environment。
+//  视图侧仍走 @Environment 注入（见 ViewSharedSingletonContractTests 的「视图不直连 .shared」），
+//  组合根只有 .environment(MacViewMenuState.shared) 一处装配。
 //
 
 import SwiftUI
@@ -19,14 +22,14 @@ final class MacViewMenuState {
     /// 组合根唯一装配点（`QQPlayerMacApp` 场景根 `.environment(...)`）。
     static let shared = MacViewMenuState(defaults: .standard)
 
-    /// 播放条显隐的 UserDefaults 键（**唯一事实源**，读写都走这里）。
+    /// 版式模式的 UserDefaults 键：**默认 false = 默认三栏**；
+    /// 老版本存过 true 的（用户主动切过底部条）保持 true。
     static let playerBarVisibleKey = "QQPlayer.macPlayerBarVisible"
 
-    /// 主窗分栏可见性（两栏：sidebar + detail）。
-    /// `.all` / `.doubleColumn` = 侧栏展开；`.detailOnly` = 侧栏收起。
+    /// 分栏可见性：三栏时 `.all` 三列齐全；两栏时 `.all` = 侧栏 + 列表。
     var columnVisibility: NavigationSplitViewVisibility = .all
 
-    /// 播放条是否显示（默认显示；用户切换后持久化）。
+    /// 版式模式：true = 底部播放条（两栏 + MacPlayerBar）；false = 默认三栏（右栏播放区）。
     var isPlayerBarVisible: Bool {
         didSet {
             guard isPlayerBarVisible != oldValue else { return }
@@ -34,9 +37,14 @@ final class MacViewMenuState {
         }
     }
 
-    /// 侧栏当前是否可见：两栏版式下只有 `.detailOnly` 是收起态。
+    /// 侧栏是否可见（按当前模式解释 `columnVisibility`）。
     var isSidebarVisible: Bool {
-        columnVisibility != .detailOnly
+        if isPlayerBarVisible {
+            // 两栏：只有 .detailOnly 是收起态
+            return columnVisibility != .detailOnly
+        }
+        // 三栏：.doubleColumn（内容 + detail）与 .detailOnly 都是收起态
+        return columnVisibility != .detailOnly && columnVisibility != .doubleColumn
     }
 
     /// `defaults` 可注入：断言脚本用独立 suite，生产只走 `shared`（`.standard`）。
@@ -44,8 +52,8 @@ final class MacViewMenuState {
 
     private init(defaults: UserDefaults) {
         self.defaults = defaults
-        // 未写过键 → 默认显示（属性观察器在 init 期不触发，不会回写）。
-        self.isPlayerBarVisible = defaults.object(forKey: Self.playerBarVisibleKey) as? Bool ?? true
+        // 未写过键 → 默认三栏；init 期不触发 didSet，不会回写。
+        self.isPlayerBarVisible = defaults.object(forKey: Self.playerBarVisibleKey) as? Bool ?? false
     }
 
     /// 断言脚本专用：独立 UserDefaults suite 的实例（不触碰生产 `.standard`）。
@@ -53,13 +61,32 @@ final class MacViewMenuState {
         MacViewMenuState(defaults: defaults)
     }
 
-    /// 「显示 → 侧栏」：可见 → 收起；收起 → 展开成双栏。
+    /// 「显示 → 侧栏」：按当前模式收起 / 展开。
     func toggleSidebar() {
-        columnVisibility = isSidebarVisible ? .detailOnly : .doubleColumn
+        if isSidebarVisible {
+            columnVisibility = isPlayerBarVisible ? .detailOnly : .doubleColumn
+        } else {
+            columnVisibility = isPlayerBarVisible ? .doubleColumn : .all
+        }
     }
 
-    /// 「显示 → 播放器栏」：翻转并持久化。
+    /// 「显示 → 播放器栏」：在两种版式之间切换。
     func togglePlayerBar() {
-        isPlayerBarVisible.toggle()
+        setPlayerBarMode(!isPlayerBarVisible)
+    }
+
+    /// 底部条封面点击 → 恢复默认三栏（右栏播放区）。
+    func showPlayerPanel() {
+        setPlayerBarMode(false)
+    }
+
+    /// 切模式时把「侧栏开 / 关」映射到新模式的等价档位：否则旧模式才成立的档位会残留
+    /// （例如三栏下的 `.detailOnly` 只剩播放区、列表直接看不见）。
+    private func setPlayerBarMode(_ enabled: Bool) {
+        guard enabled != isPlayerBarVisible else { return }
+        // 必须先按旧模式取值，再翻模式位。
+        let sidebarWasVisible = isSidebarVisible
+        isPlayerBarVisible = enabled
+        columnVisibility = sidebarWasVisible ? .all : (enabled ? .detailOnly : .doubleColumn)
     }
 }

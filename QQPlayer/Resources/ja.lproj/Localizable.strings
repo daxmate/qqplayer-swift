@@ -773,6 +773,7 @@
 /* View menu (C layout, 2026-12-01) */
 "view_menu_sidebar" = "サイドバー";
 "view_menu_player_bar" = "プレーヤーバー";
+"player_bar_show_player" = "プレイヤーパネルを表示";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "再生中の曲はありません";
 

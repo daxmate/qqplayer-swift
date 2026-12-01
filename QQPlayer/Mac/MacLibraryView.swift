@@ -219,41 +219,66 @@ struct MacLibraryView: View {
         )
     }
 
-    var body: some View {
-        // 两栏版式（2026-12-01「显示菜单 C 版」）：侧栏 + 内容区；
-        // 原右栏播放页改为主窗内歌词覆盖层（见 MacLyricsOverlay），底部播放条挂 safeAreaInset。
+    /// 主窗版式：两种模式只切换分栏子树，玻璃 / 工具栏 / sheet / 通知等修饰器都留在外层
+    /// 共用链上；@State 全在 MacLibraryView 上 —— 切模式不会丢列表选中（滚动位置由列表
+    /// 内部维护，分栏子树重建时会回到顶部）。
+    @ViewBuilder
+    private var splitLayout: some View {
+        if viewMenuState.isPlayerBarVisible {
+            playerBarLayout
+        } else {
+            threeColumnLayout
+        }
+    }
+
+    /// 默认版式（改版前）：三栏 —— 侧栏 + 列表 + 右栏播放区（上控制、下歌词）。
+    private var threeColumnLayout: some View {
+        NavigationSplitView(columnVisibility: columnVisibilityBinding) {
+            sidebar
+                .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 280)
+        } content: {
+            contentColumn
+                // 三栏时 detail（播放区）吸收多余宽度，内容列保留 600 上限
+                .navigationSplitViewColumnWidth(min: 320, ideal: 420, max: 600)
+        } detail: {
+            MacPlayerView(
+                track: player.currentTrack,
+                artistName: currentArtistName,
+                isPlaying: player.isPlaying,
+                duration: player.duration,
+                playbackTime: player.progress.playbackTime,
+                onPlayPause: togglePlayPause,
+                onNext: { Task { await player.nextTrack(autoplay: true) } },
+                onPrevious: { Task { await player.previousTrack(autoplay: true) } },
+                onSeek: { time in
+                    Task { await player.seek(to: time) }
+                }
+            )
+        }
+    }
+
+    /// 底部条版式：两栏 —— 侧栏 + 列表（吃满剩余宽度）+ 底部 MacPlayerBar；
+    /// 右栏让给列表，歌词改由主窗内覆盖层提供。
+    private var playerBarLayout: some View {
         NavigationSplitView(columnVisibility: columnVisibilityBinding) {
             sidebar
                 .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 280)
         } detail: {
-            contentList
-                // 玻璃生效时让窗底透出（关闭时恢复系统列表底色）
-                .scrollContentBackground(isWindowGlassActive ? .hidden : .automatic)
-                // 交替行底色也要关：Table 默认按系统风格铺条纹灰底，压在整窗玻璃上就是
-                // 「歌曲列表没做进玻璃」的那一块（关闭时 .automatic = 改前外观）。
-                .alternatingRowBackgrounds(isWindowGlassActive ? .disabled : .automatic)
-                // 两栏版式下内容列是**唯一**弹性列（三栏时多余宽度由 detail 吸收）：
-                // 必须不给上限，否则整组被卡在 侧栏(≤280)+内容(≤600) ≈ 880 并居中，
-                // 窗口更宽时两侧露出的是窗口背景而不是分栏 —— 玻璃背景跟着分栏尺寸走，
-                // 于是两侧直接透明（2026-12-01 真机回归）。
+            contentColumn
+                // 两栏时内容列是唯一弹性列：不给上限，否则整组被卡在 ~880 并居中，
+                // 两侧露出窗口背景（玻璃背景跟随分栏尺寸 → 透明边）。
                 .navigationSplitViewColumnWidth(min: 320, ideal: 700)
         }
-        // 显式铺满窗口：分栏内容宽可能小于窗口宽（用户拉宽窗口时），不铺满则整组居中；
-        // 玻璃层是 background 贴在 NavigationSplitView 上、尺寸跟随它，必须让它等于
-        // 窗口内容尺寸，才能保证任何宽度下都没有空白/透明边。
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        // 底部播放条：挂整窗 safeAreaInset（不是某一栏），列表/网格自动给它让出高度。
-        // 玻璃判定沿用 MacLibraryView 的唯一实现 isWindowGlassActive，条子只按结果选材质。
+        // 播放条挂整窗 safeAreaInset（不是某一栏），列表/网格自动给它让出高度。
         .safeAreaInset(edge: .bottom, spacing: DesignTokens.space0) {
-            if viewMenuState.isPlayerBarVisible {
-                MacPlayerBar(
-                    artistName: currentArtistName,
-                    isGlassActive: isWindowGlassActive,
-                    onShowLyrics: { isLyricsOverlayPresented = true }
-                )
-            }
+            MacPlayerBar(
+                artistName: currentArtistName,
+                isGlassActive: isWindowGlassActive,
+                onShowLyrics: { isLyricsOverlayPresented = true },
+                onShowPlayerPanel: { viewMenuState.showPlayerPanel() }
+            )
         }
-        // 歌词覆盖层：主窗内浮层（只叠加图层，不重建 NavigationSplitView，列表选中/滚动不受影响）
+        // 歌词覆盖层：主窗内浮层（只叠加图层，不重建分栏，列表选中/滚动不受影响）
         .overlay {
             if isLyricsOverlayPresented {
                 MacLyricsOverlay(artistName: currentArtistName) {
@@ -261,7 +286,28 @@ struct MacLibraryView: View {
                 }
             }
         }
-        // 玻璃只铺两栏内容区：`.background` 跟随 NavigationSplitView 尺寸，安全区链路不断。
+    }
+
+    /// 两种版式共用的内容列（列表 / 网格）：玻璃底与交替行底色口径一致。
+    private var contentColumn: some View {
+        contentList
+            .scrollContentBackground(isWindowGlassActive ? .hidden : .automatic)
+            .alternatingRowBackgrounds(isWindowGlassActive ? .disabled : .automatic)
+    }
+
+    var body: some View {
+        Group {
+            splitLayout
+        }
+        // 显式铺满窗口：分栏内容宽可能小于窗口宽（用户拉宽窗口时），不铺满则整组居中；
+        // 玻璃层是 background 贴在 NavigationSplitView 上、尺寸跟随它，必须让它等于
+        // 窗口内容尺寸，才能保证任何宽度下都没有空白/透明边（2026-12-01 真机回归）。
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // 回默认三栏时收掉歌词覆盖层（右栏已有歌词，覆盖层不该残留到下次切模式）
+        .onChange(of: viewMenuState.isPlayerBarVisible) { _, isBarMode in
+            if !isBarMode { isLyricsOverlayPresented = false }
+        }
+        // 玻璃只铺内容区（两种版式共用同一条修饰器链）：`.background` 跟随 NavigationSplitView 尺寸，安全区链路不断。
         // 三层修饰器收进 `MacWindowGlassLayer`（逐条平铺会顶到类型检查上限而 timeout），
         // 每层效果一一对应、逐条不变。
         .modifier(MacWindowGlassLayer(
