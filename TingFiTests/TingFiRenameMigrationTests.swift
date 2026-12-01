@@ -2,11 +2,13 @@
 //  TingFiRenameMigrationTests.swift
 //  TingFiTests
 //
-//  更名批（2026-12-01）的两条一次性迁移：
+//  更名批（2026-12-01）的三条一次性迁移：
 //    1. `MacLegacyDataDirectoryMigrator`：旧数据目录 QQPlayerMac → TingFiMac
 //       （旧无 / 旧有新无 / 旧有新也有 / 搬移失败回退拷贝 四种情形）
 //    2. `UserDefaultsKeyMigrator`：qqplayer.* / QQPlayer.* → tingfi.*
 //       （值搬过去、旧 key 删除、重复执行幂等、新值优先）
+//    3. `MusicLibraryDirectoryMigrator`：旧曲库目录 ~/Music/QQPlayer → ~/Music/TingFi
+//       （旧有新无搬移 / 旧新都有不动 / 旧无不做 / 搬移失败不拷贝并回落旧目录）
 //
 //  全部用临时目录 / 独立 suite 的 UserDefaults，不碰真实数据。
 //
@@ -165,5 +167,107 @@ struct UserDefaultsKeyMigratorTests {
 
         #expect(defaults.integer(forKey: "tingfi.eq.activeBuiltinKey") == 2)
         #expect(defaults.object(forKey: "qqplayer.eq.activeBuiltinKey") == nil)
+    }
+}
+
+@Suite("MusicLibraryDirectoryMigrator")
+struct MusicLibraryDirectoryMigratorTests {
+    /// 临时 home（含 Music 子目录），返回 (home, ~/Music)。
+    private func makeHome() throws -> (home: URL, music: URL) {
+        let home = FileManager.default.temporaryDirectory
+            .appendingPathComponent("tingfi-music-migration-\(UUID().uuidString)", isDirectory: true)
+        let music = home.appendingPathComponent("Music", isDirectory: true)
+        try FileManager.default.createDirectory(at: music, withIntermediateDirectories: true)
+        return (home, music)
+    }
+
+    private func write(_ name: String, content: String, in directory: URL) throws -> URL {
+        let url = directory.appendingPathComponent(name)
+        try content.write(to: url, atomically: true, encoding: .utf8)
+        return url
+    }
+
+    private func makeDirectory(_ name: String, in directory: URL) throws -> URL {
+        let url = directory.appendingPathComponent(name, isDirectory: true)
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }
+
+    @Test("旧有 + 新无 → 整目录搬移（曲目文件跟着走）")
+    func movesWholeLegacyDirectory() throws {
+        let (_, music) = try makeHome()
+        let legacy = try makeDirectory("QQPlayer", in: music)
+        _ = try write("01.flac", content: "audio", in: legacy)
+
+        let outcome = MusicLibraryDirectoryMigrator.migrateIfNeeded(musicRoot: music)
+
+        #expect(outcome == .moved)
+        let migrated = music.appendingPathComponent("TingFi", isDirectory: true)
+        #expect(FileManager.default.fileExists(atPath: migrated.path))
+        #expect(!FileManager.default.fileExists(atPath: legacy.path))
+        #expect(FileManager.default.fileExists(atPath: migrated.appendingPathComponent("01.flac").path))
+    }
+
+    @Test("旧有 + 新有 → 不动（不覆盖、不合并、不删旧）")
+    func keepsBothWhenDestinationExists() throws {
+        let (_, music) = try makeHome()
+        let legacy = try makeDirectory("QQPlayer", in: music)
+        let current = try makeDirectory("TingFi", in: music)
+        _ = try write("01.flac", content: "old", in: legacy)
+        _ = try write("02.flac", content: "new", in: current)
+
+        let outcome = MusicLibraryDirectoryMigrator.migrateIfNeeded(musicRoot: music)
+
+        #expect(outcome == .alreadyMigrated)
+        #expect(FileManager.default.fileExists(atPath: legacy.appendingPathComponent("01.flac").path))
+        #expect(FileManager.default.fileExists(atPath: current.appendingPathComponent("02.flac").path))
+        // 不合并：旧库文件没有出现在新目录里
+        #expect(!FileManager.default.fileExists(atPath: current.appendingPathComponent("01.flac").path))
+    }
+
+    @Test("旧无 → 什么都不做（连新目录都不建）")
+    func noLegacyDoesNothing() throws {
+        let (_, music) = try makeHome()
+
+        let outcome = MusicLibraryDirectoryMigrator.migrateIfNeeded(musicRoot: music)
+
+        #expect(outcome == .noLegacyDirectory)
+        let entries = try FileManager.default.contentsOfDirectory(atPath: music.path)
+        #expect(entries.isEmpty)
+    }
+
+    @Test("搬移失败（跨卷/权限）→ 不拷贝音乐文件、旧目录保留，扫描回落旧目录")
+    func moveFailureKeepsLegacyAndFallsBack() throws {
+        let (home, music) = try makeHome()
+        let legacy = try makeDirectory("QQPlayer", in: music)
+        _ = try write("01.flac", content: "audio", in: legacy)
+
+        let outcome = MusicLibraryDirectoryMigrator.migrateIfNeeded(
+            musicRoot: music,
+            moveItem: { _, _ in throw CocoaError(.fileWriteNoPermission) }
+        )
+
+        guard case .failed = outcome else {
+            Issue.record("期望 .failed，实际 \(outcome)")
+            return
+        }
+        // 旧目录与文件原样保留；没有拷贝出新目录（音乐文件体积大，不拷）
+        #expect(FileManager.default.fileExists(atPath: legacy.appendingPathComponent("01.flac").path))
+        #expect(!FileManager.default.fileExists(atPath: music.appendingPathComponent("TingFi").path))
+        // 回落：新目录不存在 + 旧目录存在 → 解析器给旧目录，曲库仍可扫
+        let fallback = MusicFolderResolver.macResolvedDefaultFolderURL(
+            homeDirectory: home,
+            directoryExists: { FileManager.default.fileExists(atPath: $0.path) }
+        )
+        #expect(fallback.path == legacy.path)
+    }
+
+    @Test("可重入：第二次调用无副作用")
+    func isReentrant() throws {
+        let (_, music) = try makeHome()
+        _ = try makeDirectory("QQPlayer", in: music)
+
+        #expect(MusicLibraryDirectoryMigrator.migrateIfNeeded(musicRoot: music) == .moved)
+        #expect(MusicLibraryDirectoryMigrator.migrateIfNeeded(musicRoot: music) == .noLegacyDirectory)
     }
 }

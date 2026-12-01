@@ -77,8 +77,8 @@ struct MacUpdateFeedTests {
         let feed = try UpdateFeedParser.parseGitHubFeed(Self.githubJSON(), architecture: .arm64)
         #expect(feed.version == UpdateVersion("v2.2.5"))
         #expect(feed.notesMarkdown == "### Fixes - Bug")
-        #expect(feed.downloadURL.lastPathComponent == "QQPlayer-2.2.5-arm64.dmg")
-        #expect(feed.sha256URL?.lastPathComponent == "QQPlayer-2.2.5-arm64.dmg.sha256")
+        #expect(feed.downloadURL.lastPathComponent == "TingFi-2.2.5-arm64.dmg")
+        #expect(feed.sha256URL?.lastPathComponent == "TingFi-2.2.5-arm64.dmg.sha256")
         #expect(feed.byteCount == 4567)
     }
 

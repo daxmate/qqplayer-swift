@@ -218,20 +218,8 @@ class DatabaseManager: @unchecked Sendable {
     }
 
     private func setupDatabaseWithRetry() {
-        #if os(macOS)
-            // 更名一次性迁移：旧数据目录 QQPlayerMac → TingFiMac。
-            // **必须早于任何 DB 打开**；可重入，重复调用无副作用。
-            switch MacLegacyDataDirectoryMigrator.migrateIfNeeded() {
-            case .moved:
-                AppLog.info(.db, "📦 旧数据目录已迁移：\(MacLegacyDataDirectoryMigrator.legacyDirectoryName) → \(MacLegacyDataDirectoryMigrator.currentDirectoryName)")
-            case .copiedLegacyKept:
-                AppLog.warn(.db, "⚠️ 旧数据目录搬移失败，已复制（旧目录保留）：\(MacLegacyDataDirectoryMigrator.legacyDirectoryName) → \(MacLegacyDataDirectoryMigrator.currentDirectoryName)")
-            case let .failed(reason):
-                AppLog.error(.db, "❌ 旧数据目录迁移失败：\(reason)")
-            case .noLegacyDirectory, .alreadyMigrated:
-                break
-            }
-        #endif
+        // 更名一次性迁移（QQPlayerMac → TingFiMac）：**必须早于任何 DB 打开**；可重入。
+        MacLegacyDataDirectoryMigrator.runIfNeededBeforeDatabaseOpen()
 
         var lastError: Error?
 

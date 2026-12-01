@@ -24,11 +24,32 @@ enum MusicFolderResolver {
         LibraryRoot.musicRootURL()
     }
 
-    /// macOS 默认曲库目录：~/Music/QQPlayer（用户拍板 2026-08-30：本地文件夹扫描）。
+    /// macOS 默认曲库目录：~/Music/TingFi（用户 2026-12-01 拍板：更名后迁到 TingFi）。
     static func macDefaultFolderURL(homeDirectory: URL) -> URL {
         homeDirectory
             .appendingPathComponent("Music", isDirectory: true)
             .appendingPathComponent("TingFi", isDirectory: true)
+    }
+
+    /// 更名前的默认曲库目录：~/Music/QQPlayer。
+    /// 只用于一次性迁移（`MusicLibraryDirectoryMigrator`）与「新目录不存在时沿用旧目录」的回落扫描。
+    static func macLegacyFolderURL(homeDirectory: URL) -> URL {
+        homeDirectory
+            .appendingPathComponent("Music", isDirectory: true)
+            .appendingPathComponent("QQPlayer", isDirectory: true)
+    }
+
+    /// macOS 默认曲库的**实际扫描根**：优先 ~/Music/TingFi；新目录不存在而旧目录
+    /// ~/Music/QQPlayer 还在（迁移失败 / 尚未迁移）→ 沿用旧目录，避免更名后曲库变空。
+    /// 纯逻辑：存在性由 `directoryExists` 注入（本文件不做 IO）。
+    static func macResolvedDefaultFolderURL(
+        homeDirectory: URL,
+        directoryExists: (URL) -> Bool
+    ) -> URL {
+        let current = macDefaultFolderURL(homeDirectory: homeDirectory)
+        if directoryExists(current) { return current }
+        let legacy = macLegacyFolderURL(homeDirectory: homeDirectory)
+        return directoryExists(legacy) ? legacy : current
     }
 
     /// **同步子系统的曲库根（缺省值语义）**：与各装配点注入的根同源。
@@ -55,11 +76,18 @@ enum MusicFolderResolver {
         #endif
     }
 
-    /// macOS 曲库扫描根列表：默认 ~/Music/QQPlayer 恒在列，加上设置页「音乐库」
-    /// 添加的外部文件夹（多根共存，与默认目录同路径者去重）。行为与旧
-    /// StateManager.getMusicFolderURLs() 完全一致（A0 仅上收实现位置）。
-    static func macFolderURLs(homeDirectory: URL, extraFolderPaths: [String]) -> [URL] {
-        let defaultURL = macDefaultFolderURL(homeDirectory: homeDirectory)
+    /// macOS 曲库扫描根列表：默认曲库根恒在列（~/Music/TingFi；新目录不存在而旧目录
+    /// ~/Music/QQPlayer 还在 → 沿用旧目录），加上设置页「音乐库」添加的外部文件夹
+    /// （多根共存，与默认目录同路径者去重）。
+    static func macFolderURLs(
+        homeDirectory: URL,
+        extraFolderPaths: [String],
+        directoryExists: (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) }
+    ) -> [URL] {
+        let defaultURL = macResolvedDefaultFolderURL(
+            homeDirectory: homeDirectory,
+            directoryExists: directoryExists
+        )
         var folders = [defaultURL]
         let defaultPath = defaultURL.standardizedFileURL.path
         for path in extraFolderPaths {
@@ -75,7 +103,7 @@ enum MusicFolderResolver {
 
     /// macOS 曲库根（**唯一地址**）的纯逻辑：指定路径存在 → 用它；否则回退默认。
     ///
-    /// 用户拍板口径（2026-09-28）：「曲库只能有一个地址」——要么默认 `~/Music/QQPlayer`，
+    /// 用户拍板口径（2026-09-28）：「曲库只能有一个地址」——要么默认 `~/Music/TingFi`，
     /// 要么用户指定；**不接受「多根 + 谁排第一」**。用户指定的目录**不存在时静默回退默认**
     /// （不报错、也不去创建那个指定目录）。
     ///
@@ -92,7 +120,10 @@ enum MusicFolderResolver {
             let url = URL(fileURLWithPath: expanded)
             if directoryExists(url) { return url }
         }
-        return macDefaultFolderURL(homeDirectory: homeDirectory)
+        return macResolvedDefaultFolderURL(
+            homeDirectory: homeDirectory,
+            directoryExists: directoryExists
+        )
     }
 
     /// `~` / `~/…` 展开（基准 = 注入的 `homeDirectory`，保证可注入可测）。

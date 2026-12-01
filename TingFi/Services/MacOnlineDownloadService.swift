@@ -57,7 +57,7 @@ enum MacOnlineDownloadService {
         return URL(fileURLWithPath: first, isDirectory: true)
     }
 
-    /// 曲库目录列表：2026-09-28 单根收口 = **曲库唯一地址**（默认 `~/Music/QQPlayer`，
+    /// 曲库目录列表：2026-09-28 单根收口 = **曲库唯一地址**（默认 `~/Music/TingFi`，
     /// 或用户指定；指定目录不存在则回退默认）。解析 / IO 判定只在 `MacLibraryRoot`，
     /// 本处不再自拼路径（旧实现：默认路径恒插首位 + 设置附加目录 = 多根）。
     static func libraryDirectoryPaths() -> [String] {
@@ -65,7 +65,7 @@ enum MacOnlineDownloadService {
             return [MacLibraryRoot.resolvedRootURL.path]
         #else
             // 该服务仅 macOS 运行时使用；iOS 仅为编译/测试兜底（落盘语义以 macOS 为准）。
-            return [NSHomeDirectory() + "/Music/QQPlayer"]
+            return [NSHomeDirectory() + "/Music/TingFi"]
         #endif
     }
 

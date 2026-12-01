@@ -18,7 +18,7 @@ import Testing
 
 @testable import TingFi
 struct LibraryRootAccessPlanTests {
-    private let desired = "/Users/test/Music/QQPlayer"
+    private let desired = "/Users/test/Music/TingFi"
 
     @Test("书签命中 + 作用域已开 → 已授权（与目录是否可读无关）")
     func bookmarkHitGrants() {

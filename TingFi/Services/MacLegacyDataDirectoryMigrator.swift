@@ -50,6 +50,31 @@ enum MacLegacyDataDirectoryMigrator {
         return migrate(applicationSupportRoot: root, fileManager: fileManager)
     }
 
+    /// 生产入口（`DatabaseManager.setupDatabaseWithRetry` 首行调用）：迁移 + 结果日志。
+    ///
+    /// **必须早于任何 DB 打开**；可重入。仅 macOS 生效（iOS 无此目录布局，直接 no-op）。
+    /// 日志出口集中在这里，调用点只留一行，避免在 600 行边界的 `DatabaseManager` 里再写一份 switch。
+    static func runIfNeededBeforeDatabaseOpen(fileManager: FileManager = .default) {
+        #if os(macOS)
+            switch migrateIfNeeded(fileManager: fileManager) {
+            case .moved:
+                AppLog.info(
+                    .db,
+                    "📦 旧数据目录已迁移：\(legacyDirectoryName) → \(currentDirectoryName)"
+                )
+            case .copiedLegacyKept:
+                AppLog.warn(
+                    .db,
+                    "⚠️ 旧数据目录搬移失败，已复制（旧目录保留）：\(legacyDirectoryName) → \(currentDirectoryName)"
+                )
+            case let .failed(reason):
+                AppLog.error(.db, "❌ 旧数据目录迁移失败：\(reason)")
+            case .noLegacyDirectory, .alreadyMigrated:
+                break
+            }
+        #endif
+    }
+
     /// 纯逻辑入口（目录与文件操作均可注入，便于单测）。
     static func migrate(
         applicationSupportRoot root: URL,

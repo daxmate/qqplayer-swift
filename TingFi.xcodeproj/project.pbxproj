@@ -809,6 +809,7 @@
 				Mac/MacKeyboardShortcuts.swift,
 				Mac/MacLegacyAppCleanup.swift,
 				Services/MacLegacyDataDirectoryMigrator.swift,
+				Services/MusicLibraryDirectoryMigrator.swift,
 				Mac/MacLegacyLibraryImporter.swift,
 				Mac/MacLibraryAccessGate.swift,
 				Mac/MacLibraryRoot.swift,

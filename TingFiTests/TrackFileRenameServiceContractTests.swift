@@ -78,6 +78,9 @@ private enum TrackFileRenameContract {
         "TingFi/Services/ArtworkCache.swift",
         "TingFi/Services/DatabaseHiddenLayoutRelocation.swift",
         // 资源根迁移/布局搬迁（非按标签改名）：同卷 move + 跨卷 copy→校验→删源，带回滚与 symlink 影子
+        // 旧数据目录搬移（QQPlayerMac → TingFiMac / ~/Music/QQPlayer → ~/Music/TingFi）：与曲目改名无关
+        "TingFi/Services/MacLegacyDataDirectoryMigrator.swift",
+        "TingFi/Services/MusicLibraryDirectoryMigrator.swift",
         "TingFi/Services/DSQSharedMigrator.swift",
         "TingFi/Services/DatabaseManager.swift",
         "TingFi/Services/DiscogsAPI.swift",

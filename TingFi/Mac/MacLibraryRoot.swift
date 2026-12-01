@@ -76,6 +76,8 @@ enum MacLibraryRoot {
     /// - Returns: 解析出的曲库根（无论创建成功与否，调用方可直接拿来用）。
     @discardableResult
     static func ensureRootExists() -> URL {
+        // 更名一次性迁移：~/Music/QQPlayer → ~/Music/TingFi（**必须早于首次曲库扫描**）。
+        migrateMusicLibraryIfNeeded()
         let root = resolvedRootURL
         do {
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -83,6 +85,27 @@ enum MacLibraryRoot {
             AppLog.warn(.ui, "⚠️ MacLibraryRoot: 创建曲库根失败 \(root.path)：\(error)")
         }
         return root
+    }
+
+    /// 曲库目录更名一次性迁移（`~/Music/QQPlayer` → `~/Music/TingFi`）。
+    ///
+    /// 搬移失败（跨卷 / 权限）**不拷贝音乐文件**：保留旧目录，`resolvedRootURL` 会回落
+    /// 到旧目录继续扫描（`MusicFolderResolver.macResolvedDefaultFolderURL`），曲库不会变空。
+    private static func migrateMusicLibraryIfNeeded() {
+        let musicRoot = UserHomeDirectory.realHomeURL
+            .appendingPathComponent("Music", isDirectory: true)
+        switch MusicLibraryDirectoryMigrator.migrateIfNeeded(musicRoot: musicRoot) {
+        case .moved:
+            AppLog.info(
+                .migration,
+                "📚 旧曲库目录已迁移：\(MusicLibraryDirectoryMigrator.legacyDirectoryName) → "
+                    + "\(MusicLibraryDirectoryMigrator.currentDirectoryName)"
+            )
+        case let .failed(reason):
+            AppLog.warn(.migration, "⚠️ 旧曲库目录迁移失败，沿用旧曲库目录：\(reason)")
+        case .noLegacyDirectory, .alreadyMigrated:
+            break
+        }
     }
 
     /// 艺人本地照片：`<曲库根>/artists/<艺人名>.jpg|jpeg|png`（存在才返回 URL）。

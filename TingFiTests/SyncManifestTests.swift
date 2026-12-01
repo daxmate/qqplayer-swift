@@ -135,7 +135,7 @@ struct SyncManifestTests {
 
     @Test("生成器：相对路径基准（曲库根内出路径，根外/根本身 → nil）")
     func relativePathAgainstBaseDirectory() {
-        let base = URL(fileURLWithPath: "/Users/x/Music/QQPlayer")
+        let base = URL(fileURLWithPath: "/Users/x/Music/TingFi")
         #expect(
             SyncManifestGenerator.relativePath(
                 of: URL(fileURLWithPath: "/Users/x/Music/TingFi/A/1.flac"),
