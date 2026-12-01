@@ -403,6 +403,10 @@
 "sleep_timer_30_minutes" = "30 分钟";
 "sleep_timer_45_minutes" = "45 分钟";
 "sleep_timer_60_minutes" = "60 分钟";
+"sleep_timer_90_minutes" = "90 分钟";
+"sleep_timer_end_of_track" = "播完当前曲停止";
+"sleep_timer_end_of_track_active" = "播完当前曲后停止";
+"sleep_timer_remaining_minutes" = "剩余 %d 分钟";
 /* Contextual hints (首次提示气泡) */
 "hint_dismiss" = "关闭";
 "hint_playback_title" = "播放页手势";

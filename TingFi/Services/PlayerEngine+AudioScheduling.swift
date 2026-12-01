@@ -403,6 +403,11 @@
         func handleTrackEnd() async {
             guard !isLoadingTrack else { return }
 
+            if sleepTimerTrackEndInterceptor?() == true {
+                finishPlaybackAtSleepTimerTrackEnd()
+                return
+            }
+
             if promoteGaplessNextIfAvailable() {
                 return
             }
@@ -531,6 +536,11 @@
 
         func handleTrackEnd() async {
             guard !isLoadingTrack else { return }
+
+            if sleepTimerTrackEndInterceptor?() == true {
+                finishPlaybackAtSleepTimerTrackEnd()
+                return
+            }
 
             if isLoopingSong, let t = currentTrack {
                 let loaded = await loadTrack(t)

@@ -587,6 +587,10 @@
 "sleep_timer_45_minutes" = "45 分鐘";
 
 "sleep_timer_60_minutes" = "60 分鐘";
+"sleep_timer_90_minutes" = "90 分鐘";
+"sleep_timer_end_of_track" = "播完目前曲目停止";
+"sleep_timer_end_of_track_active" = "目前曲目播完後停止";
+"sleep_timer_remaining_minutes" = "剩餘 %d 分鐘";
 /* 情境提示氣泡（首次使用） */
 "hint_dismiss" = "關閉";
 

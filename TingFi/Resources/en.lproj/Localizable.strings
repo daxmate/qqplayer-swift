@@ -438,6 +438,10 @@
 "sleep_timer_30_minutes" = "30 minutes";
 "sleep_timer_45_minutes" = "45 minutes";
 "sleep_timer_60_minutes" = "60 minutes";
+"sleep_timer_90_minutes" = "90 minutes";
+"sleep_timer_end_of_track" = "Stop After Current Track";
+"sleep_timer_end_of_track_active" = "Stops after current track";
+"sleep_timer_remaining_minutes" = "%d min left";
 /* Contextual hints (first-use bubbles) */
 "hint_dismiss" = "Dismiss";
 "hint_playback_title" = "Player Page Gestures";

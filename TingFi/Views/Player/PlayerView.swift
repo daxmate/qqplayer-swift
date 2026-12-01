@@ -85,10 +85,6 @@ struct PlayerView: View {
     @State var trackArtist: Artist?
     /// 分片：跨文件可见（原 private）
     @State var trackArtistDisplayName: String?
-    /// 分片：跨文件可见（原 private）
-    @State var sleepTimerTask: Task<Void, Never>?
-    /// 分片：跨文件可见（原 private）
-    @State var sleepTimerEndDate: Date?
     /// 首次进入播放页的手势提示气泡
     @State private var showHint = false
     /// 歌词对齐入口不可用提示（无同步歌词）：2.4 秒后自动收起
@@ -393,12 +389,17 @@ struct PlayerView: View {
                         }
                     },
                     showSleepTimerButton: settings.showSleepTimerButton,
-                    sleepTimerEndDate: sleepTimerEndDate,
+                    sleepTimerEndDate: appCoordinator.sleepTimer.countdownEndDate,
+                    sleepTimerIsEndOfTrack: appCoordinator.sleepTimer.isEndOfTrackMode,
+                    sleepTimerRemainingMinutes: appCoordinator.sleepTimer.remainingMinutesDisplay,
                     onStartSleepTimer: { minutes in
-                        startSleepTimer(minutes: minutes)
+                        appCoordinator.sleepTimer.start(minutes: minutes)
+                    },
+                    onStartSleepTimerEndOfTrack: {
+                        appCoordinator.sleepTimer.startEndOfTrack()
                     },
                     onCancelSleepTimer: {
-                        cancelSleepTimer()
+                        appCoordinator.sleepTimer.cancel()
                     },
                     onShowQueue: {
                         showQueueSheet = true

@@ -438,6 +438,10 @@
 "sleep_timer_30_minutes" = "30 minutos";
 "sleep_timer_45_minutes" = "45 minutos";
 "sleep_timer_60_minutes" = "60 minutos";
+"sleep_timer_90_minutes" = "90 minutos";
+"sleep_timer_end_of_track" = "Detener después de la pista actual";
+"sleep_timer_end_of_track_active" = "Se detendrá al terminar la pista actual";
+"sleep_timer_remaining_minutes" = "Quedan %d min";
 /* Contextual hints (first-use bubbles) */
 "hint_dismiss" = "Cerrar";
 "hint_playback_title" = "Gestos de la pantalla del reproductor";

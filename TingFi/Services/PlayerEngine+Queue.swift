@@ -70,6 +70,8 @@ extension PlayerEngine {
 
     func playTrack(_ track: Track, queue: [Track] = []) async {
         AppLog.info(.general, "🎵 Playing track: \(track.title)")
+        // 显式点播 = 用户换曲：取消「播完当前曲停」（自然曲终走 handleTrackEnd，不经过这里）。
+        externalTrackSelectionObserver?()
 
         // Restore player state on first interaction if not already done
         await ensurePlayerStateRestored()
@@ -109,6 +111,7 @@ extension PlayerEngine {
         // 队列 ≤ 1 首时「下一首」只会重新加载同一曲（重头播）→ 视为无事可做（判定纯函数，有单测）
         guard PlaybackQueueSelection.canStep(queueCount: playbackQueue.count) else { return }
         normalizeIndexAndTrack()
+        externalTrackSelectionObserver?()
         let shouldAutoplay = autoplay ?? isPlaying
 
         currentIndex = (currentIndex + 1) % playbackQueue.count
@@ -158,6 +161,8 @@ extension PlayerEngine {
             return
         }
 
+        // 回到上一首 = 用户换曲：取消「播完当前曲停」（>3s 回开头不算换曲，见上面的提前返回）。
+        externalTrackSelectionObserver?()
         currentIndex = currentIndex > 0 ? currentIndex - 1 : playbackQueue.count - 1
         let prev = playbackQueue[currentIndex]
         let loaded = await loadTrack(prev, preservePlaybackTime: false)

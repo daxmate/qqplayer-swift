@@ -2,8 +2,8 @@
 //  PlayerView+PlaybackSupport.swift
 //  TingFi
 //
-//  播放页**非 UI 支撑**：睡眠定时（启动 / 取消）、曲库全量加载、收藏状态查询，
-//  以及 AirPlay 路由选择器的程序化弹出。
+//  播放页**非 UI 支撑**：曲库全量加载、收藏状态查询，以及 AirPlay 路由选择器的
+//  程序化弹出。（睡眠定时已于 A5 收进 AppCoordinator.sleepTimer，本文件不再有倒计时实现。）
 //
 //  2026-09-21 从 PlayerView.swift 原样搬出（纯搬家，无逻辑变更）。同族文件：
 //    · Views/Player/PlayerView.swift                   — 视图壳：stored property + body 装配
@@ -17,32 +17,6 @@ import SwiftUI
 
 extension PlayerView {
     // MARK: - Helper Functions
-
-    /// 分片：跨文件可见（原 private）
-    func startSleepTimer(minutes: Int) {
-        sleepTimerTask?.cancel()
-        let endDate = Date().addingTimeInterval(TimeInterval(minutes * 60))
-        sleepTimerEndDate = endDate
-
-        sleepTimerTask = Task {
-            try? await Task.sleep(nanoseconds: UInt64(minutes * 60) * 1_000_000_000)
-
-            guard !Task.isCancelled else { return }
-
-            await MainActor.run {
-                playerEngine.pause()
-                sleepTimerEndDate = nil
-                sleepTimerTask = nil
-            }
-        }
-    }
-
-    /// 分片：跨文件可见（原 private）
-    func cancelSleepTimer() {
-        sleepTimerTask?.cancel()
-        sleepTimerTask = nil
-        sleepTimerEndDate = nil
-    }
 
     /// 分片：跨文件可见（原 private）
     @MainActor

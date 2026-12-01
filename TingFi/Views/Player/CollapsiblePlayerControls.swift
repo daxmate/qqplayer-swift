@@ -23,8 +23,16 @@ struct CollapsiblePlayerControls: View {
     let onSeek: (TimeInterval) -> Void
     let showSleepTimerButton: Bool
     let sleepTimerEndDate: Date?
+    let sleepTimerIsEndOfTrack: Bool
+    let sleepTimerRemainingMinutes: Int?
     let onStartSleepTimer: (Int) -> Void
+    let onStartSleepTimerEndOfTrack: () -> Void
     let onCancelSleepTimer: () -> Void
+
+    /// 是否任一睡眠定时激活（倒计时 / 播完当前曲停）；UI 图标与菜单共用。
+    private var sleepTimerActive: Bool {
+        sleepTimerEndDate != nil || sleepTimerIsEndOfTrack
+    }
     let onShowQueue: () -> Void
     let onShowAirPlay: () -> Void
     /// 进度条实测 frame 回传（整页坐标系）：整页手势据此把起手在进度条上的手势让给 seek
@@ -234,18 +242,34 @@ struct CollapsiblePlayerControls: View {
             Button(Localized.sleepTimer60Minutes) {
                 onStartSleepTimer(60)
             }
+            // 新睡眠定时键直取 .localized：LocalizationHelper 已到结构预算上限（599/600 行）。
+            Button("sleep_timer_90_minutes".localized) {
+                onStartSleepTimer(90)
+            }
 
-            if sleepTimerEndDate != nil {
+            Divider()
+
+            Button("sleep_timer_end_of_track".localized) {
+                onStartSleepTimerEndOfTrack()
+            }
+
+            if sleepTimerActive {
                 Divider()
+
+                if let minutes = sleepTimerRemainingMinutes {
+                    Text(String(format: "sleep_timer_remaining_minutes".localized, minutes))
+                } else if sleepTimerIsEndOfTrack {
+                    Text("sleep_timer_end_of_track_active".localized)
+                }
 
                 Button(Localized.cancelSleepTimer, role: .destructive) {
                     onCancelSleepTimer()
                 }
             }
         } label: {
-            Image(systemName: sleepTimerEndDate == nil ? "timer" : "timer.circle.fill")
+            Image(systemName: sleepTimerActive ? "timer.circle.fill" : "timer")
                 .font(UIScreen.main.scale < UIScreen.main.nativeScale ? .title2 : .title)
-                .foregroundColor(sleepTimerEndDate == nil ? .primary : accentColor)
+                .foregroundColor(sleepTimerActive ? accentColor : .primary)
                 .frame(width: 56, height: 56)
                 .contentShape(Rectangle())
         }

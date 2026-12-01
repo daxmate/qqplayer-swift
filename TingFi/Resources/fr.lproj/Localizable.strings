@@ -405,6 +405,10 @@
 "sleep_timer_30_minutes" = "30 minutes";
 "sleep_timer_45_minutes" = "45 minutes";
 "sleep_timer_60_minutes" = "60 minutes";
+"sleep_timer_90_minutes" = "90 minutes";
+"sleep_timer_end_of_track" = "Arrêter après le morceau actuel";
+"sleep_timer_end_of_track_active" = "S'arrête à la fin du morceau actuel";
+"sleep_timer_remaining_minutes" = "%d min restantes";
 /* Astuces contextuelles (bulles de première utilisation) */
 "hint_dismiss" = "Fermer";
 "hint_playback_title" = "Gestes de la page de lecture";

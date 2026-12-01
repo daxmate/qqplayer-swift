@@ -405,6 +405,10 @@
 "sleep_timer_30_minutes" = "30 минут";
 "sleep_timer_45_minutes" = "45 минут";
 "sleep_timer_60_minutes" = "60 минут";
+"sleep_timer_90_minutes" = "90 минут";
+"sleep_timer_end_of_track" = "Остановить после текущего трека";
+"sleep_timer_end_of_track_active" = "Остановится после текущего трека";
+"sleep_timer_remaining_minutes" = "Осталось %d мин";
 /* Контекстные подсказки (пузыри при первом использовании) */
 "hint_dismiss" = "Закрыть";
 "hint_playback_title" = "Жесты страницы плеера";

@@ -25,6 +25,8 @@ class AppCoordinator {
     let libraryIndexer = LibraryIndexer.shared
     let playerEngine = PlayerEngine.shared
     let fileCleanupManager = FileCleanupManager.shared
+    /// 睡眠定时唯一控制器（双端共用；A5）。视图经 `.environment` 读取，不直连单例。
+    let sleepTimer: SleepTimerController
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -34,6 +36,19 @@ class AppCoordinator {
     private var lastSyncedAccentKey: String = ""
 
     private init() {
+        // 组合根装配：控制器只依赖两个闭包；曲终拦截 / 手动换曲通知接到引擎挂点（唯一装配点）。
+        let player = PlayerEngine.shared
+        let timer = SleepTimerController(
+            pausePlayback: { player.pause() },
+            setFadeGain: { player.applySleepFadeGain($0) }
+        )
+        sleepTimer = timer
+        player.sleepTimerTrackEndInterceptor = { [weak timer] in
+            timer?.shouldInterceptTrackEnd() ?? false
+        }
+        player.externalTrackSelectionObserver = { [weak timer] in
+            timer?.handleExternalTrackChange()
+        }
         setupBindings()
     }
 

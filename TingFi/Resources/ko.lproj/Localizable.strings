@@ -438,6 +438,10 @@
 "sleep_timer_30_minutes" = "30분";
 "sleep_timer_45_minutes" = "45분";
 "sleep_timer_60_minutes" = "60분";
+"sleep_timer_90_minutes" = "90분";
+"sleep_timer_end_of_track" = "현재 곡 재생 후 중지";
+"sleep_timer_end_of_track_active" = "현재 곡 재생 후 중지됩니다";
+"sleep_timer_remaining_minutes" = "%d분 남음";
 /* Contextual hints (first-use bubbles) */
 "hint_dismiss" = "닫기";
 "hint_playback_title" = "플레이어 화면 제스처";

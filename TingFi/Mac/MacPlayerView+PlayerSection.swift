@@ -155,25 +155,37 @@ extension MacPlayerView {
                 .disabled(displayTrack == nil)
                 .help(currentTrackIsFavorite ? "remove_from_liked_songs".localized : "add_to_liked_songs".localized)
 
-                // 睡眠定时器：15/30/45/60 分钟，激活后可取消（切歌不清除）
-                // 默认隐藏（对齐 iOS showSleepTimerButton=false），设置页可开启
+                // 睡眠定时器（A5）：15/30/45/60/90 分钟与「播完当前曲停」；
+                // 状态与倒计时唯一事实源 = AppCoordinator.sleepTimer（双端共用）。
+                // 默认隐藏（对齐 iOS showSleepTimerButton=false），设置页可开启。
                 if showSleepTimerButton {
                     Menu {
-                        Button(Localized.sleepTimer15Minutes) { startSleepTimer(minutes: 15) }
-                        Button(Localized.sleepTimer30Minutes) { startSleepTimer(minutes: 30) }
-                        Button(Localized.sleepTimer45Minutes) { startSleepTimer(minutes: 45) }
-                        Button(Localized.sleepTimer60Minutes) { startSleepTimer(minutes: 60) }
+                        Button(Localized.sleepTimer15Minutes) { sleepTimer.start(minutes: 15) }
+                        Button(Localized.sleepTimer30Minutes) { sleepTimer.start(minutes: 30) }
+                        Button(Localized.sleepTimer45Minutes) { sleepTimer.start(minutes: 45) }
+                        Button(Localized.sleepTimer60Minutes) { sleepTimer.start(minutes: 60) }
+                        // 新睡眠定时键直取 .localized：LocalizationHelper 已到结构预算上限（599/600 行）。
+                        Button("sleep_timer_90_minutes".localized) { sleepTimer.start(minutes: 90) }
 
-                        if sleepTimerEndDate != nil {
+                        Divider()
+
+                        Button("sleep_timer_end_of_track".localized) { sleepTimer.startEndOfTrack() }
+
+                        if sleepTimer.isActive {
                             Divider()
-                            Button(Localized.cancelSleepTimer, role: .destructive) { cancelSleepTimer() }
+                            if let minutes = sleepTimer.remainingMinutesDisplay {
+                                Text(String(format: "sleep_timer_remaining_minutes".localized, minutes))
+                            } else if sleepTimer.isEndOfTrackMode {
+                                Text("sleep_timer_end_of_track_active".localized)
+                            }
+                            Button(Localized.cancelSleepTimer, role: .destructive) { sleepTimer.cancel() }
                         }
                     } label: {
-                        Image(systemName: sleepTimerEndDate == nil ? "timer" : "timer.circle.fill")
+                        Image(systemName: sleepTimer.isActive ? "timer.circle.fill" : "timer")
                             .font(.system(size: DesignTokens.font16))
                     }
                     .menuStyle(.borderlessButton)
-                    .foregroundColor(sleepTimerEndDate == nil ? .secondary : appAccentColor)
+                    .foregroundColor(sleepTimer.isActive ? appAccentColor : .secondary)
                     .help("sleep_timer".localized)
                 }
 
@@ -278,24 +290,9 @@ extension MacPlayerView {
 
     // MARK: - Sleep timer
 
-    private func startSleepTimer(minutes: Int) {
-        sleepTimerTask?.cancel()
-        let endDate = Date().addingTimeInterval(TimeInterval(minutes * 60))
-        sleepTimerEndDate = endDate
-
-        sleepTimerTask = Task { @MainActor in
-            try? await Task.sleep(nanoseconds: UInt64(minutes) * 60_000_000_000)
-            guard !Task.isCancelled else { return }
-            player.pause()
-            sleepTimerEndDate = nil
-            sleepTimerTask = nil
-        }
-    }
-
-    private func cancelSleepTimer() {
-        sleepTimerTask?.cancel()
-        sleepTimerTask = nil
-        sleepTimerEndDate = nil
+    /// 唯一控制器（组合根装配；视图层不再持有倒计时 Task / endDate）。
+    private var sleepTimer: SleepTimerController {
+        appCoordinator.sleepTimer
     }
 
     // MARK: - 窄面板降档（2026-11-17 用户报：缩窗后播放元素被裁出可视区）

@@ -50,6 +50,15 @@ class SFBAudioEngineManager: NSObject, AudioPlayer.Delegate {
         audioPlayer?.queueIsEmpty == false
     }
 
+    /// 睡眠定时淡出增益（0...1），只写 SFB 处理图主混音器；不动 EQ / ReplayGain / 系统音量。
+    /// 逐 tick 调用（10 Hz × 5 s），闭包内只有一个节点赋值。
+    func applySleepFadeGain(_ gain: Float) {
+        guard let player = audioPlayer else { return }
+        player.modifyProcessingGraph { engine in
+            engine.mainMixerNode.outputVolume = gain
+        }
+    }
+
     nonisolated private func configureDefaultSFBBands(for equalizer: AVAudioUnitEQ) {
         let numberOfBands = equalizer.bands.count
         let minFreq = 20.0

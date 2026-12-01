@@ -438,6 +438,10 @@
 "sleep_timer_30_minutes" = "30分";
 "sleep_timer_45_minutes" = "45分";
 "sleep_timer_60_minutes" = "60分";
+"sleep_timer_90_minutes" = "90分";
+"sleep_timer_end_of_track" = "現在の曲の再生後に停止";
+"sleep_timer_end_of_track_active" = "現在の曲の再生後停止します";
+"sleep_timer_remaining_minutes" = "残り%d分";
 /* Contextual hints (first-use bubbles) */
 "hint_dismiss" = "閉じる";
 "hint_playback_title" = "プレイヤー画面のジェスチャ";

@@ -131,6 +131,13 @@ class PlayerEngine: NSObject {
     // SFBAudioEngine integration
     @ObservationIgnored lazy var sfbAudioManager = SFBAudioEngineManager.shared
     @ObservationIgnored var usingSFBEngine = false
+
+    // MARK: - 睡眠定时挂点（由组合根 AppCoordinator.init 装配，默认 nil = 行为不变）
+
+    /// 曲终拦截（`handleTrackEnd` 推进队列**之前**调用）：返回 true = 本次不自动续播。
+    @ObservationIgnored var sleepTimerTrackEndInterceptor: (@MainActor () -> Bool)?
+    /// 用户/外部发起的换曲（下一首 / 上一首 / 点播）唯一通知点；自然曲终不触发。
+    @ObservationIgnored var externalTrackSelectionObserver: (@MainActor () -> Void)?
     var isUsingSFBEngine: Bool { usingSFBEngine }
     /// macOS/SFB 无缝：已预排进 SFBAudioPlayer 的下一首（用于接续时对齐 index / UI 状态）。
     @ObservationIgnored var sfbPendingGaplessNext: Track?

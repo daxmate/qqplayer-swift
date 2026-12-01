@@ -278,6 +278,7 @@
 		43483F7B96E74A8186B05B63 /* M3UPlaylistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */; };
 		7A7952D948824D1F83E50598 /* DuplicateDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */; };
 		AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */; };
+		8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -605,6 +606,7 @@
 		EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = M3UPlaylistTests.swift; sourceTree = "<group>"; };
 		A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DuplicateDetectorTests.swift; sourceTree = "<group>"; };
 		1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryBackupTests.swift; sourceTree = "<group>"; };
+		160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepTimerControllerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1108,6 +1110,7 @@
 				"Services/PlayerEngine+Queue.swift",
 				"Services/PlayerEngine+SFB.swift",
 				"Services/PlayerEngine+SFBGapless+Mac.swift",
+				"Services/PlayerEngine+SleepTimerSupport.swift",
 				"Services/PlayerEngine+Volume+Mac.swift",
 				Services/PlayerVolumeModel.swift,
 				Services/PlayHistoryRecorder.swift,
@@ -1144,6 +1147,7 @@
 				Services/SmartPlaylistSourceResolver.swift,
 				Services/SmartPlaylistSections.swift,
 				Services/SmartPlaylistStore.swift,
+				Services/SleepTimerController.swift,
 				Services/SpotifyAPI.swift,
 				Services/StateManager.swift,
 				Services/StateManagerModels.swift,
@@ -1704,6 +1708,7 @@
 				EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */,
 				A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */,
 				1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */,
+				160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2283,6 +2288,7 @@
 				43483F7B96E74A8186B05B63 /* M3UPlaylistTests.swift in Sources */,
 				7A7952D948824D1F83E50598 /* DuplicateDetectorTests.swift in Sources */,
 				AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */,
+				8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

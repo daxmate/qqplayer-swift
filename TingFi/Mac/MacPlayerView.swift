@@ -82,10 +82,6 @@ struct MacPlayerView: View {
     /// 分片：跨文件可见（原 private）
     @State var favoriteIds: Set<String> = []
     /// 分片：跨文件可见（原 private）
-    @State var sleepTimerEndDate: Date?
-    /// 分片：跨文件可见（原 private）
-    @State var sleepTimerTask: Task<Void, Never>?
-    /// 分片：跨文件可见（原 private）
     @Environment(KaraokeController.self) var karaoke
     /// 分片：跨文件可见（原 private）
     @Environment(PlayerEngine.self) var player
