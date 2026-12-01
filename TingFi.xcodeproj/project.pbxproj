@@ -274,6 +274,7 @@
 		818445582DEA460D9F4BECE1 /* MacUpdateFeedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 236A1560AEA74752B7BC348E /* MacUpdateFeedTests.swift */; };
 		4762EBCDEB5E4DE09369338C /* MacUpdatePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */; };
 		921CCF276A7744D2B85223D5 /* MacIdleLastPlayedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5B89C955BD4CA6A96AD22D /* MacIdleLastPlayedTests.swift */; };
+		C42D9172DA464D96BC41BF47 /* MacWindowGlassArtworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -597,6 +598,7 @@
 		236A1560AEA74752B7BC348E /* MacUpdateFeedTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacUpdateFeedTests.swift; sourceTree = "<group>"; };
 		811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacUpdatePolicyTests.swift; sourceTree = "<group>"; };
 		EC5B89C955BD4CA6A96AD22D /* MacIdleLastPlayedTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacIdleLastPlayedTests.swift; sourceTree = "<group>"; };
+		968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacWindowGlassArtworkTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -954,6 +956,7 @@
 				Services/AppLog.swift,
 				Services/AppServices.swift,
 				Services/UserDefaultsKeyMigrator.swift,
+				Services/MacWindowGlassArtwork.swift,
 				TingFiMacApp.swift,
 				Resources/SimplifiedToTraditional.tsv,
 				Resources/TraditionalToSimplified.tsv,
@@ -1676,6 +1679,7 @@
 				236A1560AEA74752B7BC348E /* MacUpdateFeedTests.swift */,
 				811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */,
 				EC5B89C955BD4CA6A96AD22D /* MacIdleLastPlayedTests.swift */,
+				968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2251,6 +2255,7 @@
 				818445582DEA460D9F4BECE1 /* MacUpdateFeedTests.swift in Sources */,
 				4762EBCDEB5E4DE09369338C /* MacUpdatePolicyTests.swift in Sources */,
 				921CCF276A7744D2B85223D5 /* MacIdleLastPlayedTests.swift in Sources */,
+				C42D9172DA464D96BC41BF47 /* MacWindowGlassArtworkTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

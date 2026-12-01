@@ -126,9 +126,11 @@ struct MacLibraryView: View {
     @AppStorage(PlayerGlassBackground.storageKey) var glassBackgroundEnabled = PlayerGlassBackground.enabledByDefault
     /// 系统「降低透明度」：开启时回落原纯色窗口
     @Environment(\.accessibilityReduceTransparency) var reduceTransparency
-    /// 当前曲目封面（窗口底的来源）
+    /// 当前曲目封面（窗口底的来源；空闲态用「上次播放」占位曲目）
     @State var windowArtwork: ArtworkImage?
     @State var windowArtworkTrackId: String?
+    /// 空闲态「上次播放」占位（与右栏播放页 / 底部条共用同一实现）
+    @State private var idlePlaceholder = MacIdlePlaceholderStore()
 
     /// 整窗玻璃是否生效（开关 / 有封面 / 未开「降低透明度」；判定唯一实现见 `PlayerGlassBackground`）
     var isWindowGlassActive: Bool {
@@ -136,6 +138,14 @@ struct MacLibraryView: View {
             isEnabled: glassBackgroundEnabled,
             hasArtwork: windowArtwork != nil,
             reduceTransparency: reduceTransparency
+        )
+    }
+
+    /// 玻璃底图展示曲目：真实播放优先，空闲回退「上次播放」占位（纯逻辑见 `MacWindowGlassArtwork`）
+    var glassArtwork: MacWindowGlassArtwork.Selection? {
+        MacWindowGlassArtwork.select(
+            currentTrack: player.currentTrack,
+            idleTrack: idlePlaceholder.display?.track
         )
     }
 
@@ -198,16 +208,21 @@ struct MacLibraryView: View {
         }
     }
 
-    /// 拉取当前曲目封面（切歌后旧结果丢弃），并打一条安全区诊断日志（真机核对用）
+    /// 拉取玻璃底图（真实曲目优先，空闲回退「上次播放」占位；切歌后旧结果丢弃）
     func loadWindowArtwork() async {
-        guard let track = player.currentTrack else {
+        guard let selection = glassArtwork else {
             windowArtwork = nil
             windowArtworkTrackId = nil
             return
         }
+        let track = selection.track
         let trackId = track.stableId
         let image = await services.artworkManager.getArtwork(for: track)
-        guard player.currentTrack?.stableId == trackId else { return }
+        // 陈旧结果守卫：发起后展示曲目已变（切歌 / 占位解析结果变化）→ 丢弃
+        guard glassArtwork?.track.stableId == trackId else { return }
+        if windowArtworkTrackId != trackId {
+            AppLog.info(.ui, "[glass] artwork track=\(track.displayTitle) source=\(selection.source.rawValue)")
+        }
         windowArtwork = image
         windowArtworkTrackId = trackId
     }
@@ -231,9 +246,17 @@ struct MacLibraryView: View {
             isActive: isWindowGlassActive,
             artwork: windowArtwork,
             cacheKey: windowArtworkTrackId,
-            trackId: player.currentTrack?.stableId,
+            trackId: glassArtwork?.track.stableId,
             loadArtwork: { await loadWindowArtwork() }
         ))
+        // 空闲态占位解析（无 currentTrack 时玻璃用「上次播放」封面；与右栏同一 store）：
+        // 切歌 / 启动触发；冷启动 DB 未就绪解析为空时，曲库刷新通知后重试。
+        .task(id: player.currentTrack?.stableId) {
+            await idlePlaceholder.refresh(currentTrack: player.currentTrack)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in
+            Task { await idlePlaceholder.refresh(currentTrack: player.currentTrack) }
+        }
         .navigationTitle(Localized.tingfiName)
         // 玻璃判定结果上送（工具栏背景由窗口内容根读，见 MacWindowGlassChromeState）：
         // 判定点只有 isWindowGlassActive 一处，这里只搬运，不重复判定。
