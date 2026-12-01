@@ -770,6 +770,9 @@
 "mini_restore" = "메인 창으로 돌아가기";
 "window_menu_mini_player" = "미니 플레이어";
 "window_menu_desktop_lyrics" = "데스크톱 가사";
+/* View menu (C layout, 2026-12-01) */
+"view_menu_sidebar" = "사이드바";
+"view_menu_player_bar" = "플레이어 바";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "재생 중인 항목 없음";
 

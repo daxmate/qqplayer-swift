@@ -768,6 +768,9 @@
 "mini_restore" = "Revenir à la fenêtre principale";
 "window_menu_mini_player" = "Mini-lecteur";
 "window_menu_desktop_lyrics" = "Paroles de bureau";
+/* View menu (C layout, 2026-12-01) */
+"view_menu_sidebar" = "Barre latérale";
+"view_menu_player_bar" = "Barre du lecteur";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Aucune lecture";
 

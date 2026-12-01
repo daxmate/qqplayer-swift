@@ -81,6 +81,9 @@ final class DesktopWindowsManager {
     /// 登记主窗（视图侧探针调用）：打稳定 identifier + 保存弱引用。
     func registerMainWindow(_ window: NSWindow) {
         window.identifier = MacMainWindowResolver.windowIdentifier
+        // 禁标签化（2026-12-01）：单主窗架构下「显示标签页栏 / 显示所有标签页」对用户
+        // 无意义 —— tabbingMode = .disallowed 后 AppKit 不再往系统「显示」菜单生成这两项。
+        window.tabbingMode = .disallowed
         registeredMainWindow = window
         AppLog.info(.ui, "ℹ️ 主窗已登记 id=\(window.identifier?.rawValue ?? "-")")
     }
@@ -299,6 +302,8 @@ final class DesktopWindowsManager {
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
         panel.isExcludedFromWindowsMenu = true
+        // 同上：迷你窗 / 桌面歌词窗也不参与标签化，否则「显示标签页栏」会随它们复活。
+        panel.tabbingMode = .disallowed
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         content.frame = NSRect(origin: .zero, size: contentSize)
         content.autoresizingMask = [.width, .height]

@@ -1095,6 +1095,9 @@
 "mini_restore" = "回到主視窗";
 "window_menu_mini_player" = "迷你播放器";
 "window_menu_desktop_lyrics" = "桌面歌詞";
+/* View menu (C layout, 2026-12-01) */
+"view_menu_sidebar" = "側欄";
+"view_menu_player_bar" = "播放器欄";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "未在播放";
 

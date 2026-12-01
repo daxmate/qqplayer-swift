@@ -770,6 +770,9 @@
 "mini_restore" = "メインウィンドウに戻る";
 "window_menu_mini_player" = "ミニプレイヤー";
 "window_menu_desktop_lyrics" = "デスクトップ歌詞";
+/* View menu (C layout, 2026-12-01) */
+"view_menu_sidebar" = "サイドバー";
+"view_menu_player_bar" = "プレーヤーバー";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "再生中の曲はありません";
 

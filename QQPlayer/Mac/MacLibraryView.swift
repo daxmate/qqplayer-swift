@@ -23,6 +23,8 @@ struct MacLibraryView: View {
     @Environment(\.openSettings) var openSettings
     /// 分片：跨文件可见（原 private）
     @Environment(PlayerEngine.self) var player
+    /// 「显示」菜单共享状态（侧栏 / 播放条显隐；组合根注入，视图不直连 .shared）
+    @Environment(MacViewMenuState.self) var viewMenuState
     /// 分片：跨文件可见（原 private）
     @Environment(LibraryIndexer.self) var indexer
     /// search anything 开关（⌘K 命令；2026-09-19 批 3a 起由 Mac 组合根注入，读 `isOpen` 按属性追踪）
@@ -114,6 +116,8 @@ struct MacLibraryView: View {
     @State private var debounceTask: Task<Void, Never>?
     /// 分片：跨文件可见（原 private）
     @State var searchTask: Task<Void, Never>?
+    /// 歌词覆盖层显隐（主窗内浮层；开关不重建 NavigationSplitView）
+    @State private var isLyricsOverlayPresented = false
 
     // MARK: - 整窗玻璃（最小实现：只铺窗口底 + 让底色透出）
 
@@ -207,11 +211,21 @@ struct MacLibraryView: View {
         windowArtworkTrackId = trackId
     }
 
+    /// NavigationSplitView 的可见性绑定：真相源在 MacViewMenuState（菜单与视图共用一份）
+    private var columnVisibilityBinding: Binding<NavigationSplitViewVisibility> {
+        Binding(
+            get: { viewMenuState.columnVisibility },
+            set: { viewMenuState.columnVisibility = $0 }
+        )
+    }
+
     var body: some View {
-        NavigationSplitView {
+        // 两栏版式（2026-12-01「显示菜单 C 版」）：侧栏 + 内容区；
+        // 原右栏播放页改为主窗内歌词覆盖层（见 MacLyricsOverlay），底部播放条挂 safeAreaInset。
+        NavigationSplitView(columnVisibility: columnVisibilityBinding) {
             sidebar
                 .navigationSplitViewColumnWidth(min: 180, ideal: 210, max: 280)
-        } content: {
+        } detail: {
             contentList
                 // 玻璃生效时让窗底透出（关闭时恢复系统列表底色）
                 .scrollContentBackground(isWindowGlassActive ? .hidden : .automatic)
@@ -219,22 +233,27 @@ struct MacLibraryView: View {
                 // 「歌曲列表没做进玻璃」的那一块（关闭时 .automatic = 改前外观）。
                 .alternatingRowBackgrounds(isWindowGlassActive ? .disabled : .automatic)
                 .navigationSplitViewColumnWidth(min: 320, ideal: 420, max: 600)
-        } detail: {
-            MacPlayerView(
-                track: player.currentTrack,
-                artistName: currentArtistName,
-                isPlaying: player.isPlaying,
-                duration: player.duration,
-                playbackTime: player.progress.playbackTime,
-                onPlayPause: togglePlayPause,
-                onNext: { Task { await player.nextTrack(autoplay: true) } },
-                onPrevious: { Task { await player.previousTrack(autoplay: true) } },
-                onSeek: { time in
-                    Task { await player.seek(to: time) }
-                }
-            )
         }
-        // 玻璃只铺三栏内容区：`.background` 跟随 NavigationSplitView 尺寸，安全区链路不断。
+        // 底部播放条：挂整窗 safeAreaInset（不是某一栏），列表/网格自动给它让出高度。
+        // 玻璃判定沿用 MacLibraryView 的唯一实现 isWindowGlassActive，条子只按结果选材质。
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if viewMenuState.isPlayerBarVisible {
+                MacPlayerBar(
+                    artistName: currentArtistName,
+                    isGlassActive: isWindowGlassActive,
+                    onShowLyrics: { isLyricsOverlayPresented = true }
+                )
+            }
+        }
+        // 歌词覆盖层：主窗内浮层（只叠加图层，不重建 NavigationSplitView，列表选中/滚动不受影响）
+        .overlay {
+            if isLyricsOverlayPresented {
+                MacLyricsOverlay(artistName: currentArtistName) {
+                    isLyricsOverlayPresented = false
+                }
+            }
+        }
+        // 玻璃只铺两栏内容区：`.background` 跟随 NavigationSplitView 尺寸，安全区链路不断。
         // 三层修饰器收进 `MacWindowGlassLayer`（逐条平铺会顶到类型检查上限而 timeout），
         // 每层效果一一对应、逐条不变。
         .modifier(MacWindowGlassLayer(
@@ -250,7 +269,7 @@ struct MacLibraryView: View {
         .onChange(of: isWindowGlassActive, initial: true) { _, active in
             glassChromeState.isActive = active
         }
-        // 三栏主界面的最小尺寸走单一事实源（见 MacMainWindowMetrics）：窗口能缩到多小
+        // 两栏主界面的最小尺寸走单一事实源（见 MacMainWindowMetrics）：窗口能缩到多小
         // 由这里决定，scene 侧配 `.windowResizability(.contentMinSize)` 才生效。
         .frame(minWidth: MacMainWindowMetrics.minWidth, minHeight: MacMainWindowMetrics.minHeight)
         .toolbar {
@@ -485,11 +504,11 @@ struct MacLibraryView: View {
 
 }
 
-// MARK: - 整窗玻璃层（三层修饰器，作用于三栏内容区）
+// MARK: - 整窗玻璃层（三层修饰器，作用于两栏内容区）
 
 /// 把「封面毛玻璃底 + 安全区诊断 + 环境值 + 封面拉取」收成一个修饰器：
 /// 与逐条平铺写法效果一一对应，只为准入编译器的类型检查预算（body 已在上限附近）。
-/// - 玻璃底用 `background` 贴在 `NavigationSplitView` 上：尺寸跟随三栏内容区，安全区链路不断；
+/// - 玻璃底用 `background` 贴在 `NavigationSplitView` 上：尺寸跟随两栏内容区，安全区链路不断；
 /// - 环境值供歌词面板把底色改为透明；
 /// - `.task(id:)` 跟随曲目切歌拉封面（切歌后旧结果丢弃见 `loadArtwork`）。
 private struct MacWindowGlassLayer: ViewModifier {
@@ -525,9 +544,9 @@ private struct MacWindowGlassLayer: ViewModifier {
 /// 统一坐标系：**y 向下、原点 = 窗口顶边**（SwiftUI `.global` 的口径）。
 /// - `safeTop` = 窗口高度 − 内容布局高度（= 标题栏高度；铺满整窗时为 0，属正常）
 /// - `windowH` = 窗口高度
-/// - `sidebarMinY` = 三栏根视图顶边在窗口里的 y
+/// - `sidebarMinY` = 两栏根视图顶边在窗口里的 y
 /// - `trafficBottom` = 三个交通灯按钮的下沿（同样 y 向下）——判据：`sidebarMinY >= trafficBottom`
-///   为正常（三栏内容没钻到红绿灯底下或与之重叠）
+///   为正常（两栏内容没钻到红绿灯底下或与之重叠）
 ///
 /// 只做观测：`Color.clear` 不画任何东西，不改布局、不占尺寸。
 private struct MacWindowGlassSafeAreaProbe: View {

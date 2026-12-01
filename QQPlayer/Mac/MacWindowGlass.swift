@@ -64,7 +64,7 @@ struct MacWindowGlass: View {
             ArtworkBlurBackground(artwork: artwork, cacheKey: cacheKey)
             scrimColor
         }
-        // 不铺到安全区外：调用方用 `.background` 贴在三栏内容区上，标题栏保持系统原样
+        // 不铺到安全区外：调用方用 `.background` 贴在两栏内容区上，标题栏保持系统原样
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

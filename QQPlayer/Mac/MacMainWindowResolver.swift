@@ -52,7 +52,7 @@ enum MacMainWindowResolver {
     /// 严格判定「这个窗口是不是主窗」—— became-key 路径与帧观察器用。
     ///
     /// **不退化到 `canBecomeMain`**：设置窗也是普通窗口、也能成为 key，
-    /// 退化会把它当成主窗（撑到三栏界面的最小尺寸 / 把设置窗的帧变化记成主窗跳变）。
+    /// 退化会把它当成主窗（撑到两栏界面的最小尺寸 / 把设置窗的帧变化记成主窗跳变）。
     static func isMainWindow(_ window: NSWindow, registered: NSWindow?) -> Bool {
         guard !(window is NSPanel) else { return false }
         if let registered, window === registered, !window.isReleasedWhenClosed {

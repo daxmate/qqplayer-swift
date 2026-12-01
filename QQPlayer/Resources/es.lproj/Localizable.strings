@@ -770,6 +770,9 @@
 "mini_restore" = "Volver a la ventana principal";
 "window_menu_mini_player" = "Mini reproductor";
 "window_menu_desktop_lyrics" = "Letra de escritorio";
+/* View menu (C layout, 2026-12-01) */
+"view_menu_sidebar" = "Barra lateral";
+"view_menu_player_bar" = "Barra del reproductor";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Nada en reproducción";
 

@@ -265,6 +265,11 @@ jobs:
       - name: Run macOS column width persistence harness
         run: bash scripts/run-mac-column-width-tests.sh
 
+      # 「显示」菜单 C 版（2026-12-01）：侧栏三态切换 + 播放条显隐持久化。
+      # 同上：swiftc 直编 MacViewMenuState.swift + 夹具，无模拟器。
+      - name: Run macOS view menu state harness
+        run: bash scripts/run-mac-view-menu-tests.sh
+
       - name: Build QQPlayerMac
         run: |
           set -o pipefail

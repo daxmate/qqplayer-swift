@@ -765,6 +765,9 @@
 "mini_restore" = "Вернуться в главное окно";
 "window_menu_mini_player" = "Мини-плеер";
 "window_menu_desktop_lyrics" = "Тексты на рабочем столе";
+/* View menu (C layout, 2026-12-01) */
+"view_menu_sidebar" = "Боковая панель";
+"view_menu_player_bar" = "Панель плеера";
 /* Desktop windows (E3) */
 "mini_window_no_track" = "Ничего не играет";
 

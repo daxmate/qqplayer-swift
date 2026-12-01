@@ -15,9 +15,10 @@ import SwiftUI
 /// 也无 `.defaultSize`。外层 flexible frame 把窗口最小尺寸压到 760，内层三栏溢出后被
 /// 窗口裁掉（左栏标签、右栏播放器控制条被切）——「设了 1000 却不生效」的形态。
 enum MacMainWindowMetrics {
-    /// 已授权（三栏主界面）的最小内容尺寸：sidebar 180 + content 320 之外，
-    /// detail 播放页还要放得下封面/控制条，toolbar 也不能开始挤叠。
-    static let minWidth: CGFloat = 1100
+    /// 已授权（两栏主界面 + 底部播放条）的最小内容尺寸：sidebar 180 + 内容区 320 之外，
+    /// 播放条中区（控制 + 进度 400）两侧还要放得下曲名区 / 音量区，toolbar 也不能开始挤叠。
+    /// （三栏时代是 1100 —— 右栏播放页要放封面与控制条；2026-12-01 播放页改浮层后按 900 起。）
+    static let minWidth: CGFloat = 900
     static let minHeight: CGFloat = 720
     /// 首次启动（无历史 frame）时的窗口尺寸：比最小尺寸留出余量。
     static let defaultWidth: CGFloat = 1280
@@ -243,6 +244,8 @@ struct QQPlayerMacApp: App {
             // 纪律：视图层不得直连 `.shared`（棘轮 `ViewSharedSingletonContractTests`）；
             // 新增一个对象 = 在此与 `Settings` 根各登记一行。
             .environment(MacSearchAnythingState.shared)
+            // 「显示」菜单的侧栏 / 播放条开关（菜单与主窗共用的唯一状态源）
+            .environment(MacViewMenuState.shared)
             .environment(MacLibraryFactsStore.shared)
             // 桌面浮窗管理器（批 5b）；浮窗内容另由管理器手工 hosting 装配（见 MacDesktopWindowsManager）
             .environment(DesktopWindowsManager.shared)
@@ -276,7 +279,7 @@ struct QQPlayerMacApp: App {
         }
         .windowStyle(.titleBar)
         .windowToolbarStyle(.unified)
-        // 窗口最小尺寸由内容决定（三栏主界面 = MacMainWindowMetrics.minWidth×minHeight）。
+        // 窗口最小尺寸由内容决定（两栏主界面 = MacMainWindowMetrics.minWidth×minHeight）。
         // 少了这条，macOS 只在首次给 defaultSize，之后用户能一路拖到内容被裁。
         .windowResizability(.contentMinSize)
         // 首次启动（无历史 frame）的窗口尺寸；有历史 frame 时由 MacAppDelegate 启动兜底修正。
@@ -356,6 +359,28 @@ struct QQPlayerMacApp: App {
                     Text("search_any_menu".localized)
                 }
                 .keyboardShortcut("k", modifiers: .command)
+
+                Divider()
+
+                // 显示菜单 C 版（2026-12-01）：两栏主窗的侧栏 / 播放器栏开关。
+                // 状态源是 MacViewMenuState（@Observable 单例）：菜单不在视图环境树里，
+                // 与主窗读同一实例；视图侧仍走 @Environment 注入。
+                // ⌃⌘S / ⌥⌘P 不在 MacKeyboardShortcuts 的 NSEvent 表里，不会双触发。
+                Toggle(isOn: Binding(
+                    get: { MacViewMenuState.shared.isSidebarVisible },
+                    set: { _ in MacViewMenuState.shared.toggleSidebar() }
+                )) {
+                    Text("view_menu_sidebar".localized)
+                }
+                .keyboardShortcut("s", modifiers: [.control, .command])
+
+                Toggle(isOn: Binding(
+                    get: { MacViewMenuState.shared.isPlayerBarVisible },
+                    set: { _ in MacViewMenuState.shared.togglePlayerBar() }
+                )) {
+                    Text("view_menu_player_bar".localized)
+                }
+                .keyboardShortcut("p", modifiers: [.option, .command])
             }
             // 窗口菜单（2026-11-30）：追加到系统自带「窗口」菜单内（最小化 / 缩放 /
             // 前置全部窗口 / 窗口列表都由系统提供，这里只补两项切换）。
