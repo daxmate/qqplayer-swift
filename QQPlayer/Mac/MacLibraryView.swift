@@ -244,7 +244,7 @@ struct MacLibraryView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // 底部播放条：挂整窗 safeAreaInset（不是某一栏），列表/网格自动给它让出高度。
         // 玻璃判定沿用 MacLibraryView 的唯一实现 isWindowGlassActive，条子只按结果选材质。
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        .safeAreaInset(edge: .bottom, spacing: DesignTokens.space0) {
             if viewMenuState.isPlayerBarVisible {
                 MacPlayerBar(
                     artistName: currentArtistName,
