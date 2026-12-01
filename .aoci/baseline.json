@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T11:54:27Z",
+  "updated_at": "2026-12-01T12:04:24Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -9536,9 +9536,9 @@
     },
     "TingFi/Views/Player/CollapsiblePlayerControls.swift": {
       "role": "index",
-      "sha256": "d56d9d7a3d475c36224628de0744fab447339b58dcde9cc392a03c480cfe8da0",
-      "size": 11186,
-      "normalized_sha256": "d56d9d7a3d475c36224628de0744fab447339b58dcde9cc392a03c480cfe8da0"
+      "sha256": "d7a9656b48cdcd9fe85f18ebbe676e54750288c4bdf47267099f3aa6463b4ac2",
+      "size": 11439,
+      "normalized_sha256": "d7a9656b48cdcd9fe85f18ebbe676e54750288c4bdf47267099f3aa6463b4ac2"
     },
     "TingFi/Views/Player/KaraokeControlBar.swift": {
       "role": "index",
@@ -9578,9 +9578,9 @@
     },
     "TingFi/Views/Player/PlayerGestureLogic.swift": {
       "role": "index",
-      "sha256": "1913173d4f7a1794d56bab78c388e5ea45226a57eb6460481c7f93c18bbbb458",
-      "size": 7847,
-      "normalized_sha256": "1913173d4f7a1794d56bab78c388e5ea45226a57eb6460481c7f93c18bbbb458"
+      "sha256": "83f4a7c20798d72be1d7227f742980f8032eee148d6b2b43511e8cf7a081df0c",
+      "size": 8337,
+      "normalized_sha256": "83f4a7c20798d72be1d7227f742980f8032eee148d6b2b43511e8cf7a081df0c"
     },
     "TingFi/Views/Player/PlayerOverlays.swift": {
       "role": "index",
@@ -9590,9 +9590,9 @@
     },
     "TingFi/Views/Player/PlayerProgressViews.swift": {
       "role": "index",
-      "sha256": "0a5eacb14f8f024dbd60473e2db1679f829e10920456475be9b5047440fb5f81",
-      "size": 5760,
-      "normalized_sha256": "0a5eacb14f8f024dbd60473e2db1679f829e10920456475be9b5047440fb5f81"
+      "sha256": "525b6e62a84f58bd8a316c6d56738e63e4c3756c87147588efb30fa64a2d3e2c",
+      "size": 7824,
+      "normalized_sha256": "525b6e62a84f58bd8a316c6d56738e63e4c3756c87147588efb30fa64a2d3e2c"
     },
     "TingFi/Views/Player/PlayerUtilityViews.swift": {
       "role": "index",
@@ -9608,9 +9608,9 @@
     },
     "TingFi/Views/Player/PlayerView+PageGestures.swift": {
       "role": "index",
-      "sha256": "bb2686ed134ddea9bbca0d51f893889e6c53586b1fea547db027bfba0173c6da",
-      "size": 11164,
-      "normalized_sha256": "bb2686ed134ddea9bbca0d51f893889e6c53586b1fea547db027bfba0173c6da"
+      "sha256": "3016aa9305f4301bae6d599b827e9946e3d0f10e34b0e16cb61ac19a36809b6b",
+      "size": 12210,
+      "normalized_sha256": "3016aa9305f4301bae6d599b827e9946e3d0f10e34b0e16cb61ac19a36809b6b"
     },
     "TingFi/Views/Player/PlayerView+PlaybackSupport.swift": {
       "role": "index",
@@ -9626,9 +9626,9 @@
     },
     "TingFi/Views/Player/PlayerView.swift": {
       "role": "index",
-      "sha256": "538e5e7669aa09006052a353bf082c9e986086284d9c48d8a6232fb9b38a216a",
-      "size": 21290,
-      "normalized_sha256": "538e5e7669aa09006052a353bf082c9e986086284d9c48d8a6232fb9b38a216a"
+      "sha256": "7d8faef1da9f2b5a4712ca39660928aa817d29ac1ecb14b03154dd564be0e3b6",
+      "size": 21608,
+      "normalized_sha256": "7d8faef1da9f2b5a4712ca39660928aa817d29ac1ecb14b03154dd564be0e3b6"
     },
     "TingFi/Views/Player/QueueManagementView.swift": {
       "role": "index",
@@ -10754,9 +10754,9 @@
     },
     "TingFiTests/PlayerGestureLogicTests.swift": {
       "role": "index",
-      "sha256": "9374cad778cb546b0ac98d3a5a001d77d5fe6083b35f4534c9c75725c6a64b25",
-      "size": 16131,
-      "normalized_sha256": "9374cad778cb546b0ac98d3a5a001d77d5fe6083b35f4534c9c75725c6a64b25"
+      "sha256": "893604f165c32e890543d1964c2ccaedee6924c997fde91cad03fc12ee790cba",
+      "size": 17916,
+      "normalized_sha256": "893604f165c32e890543d1964c2ccaedee6924c997fde91cad03fc12ee790cba"
     },
     "TingFiTests/PlayerGlassBackgroundTests.swift": {
       "role": "index",
@@ -11450,9 +11450,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "23752f696e5201e671d7d1bdc05516f92a2d0ddb6d4488a507791bc872469f65",
-      "size": 477956,
-      "normalized_sha256": "23752f696e5201e671d7d1bdc05516f92a2d0ddb6d4488a507791bc872469f65"
+      "sha256": "b3700a21782973731a0d6ad54104ce7c8f877bb6fe59ff81b0f4fc02a9939610",
+      "size": 478605,
+      "normalized_sha256": "b3700a21782973731a0d6ad54104ce7c8f877bb6fe59ff81b0f4fc02a9939610"
     },
     "aoci.meta.txt": {
       "role": "index",
