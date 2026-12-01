@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T07:19:11Z",
+  "updated_at": "2026-12-01T07:37:25Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -53,9 +53,9 @@
     },
     "CHANGELOG.md": {
       "role": "index",
-      "sha256": "b9327ae1f53ae43513796fbd3b7cc01997cb4eedaef2e9e7b5e4c75ab53237e6",
-      "size": 32735,
-      "normalized_sha256": "b9327ae1f53ae43513796fbd3b7cc01997cb4eedaef2e9e7b5e4c75ab53237e6"
+      "sha256": "d36359427e7efbd7fac805b2f4c7d56d8ec6da3fbba2e4b900754f7069bf9b77",
+      "size": 32930,
+      "normalized_sha256": "d36359427e7efbd7fac805b2f4c7d56d8ec6da3fbba2e4b900754f7069bf9b77"
     },
     "LICENSE": {
       "role": "index",
