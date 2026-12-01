@@ -278,6 +278,41 @@ struct GaplessFormatCompatibilityTests {
     }
 }
 
+// MARK: - ③b 下一首选择（iOS 预调度 / macOS SFB 预排共用判定）
+
+@Suite("GaplessNextIndex：自动下一首的队列语义")
+struct GaplessNextIndexTests {
+    @Test("空队列：不预排")
+    func emptyQueueHasNoNext() {
+        #expect(GaplessNextIndex.next(queueCount: 0, currentIndex: 0, isRepeating: true, isLoopingSong: false) == nil)
+    }
+
+    @Test("单曲：不预排（同曲循环由曲终重载处理）")
+    func singleTrackHasNoNext() {
+        #expect(GaplessNextIndex.next(queueCount: 1, currentIndex: 0, isRepeating: true, isLoopingSong: false) == nil)
+    }
+
+    @Test("队列中间：预排下一首")
+    func middleTrackPreloadsNext() {
+        #expect(GaplessNextIndex.next(queueCount: 5, currentIndex: 2, isRepeating: false, isLoopingSong: false) == 2 + 1)
+    }
+
+    @Test("队列末尾且未开重复：不预排")
+    func lastTrackWithoutRepeatHasNoNext() {
+        #expect(GaplessNextIndex.next(queueCount: 5, currentIndex: 4, isRepeating: false, isLoopingSong: false) == nil)
+    }
+
+    @Test("队列末尾且开重复：回到队首")
+    func lastTrackWithRepeatWrapsToStart() {
+        #expect(GaplessNextIndex.next(queueCount: 5, currentIndex: 4, isRepeating: true, isLoopingSong: false) == 0)
+    }
+
+    @Test("单曲循环：任何位置都不预排")
+    func loopingSongNeverPreloads() {
+        #expect(GaplessNextIndex.next(queueCount: 5, currentIndex: 1, isRepeating: true, isLoopingSong: true) == nil)
+    }
+}
+
 // MARK: - ④ 调用点收口契约（禁止绕过唯一入口）
 
 /// 扫描基建（fail-closed：读不到 / 扫描面塌陷 = 红）。

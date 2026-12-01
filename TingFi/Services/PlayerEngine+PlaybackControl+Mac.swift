@@ -62,6 +62,11 @@
             // Play history: settle the outgoing session before tearing down.
             PlayHistoryRecorder.shared.playbackEnded(track: currentTrack, at: nowPlayingElapsedTime())
 
+            // 手动/自动切歌：先作废 SFB 已预排的下一首（player.stop() 随后会清空解码队列）。
+            sfbAudioManager.clearQueuedGaplessNext()
+            sfbPendingGaplessNext = nil
+            sfbGaplessWatchdogDeadline = nil
+
             // Stop current playback and clean up.
             playerNode.stop()
             if audioEngine.isRunning {
@@ -102,6 +107,8 @@
                     currentTrack = track
                     playbackState = .stopped
                     isLoadingTrack = false
+                    // 同格式下一首预排进引擎，曲终无缝接续（不兼容时保留普通切歌）。
+                    preloadSFBGaplessNextIfNeeded()
                     AppLog.info(.general, "✅ macOS delegated to SFBAudioEngine: \(url.lastPathComponent)")
                     return true
                 } catch {

@@ -1107,6 +1107,7 @@
 				"Services/PlayerEngine+PlaybackControl.swift",
 				"Services/PlayerEngine+Queue.swift",
 				"Services/PlayerEngine+SFB.swift",
+				"Services/PlayerEngine+SFBGapless+Mac.swift",
 				"Services/PlayerEngine+Volume+Mac.swift",
 				Services/PlayerVolumeModel.swift,
 				Services/PlayHistoryRecorder.swift,

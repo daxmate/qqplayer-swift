@@ -44,10 +44,16 @@ extension SFBAudioEngineManager {
         }
 
         if duration > 0 && currentTime >= duration {
-            AppLog.info(.general, "🏁 SFBAudioEngine track completed: \(currentTime)/\(duration)")
-            // Track completion will be handled by PlayerEngine
-            isPlaying = false
-            updateTimer?.invalidate()
+            if hasQueuedGaplessNext {
+                // 已预排下一首：引擎会在本曲末帧无缝接续（delegate 推进状态）。
+                // 这里不能把 isPlaying 置 false / 停表，否则 PlayerEngine 侧会当成普通停播。
+                currentTime = duration
+            } else {
+                AppLog.info(.general, "🏁 SFBAudioEngine track completed: \(currentTime)/\(duration)")
+                // Track completion will be handled by PlayerEngine
+                isPlaying = false
+                updateTimer?.invalidate()
+            }
         }
     }
 

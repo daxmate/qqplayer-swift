@@ -67,14 +67,13 @@
         }
 
         private func nextPlayableIndexForPreload() -> Int? {
-            guard !playbackQueue.isEmpty, !isLoopingSong else { return nil }
-            if currentIndex < playbackQueue.count - 1 {
-                return currentIndex + 1
-            }
-            if isRepeating {
-                return 0
-            }
-            return nil
+            // 决策上收纯函数（GaplessNextIndex，有单测）：iOS 与 macOS/SFB 共用同一套队列语义。
+            GaplessNextIndex.next(
+                queueCount: playbackQueue.count,
+                currentIndex: currentIndex,
+                isRepeating: isRepeating,
+                isLoopingSong: isLoopingSong
+            )
         }
 
         private func canGaplesslySchedule(_ currentFile: AVAudioFile, with nextFile: AVAudioFile) -> Bool {
@@ -454,8 +453,9 @@
 
     extension PlayerEngine {
         // macOS native scheduling: no background execution limits, so no
-        // background monitoring and no UIKit background task. Gapless scheduling
-        // will be ported with the SFB macOS batch.
+        // background monitoring and no UIKit background task.
+        // SFB 路径的无缝预排见 PlayerEngine+SFBGapless+Mac.swift（2026-12-01 A3）：
+        // 同格式相邻曲目由引擎接续；格式不一致保留普通切歌间隙（判定见 SFBAudioEngineManager+Mac）。
 
         @discardableResult
         func scheduleSegment(from startFrame: AVAudioFramePosition, file: AVAudioFile, track: Track? = nil, trackIndex: Int? = nil) -> Bool {

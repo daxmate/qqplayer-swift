@@ -204,10 +204,14 @@ extension PlayerEngine {
     /// 而改动队列的入口全在本文件（跨平台）。此前两者没有连接 —— 点「随机」只重排了 `playbackQueue`，
     /// 已排入 `playerNode` 的旧邻居段仍在，曲终 `promoteGaplessNextIfAvailable()` 直接提升旧 index ⇒
     /// 用户听到的是「随机开着，自动播的下一首还是原顺序」。
-    /// macOS 无无缝预载状态机 ⇒ 空实现（平台差异收在这一处，调用点保持一行）。
+    /// macOS 的 SFB 预排同样必须作废（否则下一首仍是旧邻居）。
     private func invalidatePreloadedNextAfterQueueChange() {
         #if os(iOS)
             invalidatePreloadedNextForOrderChange()
+        #elseif os(macOS)
+            sfbAudioManager.clearQueuedGaplessNext()
+            sfbPendingGaplessNext = nil
+            sfbGaplessWatchdogDeadline = nil
         #endif
     }
 

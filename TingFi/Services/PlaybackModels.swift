@@ -245,3 +245,22 @@ enum GaplessFormatCompatibility {
             && current.isInterleaved == next.isInterleaved
     }
 }
+
+/// 「自动播放的下一首」选择判定（纯函数，可单测）。
+///
+/// 2026-12-01 抽自 `PlayerEngine+AudioScheduling.nextPlayableIndexForPreload`：iOS 预调度与
+/// macOS/SFB 预排下一首必须用同一套队列语义（同曲循环不预排、随机/重复达末尾回到队首），
+/// 避免两端各写一份判定后行为漂移。
+enum GaplessNextIndex {
+    /// - Returns: 可预载的下一首下标；`nil` 表示不预排（空队列 / 单曲循环 / 队列末尾且未开重复）。
+    static func next(queueCount: Int, currentIndex: Int, isRepeating: Bool, isLoopingSong: Bool) -> Int? {
+        guard queueCount > 0, !isLoopingSong else { return nil }
+        if currentIndex < queueCount - 1 {
+            return currentIndex + 1
+        }
+        if isRepeating {
+            return 0
+        }
+        return nil
+    }
+}

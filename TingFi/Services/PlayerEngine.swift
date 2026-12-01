@@ -132,6 +132,10 @@ class PlayerEngine: NSObject {
     @ObservationIgnored lazy var sfbAudioManager = SFBAudioEngineManager.shared
     @ObservationIgnored var usingSFBEngine = false
     var isUsingSFBEngine: Bool { usingSFBEngine }
+    /// macOS/SFB 无缝：已预排进 SFBAudioPlayer 的下一首（用于接续时对齐 index / UI 状态）。
+    @ObservationIgnored var sfbPendingGaplessNext: Track?
+    /// macOS/SFB 无缝：预排后曲终迟迟未接续的兜底截止时刻（超时回退普通切歌，避免卡住）。
+    @ObservationIgnored var sfbGaplessWatchdogDeadline: Date?
     // EQ integration
     @ObservationIgnored let eqManager = EQManager.shared
 

@@ -33,6 +33,23 @@ class SFBAudioEngineManager: NSObject, AudioPlayer.Delegate {
     @ObservationIgnored var updateTimer: Timer?
     @ObservationIgnored private var eqAttachmentFailed = false
 
+    // MARK: - Gapless 预排下一首（2026-12-01，仅 macOS 路径使用）
+
+    /// 已排入 SFBAudioPlayer 解码队列的下一首 URL（同格式才排；不同格式留普通切歌间隙）。
+    /// iOS 原生格式走 AVAudioEngine 预调度；SFB 在 iOS 只接非原生格式（见 canHandle），故不启用。
+    @ObservationIgnored var queuedGaplessNextURL: URL?
+    /// 已排入队列的解码器：用于在 delegate 回调里识别「这一任 nowPlaying 是我们预排的下一首」。
+    @ObservationIgnored var queuedGaplessNextDecoder: (any PCMDecoding)?
+    /// 预排下一首的总时长（切歌瞬间写回 `duration`，避免进度条按旧曲时长跳变）。
+    @ObservationIgnored var queuedGaplessNextDuration: TimeInterval = 0
+    /// 预排的下一首真正开始渲染时回调；由 PlayerEngine 接管 index / currentTrack / NowPlaying。
+    @ObservationIgnored var onGaplessNextStarted: (() -> Void)?
+
+    /// SFBAudioPlayer 队列里是否还有已排入的下一首（引擎自身即事实源）。
+    var hasQueuedGaplessNext: Bool {
+        audioPlayer?.queueIsEmpty == false
+    }
+
     nonisolated private func configureDefaultSFBBands(for equalizer: AVAudioUnitEQ) {
         let numberOfBands = equalizer.bands.count
         let minFreq = 20.0

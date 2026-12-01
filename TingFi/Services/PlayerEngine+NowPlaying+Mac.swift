@@ -132,7 +132,13 @@
                 playbackTimeUpdatedAt = Date()
 
                 if duration > 0, playbackTime >= duration {
-                    await handleTrackEnd()
+                    // 已预排下一首时不能在曲终直接停播/重载（会打断引擎接续）：
+                    // 交给 SFBAudioPlayer 的 nowPlayingChanged 推进状态；超时未接续再兜底。
+                    if sfbAudioManager.hasQueuedGaplessNext {
+                        handleSFBGaplessStallIfNeeded()
+                    } else {
+                        await handleTrackEnd()
+                    }
                     return
                 }
                 if abs(playbackTime - lastControlCenterUpdate) >= 0.5 {

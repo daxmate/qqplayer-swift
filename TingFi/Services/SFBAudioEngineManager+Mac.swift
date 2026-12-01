@@ -34,6 +34,8 @@
             }
 
             player.stop()
+            // 新一轮手动/自动切歌：作废已预排的下一首（player.stop() 已清空解码队列，这里只清状态）
+            clearGaplessQueueState()
             cleanupEqualizer()
             try Task.checkCancellation()
 
@@ -89,6 +91,7 @@
 
         func stop() {
             audioPlayer?.stop()
+            clearGaplessQueueState()
             isPlaying = false
             currentTime = 0
             currentTrack = nil
@@ -96,6 +99,89 @@
             decoderSampleRate = 0
             updateTimer?.invalidate()
             cleanupEqualizer()
+        }
+
+        // MARK: - Gapless 预排（同格式相邻曲目）
+
+        /// 把下一首解码器预排进 SFBAudioPlayer 的解码队列；曲终由引擎无缝接续。
+        ///
+        /// 判定复用引擎自身语义（`formatWillBeGaplessIfEnqueued` = 声道数 / 采样率 / 声道布局等价，
+        /// 与 iOS 端 `GaplessFormatCompatibility` 同一语义，但以实际渲染格式为准）：
+        /// 不兼容时**不排**、返回 false，由 PlayerEngine 保留普通切歌（允许间隙），并落日志。
+        func prepareGaplessNext(url: URL) async -> Bool {
+            guard let player = audioPlayer, isPlaying else { return false }
+            guard !hasQueuedGaplessNext else { return queuedGaplessNextURL == url }
+            guard queuedGaplessNextURL != url else { return true }
+
+            let track = await Task.detached(priority: .userInitiated) { SFBTrack(url: url) }.value
+            guard let decoder = try? track.decoder(enableDoP: false) else {
+                AppLog.warn(.general, "⚠️ Gapless 预排跳过（无法创建解码器）：\(url.lastPathComponent)")
+                return false
+            }
+
+            // 先 open：`processingFormat` 在首次 open 时才写入；SFBAudioPlayer 的解码循环
+            // 会跳过已 open 的解码器（AudioPlayer.mm `if (!decoderState->decoder_.isOpen)`）。
+            do {
+                try decoder.open()
+            } catch {
+                AppLog.warn(.general, "⚠️ Gapless 预排跳过（open 失败）：\(error)")
+                return false
+            }
+
+            guard player.formatWillBeGaplessIfEnqueued(decoder.processingFormat) else {
+                AppLog.info(
+                    .general,
+                    "ℹ️ Gapless 不适用（格式/采样率/声道不一致，保留普通切歌间隙）：\(url.lastPathComponent)"
+                )
+                return false
+            }
+
+            do {
+                try player.enqueue(decoder)
+            } catch {
+                AppLog.warn(.general, "⚠️ Gapless 预排失败（enqueue）：\(error)")
+                return false
+            }
+
+            queuedGaplessNextURL = url
+            queuedGaplessNextDecoder = decoder
+            queuedGaplessNextDuration = track.duration
+            AppLog.info(.general, "✅ Gapless 下一首已排入 SFBAudioPlayer：\(url.lastPathComponent)")
+            return true
+        }
+
+        /// 作废已排入的下一首（队列顺序/成员变化、手动切歌、停止时调用）。
+        func clearQueuedGaplessNext() {
+            audioPlayer?.clearQueue()
+            clearGaplessQueueState()
+        }
+
+        private func clearGaplessQueueState() {
+            queuedGaplessNextURL = nil
+            queuedGaplessNextDecoder = nil
+            queuedGaplessNextDuration = 0
+        }
+
+        /// nowPlaying 切到预排解码器：把引擎侧时长/采样率/进度对齐，再交给 PlayerEngine 更新 UI 状态。
+        private func promoteQueuedGaplessNext(_ decoder: PCMDecoding) {
+            currentTime = 0
+            duration = queuedGaplessNextDuration
+            decoderFrameLength = decoder.length
+            decoderSampleRate = decoder.processingFormat.sampleRate
+            clearGaplessQueueState()
+            isPlaying = true
+            onGaplessNextStarted?()
+        }
+
+        // MARK: - AudioPlayer.Delegate（无缝切歌）
+
+        nonisolated func audioPlayer(_ audioPlayer: AudioPlayer, nowPlayingChanged nowPlaying: PCMDecoding?) {
+            Task { @MainActor [weak self] in
+                guard let self, let nowPlaying else { return }
+                guard let queued = self.queuedGaplessNextDecoder,
+                      (nowPlaying as AnyObject) === (queued as AnyObject) else { return }
+                self.promoteQueuedGaplessNext(nowPlaying)
+            }
         }
 
         func seek(to time: TimeInterval) throws {
