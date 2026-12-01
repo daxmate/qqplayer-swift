@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T01:20:06Z",
+  "updated_at": "2026-12-01T01:26:16Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -53,9 +53,9 @@
     },
     "CHANGELOG.md": {
       "role": "index",
-      "sha256": "d4c3516fec20375944ccded5d29f6e74b1b4a9162963092467af18368f0c8f8d",
-      "size": 30285,
-      "normalized_sha256": "d4c3516fec20375944ccded5d29f6e74b1b4a9162963092467af18368f0c8f8d"
+      "sha256": "ac57c2b5315d74e3405f8deac6913bef26ccab92b6fd166f958351d910103c53",
+      "size": 31300,
+      "normalized_sha256": "ac57c2b5315d74e3405f8deac6913bef26ccab92b6fd166f958351d910103c53"
     },
     "LICENSE": {
       "role": "index",
@@ -143,9 +143,9 @@
     },
     "QQPlayer.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "b166ae19635112af46885124ce85d4c766b220d0b650dda0d281d55ef4a4df24",
+      "sha256": "57f646ff6c4b1b4cae195a3ba517cf5d0051b28b7baffbbf432e7fd86e47dcdc",
       "size": 205598,
-      "normalized_sha256": "b166ae19635112af46885124ce85d4c766b220d0b650dda0d281d55ef4a4df24"
+      "normalized_sha256": "57f646ff6c4b1b4cae195a3ba517cf5d0051b28b7baffbbf432e7fd86e47dcdc"
     },
     "QQPlayer.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -5900,9 +5900,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "e4577c182a4fdbd4b47a474ad54e703b963b27d57be4bd1c5e76341a1185c625",
-      "size": 473655,
-      "normalized_sha256": "e4577c182a4fdbd4b47a474ad54e703b963b27d57be4bd1c5e76341a1185c625"
+      "sha256": "a8d6d7dcf5ed8edb55e335d304f5f0a6256b8277c37eac09eed464b4d7fddff5",
+      "size": 473615,
+      "normalized_sha256": "a8d6d7dcf5ed8edb55e335d304f5f0a6256b8277c37eac09eed464b4d7fddff5"
     },
     "aoci.meta.txt": {
       "role": "index",

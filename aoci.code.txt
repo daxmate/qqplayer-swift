@@ -14,7 +14,7 @@ PlayerWidgetExtension.entitlements[FI4T]: F:PlayerWidgetExtension target 的 ent
 QQPlayerMac-Info.plist[FN5T]: F:macOS target 的 Info.plist 补充片段：用显式 plist 承载数组型键 NSBonjourServices（_qqplayer-sync._tcp） | R:code:QQPlayer/Info.plist,code:QQPlayer/Sync/SyncListener.swift,code:QQPlayer/Sync/SyncBrowser.swift | A:NSBonjourServices | S:INFOPLIST_KEY_NSBonjourServices 不被 Xcode 支持，须显式 plist 合并；服务类型三处必须一致
 README.md[SZ7L]: F:项目总览：现名「婷听 TingFi」（原 QQPlayer）、平台矩阵与版号口径（见 CHANGELOG/tag）、双端功能清单、局域网配对与同步、目录/脚本清单、测试与构建（CI 四job）；8 语言本地化（ja/ko/es 已全量）；含标签刮削与下载后自动刮削；产品页截图（macOS/iPhone/CarPlay） | R:code:docs/logging.md,code:scripts/build-app.sh | A:- | S:功能矩阵须与 target 能力同步；CI main 走自托管 qqplayer-macos、PR 走 macos-latest；批量刮削取首候选写全字段且不改名，下载后自动刮削默认关；图只放 assets/screenshots（docs/ gitignore）；改名后文案统一「婷听 TingFi」，引导路径「我的 iPhone → 婷听」与显示名一致；倍速上限 1.0x；跨端续播默认开
 QQPlayerMac.entitlements[FS8T]: F:macOS 授权：App Group B6FA37AYT5.dsqcommon（共享资源根）＋ network.client；未声明 App Sandbox（非沙盒，便于共享根与旧路径 symlink） | R:code:QQPlayer/Services/DSQSharedPaths.swift, code:QQPlayer/QQPlayer.entitlements | A:com.apple.security.application-groups | S:App Group ID 必须与 DSQSharedLocations.appGroupIdentifier 一致；删 network.client → 在线搜索/模型下载全断
-CHANGELOG.md[SV6L]: F:版本变更记录（Keep a Changelog / 中文）：按版本分节记 ✨新增 / ⚙️改进 / 🐛修复 / 🔧工程；最新 2.3.1（2026-11-30：macOS 文件菜单 v1 / 刷新排队 / 繁简字形） | R:- | A:- | S:发版时与版本号同批更新；开发中条目先落「未发布」段，发版时并入版本节并保留 compare 链接；每条只写能对上真实提交的事实，tag 必须已存在
+CHANGELOG.md[SL5L]: F:版本变更日志（Keep a Changelog + 语义化版本，中文）：每版一节，含新功能/改进/修复与对比链接；2.3.2 收录播放菜单、显示菜单、播放器栏版式、窗口菜单与移除标签页项 | R:- | A:- | S:CHANGELOG 只写中文，英文只进 GitHub Release 正文；发版必带 patch 升号 + 本节 + 对比链接行；节末紧跟 [x.y.z]: compare 链接再进上一版
 
 ===/<repository>/.github/workflows/===
 ci.yml[OQ7L]: F:GitHub Actions CI 五 job：AOCI 索引守卫、Swift（lint/格式/成员/iOS 单测/零警告）、local-harness、macOS（构建+资源断言+三种 swiftc harness）、Siri | R:code:scripts/xcbuild.sh, code:scripts/check-aoci-abs-paths.sh, code:scripts/run-local-sync-tests.sh, code:scripts/run-dsq-shared-tests.sh, code:scripts/run-mac-column-width-tests.sh, code:scripts/run-mac-view-menu-tests.sh | A:jobs aoci-index-hygiene,Swift,local-harness,macOS,Siri | S:push main 走自托管 runner、PR 回落 macos-latest；iOS 测试按 UDID 选设备；不得再加 actions/cache；警告零容忍
@@ -40,7 +40,7 @@ Contents.json[FU2T]: F:PlayerWidget 资源目录（Assets.xcassets）的根声�
 Contents.json[FU2T]: F:Widget 背景颜色集声明（universal，无显式色值） | R:- | A:- | S:-
 
 ===/<repository>/QQPlayer.xcodeproj/===
-project.pbxproj[FV8L]: F:Xcode 工程：target 成员、build settings、资源/SPM；版号 2.3.1/98；显示名 TingFi；Mac 专属新文件要同进 ios-exceptions 与 mac-whitelist | R:- | A:- | S:归属由 scripts/pbxproj-membership.py 维护；新增测试用 scripts/add-test-file.py；CarPlay 标 ios-only；显示菜单新增 4 个 Mac 文件（含 MacLibraryView+Layout 分片）均已双双登记
+project.pbxproj[FV8L]: F:Xcode 工程：target 成员、build settings、资源/SPM；版号 2.3.2/99；显示名 TingFi；Mac 专属新文件要同进 ios-exceptions 与 mac-whitelist | R:- | A:- | S:版号只用 scripts/bump-version.sh 改（项目级 + 跟随 target）；归属由 scripts/pbxproj-membership.py 维护；CarPlay 标 ios-only；测试 target 1.0/1 不动
 
 ===/<repository>/QQPlayer.xcodeproj/project.xcworkspace/===
 contents.xcworkspacedata[FV2T]: F:Xcode workspace 元数据，仅自引用 container:QQPlayer.xcodeproj | R:- | A:- | S:-
