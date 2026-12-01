@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T01:26:16Z",
+  "updated_at": "2026-12-01T03:23:32Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -1358,9 +1358,9 @@
     },
     "QQPlayer/Mac/Update/UpdateFeedParser.swift": {
       "role": "index",
-      "sha256": "4a563827a6cc83d17cba1b74087856c19000c66a2484f67446cb740af1676744",
-      "size": 8257,
-      "normalized_sha256": "4a563827a6cc83d17cba1b74087856c19000c66a2484f67446cb740af1676744"
+      "sha256": "458187de25562a27472cb5ae4ed10830b857b3a4c1cdee637075334baf6d7454",
+      "size": 8466,
+      "normalized_sha256": "458187de25562a27472cb5ae4ed10830b857b3a4c1cdee637075334baf6d7454"
     },
     "QQPlayer/Mac/Update/UpdatePreferences.swift": {
       "role": "index",
@@ -4982,9 +4982,9 @@
     },
     "QQPlayerTests/MacUpdateFeedTests.swift": {
       "role": "index",
-      "sha256": "4239d8162b15e51b4bd2dc2e00e26f9d52424e9fe65e571d21985853054cbc2c",
-      "size": 7502,
-      "normalized_sha256": "4239d8162b15e51b4bd2dc2e00e26f9d52424e9fe65e571d21985853054cbc2c"
+      "sha256": "14187bb88e7106fe474b82cae08573ccae04ed67608e54abbab4adda2794fbad",
+      "size": 9516,
+      "normalized_sha256": "14187bb88e7106fe474b82cae08573ccae04ed67608e54abbab4adda2794fbad"
     },
     "QQPlayerTests/MacUpdatePolicyTests.swift": {
       "role": "index",
@@ -5900,9 +5900,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "a8d6d7dcf5ed8edb55e335d304f5f0a6256b8277c37eac09eed464b4d7fddff5",
-      "size": 473615,
-      "normalized_sha256": "a8d6d7dcf5ed8edb55e335d304f5f0a6256b8277c37eac09eed464b4d7fddff5"
+      "sha256": "239c5503cec6754a8fa30e31d9bc07e3e8180395a347b0bf2b2fbabd3c30d63e",
+      "size": 474007,
+      "normalized_sha256": "239c5503cec6754a8fa30e31d9bc07e3e8180395a347b0bf2b2fbabd3c30d63e"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -5954,9 +5954,9 @@
     },
     "docs/mac-update.md": {
       "role": "index",
-      "sha256": "09b2bb0f1cfbf0a6d78399e1e0d4e3ca054c8262d9cad7721fcd249976f71800",
-      "size": 8745,
-      "normalized_sha256": "09b2bb0f1cfbf0a6d78399e1e0d4e3ca054c8262d9cad7721fcd249976f71800"
+      "sha256": "4444f64fc3faa37a4562a4683892b0319d411c3bf77007581092a22fbe3f3971",
+      "size": 8806,
+      "normalized_sha256": "4444f64fc3faa37a4562a4683892b0319d411c3bf77007581092a22fbe3f3971"
     },
     "docs/preflight.md": {
       "role": "index",
