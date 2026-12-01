@@ -15,7 +15,7 @@
 # 覆盖不到的（刻意留白）：
 #   - 真机视觉（颜色 / 材质 / 圆角）——harness 只做视图树与几何断言；
 #   - SwiftUI `.sharedBackgroundVisibility` 的数据面 → 由
-#     QQPlayerTests/MacWindowChromeShapeContractTests.swift 的文本契约锁；
+#     QQPlayerTests/MacWindowChromeShapeContractTests.swift 的文本契约锁（源码目录名未改）；
 #   - macOS 26 以下的 Liquid Glass 摘除 → 自动 SKIP 并打印，legacy 材质 / chrome / 工具栏用例照跑。
 #
 # 「约束数为何不断言」（2026-11-24 复核后如实标注）：

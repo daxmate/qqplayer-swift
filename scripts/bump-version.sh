@@ -5,7 +5,7 @@
 # 用法：./scripts/bump-version.sh <marketing> <build>
 #   例：./scripts/bump-version.sh 1.2.0 63
 #
-# 1) 改 QQPlayer.xcodeproj/project.pbxproj 里**项目级** Debug/Release 两个
+# 1) 改 TingFi.xcodeproj/project.pbxproj 里**项目级** Debug/Release 两个
 #    XCBuildConfiguration 的 MARKETING_VERSION / CURRENT_PROJECT_VERSION；
 #    各 target 默认继承（iOS 与 macOS 因此天然同步）。
 # 2) 「跟随式同步」target 级覆盖：某个 target 配置写死了旧版值（即本次改前
@@ -37,7 +37,7 @@ if [[ ! "$BUILD" =~ ^[1-9][0-9]*$ ]]; then
 fi
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
-PBX="$ROOT/QQPlayer.xcodeproj/project.pbxproj"
+PBX="$ROOT/TingFi.xcodeproj/project.pbxproj"
 
 if [[ ! -f "$PBX" ]]; then
   echo "❌ 找不到 $PBX" >&2

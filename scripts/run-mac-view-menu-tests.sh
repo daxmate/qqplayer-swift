@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run-mac-view-menu-tests.sh — MacViewMenuState 的 swiftc 断言（无模拟器、无 DerivedData）
 #
-# 为什么存在：仓库没有 macOS 单测 target（QQPlayerTests 的 SDKROOT=iphoneos，
+# 为什么存在：仓库没有 macOS 单测 target（TingFiTests 的 SDKROOT=iphoneos，
 # 见 docs/sync-invariants.md:171），`QQPlayer/Mac/*` 不编 iOS；而「显示」菜单的侧栏三态
 # 与播放条显隐持久化都是纯逻辑 + UserDefaults 行为，编译级验证抓不到。
 # 沿用 `run-mac-column-width-tests.sh` / `run-mac-window-chrome-tests.sh` 的做法：

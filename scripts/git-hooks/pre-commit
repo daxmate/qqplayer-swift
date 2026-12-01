@@ -5,14 +5,14 @@
 #     构建一律走 scripts/xcbuild.sh（统一入口：共享 SPM 缓存 + 按工作区隔离的 DerivedData）
 #     —— 裸 xcodebuild 会在新 DerivedData 下重建空 SourcePackages、重新 clone 全部 SPM 依赖，
 #     慢网络下报 “Could not resolve package dependencies” 把提交拦死（2026-09-12 实测，被迫绕过）。
-#     耗时（DerivedData 热缓存实测）：QQPlayerMac ~6s / QQPlayer ~52s
+#     耗时（DerivedData 热缓存实测）：TingFiMac ~6s / TingFi ~52s
 #     远快于 CI（~10min），本地先拦，CI 检测保留作最终兜底
 # 放行策略：
 #   lint 工具缺失 → 放行（CI 兜底）；xcodebuild 不可用 → 放行（CI 兜底）
 #   scripts/xcbuild.sh 缺失/不可执行 → 放行（CI 兜底）
 #   xcodebuild 编译失败 → 阻止（编译错误本就不该提交）；确属环境问题
 #   （Xcode 占用/DerivedData 锁）可用 SKIP_WARNING_CHECK=1 绕过，CI 仍兜底
-# 注：QQPlayerTests 测试文件不在 build 产物内，其警告由 CI test 编译兜底
+# 注：TingFiTests 测试文件不在 build 产物内，其警告由 CI test 编译兜底
 set -u
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -64,7 +64,7 @@ if [ -n "$swift_files" ]; then
     check_scheme() {
       local scheme=$1 log=$2 dest=$3
       echo "→ 编译警告检测（$scheme 增量编译，走 scripts/xcbuild.sh）"
-      scripts/xcbuild.sh build -project QQPlayer.xcodeproj -scheme "$scheme" \
+      scripts/xcbuild.sh build -project TingFi.xcodeproj -scheme "$scheme" \
         -configuration Debug -destination "$dest" CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$log"
       local build_status=${PIPESTATUS[0]}
       if [ "$build_status" -ne 0 ]; then
@@ -86,9 +86,9 @@ if [ -n "$swift_files" ]; then
       return 0
     }
 
-    # scheme 选择：QQPlayer/Mac/* 与 QQPlayerMacApp.swift 只进 Mac target；
+    # scheme 选择：QQPlayer/Mac/* 与 QQPlayerMacApp.swift 只进 Mac target（源码目录名未改）；
     # QQPlayer/Services/* 双 target 共享（保险起见两都编，Mac 空增量仅 ~6s）；
-    # 其余 QQPlayer/* 与 QQPlayerTests/* 归 iOS（QQPlayer scheme，~52s）
+    # 其余 QQPlayer/* 与 QQPlayerTests/* 归 iOS（TingFi scheme，~52s）
     need_ios=0
     need_mac=0
     for f in $swift_files; do
@@ -99,14 +99,14 @@ if [ -n "$swift_files" ]; then
       esac
     done
     if [ "$need_ios" -eq 1 ]; then
-      check_scheme QQPlayer /tmp/precommit-warn-ios.log 'generic/platform=iOS' || fail=1
+      check_scheme TingFi /tmp/precommit-warn-ios.log 'generic/platform=iOS' || fail=1
     fi
     if [ "$need_mac" -eq 1 ]; then
-      check_scheme QQPlayerMac /tmp/precommit-warn-mac.log 'platform=macOS' || fail=1
+      check_scheme TingFiMac /tmp/precommit-warn-mac.log 'platform=macOS' || fail=1
     fi
     if [ "$need_ios" -eq 0 ] && [ "$need_mac" -eq 0 ]; then
       # 理论上不可达（swift_files 非空必落某分支），防御性兜底
-      check_scheme QQPlayer /tmp/precommit-warn-ios.log 'generic/platform=iOS' || fail=1
+      check_scheme TingFi /tmp/precommit-warn-ios.log 'generic/platform=iOS' || fail=1
     fi
   fi
 fi

@@ -113,7 +113,7 @@ GIT_CONFIG_KEY_5=url.file:///tmp/spm-mirrors/repos/GzipSwift.insteadOf         G
 GIT_CONFIG_KEY_6=url.file:///tmp/spm-mirrors/repos/swift-docc-plugin.insteadOf GIT_CONFIG_VALUE_6=https://github.com/swiftlang/swift-docc-plugin \
 GIT_CONFIG_KEY_7=url.file:///tmp/spm-mirrors/repos/swift-collections.insteadOf GIT_CONFIG_VALUE_7=https://github.com/apple/swift-collections \
 GIT_CONFIG_KEY_8=url.file:///tmp/spm-mirrors/repos/swift-docc-symbolkit.insteadOf GIT_CONFIG_VALUE_8=https://github.com/swiftlang/swift-docc-symbolkit \
-scripts/xcbuild.sh build -scheme QQPlayerMac -destination 'platform=macOS'
+scripts/xcbuild.sh build -scheme TingFiMac -destination 'platform=macOS'
 ```
 
 ⚠️ 镜像坑（本机专用，不影响仓库）：镜像是源码快照，**没有 mlx / mlx-c 子模块**。需把

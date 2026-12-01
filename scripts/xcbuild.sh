@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# xcbuild.sh — QQPlayer 统一构建入口（共享 SPM 缓存 + 独立 DerivedData）
+# xcbuild.sh — TingFi（原 QQPlayer）统一构建入口（共享 SPM 缓存 + 独立 DerivedData）
 #
 # 为什么存在：
 #   Xcode 每次在新 DerivedData 路径下构建，都会新建一个空的 SourcePackages 并重新
@@ -9,9 +9,9 @@
 #   很容易漏 —— 本脚本把它固化成唯一入口，所有 worktree / 子代理一律走这里。
 #
 # 用法（与 xcodebuild 参数完全一致，脚本自动补两个路径参数）：
-#   scripts/xcbuild.sh build-for-testing -scheme QQPlayer -destination 'generic/platform=iOS Simulator'
-#   scripts/xcbuild.sh build -scheme QQPlayerMac -destination 'platform=macOS'
-#   scripts/xcbuild.sh test -scheme QQPlayer -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+#   scripts/xcbuild.sh build-for-testing -scheme TingFi -destination 'generic/platform=iOS Simulator'
+#   scripts/xcbuild.sh build -scheme TingFiMac -destination 'platform=macOS'
+#   scripts/xcbuild.sh test -scheme TingFi -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 #
 # 环境变量：
 #   QQPLAYER_DD       覆盖 DerivedData 路径（默认 <工作树根>/build/DerivedData，按工作区隔离防互踩）
@@ -257,7 +257,7 @@ if [ "${1:-}" = "build" ]; then
       fi
       # ditto 成功也不等于成品可用：主可执行文件缺失的空壳 .app 同样要拦。
       # 可执行文件位置随 SDK 变：macOS 在 Contents/MacOS/，iOS 在 bundle 根目录
-      # （QQPlayer.app/QQPlayer）—— 写死 macOS 布局会把所有 iOS 构建误报成失败。
+      # （<产品名>.app/<产品名>，现为 TingFi.app/TingFi）—— 写死 macOS 布局会把所有 iOS 构建误报成失败。
       APP_EXEC=""
       if [ "${SDK}" = "macosx" ]; then
         for EXEC in "${DEST_APP}/Contents/MacOS/"*; do

@@ -143,8 +143,8 @@ if [ "$MODE" = "full" ]; then
   # 与 CI 的 Swift job 同一条命令形态，只是 destination 用 generic（不启动模拟器）。
   run_step "iOS 编译（Debug，generic iOS Simulator）" \
     scripts/xcbuild.sh build \
-    -project QQPlayer.xcodeproj \
-    -scheme QQPlayer \
+    -project TingFi.xcodeproj \
+    -scheme TingFi \
     -destination 'generic/platform=iOS Simulator' \
     -configuration Debug \
     CODE_SIGNING_ALLOWED=NO || fail_fast
@@ -152,11 +152,11 @@ if [ "$MODE" = "full" ]; then
   # macOS job 用 build/DerivedDataMac，这里保持一致，避免两套产物互相拖慢。
   # 用 `env VAR=...` 而不是「VAR=... 函数名」：后者只在 bash 内部生效，若哪天被
   # 换成 sh / 或包装层改写，变量会静默丢失，两套构建就落到同一个 DerivedData 里。
-  run_step "macOS 编译（Debug，QQPlayerMac）" \
+  run_step "macOS 编译（Debug，TingFiMac）" \
     env QQPLAYER_DD="$ROOT/build/DerivedDataMac" \
     scripts/xcbuild.sh build \
-    -project QQPlayer.xcodeproj \
-    -scheme QQPlayerMac \
+    -project TingFi.xcodeproj \
+    -scheme TingFiMac \
     -configuration Debug \
     CODE_SIGNING_ALLOWED=NO || fail_fast
 fi

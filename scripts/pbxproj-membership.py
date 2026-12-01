@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-pbxproj-membership.py — 把新文件登记进 QQPlayer.xcodeproj 的 folder-sync 例外表。
+pbxproj-membership.py — 把新文件登记进 TingFi.xcodeproj 的 folder-sync 例外表。
 
-背景：QQPlayer 主 target / QQPlayerMac 用 PBXFileSystemSynchronizedRootGroup（目录自动含），
+背景：TingFi 主 target / TingFiMac 用 PBXFileSystemSynchronizedRootGroup（目录自动含），
 例外表（membershipExceptions）控制「哪些文件不编 iOS / 哪些才编 Mac」：
   - iOS 例外表（target 2312D60B…）：Mac/ 专属文件排除出 iOS target
-  - QQPlayerMac 白名单（target B1A…07）：列出的共享/Mac 文件才编 Mac
+  - TingFiMac 白名单（target B1A…07）：列出的共享/Mac 文件才编 Mac
 共享 Services 新文件只加 Mac 白名单；被 Siri 扩展用到的共享文件再加 siri-extension；
 Mac-only 新文件两表（ios-exceptions + mac-whitelist）都加。
 
@@ -102,7 +102,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    pbx = Path(args.pbxproj or "QQPlayer.xcodeproj/project.pbxproj")
+    pbx = Path(args.pbxproj or "TingFi.xcodeproj/project.pbxproj")
     target_id = TARGET_BY_KEY[args.target]
     lines = pbx.read_text().splitlines(keepends=True)
     list_start, list_end = find_block(lines, target_id, args.folder)

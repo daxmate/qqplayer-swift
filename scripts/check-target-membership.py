@@ -2,10 +2,10 @@
 """
 check-target-membership.py — Xcode 工程「文件 → target 成员」一致性守卫。
 
-为什么存在（2026-09-15 事故）：QQPlayer 主 target 与 QQPlayerMac 都靠
+为什么存在（2026-09-15 事故）：TingFi 主 target 与 TingFiMac 都靠
 `PBXFileSystemSynchronizedRootGroup`（目录自动含），两份例外表决定归属：
   - iOS 例外表（target 2312D60B…）：列出的文件**不编 iOS**（Mac 专属）
-  - QQPlayerMac 白名单（target B1A…07）：列出的文件**才编 Mac**（白名单制）
+  - TingFiMac 白名单（target B1A…07）：列出的文件**才编 Mac**（白名单制）
 新增一个共享文件却忘了登记 Mac 白名单 → 只有**干净全量编译**才会暴露
 （增量编译 + 本机缓存会让它一路绿；Xcode 里则表现为「Cannot find 'X' in scope」）。
 人记不住，所以由本脚本拦。
@@ -37,10 +37,10 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PBXPROJ = ROOT / "QQPlayer.xcodeproj" / "project.pbxproj"
+PBXPROJ = ROOT / "TingFi.xcodeproj" / "project.pbxproj"
 
 TARGET_IOS = "2312D60B2E6090E2007F756D"      # iOS 例外表（列出的不编 iOS）
-TARGET_MAC = "B1A000000000000000000007"      # QQPlayerMac 白名单（列出的才编 Mac）
+TARGET_MAC = "B1A000000000000000000007"      # TingFiMac 白名单（列出的才编 Mac）
 IOS_ONLY_MARKER = "// target: ios-only"
 MAC_BASELINE_DIR = "QQPlayer/Mac"            # Mac 自有目录（必须全在 Mac 白名单）
 

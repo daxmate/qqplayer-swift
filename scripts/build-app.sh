@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# build-app.sh — QQPlayer 统一 app 构建入口（契约 v2）
+# build-app.sh — TingFi（原 QQPlayer）统一 app 构建入口（契约 v2）
 #
 # 用法:
 #   ./scripts/build-app.sh [all|ios|macos] [--release] [--arch <native|arm64|x86_64|universal>] [--install] [--open] [--help]
@@ -17,10 +17,10 @@
 #                只作用于 macOS；目标含 iOS 时 iOS 侧忽略并打印提示。
 #                非 native 会覆盖工程里的 ONLY_ACTIVE_ARCH=YES，并把默认 DerivedData
 #                路径追加 -<arch> 后缀（显式设置 QQPLAYER_DD 时尊用户值、不加后缀）。
-#   --install    构建后安装：macOS 覆盖安装到 $QQPLAYER_MAC_INSTALL_DIR/QQPlayer.app 并启动；
+#   --install    构建后安装：macOS 覆盖安装到 $QQPLAYER_MAC_INSTALL_DIR/TingFi.app 并启动；
 #                iOS 真机签名构建 + devicectl 安装 + 启动。双端互不阻断（先 macOS 后 iOS），
 #                任一环节失败退出码非 0。不加此参数时只构建、不安装、不启动。
-#   --open       构建后打开 QQPlayer.xcodeproj
+#   --open       构建后打开 TingFi.xcodeproj
 #   --help       打印本用法
 #
 # 底层仍走 scripts/xcbuild.sh（共享 SPM 缓存 + 按工作区隔离的 DerivedData + 构建锁）。
@@ -30,13 +30,13 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-PROJECT="QQPlayer.xcodeproj"
-IOS_SCHEME="QQPlayer"
-MAC_SCHEME="QQPlayerMac"
+PROJECT="TingFi.xcodeproj"
+IOS_SCHEME="TingFi"
+MAC_SCHEME="TingFiMac"
 IOS_DEST="generic/platform=iOS Simulator"
 MAC_DEST="platform=macOS"
-APP_NAME="QQPlayer"
-MAC_APP_NAME="QQPlayer"                     # macOS 产物名（用户可见名统一为 QQPlayer）
+APP_NAME="TingFi"
+MAC_APP_NAME="TingFi"                       # macOS 产物名（用户可见名统一为 TingFi）
 IOS_BUNDLE_ID="com.daxmate.qqplayer.ios"
 MAC_INSTALL_DIR="${QQPLAYER_MAC_INSTALL_DIR:-/Applications}"
 
@@ -59,7 +59,7 @@ usage() {
                非 native 使用独立 DerivedData：<工作树根>/build/DerivedData-<arch>
   --install    构建后安装（macOS → 覆盖安装到安装目录并启动；iOS → 真机签名构建 + 安装 + 启动）
                不加 --install 时只构建、不安装、不启动
-  --open       构建后打开 QQPlayer.xcodeproj
+  --open       构建后打开 TingFi.xcodeproj
   --help       打印本用法
 
 底层脚本：scripts/xcbuild.sh（共享 SPM 缓存 / 隔离 DerivedData / 构建锁）

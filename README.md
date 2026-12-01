@@ -126,7 +126,7 @@ Requirements: Xcode 16 or newer (26+ recommended) and Git; Swift packages are pi
 
 **工程**
 - 共享 Core 层：`Services` / `Models` / `Helpers` / `Sync` 由双平台共享（少量 iOS 专属 Core 文件——沙盒迁移执行器、中断恢复策略、iOS 同步浏览 / 被动应答——不进 macOS 构建；共享文件内的平台分支以 `#if os(iOS)` 隔离）
-- **自动化测试**（Swift Testing）：覆盖双平台核心逻辑的 Swift Testing 测试套件（含 Fixtures / Mock 等辅助文件，全部注册进 QQPlayerTests target 的 Sources phase）。用例与 suite 数以 CI 最新日志为准；CI 为 GitHub Actions（lint/format + iOS 单测 + macOS 构建与资源断言 + 编译警告零容忍）
+- **自动化测试**（Swift Testing）：覆盖双平台核心逻辑的 Swift Testing 测试套件（含 Fixtures / Mock 等辅助文件，全部注册进 TingFiTests target 的 Sources phase）。用例与 suite 数以 CI 最新日志为准；CI 为 GitHub Actions（lint/format + iOS 单测 + macOS 构建与资源断言 + 编译警告零容忍）
 - 8 语言本地化：简体中文 / 繁体中文 / English / 日本語 / 한국어 / Español / Français / Русский
 
 ---
@@ -373,7 +373,7 @@ QQPlayerApp.swift（iOS 入口）      QQPlayerMacApp.swift（macOS 入口）
 - **Xcode** 16+（推荐 Xcode 26+；项目使用 folder-synchronized groups 与 Swift 6 严格并发）。CI 不锁定 Xcode 版本：推送到 `main` 时四个 job 跑在自托管 runner `qqplayer-macos`（用该机安装的 Xcode）；PR 与 `workflow_dispatch` 跑 GitHub 托管 `macos-latest` 的默认 Xcode。CI 已移除 `actions/cache` 步骤（自托管上归档下载会撞 100s 超时，卡死 Set up job）。
 - **Git**
 - iOS 端：有效的 Apple 开发者账号（CarPlay / Siri 能力签名）与真机
-- 依赖已锁定：`QQPlayer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` 已入库，SPM 版本可复现构建
+- 依赖已锁定：`TingFi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` 已入库，SPM 版本可复现构建
 
 ### 🧭 统一构建入口（推荐）
 
@@ -385,7 +385,7 @@ QQPlayerApp.swift（iOS 入口）      QQPlayerMacApp.swift（macOS 入口）
 ./scripts/build-app.sh macos      # 仅 macOS
 ./scripts/build-app.sh --release  # Release 配置（默认 Debug）
 ./scripts/build-app.sh --install  # 构建后安装（macOS → 覆盖安装并启动；iOS → 真机安装 + 启动）
-./scripts/build-app.sh --open     # 构建后打开 QQPlayer.xcodeproj
+./scripts/build-app.sh --open     # 构建后打开 TingFi.xcodeproj
 ```
 
 它只是入口，内部仍调用 `scripts/xcbuild.sh`（共享 SPM 缓存 + 按工作区隔离的 DerivedData + 构建锁）；
@@ -398,7 +398,7 @@ git clone git@github.com:daxmate/qqplayer-swift.git
 cd qqplayer-swift
 ```
 
-1. 打开 `QQPlayer.xcodeproj`，选择 **QQPlayer** scheme
+1. 打开 `TingFi.xcodeproj`，选择 **QQPlayer** scheme
 2. 选择你的开发团队（签名需要：App Group `group.com.daxmate.qqplayer.ios`、CarPlay / Siri entitlements）
 3. 真机运行（iOS 18.5+）
 4. **添加音乐**（二选一）：
@@ -410,7 +410,7 @@ cd qqplayer-swift
 
 ### 🖥️ macOS（QQPlayerMac）
 
-1. 打开 `QQPlayer.xcodeproj`，选择 **QQPlayerMac** scheme，直接 Run（无需开发者账号；应用非沙盒，直接读取本地文件夹）
+1. 打开 `TingFi.xcodeproj`，选择 **QQPlayerMac** scheme，直接 Run（无需开发者账号；应用非沙盒，直接读取本地文件夹）
 2. 默认扫描 `~/Music/QQPlayer`（首次启动自动创建），把音乐放进去即自动入曲库；也可以在 **设置 → 音乐库** 添加外部文件夹，或直接把文件**拖入窗口 / 歌单行**导入
 3. 在线下载：工具栏云下载按钮（网易云 / 歌曲海；夸克源首次需扫码登录）；标签刮削：曲库列表右键「编辑标签 / 刮削」
 4. 命令行一键构建 / 安装（免开 Xcode）：`./scripts/build-app.sh` 编译 iOS（generic 模拟器，免签名）+ macOS（不安装、不启动）；`./scripts/build-app.sh ios` / `./scripts/build-app.sh macos` 只编译单端；安装用 `./scripts/build-app.sh --install`（macOS 覆盖安装到 /Applications 并启动 + iOS 真机安装启动）、`./scripts/build-app.sh macos --install`、`./scripts/build-app.sh ios --install`（构建 + 安装 + 启动）。无 iPhone 时 iOS 分支打印「跳过」与排查提示并让整体退出码非零，macOS 分支照常跑完（两端互不阻断）。
@@ -418,16 +418,16 @@ cd qqplayer-swift
 > **命令行构建（推荐统一入口）**：`scripts/xcbuild.sh` 已固化共享 SPM 缓存（`-clonedSourcePackagesDirPath`）与按工作区隔离的 DerivedData（`/tmp/dd-<工作区名>`，可用 `QQPLAYER_DD` 覆盖），避免每次新路径重新 clone 全部依赖：
 >
 > ```bash
-> scripts/xcbuild.sh build -scheme QQPlayerMac -destination 'platform=macOS'
-> scripts/xcbuild.sh build-for-testing -scheme QQPlayer -destination 'generic/platform=iOS Simulator'   # 单测构建
-> scripts/xcbuild.sh test -scheme QQPlayer -destination 'platform=iOS Simulator,name=iPhone 17 Pro'      # 单测执行
+> scripts/xcbuild.sh build -scheme TingFiMac -destination 'platform=macOS'
+> scripts/xcbuild.sh build-for-testing -scheme TingFi -destination 'generic/platform=iOS Simulator'   # 单测构建
+> scripts/xcbuild.sh test -scheme TingFi -destination 'platform=iOS Simulator,name=iPhone 17 Pro'      # 单测执行
 > ```
 >
 > 若不用该脚本，直接跑 `xcodebuild` 时记得自己补 `-derivedDataPath`；另：构建前 `unset CC CXX` 可避免 Homebrew gcc 劫持 SPM 的 C/C++ 依赖编译（`build-app.sh` 已内置）。
 
 ### 版本号 🏷️
 
-- 版本号真源是项目级：`QQPlayer.xcodeproj/project.pbxproj` 里项目级 Debug/Release 的 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION`；`QQPlayerMac` 另有 target 级同名覆盖（代码里写死），必须跟着一起升
+- 版本号真源是项目级：`TingFi.xcodeproj/project.pbxproj` 里项目级 Debug/Release 的 `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION`；`TingFiMac` 另有 target 级同名覆盖（代码里写死），必须跟着一起升
 - iOS 与 macOS 必须同步：任一侧改动都要同步升（CI 有 iOS/macOS 版本一致性检查，不一致直接红）
 - 升版用 `./scripts/bump-version.sh <marketing> <build>`：脚本改项目级，并把值等于旧版的 target 级覆盖一并跟随；与旧版无关的覆盖（如测试 target 的独立覆盖）保持不动，最后打印每个 target 的实际取值
 
@@ -447,7 +447,7 @@ DISCOGS_CONSUMER_SECRET=
 ## 依赖 📦
 
 ### Swift 包
-> 版本已由锁定文件 `QQPlayer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` 锁定（共 21 个包，含 SFBAudioEngine 的各类解码器 xcframework 子依赖），换机器 / CI 构建可复现。
+> 版本已由锁定文件 `TingFi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` 锁定（共 21 个包，含 SFBAudioEngine 的各类解码器 xcframework 子依赖），换机器 / CI 构建可复现。
 
 - **SFBAudioEngine**（sbooth，0.13.0）：Opus / OGG / DSD 等格式解码、DSD→PCM / DoP、元数据读写（含标签刮削写回引擎）
 - **GRDB.swift**（groue，6.29.3）：SQLite 数据访问（曲库 / 歌单 / 播放历史 / 同步变更日志）
@@ -470,7 +470,7 @@ SwiftUI、Combine、AVFoundation / AVFAudio、UIKit（iOS）/ AppKit（macOS）�
 ## 目录结构 📂
 
 ```
-QQPlayer.xcodeproj            # 工程（QQPlayer iOS / QQPlayerMac 双 target 与 scheme）
+TingFi.xcodeproj            # 工程（TingFi iOS / TingFiMac 双 target 与 scheme）
 QQPlayer/
 ├── QQPlayerApp.swift         # iOS 入口
 ├── QQPlayerMacApp.swift      # macOS 入口（Settings scene）
@@ -515,7 +515,7 @@ LICENSE / NOTICE.md / PRIVACY.md
   - 协作口径：协作者本地自验（见下「本地验证」）后合入 `main` 并直推；外部贡献走 **fork + PR**（ruleset 不强制 PR，CI 照常运行）。
 - **提交信息**：conventional commits——`feat(scope): 描述` / `fix(scope): 描述` / `docs` / `refactor` / `test` / `chore`（scope 如 `mac`、`ios`、`lyrics`、`carplay`）
 - **代码风格**：提交前跑 `swiftlint lint` 与 `swiftformat --lint .`（双 target 都须通过）
-- **测试**：共享逻辑与双平台决策逻辑必须配 Swift Testing 单测；新测试文件用 `python3 scripts/add-test-file.py <文件>` 注册进 QQPlayerTests target；涉及共享 Services 新文件时同步登记 QQPlayerMac target 文件白名单（pbxproj membershipExceptions）与 iOS 侧（synchronized folder 自动包含）
+- **测试**：共享逻辑与双平台决策逻辑必须配 Swift Testing 单测；新测试文件用 `python3 scripts/add-test-file.py <文件>` 注册进 TingFiTests target；涉及共享 Services 新文件时同步登记 TingFiMac target 文件白名单（pbxproj membershipExceptions）与 iOS 侧（synchronized folder 自动包含）
 - **改动范围**：macOS 新 UI 文件放 `QQPlayer/Mac/`；iOS 专属放 `Views/` 或扩展 target；共享逻辑放 `Services/`；局域网同步协议层放 `Sync/`（双平台共享，注意线上帧类型 10–13 已冻结、新增从 14 起）
 - **本地验证**：构建统一走 `scripts/xcbuild.sh`（共享 SPM 缓存 + 隔离 DerivedData）；同步纯逻辑改动可先跑 `scripts/run-local-sync-tests.sh` 无模拟器真跑断言
 - **本地化**：新 UI 文案补全 8 语言 key（zh-Hans / zh-Hant / en / ja / ko / es / fr / ru）

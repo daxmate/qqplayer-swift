@@ -32,10 +32,10 @@ jobs:
 
   swift:
     name: Swift (swiftlint + swiftformat + xcodebuild test)
-    # 单元测试（Swift Testing，QQPlayerTests target）+ lint/format 检查。
+    # 单元测试（Swift Testing，TingFiTests target）+ lint/format 检查。
     # 配置在仓库根 .swiftlint.yml / .swiftformat，swiftlint/swiftformat 自动发现。
     #
-    # QQPlayerSiriTests（Siri/AppIntents 集成测试 bundle）**不在本 job**，见下方独立 job
+    # TingFiSiriTests（Siri/AppIntents 集成测试 bundle）**不在本 job**，见下方独立 job
     # 「Siri tests (self-hosted, runtime-gated)」。原因（2026-11-13 实测）：
     # Xcode 27.2 的 AppIntentsTesting.framework 依赖 iOS 27.2 模拟器运行时提供的
     # AppIntentsTypeSupport 符号（PropertyContainerElementV15valueExpression）；
@@ -152,11 +152,11 @@ jobs:
           echo "Using simulator: $DEVICE"
           # tee 落盘供下一步零容忍警告检测；pipefail 保证 xcodebuild 失败不被管道吞掉
           xcodebuild test \
-            -project QQPlayer.xcodeproj \
-            -scheme QQPlayer \
+            -project TingFi.xcodeproj \
+            -scheme TingFi \
             -destination "platform=iOS Simulator,id=$DEVICE" \
             -derivedDataPath build/DerivedData \
-            -only-testing:QQPlayerTests \
+            -only-testing:TingFiTests \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-ios.log
 
       # 编译警告零容忍（2026-09-08 用户立规矩）：源码警告（路径含 /QQPlayer/ 或 /QQPlayerTests/）
@@ -189,7 +189,7 @@ jobs:
   # 本地同步 harness（无模拟器 · swiftc 直编）
   #
   # 为什么进 CI：scripts/run-local-sync-tests.sh 是「本地禁起模拟器」下的真跑通道，
-  # 但它的编译集曾是**手工白名单**（只收 QQPlayer/Sync/ 的 42/68），引用了清单外类型
+  # 但它的编译集曾是**手工白名单**（只收 QQPlayer/Sync/ 的 42/68，源码目录名未改），引用了清单外类型
   # ⇒ 在基线上就编不过；而它当时不在 CI 里，红了没人知道 ⇒ 逐批腐烂。
   # 现在编译集是「自动发现 + 依赖闭包 + 显式黑名单」（scripts/sync-harness/closure_resolver.py），
   # 本 job 让同类腐烂**当批暴露**。
@@ -210,8 +210,8 @@ jobs:
         run: bash scripts/run-dsq-shared-tests.sh
 
   macos:
-    name: macOS (build QQPlayerMac + 资源产物断言)
-    # macOS 原生版（QQPlayerMac target）编译级验证。
+    name: macOS (build TingFiMac + 资源产物断言)
+    # macOS 原生版（TingFiMac target）编译级验证。
     # 历史教训（2026-08-31）：macOS 版首测三 bug 全是"能编译但行为错"——
     # ① App 图标没生效（Contents.json 缺 mac 条目 + target 缺 APPICON_NAME）
     # ② sidebar 与交通灯重叠 ③ 扫描从不执行（isIndexing 未置 true）→ 库永远为空。
@@ -231,12 +231,12 @@ jobs:
         run: |
           set -euo pipefail
           ver() {
-            xcodebuild -showBuildSettings -project QQPlayer.xcodeproj -target "$1" -configuration Release 2>/dev/null \
+            xcodebuild -showBuildSettings -project TingFi.xcodeproj -target "$1" -configuration Release 2>/dev/null \
               | sed -nE 's/^[[:space:]]*(MARKETING_VERSION|CURRENT_PROJECT_VERSION) = (.*)$/\1=\2/p' \
               | sort
           }
-          IOS="$(ver QQPlayer)"
-          MAC="$(ver QQPlayerMac)"
+          IOS="$(ver TingFi)"
+          MAC="$(ver TingFiMac)"
           echo "iOS:"
           printf '%s\n' "$IOS"
           echo "macOS:"
@@ -270,13 +270,13 @@ jobs:
       - name: Run macOS view menu state harness
         run: bash scripts/run-mac-view-menu-tests.sh
 
-      - name: Build QQPlayerMac
+      - name: Build TingFiMac
         run: |
           set -o pipefail
           # tee 落盘供下一步零容忍警告检测；pipefail 保证 build 失败不被管道吞掉
           xcodebuild build \
-            -project QQPlayer.xcodeproj \
-            -scheme QQPlayerMac \
+            -project TingFi.xcodeproj \
+            -scheme TingFiMac \
             -configuration Debug \
             -derivedDataPath build/DerivedDataMac \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-macos.log
@@ -305,9 +305,9 @@ jobs:
 
       - name: Assert app resources (AppIcon + Assets.car)
         run: |
-          APP="build/DerivedDataMac/Build/Products/Debug/QQPlayer.app"
+          APP="build/DerivedDataMac/Build/Products/Debug/TingFi.app"
           test -f "$APP/Contents/Resources/AppIcon.icns" || { echo "❌ AppIcon.icns 缺失——AppIcon.appiconset 无 mac 条目或 target 缺 ASSETCATALOG_COMPILER_APPICON_NAME"; exit 1; }
-          test -f "$APP/Contents/Resources/Assets.car" || { echo "❌ Assets.car 缺失——Assets.xcassets 未进 QQPlayerMac target 资源阶段"; exit 1; }
+          test -f "$APP/Contents/Resources/Assets.car" || { echo "❌ Assets.car 缺失——Assets.xcassets 未进 TingFiMac target 资源阶段"; exit 1; }
           echo "✅ AppIcon.icns + Assets.car 均在产物中"
 
   # Siri/AppIntents 集成测试（QQPlayerSiriTests）· 独立 job · 运行时门控
@@ -406,7 +406,7 @@ jobs:
               _rt_ver = (0, 0)
           if _rt_ver >= (27, 2):
               emit(compatible="true", device=device, runtime=label)
-              print("✅ 运行时兼容（%s ≥ iOS 27.2），继续执行 QQPlayerSiriTests" % label)
+              print("✅ 运行时兼容（%s ≥ iOS 27.2），继续执行 TingFiSiriTests" % label)
               sys.exit(0)
 
           roots = []
@@ -455,10 +455,10 @@ jobs:
               )
 
           emit(compatible="true", device=device, runtime=label)
-          print("✅ 运行时兼容，继续执行 QQPlayerSiriTests")
+          print("✅ 运行时兼容，继续执行 TingFiSiriTests")
           PROBE
 
-      - name: Test (xcodebuild test, QQPlayerSiri scheme, iOS simulator)
+      - name: Test (xcodebuild test, TingFiSiri scheme, iOS simulator)
         if: steps.probe.outputs.compatible == 'true'
         run: |
           set -o pipefail
@@ -473,13 +473,13 @@ jobs:
           echo "Using simulator: $DEVICE"
           # tee 落盘供下一步零容忍警告检测；pipefail 保证 xcodebuild 失败不被管道吞掉
           xcodebuild test \
-            -project QQPlayer.xcodeproj \
-            -scheme QQPlayerSiri \
+            -project TingFi.xcodeproj \
+            -scheme TingFiSiri \
             -destination "platform=iOS Simulator,id=$DEVICE" \
             -derivedDataPath build/DerivedDataSiri \
             2>&1 | tee /tmp/xcodebuild-siri.log   # 不能加 CODE_SIGNING_ALLOWED=NO：跳过重签名会让 AppIntentsTesting 报 803（Customer build）
 
-      # 编译警告零容忍：口径与 Swift job 一致，target 名单换成 QQPlayer / QQPlayerSiriTests。
+      # 编译警告零容忍：口径与 Swift job 一致，target 名单换成 TingFi / TingFiSiriTests。
       # if: always()（构建失败时也把警告一并报出来，不被单一红灯掩盖）。
       - name: Check zero warnings (source + target-level)
         if: always() && steps.probe.outputs.compatible == 'true'

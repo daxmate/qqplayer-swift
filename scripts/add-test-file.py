@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-add-test-file.py — 把新测试文件注册进 QQPlayerTests target 的 pbxproj。
+add-test-file.py — 把新测试文件注册进 TingFiTests target 的 pbxproj。
 
 背景：QQPlayer 主 target 是 Xcode 16 的 PBXFileSystemSynchronizedRootGroup（新文件自动包含），
 但 QQPlayerTests 是传统 PBXGroup，新增 .swift 测试文件必须手动改 pbxproj 4 处：
   1. PBXBuildFile 条目（Sources 编译）
   2. PBXFileReference 条目（文件引用）
   3. QQPlayerTests group 的 children（目录树显示）
-  4. QQPlayerTests target 的 Sources build phase（编译进测试包）
+  4. TingFiTests target 的 Sources build phase（编译进测试包）
 本脚本自动完成这 4 处插入，生成唯一 24 位 hex ID，写回前用 plutil -lint 校验。
 
 用法：
@@ -98,7 +98,7 @@ def find_test_group_children_end(lines: list[str]) -> int:
 
 def find_test_sources_phase_end(lines: list[str]) -> int:
     """
-    定位 QQPlayerTests target 的 Sources build phase files 列表结束行。
+    定位 TingFiTests target 的 Sources build phase files 列表结束行。
     规则：找含 StableIdTests.swift in Sources 的行，向后找第一个 `\t\t\t);`。
     """
     anchor = -1
@@ -117,9 +117,9 @@ def find_test_sources_phase_end(lines: list[str]) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="注册新测试文件到 QQPlayerTests target 的 pbxproj（4 处）")
+    parser = argparse.ArgumentParser(description="注册新测试文件到 TingFiTests target 的 pbxproj（4 处）")
     parser.add_argument("filename", help="新测试文件名，如 FooTests.swift")
-    parser.add_argument("--pbxproj", default="QQPlayer.xcodeproj/project.pbxproj", help="pbxproj 路径（默认 QQPlayer.xcodeproj/project.pbxproj）")
+    parser.add_argument("--pbxproj", default="TingFi.xcodeproj/project.pbxproj", help="pbxproj 路径（默认 TingFi.xcodeproj/project.pbxproj）")
     parser.add_argument("--dry-run", action="store_true", help="只打印将插入的内容，不写文件")
     parser.add_argument("--force", action="store_true", help="跳过'源文件必须存在'检查")
     args = parser.parse_args()

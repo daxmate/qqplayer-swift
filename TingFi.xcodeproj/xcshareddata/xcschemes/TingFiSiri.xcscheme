@@ -15,10 +15,24 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B1A000000000000000000007"
-               BuildableName = "QQPlayer.app"
-               BlueprintName = "QQPlayerMac"
-               ReferencedContainer = "container:QQPlayer.xcodeproj">
+               BlueprintIdentifier = "2312D60B2E6090E2007F756D"
+               BuildableName = "TingFi.app"
+               BlueprintName = "TingFi"
+               ReferencedContainer = "container:TingFi.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7E57AB1E0000000000000002"
+               BuildableName = "TingFiSiriTests.xctest"
+               BlueprintName = "TingFiSiriTests"
+               ReferencedContainer = "container:TingFi.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -29,6 +43,18 @@
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES"
       shouldAutocreateTestPlan = "YES">
+      <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7E57AB1E0000000000000002"
+               BuildableName = "TingFiSiriTests.xctest"
+               BlueprintName = "TingFiSiriTests"
+               ReferencedContainer = "container:TingFi.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+      </Testables>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
@@ -44,10 +70,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B1A000000000000000000007"
-            BuildableName = "QQPlayer.app"
-            BlueprintName = "QQPlayerMac"
-            ReferencedContainer = "container:QQPlayer.xcodeproj">
+            BlueprintIdentifier = "2312D60B2E6090E2007F756D"
+            BuildableName = "TingFi.app"
+            BlueprintName = "TingFi"
+            ReferencedContainer = "container:TingFi.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,10 +87,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "B1A000000000000000000007"
-            BuildableName = "QQPlayer.app"
-            BlueprintName = "QQPlayerMac"
-            ReferencedContainer = "container:QQPlayer.xcodeproj">
+            BlueprintIdentifier = "2312D60B2E6090E2007F756D"
+            BuildableName = "TingFi.app"
+            BlueprintName = "TingFi"
+            ReferencedContainer = "container:TingFi.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

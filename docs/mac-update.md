@@ -6,9 +6,9 @@
 
 ## 一、范围与边界
 
-- 覆盖 macOS（QQPlayerMac target）：检查更新、应用内下载、SHA-256 与 Gatekeeper 校验、打开 DMG。
+- 覆盖 macOS（TingFiMac target）：检查更新、应用内下载、SHA-256 与 Gatekeeper 校验、打开 DMG。
 - **不包含自动替换 App**：校验通过后只调用 NSWorkspace 打开 DMG，由用户把 App 拖入「应用程序」覆盖旧版。
-- iOS / CarPlay 无此功能；相关文件只在 QQPlayerMac target 编译。
+- iOS / CarPlay 无此功能；相关文件只在 TingFiMac target 编译。
 - 网络真实可达性、Gatekeeper 弹窗、DMG 安装流程属于**真机验证项**；单测只覆盖纯逻辑与解析。
 
 ## 二、代码地图（`QQPlayer/Mac/Update/`）

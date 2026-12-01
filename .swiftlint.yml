@@ -11,7 +11,7 @@ included:
 
 excluded:
   - build
-  - QQPlayer.xcodeproj
+  - TingFi.xcodeproj
 
 disabled_rules:
   # 结构性（不重构代码，避免大改）
