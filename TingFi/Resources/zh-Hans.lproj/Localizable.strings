@@ -1130,6 +1130,29 @@
 "reclaim_purge_all_confirm_message" = "将彻底删除回收区全部 %d 项（%@），此操作不可恢复。";
 "reclaim_restore_result" = "已恢复 %d 项，跳过 %d 项";
 "reclaim_purge_result" = "已彻底删除 %d 项，释放 %@";
+
+/* ── 重复歌曲（2026-12-01 B4） ── */
+"duplicates_title" = "重复歌曲";
+"duplicates_entry" = "查找重复歌曲…";
+"duplicates_description" = "找出完全相同或疑似重复的曲目（标题与歌手相同、时长接近）。macOS 可把副本移到废纸篓，iOS 仅支持查看。";
+"duplicates_scanning" = "正在扫描曲库…";
+"duplicates_empty" = "没有发现重复歌曲。";
+"duplicates_empty_library" = "曲库还是空的。";
+"duplicates_summary" = "%d 组 · %d 首重复";
+"duplicates_group_summary" = "%d 首 · 可回收 %@";
+"duplicates_kind_exact" = "完全相同文件";
+"duplicates_kind_likely" = "疑似重复";
+"duplicates_keep" = "保留";
+"duplicates_keep_hint" = "默认保留这一份（体积最大 / 音质最高）。";
+"duplicates_select_hint" = "勾选表示将删除这一份。";
+"duplicates_selection_summary" = "已选择 %d 首";
+"duplicates_delete_selected" = "移到废纸篓（%d）";
+"duplicates_confirm_title" = "将重复歌曲移到废纸篓？";
+"duplicates_confirm_message" = "将把 %d 个文件（%@）移到废纸篓，之后可在废纸篓中恢复。";
+"duplicates_confirm_action" = "移到废纸篓";
+"duplicates_delete_failed" = "%d 个文件未能删除，已保留在曲库中。";
+"duplicates_reveal_in_finder" = "在 Finder 中显示";
+"duplicates_read_only_note" = "删除重复歌曲仅在 macOS 上可用，当前设备仅支持查看。";
 "reclaim_operation_failed" = "%d 项失败";
 "reclaim_select_all" = "全选";
 "reclaim_deselect_all" = "取消全选";

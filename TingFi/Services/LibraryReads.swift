@@ -107,6 +107,14 @@ enum LibraryReads {
         try DatabaseManager.shared.getAlbumsByArtistId(artistId)
     }
 
+    /// 专辑 id → 标题（重复检测等需要「按 id 批量显示专辑名」的场景）。
+    static func albumTitlesById() throws -> [Int64: String] {
+        try DatabaseManager.shared.getAllAlbums().reduce(into: [Int64: String]()) { result, album in
+            guard let id = album.id else { return }
+            result[id] = album.title
+        }
+    }
+
     // MARK: - 播放列表
 
     static func playlists() throws -> [Playlist] {

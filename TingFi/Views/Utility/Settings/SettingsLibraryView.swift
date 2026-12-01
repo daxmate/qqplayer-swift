@@ -45,6 +45,23 @@ struct SettingsLibraryView: View {
             }
             .glassClearRowBackground()
 
+            // 查找重复歌曲（2026-12-01 B4 批）：iOS 只读（检测/分组在 Services）。
+            Section {
+                NavigationLink(destination: DuplicateSongsView()) {
+                    HStack {
+                        Image(systemName: "square.on.square")
+                            .foregroundColor(.blue)
+                            .font(.system(size: DesignTokens.font20))
+                        Text("duplicates_entry".localized)
+                    }
+                }
+            } footer: {
+                Text("duplicates_description".localized)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+            .glassClearRowBackground()
+
             Section {
                 ForEach($deleteSettings.homeSections) { $section in
                     HStack {

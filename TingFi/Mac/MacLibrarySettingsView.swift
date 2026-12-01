@@ -27,6 +27,8 @@ struct MacLibrarySettingsView: View {
     @State private var resultMessage: String?
     /// 回收区管理弹窗（2026-09-29 回收区管理批）。
     @State private var showReclaimArea = false
+    /// 查找重复歌曲弹窗（2026-12-01 B4 批）。
+    @State private var showDuplicateFinder = false
 
     /// 曲库根授权状态（MAS 批 2B）：设置页与引导页读同一份，避免「两个地方两套口径」。
     @Environment(MacLibraryRootAccess.self) private var libraryAccess
@@ -153,11 +155,30 @@ struct MacLibrarySettingsView: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
+
+            // 查找重复歌曲（2026-12-01 B4 批）：检测/分组在 Services，本页只做入口。
+            Section {
+                Button {
+                    showDuplicateFinder = true
+                } label: {
+                    Label("duplicates_entry".localized, systemImage: "square.on.square")
+                }
+            } header: {
+                Text("duplicates_title".localized)
+            } footer: {
+                Text("duplicates_description".localized)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
         }
         .formStyle(.grouped)
         .macSettingsGlassListBackground()
         .sheet(isPresented: $showReclaimArea) {
             MacReclaimAreaView()
+                .macSettingsGlassScene()
+        }
+        .sheet(isPresented: $showDuplicateFinder) {
+            MacDuplicateSongsView()
                 .macSettingsGlassScene()
         }
         .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in

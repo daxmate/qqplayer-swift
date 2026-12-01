@@ -1126,6 +1126,29 @@
 "reclaim_purge_all_confirm_message" = "This will permanently delete all %d item(s) in the reclaim area (%@). This cannot be undone.";
 "reclaim_restore_result" = "Restored %d, skipped %d";
 "reclaim_purge_result" = "Permanently deleted %d item(s), freed %@";
+
+/* ── Duplicate songs (2026-12-01 B4) ── */
+"duplicates_title" = "Duplicate Songs";
+"duplicates_entry" = "Find Duplicate Songs…";
+"duplicates_description" = "Finds tracks that are identical or likely duplicates (same title and artist, similar length). On macOS you can move copies to the Trash; on iOS this view is read-only.";
+"duplicates_scanning" = "Scanning library…";
+"duplicates_empty" = "No duplicate songs found.";
+"duplicates_empty_library" = "The library is empty.";
+"duplicates_summary" = "%d group(s) · %d duplicate file(s)";
+"duplicates_group_summary" = "%d songs · %@ reclaimable";
+"duplicates_kind_exact" = "Identical file";
+"duplicates_kind_likely" = "Likely duplicate";
+"duplicates_keep" = "Keep";
+"duplicates_keep_hint" = "This copy is kept by default (largest / highest quality).";
+"duplicates_select_hint" = "Mark this copy for deletion.";
+"duplicates_selection_summary" = "%d selected";
+"duplicates_delete_selected" = "Move to Trash (%d)";
+"duplicates_confirm_title" = "Move duplicate songs to the Trash?";
+"duplicates_confirm_message" = "%d file(s) (%@) will be moved to the Trash and you can restore them from the Trash.";
+"duplicates_confirm_action" = "Move to Trash";
+"duplicates_delete_failed" = "%d file(s) could not be deleted and were kept in the library.";
+"duplicates_reveal_in_finder" = "Show in Finder";
+"duplicates_read_only_note" = "Deleting duplicates is available on macOS. This device can only review them.";
 "reclaim_operation_failed" = "%d failed";
 "reclaim_select_all" = "Select all";
 "reclaim_deselect_all" = "Deselect all";
