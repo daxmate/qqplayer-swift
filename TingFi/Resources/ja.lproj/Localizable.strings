@@ -66,6 +66,7 @@
 "artists" = "アーティスト";
 "albums" = "アルバム";
 "search" = "検索";
+"menu_find" = "検索…";
 "browse" = "ブラウズ";
 "songs" = "曲";
 "processing" = "処理中";

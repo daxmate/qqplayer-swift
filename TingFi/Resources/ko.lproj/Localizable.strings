@@ -66,6 +66,7 @@
 "artists" = "아티스트";
 "albums" = "앨범";
 "search" = "검색";
+"menu_find" = "찾기…";
 "browse" = "둘러보기";
 "songs" = "곡";
 "processing" = "처리 중";

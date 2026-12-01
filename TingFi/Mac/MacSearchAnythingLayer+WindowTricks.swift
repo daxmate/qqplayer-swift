@@ -35,32 +35,82 @@ extension MacSearchAnythingLayer {
     @MainActor
     /// 分片：跨文件可见（原 private）
     static func makeSearchFieldFirstResponder() -> Bool {
+        MacTextFieldFocus.makeFirstResponder(
+            identifier: searchFieldIdentifier,
+            placeholderFallback: searchPlaceholder,
+            debugTag: "[SearchAnything]"
+        )
+    }
+
+    /// 诊断用（仅 Debug 打印）：当前 key window 的第一响应者是谁（组字中会标出来）。
+    /// 用户报「打开面板打不了字 / Esc 收不起来」时，日志里这一行就是直接证据。
+    /// 分片：跨文件可见（原 private）
+    static func describeFirstResponder() -> String {
+        guard let responder = NSApp.keyWindow?.firstResponder else { return "nil（无 key window）" }
+        let marked = (responder as? NSTextView)?.hasMarkedText() ?? false
+        return "\(type(of: responder))\(marked ? "（组字中）" : "")"
+    }
+}
+
+// MARK: - 文本框焦点（唯一实现）
+
+/// 按 `accessibilityIdentifier`（或 placeholder 兜底）在 key window 里定位可编辑 `NSTextField`
+/// 并交成第一响应者。**全仓唯一实现**：⌘K 浮层兜底与编辑菜单「查找…」⌘F 共用，别再写第二份。
+@MainActor
+enum MacTextFieldFocus {
+    /// 把 key window 里匹配的输入框设成第一响应者。
+    /// - Parameters:
+    ///   - identifier: 首选判据（`accessibilityIdentifier`，可能挂在包装视图上）。
+    ///   - placeholderFallback: 次要判据（`placeholderString`；为 nil 时不做兜底）。
+    ///   - debugTag: 非空且定位失败时的 DEBUG 日志前缀。
+    /// - Returns: `window.makeFirstResponder` 的结果；找不到输入框返回 false。
+    @discardableResult
+    static func makeFirstResponder(
+        identifier: String,
+        placeholderFallback: String? = nil,
+        debugTag: String? = nil
+    ) -> Bool {
         guard let window = NSApp.keyWindow else { return false }
-        if let field = editableTextField(in: window.contentView) {
+        if let field = editableTextField(in: window.contentView, identifier: identifier) {
+            return window.makeFirstResponder(field)
+        }
+        if let placeholderFallback,
+           let field = editableTextField(in: window.contentView, placeholder: placeholderFallback) {
             return window.makeFirstResponder(field)
         }
         #if DEBUG
-            // 定位失败时把窗口里的可编辑文本框全部打出来——真机一次跑就能看出判据哪里不对
-            let candidates = editableFields(in: window.contentView).map {
-                "id=\($0.accessibilityIdentifier()) placeholder=\($0.placeholderString ?? "-")"
+            if let debugTag, !debugTag.isEmpty {
+                // 定位失败时把窗口里的可编辑文本框全部打出来——真机一次跑就能看出判据哪里不对
+                let candidates = editableFields(in: window.contentView).map {
+                    "id=\($0.accessibilityIdentifier()) placeholder=\($0.placeholderString ?? "-")"
+                }
+                AppLog.error(.ui, "\(debugTag) 兜底定位失败，窗口内可编辑文本框：\(candidates)")
             }
-            AppLog.error(.ui, "[SearchAnything] 兜底定位失败，窗口内可编辑文本框：\(candidates)")
         #endif
         return false
     }
 
-    /// 视图树里定位浮层输入框：先认稳定标识（可能挂在包装视图上），再认 placeholder 常量
-    private static func editableTextField(in view: NSView?) -> NSTextField? {
+    /// 视图树里按稳定标识定位：标识可能挂在包装视图上，命中后再往子树里找第一个可编辑框
+    private static func editableTextField(in view: NSView?, identifier: String) -> NSTextField? {
         guard let view else { return nil }
-        if view.accessibilityIdentifier() == searchFieldIdentifier {
+        if view.accessibilityIdentifier() == identifier {
             if let field = view as? NSTextField, field.isEditable { return field }
             if let nested = editableFields(in: view).first { return nested }
         }
-        if let field = view as? NSTextField, field.isEditable, field.placeholderString == searchPlaceholder {
+        for subview in view.subviews {
+            if let found = editableTextField(in: subview, identifier: identifier) { return found }
+        }
+        return nil
+    }
+
+    /// 视图树里按 placeholder 兜底定位（仅首轮标识未命中时使用）
+    private static func editableTextField(in view: NSView?, placeholder: String) -> NSTextField? {
+        guard let view else { return nil }
+        if let field = view as? NSTextField, field.isEditable, field.placeholderString == placeholder {
             return field
         }
         for subview in view.subviews {
-            if let found = editableTextField(in: subview) { return found }
+            if let found = editableTextField(in: subview, placeholder: placeholder) { return found }
         }
         return nil
     }
@@ -74,15 +124,6 @@ extension MacSearchAnythingLayer {
             result.append(contentsOf: editableFields(in: subview))
         }
         return result
-    }
-
-    /// 诊断用（仅 Debug 打印）：当前 key window 的第一响应者是谁（组字中会标出来）。
-    /// 用户报「打开面板打不了字 / Esc 收不起来」时，日志里这一行就是直接证据。
-    /// 分片：跨文件可见（原 private）
-    static func describeFirstResponder() -> String {
-        guard let responder = NSApp.keyWindow?.firstResponder else { return "nil（无 key window）" }
-        let marked = (responder as? NSTextView)?.hasMarkedText() ?? false
-        return "\(type(of: responder))\(marked ? "（组字中）" : "")"
     }
 }
 

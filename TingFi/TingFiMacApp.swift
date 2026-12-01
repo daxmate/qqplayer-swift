@@ -351,6 +351,14 @@ struct TingFiMacApp: App {
                     Text("refresh_library".localized)
                 }
             }
+            // 编辑菜单保留系统默认（撤销/剪切/复制/粘贴/全选/自动填充）。
+            // 只补「查找…」：把当前窗口搜索框交成第一焦点。
+            CommandGroup(after: .pasteboard) {
+                Button("menu_find".localized) {
+                    _ = MacEditFind.perform()
+                }
+                .keyboardShortcut("f", modifiers: .command)
+            }
             // 更新：App 菜单 → 检查更新…（手动检查忽略 24h 与跳过记录）
             CommandGroup(after: .appInfo) {
                 Button {

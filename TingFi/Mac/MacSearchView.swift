@@ -10,6 +10,35 @@
 
 import SwiftUI
 
+// MARK: - 编辑菜单「查找…」⌘F
+
+/// 编辑菜单保留系统默认整组（撤销/重做、剪切/复制/粘贴、全选、自动填充等一律不动），
+/// 这里只补「查找…」的落点：把当前窗口的搜索框交成第一响应者。
+/// 不替换 Undo/Cut/Copy/Paste/Select All/AutoFill，也不做列表 Delete 键。
+@MainActor
+enum MacEditFind {
+    /// 曲库侧栏搜索框（MacSearchField）的稳定标识
+    static let libraryFieldIdentifier = "tingfi.librarySearch.field"
+    /// 在线搜索 sheet 搜索框的稳定标识
+    static let onlineFieldIdentifier = "tingfi.onlineSearch.field"
+
+    /// 按优先级在当前 key window 里尝试交权：
+    /// 1. ⌘K 搜索浮层（已打开时它才是用户眼前的那一个，不能把焦点抢回侧栏）
+    /// 2. 在线搜索 sheet
+    /// 3. 曲库侧栏搜索框
+    /// 都找不到（设置窗在前台、侧栏被收起等）返回 false，不报错、不弹窗。
+    @discardableResult
+    static func perform() -> Bool {
+        if MacTextFieldFocus.makeFirstResponder(identifier: MacSearchAnythingLayer.searchFieldIdentifier) {
+            return true
+        }
+        if MacTextFieldFocus.makeFirstResponder(identifier: onlineFieldIdentifier) {
+            return true
+        }
+        return MacTextFieldFocus.makeFirstResponder(identifier: libraryFieldIdentifier)
+    }
+}
+
 // MARK: - Search results model
 
 /// Result buckets returned by the shared library search APIs (`LibraryReads`).
@@ -36,6 +65,7 @@ struct MacSearchField: View {
                 .foregroundColor(.secondary)
             TextField("search_placeholder".localized, text: $text)
                 .textFieldStyle(.plain)
+                .accessibilityIdentifier(MacEditFind.libraryFieldIdentifier)
             if !text.isEmpty {
                 Button {
                     text = ""

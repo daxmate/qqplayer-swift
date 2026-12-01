@@ -50,6 +50,7 @@
 "artists" = "Artistes";
 "albums" = "Albums";
 "search" = "Rechercher";
+"menu_find" = "Rechercher…";
 "browse" = "Parcourir";
 "songs" = "Musiques";
 "processing" = "Traitement";
