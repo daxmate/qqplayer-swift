@@ -57,7 +57,7 @@ extension MacPlayerView {
                         .font(.caption2)
                         .foregroundColor(.secondary)
                         .padding(.horizontal, DesignTokens.space8)
-                        .padding(.vertical, 2)
+                        .padding(.vertical, DesignTokens.space2)
                         .background(Capsule().fill(Color.secondary.opacity(0.15)))
                 } else if displayTrack == nil, idleResolved {
                     Text("idle_empty_hint".localized)

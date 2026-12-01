@@ -137,7 +137,7 @@ struct MacPlayerView: View {
         defer { idleResolved = true }
         if let display = MacIdleLastPlayed.loadDisplay() {
             idleDisplay = display
-            AppLog.info(.ui, "🕘 Idle placeholder: \(display.track.title) (source=\(display.source.rawValue))")
+            AppLog.info(.ui, "🕘 Idle placeholder: \(display.track.displayTitle) (source=\(display.source.rawValue))")
         } else {
             idleDisplay = nil
             AppLog.info(.ui, "🕘 Idle placeholder: none (no saved state / no play history)")
@@ -153,7 +153,7 @@ struct MacPlayerView: View {
         }
         let queue = player.playbackQueue
         let preserved = queue.contains { $0.stableId == display.track.stableId } ? queue : []
-        AppLog.info(.ui, "▶️ Resume last played from idle placeholder: \(display.track.title) queue=\(preserved.count)")
+        AppLog.info(.ui, "▶️ Resume last played from idle placeholder: \(display.track.displayTitle) queue=\(preserved.count)")
         Task { await player.playTrack(display.track, queue: preserved) }
     }
 
