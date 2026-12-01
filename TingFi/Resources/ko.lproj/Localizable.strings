@@ -561,7 +561,7 @@
 "refresh_library" = "라이브러리 새로 고침";
 "indexing_progress" = "색인 중… 트랙 %d개";
 "library_empty" = "라이브러리가 비어 있습니다";
-"library_empty_hint" = "왼쪽 아래의 '라이브러리 새로 고침'을 클릭하여 ~/Music/QQPlayer를 스캔합니다";
+"library_empty_hint" = "왼쪽 아래의 '라이브러리 새로 고침'을 클릭하여 ~/Music/TingFi를 스캔합니다";
 "load_library_failed" = "라이브러리를 불러오지 못했습니다: %@";
 "album_load_failed" = "이 앨범을 열지 못했습니다: %@";
 "artist_load_failed" = "이 아티스트를 열지 못했습니다: %@";
@@ -666,7 +666,7 @@
 /* C-group: search anything + settings download (web SearchAnything/settings parity) */
 "settings_category_download" = "다운로드";
 "settings_download_quality" = "다운로드 품질";
-"settings_download_hint" = "온라인 다운로드의 기본 품질입니다. 파일은 음악 폴더(기본: ~/Music/QQPlayer)에 저장되며 라이브러리에 자동으로 표시됩니다.";
+"settings_download_hint" = "온라인 다운로드의 기본 품질입니다. 파일은 음악 폴더(기본: ~/Music/TingFi)에 저장되며 라이브러리에 자동으로 표시됩니다.";
 
 /* Download settings (B5: added to en) */
 "settings_download_quark_quality" = "SongSea 품질";

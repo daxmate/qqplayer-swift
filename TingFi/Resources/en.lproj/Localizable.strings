@@ -561,7 +561,7 @@
 "refresh_library" = "Refresh Library";
 "indexing_progress" = "Indexing… %d tracks";
 "library_empty" = "Library is empty";
-"library_empty_hint" = "Click “Refresh Library” at the bottom left to scan ~/Music/QQPlayer";
+"library_empty_hint" = "Click “Refresh Library” at the bottom left to scan ~/Music/TingFi";
 "load_library_failed" = "Failed to load library: %@";
 "album_load_failed" = "Couldn't open this album: %@";
 "artist_load_failed" = "Couldn't open this artist: %@";
@@ -666,7 +666,7 @@
 /* C-group: search anything + settings download (web SearchAnything/settings parity) */
 "settings_category_download" = "Download";
 "settings_download_quality" = "Download Quality";
-"settings_download_hint" = "Default quality for online downloads. Files are saved to your music folder (default ~/Music/QQPlayer) and appear in the library automatically.";
+"settings_download_hint" = "Default quality for online downloads. Files are saved to your music folder (default ~/Music/TingFi) and appear in the library automatically.";
 
 /* Download settings (B5: added to en) */
 "settings_download_quark_quality" = "SongSea quality";

@@ -561,7 +561,7 @@
 "refresh_library" = "ライブラリを更新";
 "indexing_progress" = "インデックス作成中… %d曲";
 "library_empty" = "ライブラリは空です";
-"library_empty_hint" = "左下の「ライブラリを更新」をクリックして ~/Music/QQPlayer をスキャンします";
+"library_empty_hint" = "左下の「ライブラリを更新」をクリックして ~/Music/TingFi をスキャンします";
 "load_library_failed" = "ライブラリの読み込みに失敗しました：%@";
 "album_load_failed" = "このアルバムを開けませんでした：%@";
 "artist_load_failed" = "このアーティストを開けませんでした：%@";
@@ -666,7 +666,7 @@
 /* C-group: search anything + settings download (web SearchAnything/settings parity) */
 "settings_category_download" = "ダウンロード";
 "settings_download_quality" = "ダウンロード品質";
-"settings_download_hint" = "オンラインダウンロードの既定の品質です。ファイルは音楽フォルダ（既定：~/Music/QQPlayer）に保存され、ライブラリに自動的に表示されます。";
+"settings_download_hint" = "オンラインダウンロードの既定の品質です。ファイルは音楽フォルダ（既定：~/Music/TingFi）に保存され、ライブラリに自動的に表示されます。";
 
 /* Download settings (B5: added to en) */
 "settings_download_quark_quality" = "SongSeaの品質";

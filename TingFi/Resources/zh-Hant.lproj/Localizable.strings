@@ -916,7 +916,7 @@
 "refresh_library" = "重新整理音樂庫";
 "indexing_progress" = "索引中… %d 首";
 "library_empty" = "音樂庫為空";
-"library_empty_hint" = "點擊左下角「重新整理音樂庫」掃描 ~/Music/QQPlayer";
+"library_empty_hint" = "點擊左下角「重新整理音樂庫」掃描 ~/Music/TingFi";
 "load_library_failed" = "載入音樂庫失敗：%@";
 "album_load_failed" = "開啟專輯失敗：%@";
 "artist_load_failed" = "開啟歌手失敗：%@";
@@ -992,7 +992,7 @@
 /* C 組：search anything + 設定下載分類 */
 "settings_category_download" = "下載";
 "settings_download_quality" = "下載音質";
-"settings_download_hint" = "線上下載的預設音質。檔案儲存到曲庫資料夾（預設 ~/Music/QQPlayer），完成後自動出現在曲庫。";
+"settings_download_hint" = "線上下載的預設音質。檔案儲存到曲庫資料夾（預設 ~/Music/TingFi），完成後自動出現在曲庫。";
 "settings_quality_standard" = "128k";
 "settings_quality_exhigh" = "320k";
 "settings_quality_lossless" = "無損";

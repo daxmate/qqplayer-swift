@@ -595,7 +595,7 @@
 "refresh_library" = "刷新音乐库";
 "indexing_progress" = "索引中… %d 首";
 "library_empty" = "音乐库为空";
-"library_empty_hint" = "点击左下角「刷新音乐库」扫描 ~/Music/QQPlayer";
+"library_empty_hint" = "点击左下角「刷新音乐库」扫描 ~/Music/TingFi";
 "load_library_failed" = "加载音乐库失败：%@";
 "album_load_failed" = "打开专辑失败：%@";
 "artist_load_failed" = "打开歌手失败：%@";
@@ -671,7 +671,7 @@
 /* C 组：search anything + 设置下载分类 */
 "settings_category_download" = "下载";
 "settings_download_quality" = "下载音质";
-"settings_download_hint" = "在线下载的默认音质。文件保存到曲库文件夹（默认 ~/Music/QQPlayer），完成后自动出现在曲库。";
+"settings_download_hint" = "在线下载的默认音质。文件保存到曲库文件夹（默认 ~/Music/TingFi），完成后自动出现在曲库。";
 "settings_quality_standard" = "128k";
 "settings_quality_exhigh" = "320k";
 "settings_quality_lossless" = "无损";
