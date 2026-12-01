@@ -143,6 +143,13 @@ enum PlayerPageGesture {
         abs(translation.width) > abs(translation.height) ? .horizontal : .vertical
     }
 
+    /// 起手方向锁定（进度条等自带手势的子视图用）：位移未达 `lockDistance` 前不判定方向。
+    /// 阈值内返回 nil（可当点击处理），达到后复用 `axis(translation:)`，禁止第二份方向比较。
+    static func lockedAxis(translation: CGSize, lockDistance: CGFloat = 8) -> Axis? {
+        guard max(abs(translation.width), abs(translation.height)) >= lockDistance else { return nil }
+        return axis(translation: translation)
+    }
+
     /// 上滑展开「更多播放控制」：上滑 ≥ 30pt
     static func shouldExpandMoreControls(translationHeight: CGFloat) -> Bool {
         translationHeight < -30

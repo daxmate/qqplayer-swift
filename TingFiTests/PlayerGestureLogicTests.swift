@@ -255,6 +255,33 @@ struct PlayerPageGestureTests {
         #expect(PlayerPageGesture.axis(translation: CGSize(width: 50, height: 50)) == .vertical)
     }
 
+    @Test("进度条起手锁定：位移不足 8pt 返回 nil（按点击处理），到阈值才判方向")
+    func lockedAxisBelowThreshold() {
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 0, height: 0)) == nil)
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 3, height: -2)) == nil)
+        // 单轴接近但未到阈值
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 7, height: 0)) == nil)
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 0, height: -7.5)) == nil)
+    }
+
+    @Test("进度条起手锁定：恰好 8pt 即锁定，且复用 axis 的方向比较")
+    func lockedAxisAtThreshold() {
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 8, height: 0)) == .horizontal)
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: -8, height: 0)) == .horizontal)
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 0, height: 8)) == .vertical)
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 0, height: -8)) == .vertical)
+    }
+
+    @Test("进度条起手锁定：横竖向与斜向分流；|dx| == |dy| 时按 axis 判竖向")
+    func lockedAxisDirection() {
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 80, height: 10)) == .horizontal)
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 10, height: -80)) == .vertical)
+        // 斜向：|dx| > |dy| 判横向
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 20, height: 9)) == .horizontal)
+        // 相等：沿用 axis 的纵向口径（不误判横滑）
+        #expect(PlayerPageGesture.lockedAxis(translation: CGSize(width: 8, height: 8)) == .vertical)
+    }
+
     // ---- 上滑展开 / 下滑收起更多控制 ----
 
     @Test("上滑 ≥30pt：展开更多控制")
