@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T09:39:20Z",
+  "updated_at": "2026-12-01T09:53:21Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -6380,9 +6380,9 @@
     },
     "TingFi/Mac/MacLibraryRoot.swift": {
       "role": "index",
-      "sha256": "9fbb147b874960b7b5ef42aeed3b7b92116cd7bbf656983544a210a3bec1559a",
-      "size": 12314,
-      "normalized_sha256": "9fbb147b874960b7b5ef42aeed3b7b92116cd7bbf656983544a210a3bec1559a"
+      "sha256": "05fedce7885de44715426135b3470d29232ffd9f53e07f9f28c968e05327a70f",
+      "size": 12987,
+      "normalized_sha256": "05fedce7885de44715426135b3470d29232ffd9f53e07f9f28c968e05327a70f"
     },
     "TingFi/Mac/MacLibraryRootAccess.swift": {
       "role": "index",
@@ -7568,9 +7568,9 @@
     },
     "TingFi/Services/DatabaseManager+Migration.swift": {
       "role": "index",
-      "sha256": "2ce03bac6d3fcc5c3d6351b2e1b2d9db89ad5f139795343e7ed9f880399901d7",
-      "size": 17961,
-      "normalized_sha256": "2ce03bac6d3fcc5c3d6351b2e1b2d9db89ad5f139795343e7ed9f880399901d7"
+      "sha256": "14518912c9d12ec2e8da108cc8f7eb2aac5f76227e4ba8384092ddcda3050eb9",
+      "size": 17606,
+      "normalized_sha256": "14518912c9d12ec2e8da108cc8f7eb2aac5f76227e4ba8384092ddcda3050eb9"
     },
     "TingFi/Services/DatabaseManager+PlaylistMaintenance.swift": {
       "role": "index",
@@ -11438,9 +11438,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "aeaae4ec313074e9acc5f2d1f988c41b946b7f14297a1675f8ab9f34e9ffe3c4",
-      "size": 475638,
-      "normalized_sha256": "aeaae4ec313074e9acc5f2d1f988c41b946b7f14297a1675f8ab9f34e9ffe3c4"
+      "sha256": "58229848085a6fc8db9f98e13e7ccdf1f7da6e5ee6e4b799870e8bf64d9c9617",
+      "size": 475584,
+      "normalized_sha256": "58229848085a6fc8db9f98e13e7ccdf1f7da6e5ee6e4b799870e8bf64d9c9617"
     },
     "aoci.meta.txt": {
       "role": "index",
