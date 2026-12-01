@@ -42,6 +42,23 @@
 "smart_empty_decade" = "No songs from this decade";
 "smart_load_failed" = "Couldn't load this playlist";
 
+/* M3U playlist import / export */
+"m3u_import_menu" = "Import M3U Playlist…";
+"m3u_export_menu" = "Export as M3U…";
+"m3u_import_success_title" = "Playlist Imported";
+"m3u_import_summary" = "Playlist “%@”\nEntries: %d · Matched: %d · Unmatched: %d · Duplicates skipped: %d";
+"m3u_import_nothing_title" = "Nothing to Import";
+"m3u_import_nothing_message" = "None of the %d entries matched your library. No playlist was created.";
+"m3u_import_failed_title" = "Import Failed";
+"m3u_import_failed_message" = "Couldn’t import the playlist: %@";
+"m3u_export_empty_title" = "Empty Playlist";
+"m3u_export_empty_message" = "This playlist has no songs. The exported file will contain only the M3U header.";
+"m3u_export_continue" = "Export Anyway";
+"m3u_export_failed_title" = "Export Failed";
+"m3u_export_failed_message" = "Couldn’t export the playlist: %@";
+"m3u_error_unreadable" = "The file isn’t a readable M3U playlist (UTF-8 / GB18030 expected).";
+"m3u_error_no_entries" = "The file contains no playlist entries.";
+
 "mac_sidebar_smart_playlists" = "Smart Playlists";
 
 "mac_sidebar_my_playlists" = "My Playlists";

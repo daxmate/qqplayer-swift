@@ -1,5 +1,6 @@
 import GRDB
 import SwiftUI
+import UniformTypeIdentifiers
 #if canImport(FoundationModels)
     import FoundationModels
 #endif
@@ -20,6 +21,11 @@ struct PlaylistsScreen: View {
     @State private var showCreatePlaylist = false
     @State private var newPlaylistName = ""
     @State private var smartCardInfos: [SmartPlaylistCardInfo] = []
+    // M3U 歌单导入（2026-12-01 B3）
+    @State private var showM3UImporter = false
+    @State private var showM3UAlert = false
+    @State private var m3uAlertTitle = ""
+    @State private var m3uAlertMessage = ""
 
     var body: some View {
         ZStack {
@@ -110,6 +116,14 @@ struct PlaylistsScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        showM3UImporter = true
+                    } label: {
+                        Image(systemName: "square.and.arrow.down")
+                    }
+                    .accessibilityLabel(Localized.m3uImportMenu)
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
                     Button(isEditMode ? Localized.done : Localized.edit) {
                         withAnimation {
                             isEditMode.toggle()
@@ -117,6 +131,18 @@ struct PlaylistsScreen: View {
                     }
                     .disabled(playlists.isEmpty)
                 }
+            }
+            .fileImporter(
+                isPresented: $showM3UImporter,
+                allowedContentTypes: M3UFileTypes.all,
+                allowsMultipleSelection: false
+            ) { result in
+                handleM3UImport(result)
+            }
+            .alert(m3uAlertTitle, isPresented: $showM3UAlert) {
+                Button(Localized.ok, role: .cancel) { }
+            } message: {
+                Text(m3uAlertMessage)
             }
             .alert(Localized.editPlaylist, isPresented: $showEditDialog) {
                 TextField(Localized.playlistNamePlaceholder, text: $editPlaylistName)
@@ -275,6 +301,40 @@ struct PlaylistsScreen: View {
             playlistToDelete = nil
         } catch {
             AppLog.error(.ui, "Failed to delete playlist: \(error)")
+        }
+    }
+
+    // MARK: - M3U 歌单导入（2026-12-01 B3）
+
+    private func handleM3UImport(_ result: Result<[URL], Error>) {
+        switch result {
+        case .success(let urls):
+            guard let url = urls.first else { return }
+            do {
+                let outcome = try appCoordinator.importM3UPlaylist(from: url)
+                m3uAlertTitle = Localized.m3uImportSuccessTitle
+                m3uAlertMessage = Localized.m3uImportSummary(
+                    playlist: outcome.playlist.title,
+                    total: outcome.totalEntries,
+                    matched: outcome.matchedCount,
+                    unmatched: outcome.unmatchedCount,
+                    duplicates: outcome.duplicateCount
+                )
+                showM3UAlert = true
+                // 导入走的是 DB 直写 + .playlistsChanged；本页不订阅通知，显式重拉。
+                loadPlaylists()
+            } catch {
+                if let m3uError = error as? M3UPlaylistError, case .allUnmatched = m3uError {
+                    m3uAlertTitle = Localized.m3uImportNothingTitle
+                } else {
+                    m3uAlertTitle = Localized.m3uImportFailedTitle
+                }
+                m3uAlertMessage = M3UPlaylistError.message(for: error)
+                showM3UAlert = true
+            }
+        case .failure:
+            // 用户取消或系统取消：静默（取消是常态，不弹错）。
+            break
         }
     }
 }

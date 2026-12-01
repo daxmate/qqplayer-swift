@@ -603,6 +603,23 @@
 "smart_empty_decade" = "В этом десятилетии нет песен";
 "smart_load_failed" = "Не удалось загрузить плейлист";
 
+/* Импорт / экспорт плейлистов M3U */
+"m3u_import_menu" = "Импортировать плейлист M3U…";
+"m3u_export_menu" = "Экспортировать как M3U…";
+"m3u_import_success_title" = "Плейлист импортирован";
+"m3u_import_summary" = "Плейлист «%@»\nЗаписей: %d · Совпадений: %d · Без совпадений: %d · Пропущено дубликатов: %d";
+"m3u_import_nothing_title" = "Нечего импортировать";
+"m3u_import_nothing_message" = "Ни одна из %d записей не совпала с медиатекой. Плейлист не создан.";
+"m3u_import_failed_title" = "Ошибка импорта";
+"m3u_import_failed_message" = "Не удалось импортировать плейлист: %@";
+"m3u_export_empty_title" = "Пустой плейлист";
+"m3u_export_empty_message" = "В этом плейлисте нет треков. Экспортированный файл будет содержать только заголовок M3U.";
+"m3u_export_continue" = "Всё равно экспортировать";
+"m3u_export_failed_title" = "Ошибка экспорта";
+"m3u_export_failed_message" = "Не удалось экспортировать плейлист: %@";
+"m3u_error_unreadable" = "Файл не является читаемым плейлистом M3U (ожидается UTF-8 / GB18030).";
+"m3u_error_no_entries" = "В файле нет записей плейлиста.";
+
 "mac_sidebar_smart_playlists" = "Умные плейлисты";
 
 "mac_sidebar_my_playlists" = "Мои плейлисты";

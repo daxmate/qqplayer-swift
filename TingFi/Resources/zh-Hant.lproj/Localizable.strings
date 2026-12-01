@@ -76,6 +76,23 @@
 
 "smart_load_failed" = "載入失敗，請重試";
 
+/* M3U 歌單匯入 / 匯出 */
+"m3u_import_menu" = "匯入 M3U 歌單…";
+"m3u_export_menu" = "匯出為 M3U…";
+"m3u_import_success_title" = "歌單已匯入";
+"m3u_import_summary" = "歌單「%@」\n條目 %d · 符合 %d · 未符合 %d · 略過重複 %d";
+"m3u_import_nothing_title" = "沒有可匯入的歌曲";
+"m3u_import_nothing_message" = "%d 筆條目都沒有在您的曲庫中比對到，未建立歌單。";
+"m3u_import_failed_title" = "匯入失敗";
+"m3u_import_failed_message" = "無法匯入歌單：%@";
+"m3u_export_empty_title" = "空歌單";
+"m3u_export_empty_message" = "此歌單沒有歌曲。匯出的檔案只會包含 M3U 標頭。";
+"m3u_export_continue" = "仍要匯出";
+"m3u_export_failed_title" = "匯出失敗";
+"m3u_export_failed_message" = "無法匯出歌單：%@";
+"m3u_error_unreadable" = "檔案不是可讀的 M3U 歌單（需要 UTF-8 / GB18030 編碼）。";
+"m3u_error_no_entries" = "檔案中沒有可用的歌單條目。";
+
 "mac_sidebar_smart_playlists" = "智慧列表";
 
 "mac_sidebar_my_playlists" = "我的列表";

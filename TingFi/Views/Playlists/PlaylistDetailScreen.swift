@@ -47,6 +47,13 @@ struct PlaylistDetailScreen: View {
     @State var artistNameCache: [Int64: String] = [:]
     /// 分片：跨文件可见（原 private）
     @State var artistDisplayNameCache: [String: String] = [:]
+    // M3U 导出（分片实现见 PlaylistDetailScreen+M3UExport.swift）
+    @State var m3uExportFileURL: URL?
+    @State var showM3UExportSheet = false
+    @State var showM3UEmptyExportConfirm = false
+    @State var showM3UExportError = false
+    /// 分片：跨文件可见（M3U 导出失败提示正文）
+    @State var m3uExportErrorMessage = ""
     /// 分片：跨文件可见（原 private）
     /// 按歌手排序时的歌手名缓存（.task 按需加载，替代 sortedTracks 每次求值全表查询）
     @State var artistSortCache: [Int64: String] = [:]
@@ -340,12 +347,41 @@ struct PlaylistDetailScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
+                Menu {
+                    Button {
+                        requestM3UExport()
+                    } label: {
+                        Label(Localized.m3uExportMenu, systemImage: "square.and.arrow.up")
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+                .accessibilityLabel(Localized.m3uExportMenu)
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
                 Button(isEditMode ? Localized.done : Localized.edit) {
                     withAnimation {
                         isEditMode.toggle()
                     }
                 }
                 .disabled(tracks.isEmpty)
+            }
+        }
+        .alert(Localized.m3uExportEmptyTitle, isPresented: $showM3UEmptyExportConfirm) {
+            Button(Localized.m3uExportContinue) { performM3UExport() }
+            Button(Localized.cancel, role: .cancel) { }
+        } message: {
+            Text(Localized.m3uExportEmptyMessage)
+        }
+        .alert(Localized.m3uExportFailedTitle, isPresented: $showM3UExportError) {
+            Button(Localized.ok, role: .cancel) { }
+        } message: {
+            Text(m3uExportErrorMessage)
+        }
+        .sheet(isPresented: $showM3UExportSheet) {
+            if let fileURL = m3uExportFileURL {
+                M3UActivityView(items: [fileURL])
+                    .presentationDetents([.medium, .large])
             }
         }
         .onAppear {

@@ -42,6 +42,23 @@
 "smart_empty_decade" = "この年代の曲はありません";
 "smart_load_failed" = "このプレイリストを読み込めませんでした";
 
+/* M3U プレイリストの読み込み / 書き出し */
+"m3u_import_menu" = "M3U プレイリストを読み込む…";
+"m3u_export_menu" = "M3U として書き出す…";
+"m3u_import_success_title" = "プレイリストを読み込みました";
+"m3u_import_summary" = "プレイリスト「%@」\n項目 %d · 一致 %d · 不一致 %d · 重複スキップ %d";
+"m3u_import_nothing_title" = "読み込める曲がありません";
+"m3u_import_nothing_message" = "%d 件の項目がライブラリと一致しませんでした。プレイリストは作成されていません。";
+"m3u_import_failed_title" = "読み込みに失敗しました";
+"m3u_import_failed_message" = "プレイリストを読み込めませんでした：%@";
+"m3u_export_empty_title" = "空のプレイリスト";
+"m3u_export_empty_message" = "このプレイリストには曲がありません。書き出されるファイルは M3U ヘッダーのみになります。";
+"m3u_export_continue" = "書き出す";
+"m3u_export_failed_title" = "書き出しに失敗しました";
+"m3u_export_failed_message" = "プレイリストを書き出せませんでした：%@";
+"m3u_error_unreadable" = "読み込み可能な M3U プレイリストではありません（UTF-8 / GB18030 が必要です）。";
+"m3u_error_no_entries" = "ファイルにプレイリスト項目がありません。";
+
 "mac_sidebar_smart_playlists" = "スマートプレイリスト";
 
 "mac_sidebar_my_playlists" = "マイプレイリスト";

@@ -101,6 +101,7 @@ struct MacManualPlaylistDetailView: View {
             }
             Spacer()
             Button("playlist_manage_play_all".localized) { onPlayAll() }
+            Button(Localized.m3uExportMenu) { MacM3UActions.exportPlaylist(playlist) }
             Button("playlist_manage_rename".localized) {
                 renameText = currentTitle
                 showRenameAlert = true

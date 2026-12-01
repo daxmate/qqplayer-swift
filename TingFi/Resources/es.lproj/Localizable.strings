@@ -42,6 +42,23 @@
 "smart_empty_decade" = "No hay canciones de esta década";
 "smart_load_failed" = "No se pudo cargar esta lista";
 
+/* Importación / exportación de listas M3U */
+"m3u_import_menu" = "Importar lista M3U…";
+"m3u_export_menu" = "Exportar como M3U…";
+"m3u_import_success_title" = "Lista importada";
+"m3u_import_summary" = "Lista «%@»\nEntradas: %d · Coincidencias: %d · Sin coincidencia: %d · Duplicados omitidos: %d";
+"m3u_import_nothing_title" = "Nada que importar";
+"m3u_import_nothing_message" = "Ninguna de las %d entradas coincide con tu biblioteca. No se creó ninguna lista.";
+"m3u_import_failed_title" = "Error al importar";
+"m3u_import_failed_message" = "No se pudo importar la lista: %@";
+"m3u_export_empty_title" = "Lista vacía";
+"m3u_export_empty_message" = "Esta lista no tiene canciones. El archivo exportado solo contendrá la cabecera M3U.";
+"m3u_export_continue" = "Exportar igualmente";
+"m3u_export_failed_title" = "Error al exportar";
+"m3u_export_failed_message" = "No se pudo exportar la lista: %@";
+"m3u_error_unreadable" = "El archivo no es una lista M3U legible (se esperaba UTF-8 / GB18030).";
+"m3u_error_no_entries" = "El archivo no contiene entradas de lista.";
+
 "mac_sidebar_smart_playlists" = "Listas inteligentes";
 
 "mac_sidebar_my_playlists" = "Mis listas";

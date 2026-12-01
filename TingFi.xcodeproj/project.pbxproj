@@ -275,6 +275,7 @@
 		4762EBCDEB5E4DE09369338C /* MacUpdatePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */; };
 		921CCF276A7744D2B85223D5 /* MacIdleLastPlayedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5B89C955BD4CA6A96AD22D /* MacIdleLastPlayedTests.swift */; };
 		C42D9172DA464D96BC41BF47 /* MacWindowGlassArtworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */; };
+		43483F7B96E74A8186B05B63 /* M3UPlaylistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -599,6 +600,7 @@
 		811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacUpdatePolicyTests.swift; sourceTree = "<group>"; };
 		EC5B89C955BD4CA6A96AD22D /* MacIdleLastPlayedTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacIdleLastPlayedTests.swift; sourceTree = "<group>"; };
 		968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacWindowGlassArtworkTests.swift; sourceTree = "<group>"; };
+		EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = M3UPlaylistTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -644,6 +646,7 @@
 				"Mac/MacLyricsView+EmptyStates.swift",
 				"Mac/MacLyricsView+SyncedLyrics.swift",
 				Mac/MacLyricsView.swift,
+				Mac/MacM3UActions.swift,
 				Mac/MacMainWindowFrameWatch.swift,
 				Mac/MacMainWindowRegistration.swift,
 				Mac/MacMainWindowResolver.swift,
@@ -812,6 +815,10 @@
 				Mac/MacKaraokeControlBar.swift,
 				Mac/MacKeyboardShortcuts.swift,
 				Mac/MacLegacyAppCleanup.swift,
+				Mac/MacM3UActions.swift,
+				"Services/AppCoordinator+M3U.swift",
+				Services/M3UCodec.swift,
+				Services/M3UPlaylistMatching.swift,
 				Services/MacIdleLastPlayed.swift,
 				Services/MacLegacyDataDirectoryMigrator.swift,
 				Services/MusicLibraryDirectoryMigrator.swift,
@@ -1680,6 +1687,7 @@
 				811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */,
 				EC5B89C955BD4CA6A96AD22D /* MacIdleLastPlayedTests.swift */,
 				968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */,
+				EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2256,6 +2264,7 @@
 				4762EBCDEB5E4DE09369338C /* MacUpdatePolicyTests.swift in Sources */,
 				921CCF276A7744D2B85223D5 /* MacIdleLastPlayedTests.swift in Sources */,
 				C42D9172DA464D96BC41BF47 /* MacWindowGlassArtworkTests.swift in Sources */,
+				43483F7B96E74A8186B05B63 /* M3UPlaylistTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -42,6 +42,23 @@
 "smart_empty_decade" = "이 연대의 곡이 없습니다";
 "smart_load_failed" = "이 재생목록을 불러오지 못했습니다";
 
+/* M3U 재생목록 가져오기 / 내보내기 */
+"m3u_import_menu" = "M3U 재생목록 가져오기…";
+"m3u_export_menu" = "M3U로 내보내기…";
+"m3u_import_success_title" = "재생목록을 가져왔습니다";
+"m3u_import_summary" = "재생목록 “%@”\n항목 %d · 일치 %d · 불일치 %d · 중복 건너뜀 %d";
+"m3u_import_nothing_title" = "가져올 곡이 없습니다";
+"m3u_import_nothing_message" = "%d개 항목이 보관함과 일치하지 않았습니다. 재생목록을 만들지 않았습니다.";
+"m3u_import_failed_title" = "가져오기 실패";
+"m3u_import_failed_message" = "재생목록을 가져올 수 없습니다: %@";
+"m3u_export_empty_title" = "빈 재생목록";
+"m3u_export_empty_message" = "이 재생목록에는 곡이 없습니다. 내보낸 파일에는 M3U 헤더만 포함됩니다.";
+"m3u_export_continue" = "그래도 내보내기";
+"m3u_export_failed_title" = "내보내기 실패";
+"m3u_export_failed_message" = "재생목록을 내보낼 수 없습니다: %@";
+"m3u_error_unreadable" = "읽을 수 있는 M3U 재생목록이 아닙니다(UTF-8 / GB18030 필요).";
+"m3u_error_no_entries" = "파일에 재생목록 항목이 없습니다.";
+
 "mac_sidebar_smart_playlists" = "스마트 재생목록";
 
 "mac_sidebar_my_playlists" = "내 재생목록";

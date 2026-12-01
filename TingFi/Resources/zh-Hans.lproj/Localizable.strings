@@ -42,6 +42,23 @@
 "smart_empty_decade" = "该年代暂无歌曲";
 "smart_load_failed" = "加载失败，请重试";
 
+/* M3U 歌单导入 / 导出 */
+"m3u_import_menu" = "导入 M3U 歌单…";
+"m3u_export_menu" = "导出为 M3U…";
+"m3u_import_success_title" = "歌单已导入";
+"m3u_import_summary" = "歌单「%@」\n条目 %d · 匹配 %d · 未匹配 %d · 跳过重复 %d";
+"m3u_import_nothing_title" = "没有可导入的歌曲";
+"m3u_import_nothing_message" = "%d 条条目均未在你的曲库中匹配到，未创建歌单。";
+"m3u_import_failed_title" = "导入失败";
+"m3u_import_failed_message" = "无法导入歌单：%@";
+"m3u_export_empty_title" = "空歌单";
+"m3u_export_empty_message" = "该歌单没有歌曲。导出的文件将只包含 M3U 头。";
+"m3u_export_continue" = "仍然导出";
+"m3u_export_failed_title" = "导出失败";
+"m3u_export_failed_message" = "无法导出歌单：%@";
+"m3u_error_unreadable" = "文件不是可读的 M3U 歌单（需要 UTF-8 / GB18030 编码）。";
+"m3u_error_no_entries" = "文件中没有可用的歌单条目。";
+
 "mac_sidebar_smart_playlists" = "智能列表";
 
 "mac_sidebar_my_playlists" = "我的列表";

@@ -342,6 +342,13 @@ struct TingFiMacApp: App {
                     Text("file_menu_new_playlist".localized)
                 }
                 .keyboardShortcut("n", modifiers: .command)
+
+                // M3U 歌单导入（2026-12-01 B3）：与「新建歌单」同组，选文件后建新歌单。
+                Button {
+                    MacM3UActions.importPlaylist()
+                } label: {
+                    Text(Localized.m3uImportMenu)
+                }
             }
             CommandGroup(after: .newItem) {
                 Divider()

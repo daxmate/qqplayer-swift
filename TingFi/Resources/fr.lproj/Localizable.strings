@@ -606,6 +606,23 @@
 "smart_empty_decade" = "Aucune chanson de cette décennie";
 "smart_load_failed" = "Impossible de charger cette playlist";
 
+/* Import / export de listes M3U */
+"m3u_import_menu" = "Importer une liste M3U…";
+"m3u_export_menu" = "Exporter en M3U…";
+"m3u_import_success_title" = "Liste importée";
+"m3u_import_summary" = "Liste « %@ »\nEntrées : %d · Correspondances : %d · Sans correspondance : %d · Doublons ignorés : %d";
+"m3u_import_nothing_title" = "Rien à importer";
+"m3u_import_nothing_message" = "Aucune des %d entrées ne correspond à votre bibliothèque. Aucune liste n’a été créée.";
+"m3u_import_failed_title" = "Échec de l’importation";
+"m3u_import_failed_message" = "Impossible d’importer la liste : %@";
+"m3u_export_empty_title" = "Liste vide";
+"m3u_export_empty_message" = "Cette liste ne contient aucune chanson. Le fichier exporté ne contiendra que l’en-tête M3U.";
+"m3u_export_continue" = "Exporter quand même";
+"m3u_export_failed_title" = "Échec de l’exportation";
+"m3u_export_failed_message" = "Impossible d’exporter la liste : %@";
+"m3u_error_unreadable" = "Ce fichier n’est pas une liste M3U lisible (UTF-8 / GB18030 attendu).";
+"m3u_error_no_entries" = "Le fichier ne contient aucune entrée de liste.";
+
 "mac_sidebar_smart_playlists" = "Listes intelligentes";
 
 "mac_sidebar_my_playlists" = "Mes playlists";
