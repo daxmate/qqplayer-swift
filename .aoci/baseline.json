@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T14:13:46Z",
+  "updated_at": "2026-12-01T14:30:40Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -53,9 +53,9 @@
     },
     "CHANGELOG.md": {
       "role": "index",
-      "sha256": "8550f6ae7f75d60c2df83b4e7f85044bb7995a14f05846c267cbb72a613af5f6",
-      "size": 33150,
-      "normalized_sha256": "8550f6ae7f75d60c2df83b4e7f85044bb7995a14f05846c267cbb72a613af5f6"
+      "sha256": "3909aaaccdebbb5d3357d3bbd75c915de446b27e5e7096893e0824cafcd89f0d",
+      "size": 33895,
+      "normalized_sha256": "3909aaaccdebbb5d3357d3bbd75c915de446b27e5e7096893e0824cafcd89f0d"
     },
     "LICENSE": {
       "role": "index",
@@ -5906,9 +5906,9 @@
     },
     "TingFi.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "bc7f12dde7abfeaa84290624acbfaecbcb62158c060ca8d99559c33ab95bda18",
+      "sha256": "be0b2150a44e3d23dc838b905d55a2f33000de80664c517af293babcb90d8708",
       "size": 207419,
-      "normalized_sha256": "bc7f12dde7abfeaa84290624acbfaecbcb62158c060ca8d99559c33ab95bda18"
+      "normalized_sha256": "be0b2150a44e3d23dc838b905d55a2f33000de80664c517af293babcb90d8708"
     },
     "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
