@@ -1326,6 +1326,7 @@
 "update.open_installer" = "インストーラを開く";
 "update.show_in_finder" = "Finder に表示";
 "update.install_instructions" = "TingFi を「アプリケーション」にドラッグして旧バージョンと置き換え、再度開いてください。";
+"update.quit_hint" = "「インストーラを開く」を押すと TingFi は終了します。「アプリケーション」で新しいバージョンに置き換えられます。";
 "update.failed_title" = "アップデートに失敗しました";
 "update.retry" = "再試行";
 "update.open_release_page" = "リリースページを開く";

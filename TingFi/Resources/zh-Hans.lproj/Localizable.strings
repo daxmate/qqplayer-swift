@@ -1330,6 +1330,7 @@
 "update.open_installer" = "打开安装包";
 "update.show_in_finder" = "在 Finder 中显示";
 "update.install_instructions" = "把 TingFi 拖到「应用程序」覆盖旧版，然后重新打开。";
+"update.quit_hint" = "点「打开安装包」后 TingFi 会退出，方便把新版本拖入「应用程序」替换";
 "update.failed_title" = "更新失败";
 "update.retry" = "重试";
 "update.open_release_page" = "打开发布页";

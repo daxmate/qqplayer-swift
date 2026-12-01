@@ -278,6 +278,13 @@ final class MacUpdateController {
         guard case .ready(_, let url) = phase else { return }
         AppLog.info(.general, "update open installer")
         MacUpdateVerifier.openInstaller(url)
+        // 打开安装包后退出：把新版拖进「应用程序」覆盖旧版时，旧版不能在运行。
+        // 延迟 1.2 秒留给 DiskImageMounter 挂载，随后在主线程正常退出。
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            AppLog.info(.general, "update quit for install")
+            NSApp.terminate(nil)
+        }
     }
 
     func revealInstaller() {

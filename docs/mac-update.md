@@ -91,6 +91,10 @@ GitHub 清单：`tag_name` / `body` / `html_url` / `assets[]`。DMG 资产名优
    在 detached task 里跑，不阻塞主线程。失败**保留文件**，提示可自行到文件夹打开。
 3. 两项都过 → `ready`，底栏提供「打开安装包」「在 Finder 中显示」。打开/定位只经
    `MacUpdateVerifier`（视图层不直连 NSWorkspace）；DMG 只被打开，App 不会自行挂载或执行内容。
+4. **点「打开安装包」后 App 自动退出**：打开 DMG 后延迟 1.2 秒（等 DiskImageMounter 挂载），
+   写 `update quit for install` 日志，然后主线程 `NSApp.terminate(nil)`。原因是拖拽覆盖安装
+   要求旧版不在运行；「在 Finder 中显示」不触发退出。窗外会提示「TingFi 会退出，方便替换」
+   （`update.quit_hint`）。
 
 ## 六、缓存与调度
 

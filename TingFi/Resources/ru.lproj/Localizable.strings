@@ -1321,6 +1321,7 @@
 "update.open_installer" = "Открыть установщик";
 "update.show_in_finder" = "Показать в Finder";
 "update.install_instructions" = "Перетащите TingFi в папку «Программы», чтобы заменить старую версию, затем откройте его снова.";
+"update.quit_hint" = "После открытия установщика TingFi завершит работу, чтобы вы могли заменить его в папке «Программы».";
 "update.failed_title" = "Не удалось обновить";
 "update.retry" = "Повторить";
 "update.open_release_page" = "Открыть страницу релиза";

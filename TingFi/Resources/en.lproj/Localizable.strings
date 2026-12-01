@@ -1326,6 +1326,7 @@
 "update.open_installer" = "Open Installer";
 "update.show_in_finder" = "Show in Finder";
 "update.install_instructions" = "Drag TingFi into Applications to replace the old version, then reopen it.";
+"update.quit_hint" = "TingFi will quit after opening the installer so you can replace it in Applications.";
 "update.failed_title" = "Update failed";
 "update.retry" = "Retry";
 "update.open_release_page" = "Open Release Page";

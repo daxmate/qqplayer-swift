@@ -1326,6 +1326,7 @@
 "update.open_installer" = "설치 프로그램 열기";
 "update.show_in_finder" = "Finder에서 보기";
 "update.install_instructions" = "TingFi를 응용 프로그램 폴더로 드래그해 이전 버전을 덮어쓴 다음 다시 여세요.";
+"update.quit_hint" = "설치 프로그램을 열면 TingFi가 종료되므로 응용 프로그램 폴더에서 새 버전으로 교체할 수 있습니다.";
 "update.failed_title" = "업데이트 실패";
 "update.retry" = "다시 시도";
 "update.open_release_page" = "릴리스 페이지 열기";
