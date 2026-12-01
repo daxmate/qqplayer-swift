@@ -57,7 +57,7 @@
 ```
 
 GitHub 清单：`tag_name` / `body` / `html_url` / `assets[]`。DMG 资产名优先精确匹配
-`QQPlayer-<版本>-<架构>.dmg`，否则退回「同架构 `-arm64.dmg` / `-x86_64.dmg` 后缀」兜底；
+`TingFi-<版本>-<架构>.dmg`（旧版为 `QQPlayer-<版本>-<架构>.dmg`，两类都认），否则退回「同架构 `-arm64.dmg` / `-x86_64.dmg` 后缀」兜底；
 同版本的 sha256 从同名 `.sha256` 旁文件取（首个 64 位 hex，大小写归一）。
 
 **合并规则**

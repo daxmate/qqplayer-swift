@@ -36,11 +36,19 @@ struct MacUpdateFeedTests {
         return Data(json.utf8)
     }
 
-    private static func githubJSON(version: String = "2.2.5", body: String = "### Fixes - Bug", includeArm: Bool = true) -> Data {
+    private static func githubJSON(
+        version: String = "2.2.5",
+        body: String = "### Fixes - Bug",
+        includeArm: Bool = true,
+        armAssetNames: [String] = []
+    ) -> Data {
         var assets: [String] = []
         if includeArm {
-            assets.append("{\"name\":\"QQPlayer-\(version)-arm64.dmg\",\"browser_download_url\":\"https://github.com/daxmate/qqplayer-swift/releases/download/v\(version)/QQPlayer-\(version)-arm64.dmg\",\"size\":4567}")
-            assets.append("{\"name\":\"QQPlayer-\(version)-arm64.dmg.sha256\",\"browser_download_url\":\"https://github.com/daxmate/qqplayer-swift/releases/download/v\(version)/QQPlayer-\(version)-arm64.dmg.sha256\"}")
+            let names = armAssetNames.isEmpty ? ["QQPlayer-\(version)-arm64.dmg"] : armAssetNames
+            for name in names {
+                assets.append("{\"name\":\"\(name)\",\"browser_download_url\":\"https://github.com/daxmate/qqplayer-swift/releases/download/v\(version)/\(name)\",\"size\":4567}")
+                assets.append("{\"name\":\"\(name).sha256\",\"browser_download_url\":\"https://github.com/daxmate/qqplayer-swift/releases/download/v\(version)/\(name).sha256\"}")
+            }
         }
         let json = """
         {
@@ -73,6 +81,41 @@ struct MacUpdateFeedTests {
         #expect(feed.downloadURL.lastPathComponent == "QQPlayer-2.2.5-arm64.dmg")
         #expect(feed.sha256URL?.lastPathComponent == "QQPlayer-2.2.5-arm64.dmg.sha256")
         #expect(feed.byteCount == 4567)
+    }
+
+    @Test("GitHub 资产：仅 TingFi 前缀时选中")
+    func parsesTingFiAssetName() throws {
+        let json = Self.githubJSON(armAssetNames: ["TingFi-2.2.5-arm64.dmg"])
+        let feed = try UpdateFeedParser.parseGitHubFeed(json, architecture: .arm64)
+        #expect(feed.downloadURL.lastPathComponent == "TingFi-2.2.5-arm64.dmg")
+        #expect(feed.sha256URL?.lastPathComponent == "TingFi-2.2.5-arm64.dmg.sha256")
+    }
+
+    @Test("GitHub 资产：TingFi 与旧 QQPlayer 同名并存时优先 TingFi")
+    func prefersTingFiOverLegacyQQPlayer() throws {
+        let json = Self.githubJSON(armAssetNames: [
+            "QQPlayer-2.2.5-arm64.dmg",
+            "TingFi-2.2.5-arm64.dmg",
+        ])
+        let feed = try UpdateFeedParser.parseGitHubFeed(json, architecture: .arm64)
+        #expect(feed.downloadURL.lastPathComponent == "TingFi-2.2.5-arm64.dmg")
+        #expect(feed.sha256URL?.lastPathComponent == "TingFi-2.2.5-arm64.dmg.sha256")
+    }
+
+    @Test("GitHub 资产：仅旧 QQPlayer 前缀时仍兼容选中")
+    func fallsBackToLegacyQQPlayerAssetName() throws {
+        let json = Self.githubJSON(armAssetNames: ["QQPlayer-2.2.5-arm64.dmg"])
+        let feed = try UpdateFeedParser.parseGitHubFeed(json, architecture: .arm64)
+        #expect(feed.downloadURL.lastPathComponent == "QQPlayer-2.2.5-arm64.dmg")
+        #expect(feed.sha256URL?.lastPathComponent == "QQPlayer-2.2.5-arm64.dmg.sha256")
+    }
+
+    @Test("GitHub 资产：名字大小写混写也能命中")
+    func matchesAssetNameCaseInsensitively() throws {
+        let json = Self.githubJSON(armAssetNames: ["tingfi-2.2.5-ARM64.dmg"])
+        let feed = try UpdateFeedParser.parseGitHubFeed(json, architecture: .arm64)
+        #expect(feed.downloadURL.lastPathComponent == "tingfi-2.2.5-ARM64.dmg")
+        #expect(feed.sha256URL?.lastPathComponent == "tingfi-2.2.5-ARM64.dmg.sha256")
     }
 
     @Test("GitHub 缺当前架构资产时报错")
