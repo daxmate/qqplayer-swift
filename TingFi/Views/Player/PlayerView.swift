@@ -408,6 +408,12 @@ struct PlayerView: View {
                     },
                     onProgressBarFrameChange: { frame in
                         progressBarFrame = frame
+                    },
+                    onProgressBarVerticalDrag: { translationHeight, predictedHeight in
+                        handleProgressBarVerticalDrag(
+                            translationHeight: translationHeight,
+                            predictedHeight: predictedHeight
+                        )
                     }
                 )
             } else {

@@ -59,6 +59,9 @@ struct PlayerProgressSection: View {
     /// App 强调色（读环境值；根注入见 ContentView）
     @Environment(\.appAccentColor) private var accentColor
     let onSeek: (TimeInterval) -> Void
+    /// 进度条竖向收尾回传（translationHeight, predictedHeight）。
+    /// 整页手势在进度条上收不到事件，竖向动作由进度条入口转交给整页手势的同一收尾实现。
+    let onVerticalDragEnd: (CGFloat, CGFloat) -> Void
 
     private var fraction: Double {
         guard duration > 0 else { return 0 }
@@ -71,7 +74,8 @@ struct PlayerProgressSection: View {
         VStack(spacing: UIScreen.main.scale < UIScreen.main.nativeScale ? 12 : 16) {
             InteractiveProgressBar(
                 progress: fraction,
-                onSeek: { onSeek($0 * duration) }
+                onSeek: { onSeek($0 * duration) },
+                onVerticalDragEnd: onVerticalDragEnd
             )
             .frame(height: 1)
             .onGeometryChange(for: CGRect.self) { proxy in
@@ -106,11 +110,17 @@ struct PlayerProgressSection: View {
 struct InteractiveProgressBar: View {
     let progress: Double
     let onSeek: (Double) -> Void
+    /// 竖向拖动收尾（translationHeight, predictedHeight），由整页手势的同一实现处理。
+    /// 为什么进度条自己处理竖向：它在最上层拿到触摸，整页手势收不到；若把整页手势改成
+    /// 同时接管这里，会出现两份互相打架的方向/阈值逻辑。这里只做「方向锁定 + 转交」。
+    let onVerticalDragEnd: (CGFloat, CGFloat) -> Void
     /// App 强调色（读环境值；根注入见 ContentView）
     @Environment(\.appAccentColor) private var accentColor
 
     @State private var isDragging = false
     @State private var dragProgress: Double = 0
+    /// 起手方向锁定：首帧位移不足阈值前不判定，避免斜向/抖动误 seek。
+    @State private var lockedAxis: PlayerPageGesture.Axis?
 
     var displayProgress: Double {
         isDragging ? dragProgress : progress
@@ -139,13 +149,36 @@ struct InteractiveProgressBar: View {
             .gesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { value in
+                        if lockedAxis == nil {
+                            guard let axis = PlayerPageGesture.lockedAxis(translation: value.translation) else {
+                                return
+                            }
+                            lockedAxis = axis
+                        }
+                        // 竖向交给整页手势收尾（展开 / 收起 / 缩回），进度条不消费
+                        guard lockedAxis == .horizontal else { return }
                         isDragging = true
                         dragProgress = max(0, min(1, value.location.x / geometry.size.width))
                     }
                     .onEnded { value in
+                        let axis = lockedAxis
+                        lockedAxis = nil
                         let finalProgress = max(0, min(1, value.location.x / geometry.size.width))
-                        onSeek(finalProgress)
-                        isDragging = false
+
+                        switch axis {
+                        case .horizontal:
+                            onSeek(finalProgress)
+                            isDragging = false
+                        case .vertical:
+                            isDragging = false
+                            onVerticalDragEnd(
+                                value.translation.height,
+                                value.predictedEndTranslation.height
+                            )
+                        case .none:
+                            // 位移未达锁定阈值 = 点击：仍按按下点跳转（保留原点击行为）
+                            onSeek(finalProgress)
+                        }
                     }
             )
         }

@@ -135,10 +135,34 @@ extension PlayerView {
         }
     }
 
-    /// 纵滑分流：下滑「先收面板、再缩回主页」，上滑展开更多控制
+    /// 整页竖向手势收尾
     private func endPageVerticalDrag(_ value: DragGesture.Value) {
-        let height = value.translation.height
+        finishVerticalDrag(
+            translationHeight: value.translation.height,
+            predictedHeight: value.predictedEndTranslation.height,
+            // 封面下拉由封面手势收尾（同一通道，不重复驱动）；进度条区不走整页跟手
+            allowsPullToDismiss: ownsVerticalPull(at: value.startLocation)
+        )
+    }
 
+    /// 进度条起手的竖向收尾入口（整页手势在进度条上收不到事件）。
+    /// 只做收尾判定、不跟手位移：进度的横向拖动仍归进度条自己，这里只接竖向。
+    /// 进度条区下滑允许缩回主页（用户拍板），所以 allowsPullToDismiss 恒为 true。
+    func handleProgressBarVerticalDrag(translationHeight: CGFloat, predictedHeight: CGFloat) {
+        finishVerticalDrag(
+            translationHeight: translationHeight,
+            predictedHeight: predictedHeight,
+            allowsPullToDismiss: true
+        )
+    }
+
+    /// 竖向收尾唯一实现：上滑展开更多控制；下滑先收面板，否则（允许时）缩回主页。
+    /// 阈值全部来自 PlayerPageGesture / PlayerDismissGesture，禁止这里另写常量。
+    private func finishVerticalDrag(
+        translationHeight height: CGFloat,
+        predictedHeight: CGFloat,
+        allowsPullToDismiss: Bool
+    ) {
         if height < 0 {
             if PlayerPageGesture.shouldExpandMoreControls(translationHeight: height) {
                 setControlsExpanded(true)
@@ -147,7 +171,7 @@ extension PlayerView {
                 // 下拉中途改上滑：已跟手的位移归零回弹
                 endPull(
                     translationHeight: height,
-                    predictedHeight: value.predictedEndTranslation.height
+                    predictedHeight: predictedHeight
                 )
             }
             return
@@ -161,11 +185,10 @@ extension PlayerView {
             return
         }
 
-        // 封面下拉由封面手势收尾（同一通道，不重复驱动）；进度条上下拉归 seek
-        guard ownsVerticalPull(at: value.startLocation) else { return }
+        guard allowsPullToDismiss else { return }
         endPull(
             translationHeight: height,
-            predictedHeight: value.predictedEndTranslation.height
+            predictedHeight: predictedHeight
         )
     }
 
