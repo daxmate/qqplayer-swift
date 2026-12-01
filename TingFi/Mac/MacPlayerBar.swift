@@ -15,7 +15,8 @@
 //  - 动作全部转调既有入口（PlayerEngine / MacVolumeControl），本文件不写播放逻辑、
 //    不碰 UserDefaults、不做音量数学。
 //  - 进度拖动期间显示拖动值（`isDragging` + `dragTime`），松手才 seek —— 与播放页 Slider 同款。
-//  - 无曲目：按钮禁用、时间走 `MacTimeFormat`（内部已夹 NaN/∞），不会出现 NaN / inf。
+//  - 无曲目：回退「上次播放」占位（共享 MacIdlePlaceholderStore，与右栏播放页同源）；
+//    仍无历史才显示「未在播放」，按钮禁用、时间走 `MacTimeFormat`（内部已夹 NaN/∞），不会出现 NaN / inf。
 //
 
 import SwiftUI
@@ -43,8 +44,23 @@ struct MacPlayerBar: View {
     /// 中区（控制 + 进度）固定宽度：两侧弹性区各分剩余宽度，中心不随窗口漂移
     private static let transportWidth: CGFloat = 400
 
+    /// 空闲态「上次播放」占位：与 MacPlayerView 共用同一个 store（解析 + 续播唯一入口）。
+    @State private var idlePlaceholder = MacIdlePlaceholderStore()
+
+    /// 真实播放曲目（引擎当前曲目；占位不算「有曲目」）
     private var track: Track? { player.currentTrack }
     private var hasTrack: Bool { track != nil }
+
+    /// 展示曲目：真实曲目优先；空闲时回退「上次播放」占位（只展示，不代表引擎在放）。
+    private var displayTrack: Track? { track ?? idlePlaceholder.display?.track }
+
+    /// 当前展示的是不是「上次播放」占位（不是真实正在播放的曲目）。
+    private var isIdlePlaceholder: Bool { track == nil && idlePlaceholder.display != nil }
+
+    /// 展示用歌手名：占位曲目用解析结果，真实曲目用宿主传入值（与右栏播放页同口径）。
+    private var displayArtistName: String? {
+        isIdlePlaceholder ? idlePlaceholder.display?.artistName : artistName
+    }
 
     var body: some View {
         HStack(spacing: DesignTokens.space12) {
@@ -59,6 +75,10 @@ struct MacPlayerBar: View {
         .frame(height: Self.height)
         .background { background }
         .overlay(alignment: .top) { Divider() }
+        // 切歌 / 启动时解析占位；store 内部「有 currentTrack 即清占位」，重复调用安全。
+        .task(id: player.currentTrack?.stableId) {
+            await idlePlaceholder.refresh(currentTrack: player.currentTrack)
+        }
     }
 
     // MARK: - 左：封面（回默认三栏）+ 曲名区（开歌词覆盖层）
@@ -67,7 +87,7 @@ struct MacPlayerBar: View {
         HStack(spacing: DesignTokens.space10) {
             // 封面 = 切回默认三栏（右栏播放区）；曲名区仍是歌词入口，两个用途分开。
             Button(action: onShowPlayerPanel) {
-                MacArtworkThumbnail(track: track, size: Self.artworkSize)
+                MacArtworkThumbnail(track: displayTrack, size: Self.artworkSize)
             }
             .buttonStyle(.plain)
             .help("player_bar_show_player".localized)
@@ -75,11 +95,11 @@ struct MacPlayerBar: View {
 
             Button(action: onShowLyrics) {
                 VStack(alignment: .leading, spacing: DesignTokens.space2) {
-                    Text(track?.displayTitle ?? "not_playing".localized)
+                    Text(displayTrack?.displayTitle ?? "not_playing".localized)
                         .font(.system(size: DesignTokens.font14, weight: .medium))
                         .lineLimit(1)
-                    if let artistName, !artistName.isEmpty {
-                        Text(artistName)
+                    if let displayArtistName, !displayArtistName.isEmpty {
+                        Text(displayArtistName)
                             .font(.system(size: DesignTokens.font12))
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
@@ -109,13 +129,18 @@ struct MacPlayerBar: View {
             .help("shortcut_prev_track".localized)
 
             Button {
-                player.togglePlayPause()
+                if isIdlePlaceholder {
+                    idlePlaceholder.resumeLastPlayed(in: player)
+                } else {
+                    player.togglePlayPause()
+                }
             } label: {
                 Image(systemName: player.isPlaying ? "pause.circle.fill" : "play.circle.fill")
                     .font(.system(size: DesignTokens.font26))
             }
             .buttonStyle(.plain)
-            .disabled(!hasTrack)
+            // 占位态可点：点了才真正加载音频并续播这首「上次播放」（与右栏播放页同规则）
+            .disabled(displayTrack == nil)
             .help("shortcut_play_pause".localized)
 
             Button {
@@ -136,10 +161,11 @@ struct MacPlayerBar: View {
         VStack(spacing: DesignTokens.space2) {
             Slider(
                 value: Binding(
-                    get: { isDragging ? (dragTime ?? player.playbackTime) : player.playbackTime },
+                    get: { isDragging ? (dragTime ?? player.playbackTime) : (isIdlePlaceholder ? 0 : player.playbackTime) },
                     set: { dragTime = $0 }
                 ),
-                in: 0 ... max(player.duration, 0.01),
+                // 占位态进度停在 0:00：不把上次进度当本次进度（与右栏播放页同口径）
+                in: 0 ... max(isIdlePlaceholder ? 0.01 : player.duration, 0.01),
                 onEditingChanged: { editing in
                     isDragging = editing
                     guard !editing, let dragged = dragTime else { return }
@@ -147,12 +173,12 @@ struct MacPlayerBar: View {
                     Task { await player.seek(to: dragged) }
                 }
             )
-            .disabled(!hasTrack || player.duration <= 0)
+            .disabled(displayTrack == nil || isIdlePlaceholder || player.duration <= 0)
 
             HStack {
-                Text(MacTimeFormat.format(isDragging ? (dragTime ?? player.playbackTime) : player.playbackTime))
+                Text(MacTimeFormat.format(isDragging ? (dragTime ?? player.playbackTime) : (isIdlePlaceholder ? 0 : player.playbackTime)))
                 Spacer(minLength: DesignTokens.space4)
-                Text(MacTimeFormat.format(player.duration))
+                Text(MacTimeFormat.format(isIdlePlaceholder ? 0 : player.duration))
             }
             .font(.system(size: DesignTokens.font12))
             .monospacedDigit()

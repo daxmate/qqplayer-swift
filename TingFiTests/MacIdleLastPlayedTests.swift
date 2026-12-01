@@ -69,6 +69,24 @@ struct MacIdleLastPlayedTests {
         #expect(selection?.source == .history)
     }
 
+    // MARK: - 续播队列（占位态点播放键）
+
+    @Test("续播队列：队列已恢复且包含该曲 → 沿用原队列")
+    func preservesQueueContainingTrack() {
+        let queue = [makeTrack("a"), makeTrack("b", title: "七里香")]
+        let preserved = MacIdleLastPlayed.preservedQueue(for: makeTrack("b", title: "七里香"), from: queue)
+        #expect(preserved.map(\.stableId) == ["a", "b"])
+    }
+
+    @Test("续播队列：队列不含该曲 → 单曲播放（空队列）")
+    func dropsQueueWithoutTrack() {
+        let preserved = MacIdleLastPlayed.preservedQueue(
+            for: makeTrack("x"),
+            from: [makeTrack("a"), makeTrack("b")]
+        )
+        #expect(preserved.isEmpty)
+    }
+
     @Test("状态/历史都没有 → nil（调用方保持空态）")
     func returnsNilWhenNothingAvailable() {
         let selection = MacIdleLastPlayed.select(
@@ -105,6 +123,16 @@ struct MacIdleLastPlayedTests {
         for forbidden in ["savePlayerState", "loadTrack", "AVAudioSession", "PlayerEngine", "setActive"] {
             #expect(!source.contains(forbidden), "MacIdleLastPlayed 不应出现 \(forbidden)")
         }
+    }
+
+    /// 底部条与右栏必须共用同一份占位解析 / 续播（2026-12-01 漂移回归：
+    /// 右栏有了占位，底部条仍显示「未在播放」）。出现第二套 loadDisplay 调用即失败。
+    @Test("底部条走共享占位 store（不另写解析）")
+    func playerBarUsesSharedPlaceholderStore() throws {
+        let source = try Self.codeOnly(Self.read(relativePath: "TingFi/Mac/MacPlayerBar.swift"))
+        #expect(source.contains("MacIdlePlaceholderStore"), "MacPlayerBar 未接共享占位 store")
+        #expect(source.contains("idlePlaceholder.resumeLastPlayed"), "MacPlayerBar 未走共享续播入口")
+        #expect(!source.contains("MacIdleLastPlayed.loadDisplay"), "MacPlayerBar 不应自行解析占位")
     }
 
     // MARK: - 文件读取

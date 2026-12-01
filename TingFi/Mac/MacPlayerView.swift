@@ -7,7 +7,51 @@
 //
 
 import AppKit
+import Observation
 import SwiftUI
+
+/// 空闲态「上次播放」占位的共享状态（2026-12-01）。
+///
+/// 为什么需要它：默认三栏右栏（MacPlayerView）与底部条版式（MacPlayerBar）是同一功能
+/// 的两个宿主。占位解析与续播若各写一套，就会出现「右栏有占位、底部条仍显示未在播放」
+/// 这种漂移（2026-12-01 用户真机所见）。解析 + 续播的唯一入口在这里。
+///
+/// 只持展示态：不写 TingFiState、不调 savePlayerState、不加载音频；播放由
+/// `resumeLastPlayed` 显式触发，进度/播放态语义仍由 player.currentTrack 决定。
+@MainActor
+@Observable
+final class MacIdlePlaceholderStore {
+    /// 解析出的「上次播放」展示态；nil = 无历史（调用方保持原有空态）。
+    private(set) var display: MacIdleLastPlayed.Display?
+    /// 解析是否已跑过（避免启动瞬间闪一下空态文案）。
+    private(set) var resolved = false
+
+    /// 只在没有真实播放曲目时解析；有曲目立即清空占位。重复调用安全。
+    func refresh(currentTrack: Track?) async {
+        guard currentTrack == nil else {
+            display = nil
+            resolved = true
+            return
+        }
+        defer { resolved = true }
+        if let next = MacIdleLastPlayed.loadDisplay() {
+            display = next
+            AppLog.info(.ui, "🕘 Idle placeholder: \(next.track.displayTitle) (source=\(next.source.rawValue))")
+        } else {
+            display = nil
+            AppLog.info(.ui, "🕘 Idle placeholder: none (no saved state / no play history)")
+        }
+    }
+
+    /// 播放键：占位态点击 = 播放「上次播放」这首。
+    /// 队列已恢复且包含它 → 沿用原队列；否则单曲播放（不伪造状态、不预加载）。
+    func resumeLastPlayed(in player: PlayerEngine) {
+        guard let display else { return }
+        let preserved = MacIdleLastPlayed.preservedQueue(for: display.track, from: player.playbackQueue)
+        AppLog.info(.ui, "▶️ Resume last played from idle placeholder: \(display.track.displayTitle) queue=\(preserved.count)")
+        Task { await player.playTrack(display.track, queue: preserved) }
+    }
+}
 
 struct MacPlayerView: View {
     /// 分片：跨文件可见（原 private）
@@ -73,11 +117,10 @@ struct MacPlayerView: View {
     /// 播放区可用宽度（窄面板降档用；由 `playerSection` 背景几何量一次，2026-11-17）。
     /// 分片：跨文件可见
     @State var playerSectionWidth: CGFloat = 0
-    /// 空闲态「上次播放」展示曲目（2026-12-01）：player.currentTrack == nil 时兜底显示，
-    /// 由 `refreshIdleDisplay()` 从 TingFiState / 播放历史解析；只读、不写状态、不加载音频。
-    @State private var idleDisplay: MacIdleLastPlayed.Display?
+    /// 空闲态「上次播放」共享状态（解析 + 续播唯一入口；MacPlayerBar 共用同一实现）
+    @State private var idlePlaceholder = MacIdlePlaceholderStore()
     /// 占位解析是否已跑过（避免启动瞬间闪一下「从左侧选一首歌」引导文案）
-    @State var idleResolved = false
+    var idleResolved: Bool { idlePlaceholder.resolved }
     /// 分隔条拖动坐标系：固定在播放页容器上，避免分隔条自身位移污染 translation（拖动抖动）
     private static let lyricsResizeCoordinateSpace = "macPlayerLyricsResize"
     /// 分隔条视觉细条高度（pt）
@@ -112,49 +155,33 @@ struct MacPlayerView: View {
     /// 展示曲目：真实播放曲目优先；空闲时回退「上次播放」。
     /// 只用来看 UI，不代表引擎里真的在放（进度/播放态仍读 player）。
     var displayTrack: Track? {
-        track ?? idleDisplay?.track
+        track ?? idlePlaceholder.display?.track
     }
 
     /// 当前展示的是不是「上次播放」占位（不是真实正在播放的曲目）。
     var isIdlePlaceholder: Bool {
-        track == nil && idleDisplay != nil
+        track == nil && idlePlaceholder.display != nil
     }
 
     /// 展示用歌手名：占位曲目用解析结果，真实曲目用宿主传入值。
     var displayArtistName: String? {
-        isIdlePlaceholder ? idleDisplay?.artistName : artistName
+        isIdlePlaceholder ? idlePlaceholder.display?.artistName : artistName
     }
 
-    /// 解析占位曲目。只在没有真实播放曲目时做；有曲目立即清空占位。
-    /// 失败/无历史 → nil，保持原有空态（不吞错误：打日志便于现场排障）。
+    /// 解析占位曲目（委托共享 store：解析状态与 MacPlayerBar 同源，避免两套实现漂移）。
     @MainActor
     private func refreshIdleDisplay() async {
-        guard track == nil else {
-            idleDisplay = nil
-            idleResolved = true
-            return
-        }
-        defer { idleResolved = true }
-        if let display = MacIdleLastPlayed.loadDisplay() {
-            idleDisplay = display
-            AppLog.info(.ui, "🕘 Idle placeholder: \(display.track.displayTitle) (source=\(display.source.rawValue))")
-        } else {
-            idleDisplay = nil
-            AppLog.info(.ui, "🕘 Idle placeholder: none (no saved state / no play history)")
-        }
+        await idlePlaceholder.refresh(currentTrack: track)
     }
 
     /// 播放键：占位态点击 = 播放「上次播放」这首。
-    /// 队列已恢复且包含它 → 沿用原队列；否则单曲播放（不伪造状态、不预加载）。
+    /// 队列沿用 / 单曲播放的判定在共享 store 里（与 MacPlayerBar 同一入口）。
     func handlePlayPause() {
-        guard isIdlePlaceholder, let display = idleDisplay else {
+        guard isIdlePlaceholder else {
             onPlayPause()
             return
         }
-        let queue = player.playbackQueue
-        let preserved = queue.contains { $0.stableId == display.track.stableId } ? queue : []
-        AppLog.info(.ui, "▶️ Resume last played from idle placeholder: \(display.track.displayTitle) queue=\(preserved.count)")
-        Task { await player.playTrack(display.track, queue: preserved) }
+        idlePlaceholder.resumeLastPlayed(in: player)
     }
 
     var body: some View {

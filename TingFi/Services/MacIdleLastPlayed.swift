@@ -69,6 +69,14 @@ enum MacIdleLastPlayed {
         return nil
     }
 
+    /// 续播时沿用的队列：队列已恢复且包含该曲 → 原队列；否则空数组 = 单曲播放。
+    ///
+    /// 纯函数（不碰 PlayerEngine）：MacPlayerView 与 MacPlayerBar 共用的展示 store
+    /// 都调它，避免两套「续播用哪个队列」的判断漂移。
+    static func preservedQueue(for track: Track, from queue: [Track]) -> [Track] {
+        queue.contains { $0.stableId == track.stableId } ? queue : []
+    }
+
     /// 读取真实数据源并组装展示态（macOS 播放区调用；失败返回 nil 由调用方保持空态）。
     ///
     /// 注意：只读。不写 UserDefaults，不调用 savePlayerState，不 loadTrack。
