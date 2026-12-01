@@ -291,3 +291,116 @@ extension DatabaseManager {
         }
     }
 }
+
+// MARK: - 曲库根搬迁后的 DB 修复（2026-12-01 收藏丢失事故）
+//  背景：目录迁移只搬文件、不改 DB，启动清理把旧绝对路径判成「文件不存在」并
+//  deleteTrack，连带删掉 favorite / playlist_item / play_history；重扫又换了 stableId。
+//  下面在清理/扫描之前把旧根下的 track 改到新根，并迁移所有引用。
+
+extension DatabaseManager {
+    /// 一条待搬迁的曲目（规划阶段算好，写事务里只落库）。
+    struct PlannedTrackRelocation: Sendable, Equatable {
+        let trackId: Int64
+        let oldStableId: String
+        let oldPath: String
+        let newStableId: String
+        let newPath: String
+    }
+
+    /// **只读规划**（含文件 IO，必须在写事务外调用）。
+    func planLibraryRootRelocation(
+        from legacyRoot: URL,
+        to newRoot: URL,
+        fileManager: FileManager = .default
+    ) throws -> [PlannedTrackRelocation] {
+        let legacyPath = legacyRoot.standardizedFileURL.path
+        let newPath = newRoot.standardizedFileURL.path
+        guard !legacyPath.isEmpty, legacyPath != newPath else { return [] }
+        let prefix = legacyPath.hasSuffix("/") ? legacyPath : legacyPath + "/"
+
+        let tracks = try read { db in
+            try Track.fetchAll(
+                db,
+                sql: "SELECT * FROM track WHERE substr(path, 1, ?) = ?",
+                arguments: [prefix.count, prefix]
+            )
+        }
+        var plan: [PlannedTrackRelocation] = []
+        for track in tracks {
+            guard let trackId = track.id, track.path.hasPrefix(prefix) else { continue }
+            let suffix = String(track.path.dropFirst(prefix.count))
+            guard !suffix.isEmpty else { continue }
+            let destinationPath = newPath + "/" + suffix
+            // 文件没真正搬过去就不动它：交给原有清理逻辑（那条曲目确实没了）。
+            guard fileManager.fileExists(atPath: destinationPath) else { continue }
+
+            let newStableId = Self.generatePathStableId(forPath: destinationPath, fileManager: fileManager)
+            guard newStableId != track.stableId else { continue }
+            plan.append(
+                PlannedTrackRelocation(
+                    trackId: trackId,
+                    oldStableId: track.stableId,
+                    oldPath: track.path,
+                    newStableId: newStableId,
+                    newPath: destinationPath
+                )
+            )
+        }
+        return plan
+    }
+
+    /// **写事务内**应用搬迁计划：引用迁移 + track 行路径/身份改写 + outbox 行键重写。
+    ///
+    /// 若新路径对应的 track 行已存在（扫描先跑过），把旧行引用并入新行并删掉旧行；
+    /// 否则原地改 old 行。返回 old→new 映射（供调用方做文件侧引用迁移）。
+    @discardableResult
+    func applyLibraryRootRelocation(
+        _ plan: [PlannedTrackRelocation],
+        in db: Database
+    ) throws -> [String: String] {
+        guard !plan.isEmpty else { return [:] }
+        var remapping: [String: String] = [:]
+        for item in plan {
+            try TrackIdentityMigration.migrateDatabaseReferences(
+                db,
+                from: item.oldStableId,
+                to: item.newStableId
+            )
+            if let existing = try Track.filter(Column("stable_id") == item.newStableId).fetchOne(db),
+               existing.id != item.trackId {
+                // 目标身份已存在：旧行只是重复记录，删掉（引用已在上面并过去）。
+                try db.execute(sql: "DELETE FROM track WHERE id = ?", arguments: [item.trackId])
+            } else {
+                try db.execute(
+                    sql: "UPDATE track SET stable_id = ?, path = ? WHERE id = ?",
+                    arguments: [item.newStableId, item.newPath, item.trackId]
+                )
+            }
+            remapping[item.oldStableId] = item.newStableId
+        }
+        if !remapping.isEmpty {
+            // 身份变更必须连同步 outbox 的行键/载荷一起迁，否则整批变更发不出去。
+            _ = try Self.rewriteSyncOutboxReferences(db, remapping: remapping)
+        }
+        return remapping
+    }
+
+    /// 便捷入口（测试与一次性调用）：规划 + 落库 + 文件侧引用迁移。
+    @discardableResult
+    func relocateLibraryRoot(
+        from legacyRoot: URL,
+        to newRoot: URL,
+        fileManager: FileManager = .default
+    ) throws -> [String: String] {
+        let plan = try planLibraryRootRelocation(from: legacyRoot, to: newRoot, fileManager: fileManager)
+        guard !plan.isEmpty else { return [:] }
+        var remapping: [String: String] = [:]
+        try write { db in
+            remapping = try self.applyLibraryRootRelocation(plan, in: db)
+        }
+        if !remapping.isEmpty {
+            TrackIdentityMigration.migrateFileReferences(remapping: remapping)
+        }
+        return remapping
+    }
+}

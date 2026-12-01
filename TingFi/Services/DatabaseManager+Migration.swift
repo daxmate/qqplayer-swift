@@ -27,7 +27,33 @@ extension DatabaseManager {
         var pathDedupSucceeded = false
         var stableIdMigrationSucceeded = false
 
+        // 曲库根整体搬迁（~/Music/QQPlayer → ~/Music/TingFi）后的 DB 修复。
+        // 必须在清理/扫描之前把旧绝对路径改到新根，否则清理会把「旧路径不存在」
+        // 的曲目连收藏一起删掉（2026-12-01 事故）。文件 IO 在写事务外完成。
+        var libraryRelocationPlan: [DatabaseManager.PlannedTrackRelocation] = []
+        #if os(macOS)
+            let homeDirectory = UserHomeDirectory.realHomeURL
+            let legacyLibraryRoot = MusicFolderResolver.macLegacyFolderURL(homeDirectory: homeDirectory)
+            let currentLibraryRoot = MusicFolderResolver.macDefaultFolderURL(homeDirectory: homeDirectory)
+            if !FileManager.default.fileExists(atPath: legacyLibraryRoot.path),
+               FileManager.default.fileExists(atPath: currentLibraryRoot.path) {
+                libraryRelocationPlan = (try? self.planLibraryRootRelocation(
+                    from: legacyLibraryRoot,
+                    to: currentLibraryRoot
+                )) ?? []
+            }
+        #endif
+
         try write { db in
+            if !libraryRelocationPlan.isEmpty {
+                let relocationRemapping = try self.applyLibraryRootRelocation(libraryRelocationPlan, in: db)
+                stableIdRemapping.merge(relocationRemapping) { _, new in new }
+                AppLog.info(
+                    .migration,
+                    "📚 曲库根搬迁：修复 \(relocationRemapping.count) 条曲目路径/身份"
+                )
+            }
+
             // 一次性清理（幂等）：删除「子文件夹当作歌单」的存量数据 + 墓碑表 + playlist 三列。
             // 顺序：先删数据 → 删墓碑表 → 再删列；每步独立 try/catch，
             // 新库（无列）/ 已迁移库（无列）/ 老库（有列+存量行）三种都不中断启动。

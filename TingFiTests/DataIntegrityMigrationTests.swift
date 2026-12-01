@@ -722,3 +722,137 @@ struct SearchEscapingTests {
         _ = manager
     }
 }
+
+// MARK: - 曲库根搬迁：迁移前后收藏数量与内容不变（2026-12-01 事故回归）
+
+struct LibraryRootRelocationTests {
+    // MARK: - Fixture
+
+    private func makeManager() throws -> (DatabaseManager, DatabaseQueue) {
+        let queue = try DatabaseQueue()
+        let manager = DatabaseManager(dbWriter: queue)
+        try manager.createTables()
+        return (manager, queue)
+    }
+
+    private func makeRoots() throws -> (legacy: URL, current: URL) {
+        let base = FileManager.default.temporaryDirectory
+            .appendingPathComponent("TingFiRelocation-\(UUID().uuidString)", isDirectory: true)
+        let legacy = base.appendingPathComponent("QQPlayer", isDirectory: true)
+        let current = base.appendingPathComponent("TingFi", isDirectory: true)
+        try FileManager.default.createDirectory(at: legacy, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: current, withIntermediateDirectories: true)
+        return (legacy, current)
+    }
+
+    private func touch(_ url: URL, bytes: Int = 16) throws {
+        try FileManager.default.createDirectory(
+            at: url.deletingLastPathComponent(),
+            withIntermediateDirectories: true
+        )
+        try Data(repeating: 0, count: bytes).write(to: url)
+    }
+
+    private func makeTrack(path: String) -> Track {
+        Track(
+            stableId: DatabaseManager.generatePathStableId(forPath: path),
+            title: URL(fileURLWithPath: path).lastPathComponent,
+            path: path
+        )
+    }
+
+    private func favoriteIds(_ queue: DatabaseQueue) throws -> [String] {
+        try queue.read { db in
+            try String.fetchAll(db, sql: "SELECT track_stable_id FROM favorite ORDER BY track_stable_id")
+        }
+    }
+
+    private func trackPaths(_ queue: DatabaseQueue) throws -> [String] {
+        try queue.read { db in
+            try String.fetchAll(db, sql: "SELECT path FROM track ORDER BY path")
+        }
+    }
+
+    // MARK: - 用例
+
+    @Test("搬迁：track 路径/身份改到新根，收藏不丢")
+    func relocationKeepsFavorites() throws {
+        let (manager, queue) = try makeManager()
+        let roots = try makeRoots()
+        let fileName = "Aimer - カタオモイ.mp3"
+        let oldPath = roots.legacy.appendingPathComponent(fileName).path
+        let newPath = roots.current.appendingPathComponent(fileName).path
+        try touch(URL(fileURLWithPath: newPath))
+
+        let track = makeTrack(path: oldPath)
+        try manager.upsertTrack(track)
+        try manager.addToFavorites(trackStableId: track.stableId)
+
+        let mapping = try manager.relocateLibraryRoot(from: roots.legacy, to: roots.current)
+        let newStableId = DatabaseManager.generatePathStableId(forPath: newPath)
+
+        let favorites = try favoriteIds(queue)
+        let paths = try trackPaths(queue)
+        #expect(mapping == [track.stableId: newStableId])
+        #expect(favorites == [newStableId])
+        #expect(paths == [newPath])
+    }
+
+    @Test("新位置没有文件：不动 track 行，收藏保留给原有清理逻辑")
+    func missingDestinationIsLeftAlone() throws {
+        let (manager, queue) = try makeManager()
+        let roots = try makeRoots()
+        let oldPath = roots.legacy.appendingPathComponent("gone.mp3").path
+        let track = makeTrack(path: oldPath)
+        try manager.upsertTrack(track)
+        try manager.addToFavorites(trackStableId: track.stableId)
+
+        let mapping = try manager.relocateLibraryRoot(from: roots.legacy, to: roots.current)
+
+        let favorites = try favoriteIds(queue)
+        let paths = try trackPaths(queue)
+        #expect(mapping.isEmpty)
+        #expect(favorites == [track.stableId])
+        #expect(paths == [oldPath])
+    }
+
+    @Test("新路径已有 track 行：收藏并到新身份，旧行删除")
+    func mergesIntoAlreadyScannedRow() throws {
+        let (manager, queue) = try makeManager()
+        let roots = try makeRoots()
+        let fileName = "齐秦 - 大约在冬季.mp3"
+        let oldPath = roots.legacy.appendingPathComponent(fileName).path
+        let newPath = roots.current.appendingPathComponent(fileName).path
+        try touch(URL(fileURLWithPath: newPath))
+
+        let oldTrack = makeTrack(path: oldPath)
+        let newTrack = makeTrack(path: newPath)
+        try manager.upsertTrack(oldTrack)
+        try manager.upsertTrack(newTrack)
+        try manager.addToFavorites(trackStableId: oldTrack.stableId)
+
+        _ = try manager.relocateLibraryRoot(from: roots.legacy, to: roots.current)
+
+        let favorites = try favoriteIds(queue)
+        let paths = try trackPaths(queue)
+        #expect(favorites == [newTrack.stableId])
+        #expect(paths == [newPath])
+    }
+
+    @Test("幂等：第二次搬迁不再产生变更")
+    func relocationIsIdempotent() throws {
+        let (manager, _) = try makeManager()
+        let roots = try makeRoots()
+        let fileName = "repeat.mp3"
+        let oldPath = roots.legacy.appendingPathComponent(fileName).path
+        let newPath = roots.current.appendingPathComponent(fileName).path
+        try touch(URL(fileURLWithPath: newPath))
+        try manager.upsertTrack(makeTrack(path: oldPath))
+
+        let first = try manager.relocateLibraryRoot(from: roots.legacy, to: roots.current)
+        let second = try manager.relocateLibraryRoot(from: roots.legacy, to: roots.current)
+
+        #expect(first.count == 1)
+        #expect(second.isEmpty)
+    }
+}
