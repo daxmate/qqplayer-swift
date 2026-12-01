@@ -1,6 +1,6 @@
 //
 //  DeviceStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  已配对设备（PeerDevice）CRUD + GRDB 持久化（sync_device 表，docs §7）。
 //

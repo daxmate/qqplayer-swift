@@ -1,6 +1,6 @@
 //
 //  LyricAlignmentProgressSheet.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词时间轴对齐的进度 / 结果 sheet（iOS 与 macOS 共用同一份实现）。
 //  状态全部来自 `LyricAlignmentController`：这里不持有任务，只做展示与转发动作。

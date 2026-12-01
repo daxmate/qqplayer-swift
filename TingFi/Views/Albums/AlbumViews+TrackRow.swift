@@ -1,6 +1,6 @@
 //
 //  AlbumViews+TrackRow.swift
-//  QQPlayer
+//  TingFi
 //
 //  专辑**曲目行** `AlbumTrackRowView`（序号 / 标题 / 歌手 / 时长 / 收藏菜单 / 批量选择入口）
 //  与**歌手页包装** `ArtistDetailScreenWrapper`（按名字查歌手 → ArtistDetailScreen）。

@@ -1,6 +1,6 @@
 //
 //  SyncTransferConcurrency.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（阶段 C，2026-11-11）文件级并发的两个共享件：
 //  - SyncTransferConcurrencyPolicy：并发杠杆（同时推进的文件数 / 全局在途字节），全部可注入

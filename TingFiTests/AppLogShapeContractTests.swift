@@ -42,7 +42,7 @@ private enum AppLogShapeContract {
     }
 
     /// 扫描范围（相对仓库根）。
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
 
     /// 守卫①白名单：`AppLogSink` 实现的唯一允许位置（只留入口本身）。
     static let sinkImplementationWhitelist: Set<String> = ["TingFi/Services/AppLog.swift"]
@@ -915,7 +915,7 @@ struct AppLogBehaviorTests {
         let resolved = AppLog.logFileURL()
         #expect(resolved?.lastPathComponent == "app.log")
         #if os(macOS)
-            #expect(resolved?.path.contains("/Library/Logs/QQPlayerMac/") == true)
+            #expect(resolved?.path.contains("/Library/Logs/TingFiMac/") == true)
         #else
             #expect(resolved?.path.contains("/Documents/") == true)
         #endif

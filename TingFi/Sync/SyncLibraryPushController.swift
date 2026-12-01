@@ -1,6 +1,6 @@
 //
 //  SyncLibraryPushController.swift
-//  QQPlayer
+//  TingFi
 //
 //  R1b-2（2026-09-11）同步方向改造 · **发起端（Mac）「推送到设备」控制器**。
 //

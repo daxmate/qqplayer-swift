@@ -1,6 +1,6 @@
 //
 //  TagRenameLogic.swift
-//  QQPlayer
+//  TingFi
 //
 //  重命名模板渲染纯逻辑（web tag_editor.target_filename/_render_rename_template 移植，
 //  E1 刮削批 2026-09）。web 为唯一事实源，行为逐条对齐（回归测试锚定）：

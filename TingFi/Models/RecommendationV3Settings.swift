@@ -1,6 +1,6 @@
 //
 //  RecommendationV3Settings.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3 设置（画像权重 / 通道配额）。从 SettingsModels 拆出：主体已触 600 行结构预算。
 //

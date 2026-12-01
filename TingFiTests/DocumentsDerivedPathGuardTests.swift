@@ -39,7 +39,7 @@ struct DocumentsDerivedPathGuardTests {
     /// 临时 Documents 根 + 指向它的注入 FM（每用例独立，结束即删）。
     private func withDocumentsRoot(_ body: (URL, DocumentsRootFileManager) throws -> Void) throws {
         let root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-guard-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-guard-\(UUID().uuidString)", isDirectory: true)
             .appendingPathComponent("Documents", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root.deletingLastPathComponent()) }
@@ -119,7 +119,7 @@ struct DocumentsDerivedPathGuardTests {
             // 泄漏判据：注入根**之外**的绝对路径不得被相对化（若内部走 `.default`，
             // 真机容器的 `Documents/Music` 会把它当"曲库内"处理 ⇒ 这里判红）。
             let outside = FileManager.default.temporaryDirectory
-                .appendingPathComponent("qqplayer-guard-outside-\(UUID().uuidString).flac")
+                .appendingPathComponent("tingfi-guard-outside-\(UUID().uuidString).flac")
             #expect(LibraryRoot.storedPath(for: outside, fileManager: fileManager) == outside.standardizedFileURL.path)
         }
     }

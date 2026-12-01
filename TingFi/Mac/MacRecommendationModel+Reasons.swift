@@ -1,6 +1,6 @@
 //
 //  MacRecommendationModel+Reasons.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v2 P3：模型理由异步替换（macOS）。
 //

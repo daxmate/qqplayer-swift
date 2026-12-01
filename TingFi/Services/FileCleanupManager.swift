@@ -1,6 +1,6 @@
 //
 //  FileCleanupManager.swift
-//  QQPlayer
+//  TingFi
 //
 //  Manages cleanup of library files deleted from disk (Documents / external
 //  security-scoped files). M3-2: iCloud cleanup semantics retired.

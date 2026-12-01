@@ -278,7 +278,7 @@ enum MacSettingsSearchContract {
     static func allSwiftSources() throws -> [(path: String, code: String)] {
         var files: [(String, String)] = []
         let prefix = repositoryRoot.path + "/"
-        for directory in ["QQPlayer", "Share", "TingFiTests"] {
+        for directory in ["TingFi", "Share", "TingFiTests"] {
             let url = repositoryRoot.appendingPathComponent(directory)
             guard let enumerator = FileManager.default.enumerator(
                 at: url,

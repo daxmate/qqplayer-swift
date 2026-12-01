@@ -1,6 +1,6 @@
 //
 //  MacLibraryView+Layout.swift
-//  QQPlayer
+//  TingFi
 //
 //  MacLibraryView 的「版式」分片（TingFiMac target only，2026-12-01）。
 //

@@ -1,12 +1,12 @@
 //
 //  UpdateFeedParser.swift
-//  QQPlayer
+//  TingFi
 //
 //  两条更新源的 JSON 解析与结果合并（纯函数：只吃 Data / 返回模型，不联网）。
 //  契约见任务包 3 节：
 //    · 站点 GET https://www.daxmate.cn/downloads/latest.json
 //    · GitHub GET /repos/daxmate/qqplayer-swift/releases/latest
-//  资产名为 TingFi-（旧版 QQPlayer-）版本-架构.dmg，两类都认；sha256 旁文件同名加 .sha256 后缀。
+//  资产名为 TingFi-（旧版 TingFi-）版本-架构.dmg，两类都认；sha256 旁文件同名加 .sha256 后缀。
 //
 
 import Foundation
@@ -168,7 +168,7 @@ enum UpdateFeedParser {
         let byteCount: Int64?
     }
 
-    /// 资产名优先精确匹配 TingFi-版本-架构.dmg（旧版为 QQPlayer-版本-架构.dmg，两类都认），
+    /// 资产名优先精确匹配 TingFi-版本-架构.dmg（旧版为 TingFi-版本-架构.dmg，两类都认），
     /// 其次同架构后缀兜底。
     private static func selectDMG(
         _ entries: [AssetEntry],
@@ -176,7 +176,7 @@ enum UpdateFeedParser {
         architecture: UpdateArchitecture
     ) -> AssetEntry? {
         let nameSuffix = "-" + version.displayString + "-" + architecture.rawValue + ".dmg"
-        for prefix in ["TingFi", "QQPlayer"] {
+        for prefix in ["TingFi", "TingFi"] {
             let exactName = prefix + nameSuffix
             if let exact = entries.first(where: { $0.name.caseInsensitiveCompare(exactName) == .orderedSame }) {
                 return exact

@@ -1,6 +1,6 @@
 //
 //  MacLibraryView+Data.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacLibraryView` 的数据与外观（2026-09-21 从 `MacLibraryView.swift` 纯搬家，零行为/UI 变化）：
 //  窗口级拖入导入（未被行消费的文件 → `MacImportService`）、曲库/喜欢曲目重载与失败绑定、

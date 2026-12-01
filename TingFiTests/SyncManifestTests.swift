@@ -27,7 +27,7 @@ struct SyncManifestTests {
             stableId: "stable-1"
         )
         let request = SyncManifestRequest(collection: .playlists(["mix"]), knownHashes: ["a": "b"])
-        let response = SyncManifestResponse(entries: [entry], rootName: "QQPlayer")
+        let response = SyncManifestResponse(entries: [entry], rootName: "TingFi")
 
         let requestData = try SyncManifestCodec.encode(request)
         #expect(try SyncManifestCodec.decode(SyncManifestRequest.self, from: requestData) == request)

@@ -21,7 +21,7 @@ struct MacUpdateFeedTests {
         let json = """
         {
           "schemaVersion": 1,
-          "app": "qqplayer-mac",
+          "app": "tingfi-mac",
           "version": "\(version)",
           "publishedAt": "2026-11-30T05:02:34Z",
           "notesMarkdown": "\(notes)",
@@ -43,7 +43,7 @@ struct MacUpdateFeedTests {
     ) -> Data {
         var assets: [String] = []
         if includeArm {
-            let names = armAssetNames.isEmpty ? ["QQPlayer-\(version)-arm64.dmg"] : armAssetNames
+            let names = armAssetNames.isEmpty ? ["TingFi-\(version)-arm64.dmg"] : armAssetNames
             for name in names {
                 assets.append("{\"name\":\"\(name)\",\"browser_download_url\":\"https://github.com/daxmate/qqplayer-swift/releases/download/v\(version)/\(name)\",\"size\":4567}")
                 assets.append("{\"name\":\"\(name).sha256\",\"browser_download_url\":\"https://github.com/daxmate/qqplayer-swift/releases/download/v\(version)/\(name).sha256\"}")

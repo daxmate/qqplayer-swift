@@ -1,6 +1,6 @@
 //
 //  MacTagEditorCandidateRow.swift
-//  QQPlayer
+//  TingFi
 //
 //  标签编辑弹窗候选行（web TagEditorModal.vue .cand-item 结构，E1 刮削批 2026-09）。
 //  行内容：封面缩略（远程 AsyncImage / 占位）+ 标题/歌手/专辑/年份/流派/时长

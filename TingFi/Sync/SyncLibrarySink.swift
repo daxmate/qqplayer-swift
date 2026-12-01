@@ -1,6 +1,6 @@
 //
 //  SyncLibrarySink.swift
-//  QQPlayer
+//  TingFi
 //
 //  R1b-2（2026-09-11）同步方向改造 · 落库出口（平台无关，两端共用）。
 //

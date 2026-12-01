@@ -85,7 +85,7 @@ struct DisplayScriptNormalizerTests {
 
     @Test("storedLanguageCode：空串 = 跟随系统")
     func storedLanguageCodeEmptyMeansSystem() throws {
-        let suite = "qqplayer.tests.display-script-hotswitch.\(UUID().uuidString)"
+        let suite = "tingfi.tests.display-script-hotswitch.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defaults.removePersistentDomain(forName: suite)
         defer { defaults.removePersistentDomain(forName: suite) }

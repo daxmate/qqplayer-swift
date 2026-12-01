@@ -75,7 +75,7 @@ private enum ReinstallFixture {
         _ body: @MainActor (URL, DocumentsRootFileManager) async throws -> Void
     ) async throws {
         let root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-reinstall-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-reinstall-\(UUID().uuidString)", isDirectory: true)
             .appendingPathComponent("Documents", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root.deletingLastPathComponent()) }
@@ -106,7 +106,7 @@ private enum ReinstallFixture {
         _ body: @MainActor (URL) async throws -> Void
     ) async throws {
         let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-external-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-external-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         try await body(directory)
@@ -361,7 +361,7 @@ struct ReinstallStalePathSelfHealTests {
         let indexer = LibraryIndexer(databaseManager: manager)
         // 真实文件放在系统临时目录（不属于真机 Documents ⇒ 生产 FM 下它按绝对路径入库，确定可断言）。
         let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-reinstall-scan-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-reinstall-scan-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("song.mp3")

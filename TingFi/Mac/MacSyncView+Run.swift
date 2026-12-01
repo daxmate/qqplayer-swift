@@ -1,6 +1,6 @@
 //
 //  MacSyncView+Run.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacSyncRunSection` 的 E 结果区 + 固定执行底栏
 //  （2026-09-19 从 `MacSyncView.swift` 纯搬家，零行为/UI 变化；

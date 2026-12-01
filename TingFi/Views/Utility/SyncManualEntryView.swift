@@ -1,6 +1,6 @@
 //
 //  SyncManualEntryView.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1-UI）iOS 手动输入 Device ID 配对页（docs §4.2 备选路径）：
 //  1. TextField 输入（容忍分隔符/空白/大小写）→ SyncPairingFlow.manualEvent

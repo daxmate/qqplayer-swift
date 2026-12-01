@@ -1,6 +1,6 @@
 //
 //  MacRecommendationView.swift
-//  QQPlayer
+//  TingFi
 //
 //  本地 AI 推荐 P1：推荐页（macOS only）。
 //

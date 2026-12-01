@@ -1,6 +1,6 @@
 //
 //  SpotlightLibraryIndexer.swift
-//  QQPlayer
+//  TingFi
 //
 //  Keeps the library's App Entities indexed in Spotlight so Siri and Apple
 //  Intelligence can resolve songs, albums, artists and playlists by name.

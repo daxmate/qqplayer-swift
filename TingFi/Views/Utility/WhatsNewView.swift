@@ -1,6 +1,6 @@
 //
 //  WhatsNewView.swift
-//  QQPlayer
+//  TingFi
 //
 //  新功能弹窗：全屏 sheet，展示当前版本的新增内容（风格参考 TutorialView）。
 //
@@ -85,7 +85,7 @@ struct WhatsNewView: View {
         #if os(macOS)
         .macSheetGlass()
         #endif
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             settings = DeleteSettings.load()
         }
     }

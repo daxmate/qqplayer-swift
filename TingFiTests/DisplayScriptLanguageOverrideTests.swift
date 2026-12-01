@@ -18,7 +18,7 @@ struct DisplayScriptLanguageOverrideTests {
 
     /// 独立 suite 的 UserDefaults（用完即清，不碰真实 App Group）。
     private func makeDefaults() throws -> (defaults: UserDefaults, suite: String) {
-        let suite = "qqplayer.tests.display-script-language.\(UUID().uuidString)"
+        let suite = "tingfi.tests.display-script-language.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defaults.removePersistentDomain(forName: suite)
         return (defaults, suite)

@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+LibraryCRUD.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌手 / 专辑 CRUD 与歌手显示名缓存（Artist operations / Album operations）。
 //

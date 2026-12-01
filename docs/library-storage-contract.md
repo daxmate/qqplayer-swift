@@ -10,7 +10,7 @@
 
 1. 每条规则三段式：**规则（一句话）/ 源文件（唯一实现处 + 行号）/ 守护（测试名）**。没有守护的显式标 `✗ 无守护`。
 2. 改任何一条语义前先读 §5「变更规则」：那里写了改哪一类必须同步更新哪些守护测试。
-3. 平台分栏：iOS = 隐藏布局（本文主体）；macOS = **App Support 布局**（2026-10-10 起：App 数据从 `~/Documents` 迁到 `<Application Support>/QQPlayerMac/`，见 §1.7）。
+3. 平台分栏：iOS = 隐藏布局（本文主体）；macOS = **App Support 布局**（2026-10-10 起：App 数据从 `~/Documents` 迁到 `<Application Support>/TingFiMac/`，见 §1.7）。
 4. **只写 `origin/main` 里查得到的**。在途分支上的改动不算契约（见 §6）。
 
 ---
@@ -38,33 +38,33 @@
 
 ### 1.3 隐藏根 `Documents/.qqplayer/`（iOS）——派生内容落点
 
-| 类目 | 落点（iOS） | 源文件 | macOS（2026-10-10 起 = `<App Support>/QQPlayerMac/…`） |
+| 类目 | 落点（iOS） | 源文件 | macOS（2026-10-10 起 = `<App Support>/TingFiMac/…`） |
 | --- | --- | --- | --- |
 | 隐藏根 | `<Documents>/.qqplayer` | `LibraryRoot.swift:65`、`:100-108`（`hiddenRootURL`） | `<Documents>` 本身（不引入隐藏层） |
-| DB | `.qqplayer/db/` | `:68`、`:143-146`（`databaseDirectoryURL`） | `Application Support/QQPlayerMac/qqplayer.db`（见 1.4） |
+| DB | `.qqplayer/db/` | `:68`、`:143-146`（`databaseDirectoryURL`） | `Application Support/TingFiMac/qqplayer.db`（见 1.4） |
 | 状态（favorites / player-state / pairing / 书签 / 歌单） | `.qqplayer/state/…` | `:69`、`:148-186`（`stateDirectoryURL` / `favoritesFileURL` / `playlistsDirectoryURL` / `playerStateFileURL` / `pairingFileURL` / `externalBookmarksFileURL`）、`:77-78`（`playlists`） | 根平铺（`qqplayer-favorites.json` / `qqplayer-playlists` / `qqplayer-player-state.json` / `pairing.json` / `ExternalFileBookmarks.plist`）——**旧 `Documents/` 根已迁移、只读兼容** |
 | 封面缓存 + 映射表 | `.qqplayer/artwork/` | `:70`、`:188-203` | `Artwork/`（旧 `Documents/Artwork/` 与 `Documents/ArtworkMapping.plist` 已迁移、只读兼容） |
 | 歌词（手工 / 对齐 / 逐曲缓存 / 搜索缓存） | `.qqplayer/lyrics/{manual,aligned,cache/{tracks,search}}` | `:71`、`:79-83`、`:224-254` | `Lyrics` / `lyrics-aligned` / `lyrics-cache/{tracks,search}`（旧 `Documents/…` 已迁移、只读兼容） |
-| 日志 | `.qqplayer/logs/` | `:72`、`:256-263` | `Logs/`（AppLog 主日志另有 `~/Library/Logs/QQPlayerMac/app.log`，不受本批影响） |
+| 日志 | `.qqplayer/logs/` | `:72`、`:256-263` | `Logs/`（AppLog 主日志另有 `~/Library/Logs/TingFiMac/app.log`，不受本批影响） |
 | 元数据 | `.qqplayer/meta/` | `:73`、`:265-271` | `meta`（旧 `Documents/meta` 已迁移） |
-| 各类网络缓存 | `.qqplayer/cache/<name>` | `:74`、`:273-282`（`cacheDirectoryURL` / `namedCacheDirectoryURL`） | `<name>`（平铺在 `<App Support>/QQPlayerMac/` 根；旧 `Documents/<name>` 已迁移） |
+| 各类网络缓存 | `.qqplayer/cache/<name>` | `:74`、`:273-282`（`cacheDirectoryURL` / `namedCacheDirectoryURL`） | `<name>`（平铺在 `<App Support>/TingFiMac/` 根；旧 `Documents/<name>` 已迁移） |
 | 回收区（**旧根残留**） | `.qqplayer/trash/` | `:75`、`:284-292`（`trashDirectoryURL`）；⚠️ **生产删除落点不在这里**（见 1.5） | `.Trash`（macOS 解析基准随 `scopedURL` 改到 App 数据根；旧 `Documents/.Trash` 残留**不迁**、不动，见 §1.7） |
 
-**换算唯一实现** = `LibraryRoot.scopedURL(hidden:macOS:isFile:)`（`LibraryRoot.swift`）：iOS 拼 `<Documents>/.qqplayer/<hidden…>`、macOS 拼 `<App Support>/QQPlayerMac/<macOS…>`（空列表 = App 数据根本身）。iOS 分支逐字节未变；macOS 基准 2026-10-10 从 `<Documents>` 改为 App Support（见 §1.7）。
+**换算唯一实现** = `LibraryRoot.scopedURL(hidden:macOS:isFile:)`（`LibraryRoot.swift`）：iOS 拼 `<Documents>/.qqplayer/<hidden…>`、macOS 拼 `<App Support>/TingFiMac/<macOS…>`（空列表 = App 数据根本身）。iOS 分支逐字节未变；macOS 基准 2026-10-10 从 `<Documents>` 改为 App Support（见 §1.7）。
 
 ### 1.4 数据库落点
 
 | 平台 | 规则 | 源文件 | 守护 |
 | --- | --- | --- | --- |
 | iOS | 优先 App Group 容器 `group.com.daxmate.qqplayer.ios` 下的 `qqplayer.db`；无容器 → 回落 `.qqplayer/db/MusicLibrary.sqlite` | `TingFi/Services/DatabasePathResolver.swift:21-33`、`TingFi/Services/DatabaseManager.swift:504-519` | `TingFiTests/DatabasePathResolverTests.swift`（iOS 有容器 → 容器内 `qqplayer.db`；无容器 → Documents 兜底） |
-| macOS | `Application Support/QQPlayerMac/qqplayer.db` | `DatabasePathResolver.swift:13-19` | 同上（macOS 两例） |
+| macOS | `Application Support/TingFiMac/qqplayer.db` | `DatabasePathResolver.swift:13-19` | 同上（macOS 两例） |
 | iOS 旧库搬迁 | `<Documents>/MusicLibrary.sqlite(+ -shm/-wal)` → `.qqplayer/db/`，在**打开连接之前**（移动打开中的 WAL/SHM 有一致性风险）；幂等、只搬不删、失败保留原件下次重试 | `TingFi/Services/DatabaseHiddenLayoutRelocation.swift:26-58`、`DatabaseManager.swift:498-503`（调用点） | ✗ 无独立用例（仅在迁移套件里间接覆盖） |
 
 ### 1.5 回收区（删除落点）
 
 | 项 | 内容 |
 | --- | --- |
-| 规则 | 生产删除落点 = **曲库根内**的隐藏目录 `<曲库根>/.Trash/<64位hex>.<ext>`（差集语义要求文件移出曲库根才对扫描不可见）；`trashDirectoryURL` 解析的只是**旧根残留**的回收区（iOS = `<Documents>/.qqplayer/trash`；macOS = `<App Support>/QQPlayerMac/.Trash`，2026-10-10 起——旧 `Documents/.Trash` 残留不迁） |
+| 规则 | 生产删除落点 = **曲库根内**的隐藏目录 `<曲库根>/.Trash/<64位hex>.<ext>`（差集语义要求文件移出曲库根才对扫描不可见）；`trashDirectoryURL` 解析的只是**旧根残留**的回收区（iOS = `<Documents>/.qqplayer/trash`；macOS = `<App Support>/TingFiMac/.Trash`，2026-10-10 起——旧 `Documents/.Trash` 残留不迁） |
 | 源文件 | `LibraryRoot.swift:47-50`（`trashDirectoryName` 注释）、`:284-292`；实现 = `DeleteReclaimArea` |
 | 守护 | `TingFiTests/TrackDeletionReclaimAreaTests.swift:468`「应用回收区 · 路径唯一入口（形状契约）」→ `:470`「回收区目录名字面量只准出现在唯一入口文件；白名单不许空转」、`:491`「自证：剥注释后字面量仍被抓住，注释里的提及不算数」 |
 
@@ -79,13 +79,13 @@
 | 干跑 | `run(dryRun: true)` 或启动参数 `--hidden-layout-dry-run`：只统计不搬、不置门 | `LibraryLayoutMigrationV2Migrator.swift:80-86` | `LibraryHiddenLayoutMigrationTests.swift:394`、`:500` |
 | DB 引用保守例外 | DB 绝对存储路径指向某待搬根条目 ⇒ **跳过该条目不搬**（宁可留根上也不让引用悬空）；不计入残留、不阻塞置门 | `LibraryLayoutMigrationV2Migrator.swift:24-27` | `LibraryHiddenLayoutMigrationTests.swift:540` |
 
-### 1.7 macOS App 数据迁出 `~/Documents` → `<App Support>/QQPlayerMac/`（2026-10-10）
+### 1.7 macOS App 数据迁出 `~/Documents` → `<App Support>/TingFiMac/`（2026-10-10）
 
 | 项 | 内容 |
 | --- | --- |
-| 规则 | macOS App 数据（封面 / 歌词 / 缓存 / 状态 / 日志 / 元数据）落点基准 = `<Application Support>/QQPlayerMac/`（用户开了 iCloud「桌面与文稿文件夹」后 `~/Documents` 即云盘，App 数据不该落那里）。**iOS 零变化**；**曲库根仍是 `~/Music/QQPlayer`**（`MacLibraryRoot`，不受本批影响） |
+| 规则 | macOS App 数据（封面 / 歌词 / 缓存 / 状态 / 日志 / 元数据）落点基准 = `<Application Support>/TingFiMac/`（用户开了 iCloud「桌面与文稿文件夹」后 `~/Documents` 即云盘，App 数据不该落那里）。**iOS 零变化**；**曲库根仍是 `~/Music/QQPlayer`**（`MacLibraryRoot`，不受本批影响） |
 | 旧位置 | `~/Documents` 下同名旧落点（`Artwork/` · `Lyrics/` · `lyrics-aligned/` · `lyrics-cache/` · `SpotifyCache/` · `DiscogsCache/` · `HybridMusicCache/` · `meta/` · `Logs/` · `qqplayer-playlists/` · `qqplayer-favorites.json` · `qqplayer-player-state.json` · `pairing.json` · `ExternalFileBookmarks.plist` · `ArtworkMapping.plist`）—— **已迁移 / 只读兼容**。`Documents/.Trash`（旧回收区残留）**不迁、不动** |
-| 源文件 | 基准解析 = `TingFi/Services/LibraryRoot.swift`（`macAppSupportRootURL` / `macApplicationSupportDirectoryURL` / `macAppSupportDirectoryName`；`scopedURL` 的 macOS 分支）。一次性迁移器 = `TingFi/Services/MacDocumentsStorageRelocation.swift`（**只搬不删** / **冲突不覆盖** / 完成门 `mac.documentsStorageRelocationCompleted.v1` / 干跑参数 `--mac-documents-relocation-dry-run`）。启动装配 = `TingFi/TingFiMacApp.swift`（`init` 里 redirect 之后最早处，**早于任何按旧位置初始化的数据层**）。DB 根解析收敛 = `LibraryRoot`（`DatabasePathResolver.macDatabaseURL` 只做「App Support 根 + QQPlayerMac + qqplayer.db」拼接，目录名常量唯一） |
+| 源文件 | 基准解析 = `TingFi/Services/LibraryRoot.swift`（`macAppSupportRootURL` / `macApplicationSupportDirectoryURL` / `macAppSupportDirectoryName`；`scopedURL` 的 macOS 分支）。一次性迁移器 = `TingFi/Services/MacDocumentsStorageRelocation.swift`（**只搬不删** / **冲突不覆盖** / 完成门 `mac.documentsStorageRelocationCompleted.v1` / 干跑参数 `--mac-documents-relocation-dry-run`）。启动装配 = `TingFi/TingFiMacApp.swift`（`init` 里 redirect 之后最早处，**早于任何按旧位置初始化的数据层**）。DB 根解析收敛 = `LibraryRoot`（`DatabasePathResolver.macDatabaseURL` 只做「App Support 根 + TingFiMac + qqplayer.db」拼接，目录名常量唯一） |
 | 守护 | `TingFiTests/MacDocumentsStorageRelocationTests.swift`（合成旧布局 → 迁移 → ① 新位置内容一致 ② 旧位置已清空 ③ 二次运行全跳过（幂等） ④ 冲突不覆盖 ⑤ 失败不中断） |
 
 ---
@@ -98,6 +98,8 @@
 | 源文件 | `LibraryRoot.swift:296-306`（`documentsRootURL`：**测试注入一律经 `fileManager` 缝**，不再有进程级全局静态覆盖）、`:311-316`（`musicRootURL` 永不返回 nil） |
 | 守护 | `TingFiTests/DocumentsDerivedPathGuardTests.swift:36`（套件）→ `:66`「各 Documents 派生落点都在注入根内、且不在真机容器里」、`:109`「存储形态换算在注入根内闭合（相对 ↔ 绝对）」、`:132`「身份基准根与 stableId 派生走注入 FM（不经 `.default`）」（iOS）、`:160`「`migrateTrackForMovedFile`：注入根内闭合，且真的走了注入 FM」、`:206`「StateManager 保存链：落在注入根内、父目录缺失也能保存、注入 FM 真被走到」 |
 | 测试缝 | `TingFiTests/DocumentsRootTestSupport.swift`（`DocumentsRootFileManager`：把 `.documentDirectory` 重定向到临时根，并计 `documentDirectoryResolutionCount`——**内部绕回 `.default` 时该计数零增长**，是「注入真有生效」的最强判据） |
+
+**2.4.0 更名迁移**：目录名由 `QQPlayerMac` 改为 `TingFiMac`。首次启动由 `MacLegacyDataDirectoryMigrator`（`DatabaseManager.setupDatabaseWithRetry` 首行、DB 打开前）一次性迁移：旧有+新无 → 搬移，搬移失败 → 递归拷贝且**保留旧目录**；旧有新也有 → 不动（不覆盖/不合并不删）；可重入。守护：`TingFiTests/TingFiRenameMigrationTests.swift`。DB 文件名仍为 `qqplayer.db`（随目录整体搬移，不改名）。
 
 **为什么这条语法这么严**（事故档案）：2026-09-22 CI 事故 `35707598276` —— `DatabaseManager.migrateTrackForMovedFile` 内部用硬 `.default` 的 `LibraryRoot.storedPath` + `generatePathStableId` ⇒ 临时根里的文件被判「曲库外绝对路径」、行查不到。**这类回归不让编译失败、也不让别的用例红**，只让某几条用例「莫名其妙」（见 `DocumentsDerivedPathGuardTests.swift:5-27`）。
 

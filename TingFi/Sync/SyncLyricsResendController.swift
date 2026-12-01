@@ -1,6 +1,6 @@
 //
 //  SyncLyricsResendController.swift
-//  QQPlayer
+//  TingFi
 //
 //  F2（2026-09-16）对齐歌词**补发通道**的一轮编排（`SyncLyricsResend.swift` 是它的纯逻辑）。
 //

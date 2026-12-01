@@ -1,6 +1,6 @@
 //
 //  MacSyncView+Content.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacSyncRunSection` 的 C 内容选择区（2026-09-19 从 `MacSyncView.swift` 纯搬家，
 //  零行为/UI 变化）：对端概要行、内容模式（曲库/歌单/智能源）、智能源与歌单分组、

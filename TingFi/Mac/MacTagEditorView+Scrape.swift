@@ -1,6 +1,6 @@
 //
 //  MacTagEditorView+Scrape.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacTagEditorView` 的刮削行 / 候选区 / 刮削逻辑 / 候选封面下载（2026-09-21 从 `MacTagEditorView.swift` 纯搬家，零行为/UI 变化）。
 //

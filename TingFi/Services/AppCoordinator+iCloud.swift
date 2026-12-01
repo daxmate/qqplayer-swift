@@ -1,6 +1,6 @@
 //
 //  AppCoordinator+iCloud.swift
-//  QQPlayer
+//  TingFi
 //
 //  历史：iCloud 同步/状态机（容器状态检查、收藏同步、歌单云恢复/写回）已退役。
 //  现仅保留索引完成后的 DB 关系维护与 widget 歌单数据刷新（文件名沿用，

@@ -1,6 +1,6 @@
 //
 //  MacSearchAnythingLayer+SearchTop.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacSearchAnythingLayer` 的设置分组命中 / 空态 / 在线检索中提示 / 防抖检索与下载（2026-09-21 从 `MacSearchAnythingLayer.swift` 纯搬家，零行为/UI 变化）。
 //

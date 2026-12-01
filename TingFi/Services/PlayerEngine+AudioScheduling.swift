@@ -1,5 +1,5 @@
 //  PlayerEngine+AudioScheduling.swift
-//  QQPlayer
+//  TingFi
 //
 //  Gapless audio scheduling, preloading, background monitoring, and track-end
 //  detection for PlayerEngine.

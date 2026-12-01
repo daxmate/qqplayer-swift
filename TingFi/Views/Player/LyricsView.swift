@@ -1,6 +1,6 @@
 //
 //  LyricsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  全屏歌词页**视图壳**：stored property（注入 / 状态）+ `body` 装配 + `#Preview`。
 //  其余按职责分片（2026-09-21 拆分，纯搬家、无逻辑变更）：
@@ -97,7 +97,7 @@ struct LyricsView: View {
                 showHint = HintCoordinator.showIfNeeded(.fullLyricsPage)
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             settings = DeleteSettings.load()
         }
         // 右滑关闭：跟手位移，达阈值/快速回甩滑出（Apple Music 风格）。

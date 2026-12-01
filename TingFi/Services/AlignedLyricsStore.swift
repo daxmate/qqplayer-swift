@@ -1,6 +1,6 @@
 //
 //  AlignedLyricsStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-2b）aligned（对齐）歌词库 —— **唯一入口**（读写删枚举 + 接收侧安装）。
 //
@@ -119,7 +119,7 @@ final class AlignedLyricsStore: @unchecked Sendable {
 
     /// 旧位置（`Documents/lyrics-aligned/`；iOS = v2 之前，macOS = 本批迁出 ~/Documents 之前）
     /// ——**只读兼容**。迁移未跑到 / 搬迁失败时，已有对齐歌词不能因此看不见（写入仍只落新位置）。
-    /// 本批（2026-10-10）起 macOS 新位置 = `<App Support>/QQPlayerMac/lyrics-aligned`，
+    /// 本批（2026-10-10）起 macOS 新位置 = `<App Support>/TingFiMac/lyrics-aligned`，
     /// 与旧位置不再相同，故 macOS 也要返回旧位置（此前「新位置就是旧位置」的短路失效）。
     var legacyDirectories: [URL] {
         guard explicitDirectory == nil, Self.directoryOverride == nil else { return [] }

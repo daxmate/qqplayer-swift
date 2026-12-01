@@ -12,14 +12,14 @@
 #   bash scripts/run-mac-view-menu-tests.sh          # 跑断言
 #   VERBOSE=1 bash scripts/run-mac-view-menu-tests.sh
 #
-# 环境变量：OUT_DIR（默认 /tmp/qqplayer-mac-view-menu-harness）
+# 环境变量：OUT_DIR（默认 /tmp/tingfi-mac-view-menu-harness）
 
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
 
-OUT_DIR="${OUT_DIR:-/tmp/qqplayer-mac-view-menu-harness}"
+OUT_DIR="${OUT_DIR:-/tmp/tingfi-mac-view-menu-harness}"
 mkdir -p "$OUT_DIR"
 VERBOSE="${VERBOSE:-0}"
 

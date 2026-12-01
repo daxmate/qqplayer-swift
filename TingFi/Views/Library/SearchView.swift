@@ -219,7 +219,7 @@ struct SearchView: View {
                     }
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 settings = DeleteSettings.load()
             }
             .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in

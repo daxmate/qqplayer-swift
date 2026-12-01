@@ -1,6 +1,6 @@
 //
 //  RecommendationV3Types.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：通道 / 画像权重 / 通道配额 / 候选上下文（纯逻辑，iOS + macOS 共享）。
 //

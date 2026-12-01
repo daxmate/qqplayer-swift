@@ -1,6 +1,6 @@
 //
 //  UpdatePreferences.swift
-//  QQPlayer
+//  TingFi
 //
 //  更新检查的偏好记录（键名是外部契约，不得改）：
 //    update.skippedVersion  跳过此版本

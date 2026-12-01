@@ -1,6 +1,6 @@
 //
 //  DatabaseManager.swift
-//  QQPlayer
+//  TingFi
 //
 //  Database manager for the music library using GRDB
 //
@@ -218,6 +218,21 @@ class DatabaseManager: @unchecked Sendable {
     }
 
     private func setupDatabaseWithRetry() {
+        #if os(macOS)
+            // 更名一次性迁移：旧数据目录 QQPlayerMac → TingFiMac。
+            // **必须早于任何 DB 打开**；可重入，重复调用无副作用。
+            switch MacLegacyDataDirectoryMigrator.migrateIfNeeded() {
+            case .moved:
+                AppLog.info(.db, "📦 旧数据目录已迁移：\(MacLegacyDataDirectoryMigrator.legacyDirectoryName) → \(MacLegacyDataDirectoryMigrator.currentDirectoryName)")
+            case .copiedLegacyKept:
+                AppLog.warn(.db, "⚠️ 旧数据目录搬移失败，已复制（旧目录保留）：\(MacLegacyDataDirectoryMigrator.legacyDirectoryName) → \(MacLegacyDataDirectoryMigrator.currentDirectoryName)")
+            case let .failed(reason):
+                AppLog.error(.db, "❌ 旧数据目录迁移失败：\(reason)")
+            case .noLegacyDirectory, .alreadyMigrated:
+                break
+            }
+        #endif
+
         var lastError: Error?
 
         for attempt in 1 ... maxRetries {
@@ -359,7 +374,7 @@ class DatabaseManager: @unchecked Sendable {
         do {
             let databaseURL = try getDatabaseURL()
             let backupURL = databaseURL.deletingLastPathComponent()
-                .appendingPathComponent("qqplayer_backup_\(Int(Date().timeIntervalSince1970)).db")
+                .appendingPathComponent("tingfi_backup_\(Int(Date().timeIntervalSince1970)).db")
 
             // Try to backup the corrupted database
             if FileManager.default.fileExists(atPath: databaseURL.path) {
@@ -490,7 +505,7 @@ class DatabaseManager: @unchecked Sendable {
         #if os(macOS)
             // macOS 无 iOS 的 App Group 容器（目录不存在，GRDB 打开必失败，
             // 导致 in-memory fallback，扫描全部白跑）。用 Application Support
-            // 独立目录，与桌面版（~/Library/Application Support/qqplayer/）区分。
+            // 独立目录，与桌面版（~/Library/Application Support/tingfi/）区分。
             // 路径决策上收：DatabasePathResolver.macDatabaseURL（有单测锁定）。
             // 2026-10-10 收敛：Application Support 根解析只在 `LibraryRoot`
             // （此前本处与 `LibraryRoot` 各解析一次 = 两份事实源）。

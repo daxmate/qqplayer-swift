@@ -1,6 +1,6 @@
 //
 //  SyncEntityOutcomeDisclosure.swift
-//  QQPlayer
+//  TingFi
 //
 //  L6 续（2026-09-15，INV-18 剩余项）：**账目 → 面板**的唯一投影。
 //

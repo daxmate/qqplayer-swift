@@ -1,6 +1,6 @@
 //
 //  SmartPlaylistStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  Data layer for automatic playlists (最近添加 / 最近播放 / 常听排行 / 年代).
 //  Contract mirrors the desktop implementation (useSmartViews.ts):

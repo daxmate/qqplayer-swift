@@ -1,6 +1,6 @@
 //
 //  MacOnlineDownloadService.swift
-//  QQPlayer
+//  TingFi
 //
 //  在线下载编排（web 版 /api/online/download 对齐，2026-09 C 组①；E2 批2b 扩展
 //  通用直链下载入口；B1 批：下载引擎分发（aria2 RPC，不可用自动降级内置 HTTP）+

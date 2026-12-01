@@ -1,6 +1,6 @@
 //
 //  MacLyricsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS lyrics panel: same visual language as the iOS full-screen lyrics
 //  page (distance-graded typography, accent active line + glow, vertical
@@ -46,7 +46,7 @@ struct MacLyricsView: View {
     @FocusState private var lyricsFocused: Bool
 
     /// 歌词设置（D3，web 版 lyric 设置对齐）：字号/译文行/整体延迟校准。
-    /// 启动与 qqplayerSettingsDidChange 时从 DeleteSettings 刷新；offset 同时
+    /// 启动与 tingfiSettingsDidChange 时从 DeleteSettings 刷新；offset 同时
     /// 注入 KaraokeController（跟唱 tick/跳句共用同一歌词时间轴）。
     /// 字号（12–22pt，默认 15）语义 = 整体缩放系数：所有字号等比 ×(fontSize / 15)。
     @State private var fontSize: Double = 15
@@ -119,7 +119,7 @@ struct MacLyricsView: View {
         .onAppear {
             applyLyricSettings()
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             applyLyricSettings()
         }
         // 进 / 出跟唱 → 歌词区焦点（用户 2026-10-10；只在进入这一刻发生一次）

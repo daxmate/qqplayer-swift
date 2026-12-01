@@ -1,6 +1,6 @@
 //
 //  LibraryIndexer.swift
-//  QQPlayer
+//  TingFi
 //
 //  Indexes audio files (FLAC, MP3, WAV, AAC, Opus, Vorbis, DSD) in the iOS
 //  sandbox Documents folder (M3-2: migrated off the iCloud ubiquity container)

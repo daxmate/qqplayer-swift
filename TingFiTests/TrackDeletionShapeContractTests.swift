@@ -35,7 +35,7 @@ private enum DeleteShapeContract {
         .deletingLastPathComponent()
 
     /// 扫描范围：两端源码都在 `TingFi/`（Mac 端文件也在其下，Mac target 走白名单机制）。
-    static let scannedDirectories: [String] = ["QQPlayer"]
+    static let scannedDirectories: [String] = ["TingFi"]
     static let whitelistPath: String = "TingFiTests/Fixtures/track-deletion-shape.tsv"
 
     /// 命中模式（白名单 tsv 里的第二列取值）。

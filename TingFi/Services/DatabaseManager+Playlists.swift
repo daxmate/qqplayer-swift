@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+Playlists.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单 CRUD（N+1 LEFT JOIN 修复查询）：创建 / 查询 / 条目增删重排 / 重命名 / 删除。
 //  同族：DatabaseManager+PlaylistMaintenance.swift（去重 / 孤儿清理）、

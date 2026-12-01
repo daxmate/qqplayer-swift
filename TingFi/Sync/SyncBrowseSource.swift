@@ -1,6 +1,6 @@
 //
 //  SyncBrowseSource.swift
-//  QQPlayer
+//  TingFi
 //
 //  S2 同步页「内容来源」（浏览来源）模型 —— **纯逻辑，零 IO**（不读 DB、不发帧、
 //  不产生用户可见文案）。

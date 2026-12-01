@@ -1,6 +1,6 @@
 //
 //  MacSyncLibraryHost.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2）macOS Host 侧曲库接线（TingFiMac target only）：把「一个曲库根 +
 //  一个已配对会话」接成可服务对端拉取的文件源。

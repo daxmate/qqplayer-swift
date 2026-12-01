@@ -1,6 +1,6 @@
 //
 //  SyncQRScannerView.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1-UI + S2 接线）iOS 扫码配对页：
 //  1. AVCaptureSession 扫 Host 二维码 → 文本 → SyncPairingFlow.qrEvent

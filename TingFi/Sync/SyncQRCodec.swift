@@ -1,6 +1,6 @@
 //
 //  SyncQRCodec.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1-UI）QR 载荷编解码 + 一次性 nonce 生成（纯逻辑，可单测）：
 //  - SyncQRCodec：PairQRPayload ↔ JSON 文本（QR 码内容，utf8）

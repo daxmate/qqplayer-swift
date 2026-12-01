@@ -1,6 +1,6 @@
 //
 //  QuarkModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  夸克网盘 DTO 与错误（原 QuarkClient.swift「模型」段，纯移动：类型/字段/访问级别逐字未改）。
 //  web backend/quark_provider.py 返回结构对齐。

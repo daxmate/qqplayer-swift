@@ -1,6 +1,6 @@
 //
 //  ReclaimRestoreService.swift
-//  QQPlayer
+//  TingFi
 //
 //  回收区恢复的**唯一入口**（2026-09-29 回收区管理批）。
 //

@@ -1,6 +1,6 @@
 //
 //  HintSystem.swift
-//  QQPlayer
+//  TingFi
 //
 //  首次上下文提示气泡（contextual hint）：
 //  - HintKey：需要提示的界面（每个界面只提示一次）

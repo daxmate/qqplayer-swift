@@ -1,6 +1,6 @@
 //
 //  MacShortcutLogic.swift
-//  QQPlayer
+//  TingFi
 //
 //  快捷键展示/冲突/绑定决策纯逻辑（D2/E4；无 AppKit，可单测）。
 //  存储层（DeleteSettings）与 action 闭包在 Mac 侧，此处只做决策。

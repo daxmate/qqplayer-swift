@@ -1,6 +1,6 @@
 //
 //  SyncFileSender+Active.swift
-//  QQPlayer
+//  TingFi
 //
 //  发送端单文件传输的本轮状态（原 `SyncFileSender.Active`，2026-11 T2 拆出：
 //  主文件行数预算 600 行，拆出后仍以 `SyncFileSender.Active` 类型别名引用，调用点零改动）。

@@ -1,6 +1,6 @@
 //
 //  MacArtistAvatar.swift
-//  QQPlayer
+//  TingFi
 //
 //  艺术家头像（**纯本地、零网络**）：三级回退
 //  ① 曲库根 `artists/<艺人名>.jpg|jpeg|png`（本地照片，NSImage 直接读）

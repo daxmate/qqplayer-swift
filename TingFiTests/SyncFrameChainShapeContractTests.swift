@@ -88,7 +88,7 @@ private enum FrameChainShape {
 
     /// 递归收集 `TingFi/` 下的 Swift 源文件（相对仓库根）。
     static func productionSources() -> [String] {
-        let root = repositoryRoot.appendingPathComponent("QQPlayer", isDirectory: true)
+        let root = repositoryRoot.appendingPathComponent("TingFi", isDirectory: true)
         guard let enumerator = FileManager.default.enumerator(
             at: root,
             includingPropertiesForKeys: nil

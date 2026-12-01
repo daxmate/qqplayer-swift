@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogPendingStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-2a）挂起变更 + 重放：远端播放数据变更引用的歌曲本地还没有
 //  时**不丢**——原样挂起在 sync_pending_change 表（行键 = 挂起键），等该歌曲入库

@@ -184,7 +184,7 @@
 "force_dark_mode" = "强制深色模式";
 "version" = "版本";
 "app_name" = "应用名称";
-"qqplayer" = "婷听";
+"tingfi" = "婷听";
 "github_repository" = "GitHub 开源仓库";
 "use_simple_icons" = "在媒体库界面中移除图标的彩色背景，使用极简风格。";
 "override_system_appearance" = "无视 iOS 系统外观设置，强制让应用保持深色模式。";
@@ -212,19 +212,19 @@
 "all" = "全部";
 
 /* Tutorial/Onboarding */
-"welcome_to_qqplayer" = "欢迎使用婷听";
+"welcome_to_tingfi" = "欢迎使用婷听";
 "if_signed_in_continue" = "如果你已登录，请点击继续";
 "add_your_music" = "添加你的本地音乐";
 "how_to_add_music" = "请将音乐文件放入本机「文件」App 的婷听文件夹（我的 iPhone → 婷听）：";
 "open_files_app" = "打开「文件」App";
 "navigate_to_on_my_iphone" = "进入「我的 iPhone」";
-"find_qqplayer_folder" = "找到「婷听」文件夹";
+"find_tingfi_folder" = "找到「婷听」文件夹";
 "add_your_music_instruction" = "导入你的音乐";
 
 /* Tutorial Instructions */
 "find_open_files_app" = "在手机桌面上找到并打开蓝色的「文件」App";
 "tap_on_my_iphone_sidebar" = "在浏览页面选择「我的 iPhone」，再进入「婷听」文件夹";
-"look_for_qqplayer_folder" = "找到名为「婷听」的文件夹并点开";
+"look_for_tingfi_folder" = "找到名为「婷听」的文件夹并点开";
 "copy_music_files" = "将你的 DSD、FLAC、WAV 等无损文件拷贝进这个文件夹";
 
 /* Library Processing */
@@ -511,14 +511,14 @@
 "Resumes playing your music where you left off." = "从上次停止的位置继续播放音乐。";
 "Audio" = "音频";
 "Play Music" = "播放音乐";
-"Plays a song, album, artist or playlist from your QQPlayer library." = "播放婷听音乐库中的歌曲、专辑、艺术家或播放列表。";
+"Plays a song, album, artist or playlist from your TingFi library." = "播放婷听音乐库中的歌曲、专辑、艺术家或播放列表。";
 "Playback" = "播放";
 "Add to Playlist" = "添加到播放列表";
 "Generate Mix" = "生成合集";
-"Builds a mix from your QQPlayer library matching a mood or description and starts playing it." = "根据心情或描述，从婷听音乐库生成合集并开始播放。";
+"Builds a mix from your TingFi library matching a mood or description and starts playing it." = "根据心情或描述，从婷听音乐库生成合集并开始播放。";
 "Toggle Favorite" = "切换收藏";
 "Favorite Current Song" = "收藏当前歌曲";
-"Adds the currently playing QQPlayer song to Liked Songs." = "将婷听中正在播放的歌曲添加到“我喜欢的音乐”。";
+"Adds the currently playing TingFi song to Liked Songs." = "将婷听中正在播放的歌曲添加到“我喜欢的音乐”。";
 "Add to Queue" = "添加到播放队列";
 "Play Playlist" = "播放播放列表";
 "Save Mix as Playlist" = "将合集保存为播放列表";
@@ -536,7 +536,7 @@
 /* Dialogs */
 "%@ is already in your Liked Songs." = "%@ 已在“我喜欢的音乐”中。";
 "Added %@ to your Liked Songs." = "已将 %@ 添加到“我喜欢的音乐”。";
-"There isn't a song playing in QQPlayer right now." = "婷听当前没有正在播放的歌曲。";
+"There isn't a song playing in TingFi right now." = "婷听当前没有正在播放的歌曲。";
 "Added %@ to your favorites." = "已将 %@ 添加到收藏。";
 "Removed %@ from your favorites." = "已将 %@ 从收藏中移除。";
 "Added %@ to %@." = "已将 %1$@ 添加到 %2$@。";
@@ -545,7 +545,7 @@
 "Now playing" = "正在播放";
 
 /* Errors */
-"There's no music in your QQPlayer library yet." = "婷听音乐库中还没有音乐。";
+"There's no music in your TingFi library yet." = "婷听音乐库中还没有音乐。";
 "No matching music was found in your library." = "在你的音乐库中未找到匹配的音乐。";
 "You can only take that action on individual songs." = "该操作仅适用于单首歌曲。";
 "That song is already in this playlist." = "该歌曲已在此播放列表中。";
@@ -587,7 +587,7 @@
 "whats_new_item_guide" = "功能与手势指南：设置中新增完整操作手册，随时可查";
 "whats_new_item_announcement" = "新功能通告：每次更新后，启动时展示本版新增内容";
 
-// MARK: - macOS (QQPlayerMac)
+// MARK: - macOS (TingFiMac)
 "title" = "标题";
 "duration" = "时长";
 "close" = "关闭";
@@ -1126,7 +1126,7 @@
 "library_access_gate_default" = "默认位置：%@";
 "library_access_grant_failed" = "无法保存文件夹授权：%@";
 "library_import_legacy" = "从旧版本导入数据库…";
-"library_import_legacy_prompt" = "请选择 Application Support 里的 QQPlayerMac 文件夹";
+"library_import_legacy_prompt" = "请选择 Application Support 里的 TingFiMac 文件夹";
 "library_import_legacy_done" = "已导入 %d 个文件；若曲库未刷新请重启婷听。";
 "library_import_legacy_failed" = "导入失败：%@（旧数据库保持原样）";
 "library_import_legacy_missing" = "所选文件夹里没有 qqplayer.db";
@@ -1328,7 +1328,7 @@
 "update.ready_title" = "已就绪，可以安装";
 "update.open_installer" = "打开安装包";
 "update.show_in_finder" = "在 Finder 中显示";
-"update.install_instructions" = "把 QQPlayer 拖到「应用程序」覆盖旧版，然后重新打开。";
+"update.install_instructions" = "把 TingFi 拖到「应用程序」覆盖旧版，然后重新打开。";
 "update.failed_title" = "更新失败";
 "update.retry" = "重试";
 "update.open_release_page" = "打开发布页";

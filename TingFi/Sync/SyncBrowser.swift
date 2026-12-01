@@ -1,9 +1,9 @@
 //
 //  SyncBrowser.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2a）Client 侧传输层：浏览 Bonjour
-//  （_qqplayer-sync._tcp）→ 解析结果（hostname/endpoint）→ connect(endpoint)
+//  （_tingfi-sync._tcp）→ 解析结果（hostname/endpoint）→ connect(endpoint)
 //  建 SyncPeerSession（client 角色）并发起握手；未配对时经扫码候选走配对流。
 //
 //  ⚠️ 发现层用 **DNS-SD C API**（`DNSServiceBrowse`），不用 `NWBrowser`：
@@ -36,7 +36,7 @@ struct SyncDiscoveredHost: Equatable, Sendable {
 /// Client 侧浏览器 + 连接工厂。
 final class SyncBrowser: @unchecked Sendable {
     /// Bonjour 服务类型（与 SyncListener 一致）
-    static let serviceType = "_qqplayer-sync._tcp"
+    static let serviceType = "_tingfi-sync._tcp"
 
     /// 浏览结果变化回调（任意线程；UI 层自行跳主线程）
     var onResultsChanged: (@Sendable ([SyncDiscoveredHost]) -> Void)?
@@ -134,7 +134,7 @@ final class SyncBrowser: @unchecked Sendable {
         let isAdd = (flags & kDNSServiceFlagsAdd) != 0
         lock.lock()
         if isAdd {
-            // ⚠️ DNS-SD 回调给的 regtype **带尾点**（`_qqplayer-sync._tcp.`），而
+            // ⚠️ DNS-SD 回调给的 regtype **带尾点**（`_tingfi-sync._tcp.`），而
             // `NWEndpoint.service(type:)` 要的是**不带尾点**的类型（NWBrowser 原样给的
             // 就是不带点的）——照抄回调值会拼出多一个点的类型，解析必失败（2026-09-17 真机踩过）。
             discovered[name] = SyncDiscoveredHost(

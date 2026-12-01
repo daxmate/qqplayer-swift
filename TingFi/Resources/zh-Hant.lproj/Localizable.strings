@@ -264,7 +264,7 @@
 
 "app_name" = "應用名稱";
 
-"qqplayer" = "婷聽";
+"tingfi" = "婷聽";
 
 "github_repository" = "GitHub 開源倉庫";
 
@@ -306,7 +306,7 @@
 "all" = "全部";
 
 /* Tutorial/Onboarding */
-"welcome_to_qqplayer" = "歡迎使用婷聽";
+"welcome_to_tingfi" = "歡迎使用婷聽";
 
 "if_signed_in_continue" = "如果你已登入，請點擊繼續";
 
@@ -318,7 +318,7 @@
 
 "navigate_to_on_my_iphone" = "進入「我的 iPhone」";
 
-"find_qqplayer_folder" = "找到「婷聽」資料夾";
+"find_tingfi_folder" = "找到「婷聽」資料夾";
 
 "add_your_music_instruction" = "匯入你的音樂";
 
@@ -327,7 +327,7 @@
 
 "tap_on_my_iphone_sidebar" = "在瀏覽頁面選擇「我的 iPhone」，再進入「婷聽」資料夾";
 
-"look_for_qqplayer_folder" = "找到名為「婷聽」的資料夾並點開";
+"look_for_tingfi_folder" = "找到名為「婷聽」的資料夾並點開";
 
 "copy_music_files" = "將你的 DSD、FLAC、WAV 等無損檔案拷貝進這個資料夾";
 
@@ -779,7 +779,7 @@
 
 "Play Music" = "播放音樂";
 
-"Plays a song, album, artist or playlist from your QQPlayer library." = "播放婷聽音樂庫中的歌曲、專輯、藝術家或播放列表。";
+"Plays a song, album, artist or playlist from your TingFi library." = "播放婷聽音樂庫中的歌曲、專輯、藝術家或播放列表。";
 
 "Playback" = "播放";
 
@@ -787,13 +787,13 @@
 
 "Generate Mix" = "生成合集";
 
-"Builds a mix from your QQPlayer library matching a mood or description and starts playing it." = "根據心情或描述，從婷聽音樂庫生成合集並開始播放。";
+"Builds a mix from your TingFi library matching a mood or description and starts playing it." = "根據心情或描述，從婷聽音樂庫生成合集並開始播放。";
 
 "Toggle Favorite" = "切換收藏";
 
 "Favorite Current Song" = "收藏當前歌曲";
 
-"Adds the currently playing QQPlayer song to Liked Songs." = "將婷聽中正在播放的歌曲添加到“我喜歡的音樂”。";
+"Adds the currently playing TingFi song to Liked Songs." = "將婷聽中正在播放的歌曲添加到“我喜歡的音樂”。";
 
 "Add to Queue" = "添加到播放佇列";
 
@@ -823,7 +823,7 @@
 
 "Added %@ to your Liked Songs." = "已將 %@ 添加到“我喜歡的音樂”。";
 
-"There isn't a song playing in QQPlayer right now." = "婷聽當前沒有正在播放的歌曲。";
+"There isn't a song playing in TingFi right now." = "婷聽當前沒有正在播放的歌曲。";
 
 "Added %@ to your favorites." = "已將 %@ 添加到收藏。";
 
@@ -838,7 +838,7 @@
 "Now playing" = "正在播放";
 
 /* Errors */
-"There's no music in your QQPlayer library yet." = "婷聽音樂庫中還沒有音樂。";
+"There's no music in your TingFi library yet." = "婷聽音樂庫中還沒有音樂。";
 
 "No matching music was found in your library." = "在你的音樂庫中未找到匹配的音樂。";
 
@@ -908,7 +908,7 @@
 
 "whats_new_item_announcement" = "新功能通告：每次更新後，啟動時展示本版新增內容";
 
-// MARK: - macOS (QQPlayerMac)
+// MARK: - macOS (TingFiMac)
 "title" = "標題";
 "duration" = "時長";
 "close" = "關閉";
@@ -1447,7 +1447,7 @@
 "library_access_gate_default" = "默認位置：%@";
 "library_access_grant_failed" = "無法保存文件夾授權：%@";
 "library_import_legacy" = "從舊版本導入數據庫…";
-"library_import_legacy_prompt" = "請選擇 Application Support 裏的 QQPlayerMac 文件夾";
+"library_import_legacy_prompt" = "請選擇 Application Support 裏的 TingFiMac 文件夾";
 "library_import_legacy_done" = "已導入 %d 個文件；若曲庫未刷新請重啟婷聽。";
 "library_import_legacy_failed" = "導入失敗：%@（舊數據庫保持原樣）";
 "library_import_legacy_missing" = "所選文件夾裏沒有 qqplayer.db";
@@ -1649,7 +1649,7 @@
 "update.ready_title" = "已就緒，可以安裝";
 "update.open_installer" = "開啟安裝檔";
 "update.show_in_finder" = "在 Finder 中顯示";
-"update.install_instructions" = "將 QQPlayer 拖到「應用程式」資料夾覆蓋舊版，然後重新開啟。";
+"update.install_instructions" = "將 TingFi 拖到「應用程式」資料夾覆蓋舊版，然後重新開啟。";
 "update.failed_title" = "更新失敗";
 "update.retry" = "重試";
 "update.open_release_page" = "開啟發佈頁面";

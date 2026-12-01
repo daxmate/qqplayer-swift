@@ -1,6 +1,6 @@
 //
 //  RecommendationDownloadedRetention.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v4：已下载条目的**保留**（纯逻辑、无 IO、无 UI 依赖）。
 //

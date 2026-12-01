@@ -1,6 +1,6 @@
 //
 //  MacTrackDetailSheet.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲目「歌曲详情」sheet（2026-11-16，用户拍板）。
 //

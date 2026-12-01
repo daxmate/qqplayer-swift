@@ -1,6 +1,6 @@
 //
 //  ReplayGainTagReader.swift
-//  QQPlayer
+//  TingFi
 //
 //  ReplayGain 数据来源：
 //   1. 文件标签读取（SFBAudioEngine 元数据，覆盖 MP3 TXXX / M4A / FLAC / Ogg 等）；

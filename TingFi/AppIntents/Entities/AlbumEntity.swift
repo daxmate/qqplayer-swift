@@ -1,6 +1,6 @@
 //
 //  AlbumEntity.swift
-//  QQPlayer
+//  TingFi
 //
 //  Assistant-schema album entity backed by the GRDB Album model.
 //

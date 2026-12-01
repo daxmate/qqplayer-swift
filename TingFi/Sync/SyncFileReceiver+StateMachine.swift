@@ -1,6 +1,6 @@
 //
 //  SyncFileReceiver+StateMachine.swift
-//  QQPlayer
+//  TingFi
 //
 //  锁内状态机（meta / chunk 处理与收尾）与校验、IO 辅助；返回待执行效果 [Action]。
 //  锁外效果执行（发 ack / 日志 / 用户回调）仍在主片 runLocked。

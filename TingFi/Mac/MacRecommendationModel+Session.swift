@@ -1,6 +1,6 @@
 //
 //  MacRecommendationModel+Session.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 P2 会话池：15 首一批 / 换一批游标 / 池不足补池。
 //  从 MacRecommendationModel.swift 拆出：加补池逻辑后触及 600 行结构预算，本次只搬家。

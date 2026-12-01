@@ -246,7 +246,7 @@ struct MiniPlayerView: View {
                         isExpanded = false
                     }
                 }
-                .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+                .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                     settings = DeleteSettings.load()
                 }
             }

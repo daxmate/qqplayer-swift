@@ -1,8 +1,8 @@
 //
 //  TrackDeletionService.swift
-//  QQPlayer
+//  TingFi
 //
-//  （target 归属：两端共享——iOS + QQPlayerMac 白名单，2026-09-18 P1 合流时改）
+//  （target 归属：两端共享——iOS + TingFiMac 白名单，2026-09-18 P1 合流时改）
 //
 //  曲目删除的**唯一入口**（2026-09-17 P0 收口 iOS 视图层；2026-09-18 P1 与 Mac 合流）。
 //

@@ -1,6 +1,6 @@
 //
 //  RecommendationCacheFlow.swift
-//  QQPlayer
+//  TingFi
 //
 //  本地 AI 推荐 P3：缓存命中编排（exact 优先 → stale 垫底 + 后台重算 → miss 同步重算）。
 //

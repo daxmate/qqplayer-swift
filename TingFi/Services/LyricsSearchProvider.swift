@@ -1,9 +1,9 @@
 //
 //  LyricsSearchProvider.swift
-//  QQPlayer
+//  TingFi
 //
 //  多源歌词搜索（网易云 + lrclib），供用户手动挑选歌词。
-//  协议与桌面版 QQPlayer 后端 /api/lyric/search 一致：
+//  协议与桌面版 TingFi 后端 /api/lyric/search 一致：
 //  - 网易云：eapi 搜索候选（前 5 个）逐个拉取歌词全文 + 中文翻译
 //  - lrclib：/api/search 结果直接携带 syncedLyrics（无翻译）
 //  两个源并发搜索，netease 在前、lrclib 在后（桌面版同顺序）。
@@ -207,7 +207,7 @@ struct LyricsSearchProvider: Sendable {
 
         var request = URLRequest(url: url)
         request.setValue(
-            "QQPlayer/1.0 (https://github.com/daxmate/qqplayer-ios)",
+            "TingFi/1.0 (https://github.com/daxmate/qqplayer-ios)",
             forHTTPHeaderField: "User-Agent"
         )
         request.timeoutInterval = 10

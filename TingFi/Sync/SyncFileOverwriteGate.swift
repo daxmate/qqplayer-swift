@@ -1,6 +1,6 @@
 //
 //  SyncFileOverwriteGate.swift
-//  QQPlayer
+//  TingFi
 //
 //  文件覆盖判定的**生产接线**（批 3）：把纯判定 SyncFileOverwriteJudge 与台账存储
 //  PeerFileStateStore 串成「读台账 → 判定 → 落台账」三步。

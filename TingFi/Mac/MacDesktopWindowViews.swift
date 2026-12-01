@@ -1,6 +1,6 @@
 //
 //  MacDesktopWindowViews.swift
-//  QQPlayer
+//  TingFi
 //
 //  桌面浮窗内容视图（E3→v2；TingFiMac target only）：
 //  - MacMiniPlayerView：迷你播放器（web mini.html 语义）——封面 + 标题/歌手 +
@@ -238,7 +238,7 @@ struct MacMiniPlayerView: View {
 struct MacDesktopLyricView: View {
     @Environment(KaraokeController.self) private var karaoke
     @Environment(PlayerEngine.self) private var player
-    /// 字号（设置页改动经 qqplayerSettingsDidChange 刷新）
+    /// 字号（设置页改动经 tingfiSettingsDidChange 刷新）
     @State private var fontSize: Double = DeleteSettings.load().desktopLyricFontSize
     @State private var showTranslation = DeleteSettings.load().lyricShowTranslation
     @State private var showRoman = DeleteSettings.load().lyricShowRoman
@@ -255,7 +255,7 @@ struct MacDesktopLyricView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal, DesignTokens.space24)
         .padding(.vertical, DesignTokens.space12)
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             let settings = DeleteSettings.load()
             fontSize = settings.desktopLyricFontSize
             showTranslation = settings.lyricShowTranslation

@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+Library.swift
-//  QQPlayer
+//  TingFi
 //
 //  库搜索：LIKE 通配符转义与简繁字形变体召回、候选粗筛 + Levenshtein 相似度排序，
 //  以及曲名归一 / 相似度工具（private extension String，仅本片使用）。
@@ -120,7 +120,7 @@ extension DatabaseManager {
         }
 
         let ranked = try request.fetchAll(db).map { track in
-            (track: track, score: trimmed.qqplayerSearchSimilarity(to: track.title))
+            (track: track, score: trimmed.tingfiSearchSimilarity(to: track.title))
         }
         .filter { $0.score >= 0.58 }
         .sorted {
@@ -186,7 +186,7 @@ extension DatabaseManager {
     }
 }
 private extension String {
-    var qqplayerSearchNormalized: String {
+    var tingfiSearchNormalized: String {
         let folded = folding(
             options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
             locale: .current
@@ -200,9 +200,9 @@ private extension String {
             .joined(separator: " ")
     }
 
-    func qqplayerSearchSimilarity(to other: String) -> Double {
-        let left = Array(qqplayerSearchNormalized)
-        let right = Array(other.qqplayerSearchNormalized)
+    func tingfiSearchSimilarity(to other: String) -> Double {
+        let left = Array(tingfiSearchNormalized)
+        let right = Array(other.tingfiSearchNormalized)
         guard !left.isEmpty, !right.isEmpty else { return 0 }
         let leftString = String(left)
         let rightString = String(right)

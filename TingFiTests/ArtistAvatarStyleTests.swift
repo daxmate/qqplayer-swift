@@ -116,7 +116,7 @@ struct ArtistAvatarStyleTests {
         let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()
-        let directory = root.appendingPathComponent("QQPlayer", isDirectory: true)
+        let directory = root.appendingPathComponent("TingFi", isDirectory: true)
         let files = try FileManager.default
             .subpathsOfDirectory(atPath: directory.path)
             .filter { $0.hasSuffix(".swift") }

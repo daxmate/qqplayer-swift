@@ -1,12 +1,12 @@
 //
 //  DSQSharedMigrator.swift
-//  QQPlayer
+//  TingFi
 //
 //  共享资源目录迁移器（2026-11-04）。
 //
 //  迁移两类数据：
 //    · 旧公共资源 `~/Library/Application Support/DSQ Common Resources` → 新根
-//    · QQPlayer 旧模型目录 `.../TingFi/RecommendationModels/<id>` → `<新根>/Models/...`
+//    · TingFi 旧模型目录 `.../TingFi/RecommendationModels/<id>` → `<新根>/Models/...`
 //
 //  硬约束：
 //   · **默认 dryRun**，必须显式 apply 才动盘；
@@ -14,7 +14,7 @@
 //   · 目标必须不存在或为空，绝不覆盖；
 //   · 迁移后核对文件数与总字节，失败回滚已完成的项；
 //   · 幂等 marker `.dsq-shared-migrated-v1`（写在共享根）；
-//   · 旧路径留 symlink（QQPlayer 非沙盒可用；失败只记 warning，不回滚数据）。
+//   · 旧路径留 symlink（TingFi 非沙盒可用；失败只记 warning，不回滚数据）。
 //
 //  纯 Foundation、依赖可注入，便于 `scripts/run-dsq-shared-tests.sh` 无模拟器直编。
 //

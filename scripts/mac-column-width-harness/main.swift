@@ -42,7 +42,7 @@ func expectEqual<T: Equatable>(_ actual: T, _ expected: T, _ message: String) {
 
 // MARK: - 夹具
 
-/// 每个用例独立 suite：互不污染，也不会写进本机 QQPlayer 的真实偏好。
+/// 每个用例独立 suite：互不污染，也不会写进本机 TingFi 的真实偏好。
 func freshDefaults(_ name: String) -> UserDefaults {
     let suite = "com.daxmate.qqplayer.mac-column-width-harness.\(name)"
     UserDefaults.standard.removePersistentDomain(forName: suite)

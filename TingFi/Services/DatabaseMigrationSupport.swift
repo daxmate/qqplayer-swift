@@ -1,6 +1,6 @@
 //
 //  DatabaseMigrationSupport.swift
-//  QQPlayer
+//  TingFi
 //
 //  迁移完成门与诊断数据类型：LegacyTrackMigrationGate / ContentHashBackfillMarker /
 //  ContentHashBackfillOutcome / IdentityCensus。

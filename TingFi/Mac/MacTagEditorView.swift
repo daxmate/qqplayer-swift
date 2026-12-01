@@ -1,5 +1,5 @@
 //  MacTagEditorView.swift
-//  QQPlayer
+//  TingFi
 //
 //  标签编辑/刮削 sheet（web TagEditorModal.vue + /api/tags 移植，E1 刮削批 2026-09）。
 //  实现：S4（UI 批）。用户已拍板形态：sheet 弹窗。

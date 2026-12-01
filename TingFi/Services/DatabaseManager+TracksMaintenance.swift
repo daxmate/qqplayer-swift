@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+TracksMaintenance.swift
-//  QQPlayer
+//  TingFi
 //
 //  收藏增删、曲目删除（deleteTrack）/ 仅从曲库移除（removeTrackFromLibrary）/ 文件移动后的
 //  路径变更迁移（moveTrack）与外部书签清理。

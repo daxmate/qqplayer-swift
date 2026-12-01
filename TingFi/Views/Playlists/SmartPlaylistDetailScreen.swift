@@ -1,6 +1,6 @@
 //
 //  SmartPlaylistDetailScreen.swift
-//  QQPlayer
+//  TingFi
 //
 //  Detail screens for automatic playlists (自动歌单):
 //  - SmartPlaylistDetailScreen: track list for recentAdded/recentPlayed/

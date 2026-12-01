@@ -1,6 +1,6 @@
 //
 //  SearchResultsViews.swift
-//  QQPlayer
+//  TingFi
 //
 //  搜索结果**结果页主体**：`SearchCategory`（分类枚举）、`SearchResults`（结果集）、
 //  `SearchResultsView`（按分类分区装配歌曲 / 专辑 / 歌手 / 歌单）。

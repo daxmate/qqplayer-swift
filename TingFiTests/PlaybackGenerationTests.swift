@@ -286,7 +286,7 @@ private enum PlaybackGenerationContract {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     /// 受管名字：这两个计数器的语义已收进 `PlaybackGeneration`。
     static let managedNames = ["loadGeneration", "scheduleGeneration"]
     static let minimumScannedFiles = 100

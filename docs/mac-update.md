@@ -36,7 +36,7 @@
 
 | 源 | 地址 | 超时 | 备注 |
 | --- | --- | --- | --- |
-| GitHub | `https://api.github.com/repos/daxmate/qqplayer-swift/releases/latest` | 3s | `Accept: application/vnd.github+json`、`User-Agent: QQPlayer-Mac` |
+| GitHub | `https://api.github.com/repos/daxmate/qqplayer-swift/releases/latest` | 3s | `Accept: application/vnd.github+json`、`User-Agent: TingFi-Mac` |
 | 站点 | `https://www.daxmate.cn/downloads/latest.json` | 5s | 官网生成的兜底清单 |
 
 两路请求都强制 `reloadIgnoringLocalCacheData`——检查更新吃 URLCache 旧响应会一直报「已是最新」。
@@ -96,7 +96,7 @@ GitHub 清单：`tag_name` / `body` / `html_url` / `assets[]`。DMG 资产名优
 
 - 缓存目录：`~/Library/Caches/com.daxmate.qqplayer.mac/Updates/`
   （取 `.cachesDirectory`，不可用时回落临时目录）。
-- 文件名：`QQPlayer-<版本>-<架构>.dmg`，与 GitHub 资产命名规则一致。
+- 文件名：`TingFi-<版本>-<架构>.dmg`，与 GitHub 资产命名规则一致（旧名 `QQPlayer-…` 仍兼容）。
 - 每次检查开始时清理修改时间超过 **7 天**的 dmg。
 - 自动检查：启动 `applicationDidFinishLaunching` 注册一次，延迟 **5s** 后静默执行；
   距上次检查不足 **24h** 直接跳过。失败只写日志、回到 idle，不打扰用户。
@@ -123,7 +123,7 @@ GitHub 清单：`tag_name` / `body` / `html_url` / `assets[]`。DMG 资产名优
 - 约束（脚本已固化，改之前先改客户端契约）：
   - arm64 与 x86_64 必须同时存在；
   - sha256 只读同名 `.sha256` 旁证，缺旁证直接报错（发版流程要求同时拷贝旁证）；
-  - 更新说明来源优先级：`--notes-file` > `release-notes/qqplayer/<version>.md` >
+  - 更新说明来源优先级：`--notes-file` > `release-notes/tingfi/<version>.md` >
     `gh release view v<version> --json body`，全空需显式 `--allow-empty-notes`；
   - 输出键排序 + 2 空格缩进，重复生成逐字节一致。
 

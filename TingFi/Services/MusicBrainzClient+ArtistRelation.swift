@@ -1,6 +1,6 @@
 //
 //  MusicBrainzClient+ArtistRelation.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v2 P4：MusicBrainz 艺人关系查询（MB artist → artist-rels → 相关艺人名）。
 //  从 MusicBrainzClient 主体拆出：主体已 531 行（结构预算 600），P4 只做扩展、不改既有行为。

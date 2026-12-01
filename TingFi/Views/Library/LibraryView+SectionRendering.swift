@@ -1,6 +1,6 @@
 //
 //  LibraryView+SectionRendering.swift
-//  QQPlayer
+//  TingFi
 //
 //  音乐库主页**首页分区视图**：按 `HomeSectionId` 装配「全部歌曲 / 专辑 / 歌手 /
 //  歌单」等分区入口行（每行都是 `LibrarySectionRowView`，带导航目的页）。

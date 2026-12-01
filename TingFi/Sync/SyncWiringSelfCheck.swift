@@ -1,6 +1,6 @@
 //
 //  SyncWiringSelfCheck.swift
-//  QQPlayer
+//  TingFi
 //
 //  L5 装配层：**运行时装配自检**（INV-16 的后半句）。
 //

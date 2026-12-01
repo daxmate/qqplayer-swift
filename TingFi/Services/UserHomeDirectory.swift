@@ -1,11 +1,11 @@
 //  UserHomeDirectory.swift
-//  QQPlayer
+//  TingFi
 //
 //  **真实用户 home 目录**的唯一入口（平台无关，可单测）。
 //
 //  背景（MAS 沙盒化，批 2B 2026-10-29）：沙盒里 `FileManager.homeDirectoryForCurrentUser`
 //  返回的是**容器** Data 目录（`~/Library/Containers/<bundle id>/Data`）。拿它拼
-//  `Music/QQPlayer` 会得到容器内路径——授权、扫描、同步 `rel:` 命名空间全部指向错误位置，
+//  `Music/TingFi` 会得到容器内路径——授权、扫描、同步 `rel:` 命名空间全部指向错误位置，
 //  而且「看起来很正常」（目录确实能建、能写），是最难发现的一类沙盒回归。
 //
 //  口径：凡是「用户主目录」语义（曲库默认根、`~` 展开、旧库位置）一律走这里；

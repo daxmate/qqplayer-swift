@@ -1,6 +1,6 @@
 //
 //  PlayerSurfaceStyle.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放页「表面样式」环境值（iOS + macOS 共用）+ 玻璃面板修饰器。
 //

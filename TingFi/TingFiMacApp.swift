@@ -1,5 +1,5 @@
 //  TingFiMacApp.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS app entry point (TingFiMac target only). The iOS app uses
 //  TingFiApp.swift as its @main; this file must stay out of the iOS
@@ -161,15 +161,17 @@ struct TingFiMacApp: App {
     }
 
     init() {
+        // 更名一次性迁移：旧前缀 qqplayer. / QQPlayer. → tingfi.（必须早于下面任何设置读取）
+        UserDefaultsKeyMigrator.migrateIfNeeded()
         // 「封面毛玻璃背景」默认开：未写过该键的用户读到 true（两端同一份默认值）
         PlayerGlassBackground.registerDefaults()
         // 跨端续播默认开（2026-11-25）：老用户显式落盘的「关」一次性翻成「开」
         DeleteSettings.migratePlaybackPositionDefaultOnIfNeeded()
         // 诊断基建：stderr + stdout 重定向落盘（print 走 stdout，Swift fatal 走 stderr），
-        // 运行时报错/业务日志可离线读取（~/Library/Logs/QQPlayerMac/{stdout,stderr}.log）
+        // 运行时报错/业务日志可离线读取（~/Library/Logs/TingFiMac/{stdout,stderr}.log）
         MacScanLogger.redirectStderr()
         MacScanLogger.redirectStdout()
-        // 2026-10-10：macOS App 数据一次性迁出 ~/Documents → Application Support/QQPlayerMac。
+        // 2026-10-10：macOS App 数据一次性迁出 ~/Documents → Application Support/TingFiMac。
         // **必须早于任何按旧 Documents 位置初始化的数据层**（ArtworkManager / StateManager /
         // 歌词缓存等；此刻各视图 singleton / AppServices 尚未构造）。
         // 只搬不删、冲突不覆盖、失败保留源下次重试；完成门置位后幂等跳过。
@@ -275,7 +277,7 @@ struct TingFiMacApp: App {
             .environment(MacUpdateController.shared)
             // MAS 批 2B：曲库根授权状态（门视图 + 设置页读同一份）。
             .environment(MacLibraryRootAccess.shared)
-            .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 deleteSettings = DeleteSettings.load()
             }
             // 改名 TingFi 后的一次性迁移辅助：主窗出现后异步检查旧版 QQPlayer.app，

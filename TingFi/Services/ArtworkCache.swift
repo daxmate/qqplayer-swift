@@ -1,6 +1,6 @@
 //
 //  ArtworkCache.swift
-//  QQPlayer
+//  TingFi
 //
 //  Artwork 持久化与磁盘缓存：plist mapping（脏标记去抖合并写）、
 //  磁盘缓存读写/清理、缩图降采样工具。

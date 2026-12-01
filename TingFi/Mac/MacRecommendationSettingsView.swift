@@ -1,6 +1,6 @@
 //
 //  MacRecommendationSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：macOS「设置 → 推荐」分类。
 //

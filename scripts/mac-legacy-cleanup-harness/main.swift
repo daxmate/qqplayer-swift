@@ -39,7 +39,7 @@ enum HarnessError: Error, LocalizedError {
 }
 
 func runChecks() -> Int {
-    let suiteName = "qqplayer.macLegacyCleanup.harness"
+    let suiteName = "tingfi.macLegacyCleanup.harness"
     guard let defaults = UserDefaults(suiteName: suiteName) else {
         print("❌ 无法创建 UserDefaults suite \(suiteName)")
         return 1

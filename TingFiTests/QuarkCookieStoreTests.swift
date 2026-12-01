@@ -3,7 +3,7 @@
 //  TingFiTests
 //
 //  夸克会话凭据存储（审计 2026-09-12 🟡-5）防回归：
-//  旧版把会话 cookie 明文写 Application Support/QQPlayerMac/quark_cookies.json；
+//  旧版把会话 cookie 明文写 Application Support/TingFiMac/quark_cookies.json；
 //  现改为系统钥匙串（QuarkKeychainCookieStore），并一次性迁移旧明文文件。
 //
 //  覆盖：

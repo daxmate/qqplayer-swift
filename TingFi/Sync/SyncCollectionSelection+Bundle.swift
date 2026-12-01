@@ -1,6 +1,6 @@
 //
 //  SyncCollectionSelection+Bundle.swift
-//  QQPlayer
+//  TingFi
 //
 //  P1b（2026-11-16）智能源整组勾选 = 快照：**bundle 形态的派生/规范化/纯转移**。
 //  从 `SyncCollectionSelection.swift` 原样搬出（结构预算：单文件 ≤ 600 行），

@@ -1,6 +1,6 @@
 //
 //  LyricsSpeechEngine.swift
-//  QQPlayer
+//  TingFi
 //
 //  ASR 引擎抽象 + Apple SpeechAnalyzer 实现。
 //  - 协议只有「给文件 + 语言，回 [AsrToken]」一件事，便于单测注入假引擎。

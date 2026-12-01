@@ -47,7 +47,7 @@
 ## 落库
 
 - 位置：`AlignedLyricsStore`（iOS `Documents/lyrics-aligned/{stableId}.json`，
-  macOS `<App Support>/QQPlayerMac/lyrics-aligned`）——**不另建目录**，对齐结果也参与局域网同步。
+  macOS `<App Support>/TingFiMac/lyrics-aligned`）——**不另建目录**，对齐结果也参与局域网同步。
 - 写入内容：`Lyrics`，`plainLyrics` / `translation` / `roman` / `source` 原样保留，
   只替换 `syncedLyrics` 的 timestamp。
 - 展示优先级（`LyricsManager.getLyrics`）：手动指定 > **aligned** > 内存缓存 > 磁盘缓存 > 内嵌/网络。

@@ -1,6 +1,6 @@
 //
 //  IntentArtworkService.swift
-//  QQPlayer
+//  TingFi
 //
 //  意图层（Siri / 快捷指令 / Spotlight）读封面的**唯一入口**（2026-09-20 立）。
 //

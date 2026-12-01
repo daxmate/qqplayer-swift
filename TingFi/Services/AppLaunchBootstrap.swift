@@ -1,6 +1,6 @@
 //
 //  AppLaunchBootstrap.swift
-//  QQPlayer
+//  TingFi
 //
 //  冷启动装配入口（iOS）：把「播放要用的东西」一次装齐，且可重复调用。
 //

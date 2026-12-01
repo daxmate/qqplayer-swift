@@ -5,7 +5,7 @@
 //
 //  背景（2026-08-31 首测 bug）：macOS 走 iOS 的 App Group 容器路径，目录不存在
 //  → GRDB 打开失败 → in-memory fallback → 扫描白跑、库永远为空。
-//  锁定：macOS 必须落在 Application Support/QQPlayerMac/qqplayer.db（与桌面版区分）。
+//  锁定：macOS 必须落在 Application Support/TingFiMac/qqplayer.db（与桌面版区分）。
 //
 
 import Foundation
@@ -13,11 +13,11 @@ import Testing
 
 @testable import TingFi
 struct DatabasePathResolverTests {
-    @Test("macOS 路径：Application Support/QQPlayerMac/qqplayer.db")
+    @Test("macOS 路径：Application Support/TingFiMac/qqplayer.db")
     func macPathUsesApplicationSupport() {
         let root = URL(fileURLWithPath: "/Users/test/Library/Application Support")
         let url = DatabasePathResolver.macDatabaseURL(appSupportRoot: root)
-        #expect(url.path == "/Users/test/Library/Application Support/QQPlayerMac/qqplayer.db")
+        #expect(url.path == "/Users/test/Library/Application Support/TingFiMac/qqplayer.db")
         #expect(url.pathExtension == "db")
     }
 
@@ -31,23 +31,23 @@ struct DatabasePathResolverTests {
         )
         let url = DatabasePathResolver.macDatabaseURL(appSupportRoot: root)
         #expect(url.path
-            == "/Users/test/Library/Containers/com.daxmate.qqplayer.macos/Data/Library/Application Support/QQPlayerMac/qqplayer.db")
+            == "/Users/test/Library/Containers/com.daxmate.qqplayer.macos/Data/Library/Application Support/TingFiMac/qqplayer.db")
     }
 
     @Test("macOS 非容器（开发构建 / 未沙盒）：库仍落 ~/Library/Application Support")
     func macPathOutsideContainer() {
         let root = URL(fileURLWithPath: "/Users/test/Library/Application Support")
         let url = DatabasePathResolver.macDatabaseURL(appSupportRoot: root)
-        #expect(url.path.hasPrefix("/Users/test/Library/Application Support/QQPlayerMac/"))
+        #expect(url.path.hasPrefix("/Users/test/Library/Application Support/TingFiMac/"))
         #expect(!url.path.contains("/Containers/"))
     }
 
-    @Test("macOS 路径：与桌面版 qqplayer 目录区分")
+    @Test("macOS 路径：与桌面版 tingfi 目录区分")
     func macPathSeparateFromDesktop() {
         let root = URL(fileURLWithPath: "/Users/test/Library/Application Support")
         let url = DatabasePathResolver.macDatabaseURL(appSupportRoot: root)
-        // 桌面版在 Application Support/qqplayer/qqplayer.db，macOS 原生版必须不同目录
-        #expect(url.deletingLastPathComponent().lastPathComponent == "QQPlayerMac")
+        // 桌面版在 Application Support/tingfi/qqplayer.db，macOS 原生版必须不同目录
+        #expect(url.deletingLastPathComponent().lastPathComponent == "TingFiMac")
     }
 
     @Test("iOS 有 App Group 容器：用容器内 qqplayer.db")

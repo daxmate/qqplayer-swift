@@ -37,7 +37,7 @@ struct LegacyWritePathGuardTests {
     /// 临时 Documents 根 + 指向它的注入 FM（每用例独立，结束即删）。
     private func withDocumentsRoot(_ body: (URL, DocumentsRootFileManager) throws -> Void) throws {
         let root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-legacy-write-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-legacy-write-\(UUID().uuidString)", isDirectory: true)
             .appendingPathComponent("Documents", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root.deletingLastPathComponent()) }
@@ -254,7 +254,7 @@ struct LegacyWritePathGuardTests {
 
     /// `TingFi/` 下全部 `.swift`（相对仓库根升序）。
     private static func scannedSwiftFiles() throws -> [String] {
-        let root = repositoryRoot.appendingPathComponent("QQPlayer", isDirectory: true)
+        let root = repositoryRoot.appendingPathComponent("TingFi", isDirectory: true)
         let enumerator = try #require(
             FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey]),
             "TingFi/ 不可枚举（守卫 fail-closed）"

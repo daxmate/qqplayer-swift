@@ -1,6 +1,6 @@
 //
 //  SyncCollectionSyncCoordinator+Execution.swift
-//  QQPlayer
+//  TingFi
 //
 //  E1（2026-09-21）：`SyncCollectionSyncCoordinator` 拆分片 —— 对外状态投影 +
 //  计划阶段（对端 manifest / 单向差集 / 单一方向推进）+ R3b 播放数据「跟歌走」。**纯搬家**。

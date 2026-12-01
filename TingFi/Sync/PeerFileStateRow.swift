@@ -1,6 +1,6 @@
 //
 //  PeerFileStateRow.swift
-//  QQPlayer
+//  TingFi
 //
 //  同步覆盖确认台账行 `sync_peer_file_state` 的**唯一模型定义**（批 2 落存储层时从
 //  判定器文件移来，避免两处手工维护同一语义）。

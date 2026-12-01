@@ -1,6 +1,6 @@
 //
 //  RecommendationScoring.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐打分：权重集中处 + 规则打分（六项含榜单热度，和恒为 1.0，由单测锁死）。
 //

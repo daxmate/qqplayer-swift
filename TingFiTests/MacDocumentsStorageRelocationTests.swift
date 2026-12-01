@@ -2,7 +2,7 @@
 //  MacDocumentsStorageRelocationTests.swift
 //  TingFiTests
 //
-//  macOS App 数据迁出 ~/Documents → Application Support/QQPlayerMac 的迁移器单测
+//  macOS App 数据迁出 ~/Documents → Application Support/TingFiMac 的迁移器单测
 //  （MacDocumentsStorageRelocation，2026-10-10）。
 //
 //  口径：迁移器逻辑平台无关（纯 Foundation），故在 iOS 测试 target 用**合成目录**覆盖 ——
@@ -79,7 +79,7 @@ struct MacDocumentsStorageRelocationTests {
         try String(contentsOf: url, encoding: .utf8)
     }
 
-    /// App 数据根（注入 Application Support + QQPlayerMac）。
+    /// App 数据根（注入 Application Support + TingFiMac）。
     private func appDataRoot(_ roots: (documents: URL, appSupport: URL, cleanup: URL)) -> URL {
         roots.appSupport.appendingPathComponent(LibraryRoot.macAppSupportDirectoryName, isDirectory: true)
     }

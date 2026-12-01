@@ -1,6 +1,6 @@
 //
 //  MacSyncDataViewModel.swift
-//  QQPlayer
+//  TingFi
 //
 //  S2-T12（2026-09-13）macOS 同步页**数据同步区**视图模型（TingFiMac target only）。
 //

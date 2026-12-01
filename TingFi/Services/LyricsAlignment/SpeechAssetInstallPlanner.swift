@@ -1,6 +1,6 @@
 //
 //  SpeechAssetInstallPlanner.swift
-//  QQPlayer
+//  TingFi
 //
 //  语音模型资产安装的纯决策逻辑（不依赖 Speech 框架，可在任意 iOS 版本单测）。
 //  引擎只按 SpeechAssetStep 行动，状态判断不散落在 installAssetsIfNeeded 里。

@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-1）播放数据 LWW 同步的存储层：sync_outbox 追加 /
 //  per-peer 游标 / 增量拉取。生产走 DatabaseManager 读写缝（shared / 注入内存

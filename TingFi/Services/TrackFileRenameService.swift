@@ -1,6 +1,6 @@
 //
 //  TrackFileRenameService.swift
-//  QQPlayer
+//  TingFi
 //
 //  **按标签规范化文件名的唯一入口**（执行 IO；2026-09-28「曲库命名对齐」批 A）。
 //

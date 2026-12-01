@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogApplier.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-1）LWW 胜出条目的本地应用：把 SyncLWWReconcile 判定的
 //  "应应用的远端行"逐条落到本地业务表（只落 upsert 快照）。
@@ -32,9 +32,9 @@
 //    按 slug 找本地 playlist id，存在则按 (playlist_id, track_stable_id) 匹配：
 //    存在更新 position，不存在 INSERT；本地无此 slug（歌单未同步到）则跳过
 //    （结构收敛由 playlist upsert 先行保证）。
-//  - playback_position：本地载体 = UserDefaults QQPlayerState（非 DB 行）。
+//  - playback_position：本地载体 = UserDefaults TingFiState（非 DB 行）。
 //    v1 不落库：通过 playbackPositionSink 注入回调（测试用内存捕获）；生产
-//    接线（写 UserDefaults QQPlayerState / 未来 DB 行）留 M4-2 定本地载体。
+//    接线（写 UserDefaults TingFiState / 未来 DB 行）留 M4-2 定本地载体。
 //    entity 枚举/行模型/LWW/协议层已支持，payload 见 SyncPlaybackPositionSnapshot。
 //    ⚠️ 跨端续播开关（2026-11-25 起默认开，原 2026-09-14 默认关）：门控关 / 开但
 //    sink 未接时，该行**不落任何本地位置**——因此**不算「已应用」**（不返回 true），

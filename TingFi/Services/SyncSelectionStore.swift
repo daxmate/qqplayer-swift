@@ -1,6 +1,6 @@
 //
 //  SyncSelectionStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6（T2，2026-09-11）同步选择集**持久化**（UserDefaults JSON，平台无关，可单测）。
 //

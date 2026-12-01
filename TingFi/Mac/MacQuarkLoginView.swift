@@ -1,6 +1,6 @@
 //
 //  MacQuarkLoginView.swift
-//  QQPlayer
+//  TingFi
 //
 //  夸克网盘扫码登录 sheet（web 版 QuarkLoginModal.vue 语义对齐，E2 批2b；
 //  TingFiMac target only）。歌曲海下载遇到未登录（downloadInfo 401）时由

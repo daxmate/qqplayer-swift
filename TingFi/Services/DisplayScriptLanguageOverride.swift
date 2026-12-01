@@ -1,13 +1,13 @@
 //
 //  DisplayScriptLanguageOverride.swift
-//  QQPlayer
+//  TingFi
 //
 //  「App 已解析的 UI 语言」跨进程共享（App → Siri 扩展）。
 //
 //  背景：显示层简繁归一的方向由 `Bundle.main.preferredLocalizations` 决定
 //  （唯一入口 DisplayScriptNormalizer）。Siri 扩展进程里 `Bundle.main` 是扩展包，
 //  没有任何本地化资源 → preferredLocalizations 恒为 ["en"]，读不到用户在 iOS
-//  设置里单独给 QQPlayer 指定的语言（如繁体中文）。扩展改用
+//  设置里单独给 TingFi 指定的语言（如繁体中文）。扩展改用
 //  Locale.preferredLanguages（系统语言）只是退而求其次，per-app 语言与系统语言
 //  不同时 Siri 卡片会和 App 显示不一致。
 //

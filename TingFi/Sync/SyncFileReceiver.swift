@@ -1,6 +1,6 @@
 //
 //  SyncFileReceiver.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2b）接收端：单文件流式 .part 落盘 + 断点续传 + SHA-256 校验。
 //

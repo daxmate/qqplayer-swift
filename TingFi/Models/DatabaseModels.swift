@@ -1,6 +1,6 @@
 //
 //  DatabaseModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  Database models for the music library
 //

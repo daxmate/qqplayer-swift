@@ -1,6 +1,6 @@
 //
 //  TutorialView.swift
-//  QQPlayer
+//  TingFi
 //
 //  Tutorial flow for first-time users
 //
@@ -18,10 +18,10 @@ struct TutorialView: View {
         NavigationView {
             VStack(spacing: DesignTokens.space0) {
                 // M3-2：音乐存储已切本地沙盒 Documents（退役 iCloud）——单步引导
-                // （在 Files app 的「我的 iPhone → QQPlayer」中放入音乐）。
+                // （在 Files app 的「我的 iPhone → TingFi」中放入音乐）。
                 MusicFilesStepView(viewModel: viewModel, onComplete: onComplete)
             }
-            .navigationTitle(Localized.welcomeToQQPlayer)
+            .navigationTitle(Localized.welcomeToTingFi)
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
         }
@@ -74,8 +74,8 @@ struct MusicFilesStepView: View {
 
                     InstructionRow(
                         step: "3",
-                        title: Localized.findQQPlayerFolder,
-                        description: Localized.lookForQQPlayerFolder
+                        title: Localized.findTingFiFolder,
+                        description: Localized.lookForTingFiFolder
                     )
 
                     InstructionRow(

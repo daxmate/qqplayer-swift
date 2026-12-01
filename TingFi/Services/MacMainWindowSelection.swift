@@ -1,11 +1,11 @@
 //
 //  MacMainWindowSelection.swift
-//  QQPlayer
+//  TingFi
 //
 //  主窗候选选择 —— 纯逻辑，不依赖 AppKit（TingFiTests 在 iOS 上也能编、能跑）。
 //
 //  为什么存在（2026-11-25）：2026-11-24 产品显示名改成「婷听 / TingFi」后，运行实例的
-//  主窗**标题已不是 "QQPlayer"**，旧判据（按标题找主窗）必然落空，而且失败完全静默
+//  主窗**标题已不是 "TingFi"**，旧判据（按标题找主窗）必然落空，而且失败完全静默
 //  ——迷你窗点封面回主窗 = 什么都不发生。窗口标题随产品名变，天生不是稳定身份；
 //  这里把「选哪个窗口当主窗」抽成只看 identifier / panel / canBecomeMain 的纯函数，
 //  AppKit 侧（MacMainWindowResolver）只负责把 NSWindow 拍平成候选。

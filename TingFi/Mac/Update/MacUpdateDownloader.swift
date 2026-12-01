@@ -1,6 +1,6 @@
 //
 //  MacUpdateDownloader.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  单次更新包下载：URLSessionDownloadTask + delegate 进度 + 速度采样 + 一次切源。

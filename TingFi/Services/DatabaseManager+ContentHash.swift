@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+ContentHash.swift
-//  QQPlayer
+//  TingFi
 //
 //  content_hash（跨端身份键）的流式计算与惰性回填（M3-1）。
 //

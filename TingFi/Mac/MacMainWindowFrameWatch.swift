@@ -1,6 +1,6 @@
 //
 //  MacMainWindowFrameWatch.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  主窗帧变化的**只读诊断观察器**（2026-11-24）。

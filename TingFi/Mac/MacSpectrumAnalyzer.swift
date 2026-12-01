@@ -1,6 +1,6 @@
 //
 //  MacSpectrumAnalyzer.swift
-//  QQPlayer
+//  TingFi
 //
 //  Real-time spectrum analyzer for the macOS player visualizer (D4, web 版
 //  Visualizer 对齐——频谱 bars 起步，样式子集后续再扩). TingFiMac target

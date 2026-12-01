@@ -1,9 +1,9 @@
 //
 //  DatabaseHiddenLayoutRelocation.swift
-//  QQPlayer
+//  TingFi
 //
 // target: ios-only（iOS 沙盒语义：曲库根 = `<Documents>/Music`，DB 兜底落点曾在 Documents 根；
-// macOS 的 DB 落 `Application Support/QQPlayerMac/`，与 Documents 无关）
+// macOS 的 DB 落 `Application Support/TingFiMac/`，与 Documents 无关）
 //
 //  隐藏布局（2026-09-22「只留 `Music/` 可见」）里 **DB 三件套的搬迁归属**：
 //  `<Documents>/MusicLibrary.sqlite(+ -shm / -wal)` → `<Documents>/.qqplayer/db/…`。

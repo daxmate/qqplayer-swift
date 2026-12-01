@@ -27,7 +27,7 @@ private enum ReclaimShapeContract {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     static let whitelistPath = "TingFiTests/Fixtures/reclaim-area-shape.tsv"
 
     /// 两个唯一入口文件的路径。

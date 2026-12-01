@@ -1,6 +1,6 @@
 //
 //  MacOnlineSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  设置「下载」分类（web 版 download 分类对齐，2026-09 C 组 + B2 批扩展）：
 //  - 在线下载音质档位（网易云，web download.defaultQuality 对齐）
@@ -106,7 +106,7 @@ struct MacOnlineSettingsView: View {
         }
         .formStyle(.grouped)
         .macSettingsGlassListBackground()
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
         }
     }

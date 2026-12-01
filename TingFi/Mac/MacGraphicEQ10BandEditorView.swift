@@ -1,6 +1,6 @@
 //
 //  MacGraphicEQ10BandEditorView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 10 段图形 EQ 自定义编辑器（对齐 iOS GraphicEQ10BandEditorView）：
 //  固定频点 31Hz-16kHz、±12dB、拖拽实时应用。曲线图背景用

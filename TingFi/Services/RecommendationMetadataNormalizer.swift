@@ -1,6 +1,6 @@
 //
 //  RecommendationMetadataNormalizer.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：iTunes 元数据标准化层（B，优先级最高）。
 //

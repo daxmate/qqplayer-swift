@@ -1,6 +1,6 @@
 //
 //  DatabaseSyncPeerLibraryFacts.swift
-//  QQPlayer
+//  TingFi
 //
 //  T9（2026-09-12）「对端内容清单」的**生产事实装配**（契约 C2 风格：纯 DB 读、
 //  平台无关、可单测）。

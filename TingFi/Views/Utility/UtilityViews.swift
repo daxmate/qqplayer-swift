@@ -1,5 +1,5 @@
 //  UtilityViews.swift
-//  QQPlayer
+//  TingFi
 //
 //  本文件原有的 InitializationView 于 2026-09-12 审计 BATch B5 删除：
 //  `grep -rn "InitializationView"` 全仓零引用（含 Share / PlayerWidget / SiriIntentsExtension），

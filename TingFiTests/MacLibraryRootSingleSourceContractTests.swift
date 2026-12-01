@@ -27,7 +27,7 @@ private enum MacLibraryRootSingleSourceContract {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     /// 唯一允许出现的调用/定义形态。
     static let marker = "macDefaultFolderURL("
 

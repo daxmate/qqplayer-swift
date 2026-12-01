@@ -1,6 +1,6 @@
 //
 //  SyncProbeRowView.swift
-//  QQPlayer
+//  TingFi
 //
 //  T2 测速行（设备页「本次同步目标」区）：一个「测速」按钮 + 一个结果数值。
 //

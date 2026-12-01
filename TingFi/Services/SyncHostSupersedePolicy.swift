@@ -1,6 +1,6 @@
 //
 //  SyncHostSupersedePolicy.swift
-//  QQPlayer
+//  TingFi
 //
 //  同步 Host 会话「让位」（supersede）判定 —— **纯逻辑、无副作用、平台无关**。
 //

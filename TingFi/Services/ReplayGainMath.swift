@@ -1,6 +1,6 @@
 //
 //  ReplayGainMath.swift
-//  QQPlayer
+//  TingFi
 //
 //  ReplayGain 音量归一化纯计算层：无 IO、无状态、无并发，全分支可单测。
 //

@@ -1,5 +1,5 @@
 //  MacLibraryView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS main window: NavigationSplitView with a library sidebar, a track
 //  list (or album/artist/playlist grid), and the player detail page.
@@ -234,7 +234,7 @@ struct MacLibraryView: View {
             trackId: player.currentTrack?.stableId,
             loadArtwork: { await loadWindowArtwork() }
         ))
-        .navigationTitle(Localized.qqplayerName)
+        .navigationTitle(Localized.tingfiName)
         // 玻璃判定结果上送（工具栏背景由窗口内容根读，见 MacWindowGlassChromeState）：
         // 判定点只有 isWindowGlassActive 一处，这里只搬运，不重复判定。
         .onChange(of: isWindowGlassActive, initial: true) { _, active in
@@ -246,7 +246,7 @@ struct MacLibraryView: View {
         .toolbar {
             toolbarContent
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
         }
         .sheet(isPresented: $showWhatsNew) {
@@ -349,7 +349,7 @@ struct MacLibraryView: View {
             // 收藏变化后刷新“我喜欢的音乐”列表（含正在展示时的实时移除）
             reloadLikedTracks()
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             // 设置页改了主题/强调色后同步工具栏按钮状态（双向同步）
             let settings = DeleteSettings.load()
             theme = AppearanceTheme.resolved(

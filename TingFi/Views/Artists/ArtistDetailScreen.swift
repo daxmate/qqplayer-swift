@@ -118,7 +118,7 @@ struct ArtistDetailScreen: View {
             loadArtistTracks()
             loadArtistAlbums()
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             settings = DeleteSettings.load()
         }
     }

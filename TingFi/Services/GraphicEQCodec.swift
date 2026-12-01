@@ -1,6 +1,6 @@
 //
 //  GraphicEQCodec.swift
-//  QQPlayer
+//  TingFi
 //
 //  GraphicEQ 文本格式编解码（EQ 预设导入/导出的纯逻辑，可单测）。
 //

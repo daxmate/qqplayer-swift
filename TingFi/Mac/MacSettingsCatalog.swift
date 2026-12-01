@@ -1,6 +1,6 @@
 //
 //  MacSettingsCatalog.swift
-//  QQPlayer
+//  TingFi
 //
 //  设置目录 = **唯一注册表**（2026-09-18 ⌘K 设置项搜索批次）。
 //

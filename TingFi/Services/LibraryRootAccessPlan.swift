@@ -1,5 +1,5 @@
 //  LibraryRootAccessPlan.swift
-//  QQPlayer
+//  TingFi
 //
 //  曲库根「访问授权」决策纯逻辑（平台无关，iOS / macOS 共享，可单测）。
 //

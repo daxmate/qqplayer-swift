@@ -1,6 +1,6 @@
 //
 //  MacLibraryAccessGate.swift
-//  QQPlayer
+//  TingFi
 //
 //  **曲库授权引导页**（MAS 沙盒化，批 2B 2026-10-29）。
 //
@@ -45,7 +45,7 @@ struct MacLibraryAccessGate<Content: View>: View {
             }
         }
         .task { refresh() }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             refresh()
         }
     }

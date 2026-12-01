@@ -1,6 +1,6 @@
 //
 //  SearchResultsViews+PlaylistRow.swift
-//  QQPlayer
+//  TingFi
 //
 //  搜索结果**歌单行**：图标、歌单名，点击进入歌单详情。
 //

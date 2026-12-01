@@ -1,6 +1,6 @@
 //
 //  MacTableRowHighlight.swift
-//  QQPlayer
+//  TingFi
 //
 //  当前播放行的**整行**底色（Mac 专属，2026-11-17）。
 //

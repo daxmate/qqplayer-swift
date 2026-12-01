@@ -48,7 +48,7 @@ private enum CleanupFixture {
     /// 临时「曲库根」目录（真实文件系统）。
     static func makeRootDirectory() throws -> URL {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-cleanup-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-cleanup-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }
@@ -57,7 +57,7 @@ private enum CleanupFixture {
     @discardableResult
     static func makeFile(in root: URL, named name: String) throws -> URL {
         let url = root.appendingPathComponent(name)
-        try Data("qqplayer-test".utf8).write(to: url)
+        try Data("tingfi-test".utf8).write(to: url)
         return url
     }
 

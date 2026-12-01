@@ -1,6 +1,6 @@
 //
 //  EQManager.swift
-//  QQPlayer — Graphic equalizer management service（iOS / macOS 共用）
+//  TingFi — Graphic equalizer management service（iOS / macOS 共用）
 //  拆分见 EQManager+Presets.swift（DB 预设 / 持久化 / 导入导出）。
 //
 
@@ -301,9 +301,9 @@ class EQManager {
 @MainActor
 extension EQManager {
     /// UserDefaults key：当前选中的内置预设 key（含 "custom"）
-    static let builtinPresetUserDefaultsKey = "qqplayer.eq.activeBuiltinKey"
+    static let builtinPresetUserDefaultsKey = "tingfi.eq.activeBuiltinKey"
     /// UserDefaults key：自定义 10 段增益（JSON 编码的 [Double]）
-    static let builtinCustomGainsUserDefaultsKey = "qqplayer.eq.customGains"
+    static let builtinCustomGainsUserDefaultsKey = "tingfi.eq.customGains"
 
     /// 应用内置预设（7 个常用预设之一）。
     /// 设置运行时数据 + activeBuiltinKey，currentPreset 置 nil（与 DB 预设互斥）。

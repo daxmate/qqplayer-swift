@@ -1,8 +1,8 @@
 //
 //  MacScanLogger.swift
-//  QQPlayer
+//  TingFi
 //
-//  macOS 曲库扫描诊断日志（~Library/Logs/QQPlayerMac/scan.log，非沙盒可写）。
+//  macOS 曲库扫描诊断日志（~Library/Logs/TingFiMac/scan.log，非沙盒可写）。
 //  复现「添加文件夹不导入」类问题时让用户重试一次，直接读日志定位。
 //  TingFiMac target only。
 //
@@ -14,7 +14,7 @@ enum MacScanLogger {
 
     static var logURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Logs/QQPlayerMac", isDirectory: true)
+            .appendingPathComponent("Library/Logs/TingFiMac", isDirectory: true)
             .appendingPathComponent("scan.log")
     }
 
@@ -24,7 +24,7 @@ enum MacScanLogger {
 
     /// 诊断基建（2026-09-02）：启动时重定向 stderr 落盘。Xcode Run 的 app
     /// 其 print/fatal error 只进 Xcode 控制台（外部不可见）；重定向后
-    /// ~/Library/Logs/QQPlayerMac/stderr.log 可随时读取定位运行时报错。
+    /// ~/Library/Logs/TingFiMac/stderr.log 可随时读取定位运行时报错。
     static func redirectStderr() {
         let url = logURL.deletingLastPathComponent().appendingPathComponent("stderr.log")
         do {
@@ -76,7 +76,7 @@ enum MacScanLogger {
 enum MacTrashLogger {
     static var logURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Logs/QQPlayerMac", isDirectory: true)
+            .appendingPathComponent("Library/Logs/TingFiMac", isDirectory: true)
             .appendingPathComponent("trash.log")
     }
 

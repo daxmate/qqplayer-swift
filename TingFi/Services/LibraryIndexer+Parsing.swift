@@ -1,6 +1,6 @@
 //
 //  LibraryIndexer+Parsing.swift
-//  QQPlayer
+//  TingFi
 //
 //  文件发现与元数据解析：findMusicFiles / indexFile / processLocalFile /
 //  generateStableId / parseAudioFile / 艺术家名解析与清洗 /

@@ -1,6 +1,6 @@
 //
 //  LastFMClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：Last.fm 召回客户端（艺人热歌 / 相似艺人）。
 //

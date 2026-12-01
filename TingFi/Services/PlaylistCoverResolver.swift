@@ -1,6 +1,6 @@
 //
 //  PlaylistCoverResolver.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单自定义封面**路径解析的唯一入口**（INV-22 另一半：依附内容在目标端定位不到时
 //  不得静默——歌词丢弃已有记账，封面同理）。

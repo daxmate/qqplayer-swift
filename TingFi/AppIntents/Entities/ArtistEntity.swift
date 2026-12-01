@@ -1,6 +1,6 @@
 //
 //  ArtistEntity.swift
-//  QQPlayer
+//  TingFi
 //
 //  Assistant-schema artist entity. The artist's identity is its name.
 //

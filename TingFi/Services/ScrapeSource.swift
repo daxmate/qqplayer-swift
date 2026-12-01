@@ -1,6 +1,6 @@
 //
 //  ScrapeSource.swift
-//  QQPlayer
+//  TingFi
 //
 //  刮削源唯一注册表（E2 「刮削源收口 + 流式显示 + iTunes 备用源」批 2026-10）。
 //

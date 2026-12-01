@@ -7,7 +7,7 @@
 //
 //  修复前 DSP 写在 `@MainActor final class MacSpectrumAnalyzer` 内部，
 //  `process(buffer:)` 由 mainMixer tap 在音频线程直接调用：可见的 `smoothed` 有锁、
-//  `lastMainUpdate`/`fftSetup` 却无锁跨隔离访问（QQPlayerMac 当时 SWIFT_VERSION 5.0，
+//  `lastMainUpdate`/`fftSetup` 却无锁跨隔离访问（TingFiMac 当时 SWIFT_VERSION 5.0，
 //  并发检查降级为警告 → 缺陷被编译器静默放行）。
 //  本次状态收敛进无隔离的 MacSpectrumDSP（一把锁 + 音频线程专用），本文件锁定契约：
 //  1) 快照长度 = 32 且值域 0...1（视觉条直接消费）；

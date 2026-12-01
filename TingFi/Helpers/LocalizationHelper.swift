@@ -1,6 +1,6 @@
 //
 //  LocalizationHelper.swift
-//  QQPlayer
+//  TingFi
 //
 //  Localization helper for easy access to localized strings
 //
@@ -135,7 +135,7 @@ struct Localized {
     static var forceDarkMode: String { "force_dark_mode".localized }
     static var version: String { "version".localized }
     static var appName: String { "app_name".localized }
-    static var qqplayerName: String { "qqplayer".localized }
+    static var tingfiName: String { "tingfi".localized }
     static var githubRepository: String { "github_repository".localized }
     static var useSimpleIcons: String { "use_simple_icons".localized }
     static var overrideSystemAppearance: String { "override_system_appearance".localized }
@@ -240,19 +240,19 @@ struct Localized {
     static var all: String { "all".localized }
 
     // MARK: - Tutorial/Onboarding
-    static var welcomeToQQPlayer: String { "welcome_to_qqplayer".localized }
+    static var welcomeToTingFi: String { "welcome_to_tingfi".localized }
     static var ifSignedInContinue: String { "if_signed_in_continue".localized }
     static var addYourMusic: String { "add_your_music".localized }
     static var howToAddMusic: String { "how_to_add_music".localized }
     static var openFilesApp: String { "open_files_app".localized }
     static var navigateToOnMyIphone: String { "navigate_to_on_my_iphone".localized }
-    static var findQQPlayerFolder: String { "find_qqplayer_folder".localized }
+    static var findTingFiFolder: String { "find_tingfi_folder".localized }
     static var addYourMusicInstruction: String { "add_your_music_instruction".localized }
 
     // MARK: - Tutorial Instructions
     static var findOpenFilesApp: String { "find_open_files_app".localized }
     static var tapOnMyIphoneSidebar: String { "tap_on_my_iphone_sidebar".localized }
-    static var lookForQQPlayerFolder: String { "look_for_qqplayer_folder".localized }
+    static var lookForTingFiFolder: String { "look_for_tingfi_folder".localized }
     static var copyMusicFiles: String { "copy_music_files".localized }
 
     // MARK: - Library Processing

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# bump-version.sh — 升 QQPlayer 版本号（单一真源：项目级 build settings）
+# bump-version.sh — 升 TingFi 版本号（单一真源：项目级 build settings）
 #
 # 用法：./scripts/bump-version.sh <marketing> <build>
 #   例：./scripts/bump-version.sh 1.2.0 63

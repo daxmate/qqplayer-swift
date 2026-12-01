@@ -33,7 +33,7 @@ private enum ObservationRatchet {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     static let baselinePath = "TingFiTests/Fixtures/observation-migration-baseline.tsv"
 
     static let kinds: [String] = [

@@ -1,6 +1,6 @@
 //
 //  LibraryPullToRefreshPlan.swift
-//  QQPlayer
+//  TingFi
 //
 //  首页**下拉刷新编排决策**（纯逻辑，可单测）：
 //  有已配对桌面端 → 先握手连接（IOSPassiveSyncCenter.connectAndWait）+ 全库重扫；

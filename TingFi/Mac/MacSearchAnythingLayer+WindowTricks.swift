@@ -1,6 +1,6 @@
 //
 //  MacSearchAnythingLayer+WindowTricks.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacSearchAnythingLayer` 的输入框定位与 Esc 本地监听（2026-09-21 从 `MacSearchAnythingLayer.swift` 纯搬家，零行为/UI 变化）。
 //
@@ -19,7 +19,7 @@ extension MacSearchAnythingLayer {
 
     /// 输入框稳定标识（AppKit 兜底定位的第一判据；比 placeholder 更不容易被改文案影响）
     /// 分片：跨文件可见（原 private）
-    static let searchFieldIdentifier = "qqplayer.searchAnything.field"
+    static let searchFieldIdentifier = "tingfi.searchAnything.field"
 
     /// 焦点是否已经在文本输入上（编辑中的 field editor = NSTextView，或文本框本身）
     /// 分片：跨文件可见（原 private）

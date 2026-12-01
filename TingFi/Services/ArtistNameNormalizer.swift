@@ -1,6 +1,6 @@
 //
 //  ArtistNameNormalizer.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌手名简繁归一（显示层，不动数据库数据）。
 //

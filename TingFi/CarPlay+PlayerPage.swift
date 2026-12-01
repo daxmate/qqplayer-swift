@@ -1,6 +1,6 @@
 //
 //  CarPlay+PlayerPage.swift
-//  QQPlayer
+//  TingFi
 //
 //  CarPlay 播放页（自建）：封面 + 歌名/歌手 + 播放控制 + 三行同步歌词。
 //
@@ -237,7 +237,7 @@ final class CarPlayPlayerPageController {
         startTickTimer()
 
         // 设置页改动（显示罗马音开关）→ 下次 refresh 用新值重建内容
-        NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)
+        NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)
             .sink { [weak self] _ in
                 Task { @MainActor in
                     guard let self else { return }

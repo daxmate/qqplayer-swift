@@ -1,6 +1,6 @@
 //
 //  MacOnlineSearchView+ResultRow.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacOnlineSearchView` 的源 / 结果统一模型与结果行视图（2026-09-21 从 `MacOnlineSearchView.swift` 纯搬家，零行为/UI 变化）。
 //

@@ -1,8 +1,8 @@
 //
 //  NeteaseLyricsProvider.swift
-//  QQPlayer
+//  TingFi
 //
-//  网易云音乐歌词源（eapi 官方接口，协议与桌面版 QQPlayer 后端一致）
+//  网易云音乐歌词源（eapi 官方接口，协议与桌面版 TingFi 后端一致）
 //
 //  链路位置: 内嵌元数据 → 网易云（原文+中文翻译） → lrclib 兜底
 //

@@ -1,5 +1,5 @@
 //  MacImportService.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 文件拖入导入（web 版 useDragImport + 侧栏歌单 drop 对齐，
 //  2026-09-03 B 组；TingFiMac target only）。

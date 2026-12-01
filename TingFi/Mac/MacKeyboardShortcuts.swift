@@ -1,6 +1,6 @@
 //
 //  MacKeyboardShortcuts.swift
-//  QQPlayer
+//  TingFi
 //
 //  App-wide keyboard shortcuts (TingFiMac target only).
 //
@@ -196,7 +196,7 @@ enum MacKeyboardShortcuts {
         // 设置改动（录制/重置）→ 清绑定缓存，下次按键重读
         if settingsObserver == nil {
             settingsObserver = NotificationCenter.default.addObserver(
-                forName: .qqplayerSettingsDidChange,
+                forName: .tingfiSettingsDidChange,
                 object: nil,
                 queue: .main
             ) { _ in
@@ -255,7 +255,7 @@ enum MacKeyboardShortcuts {
         } else {
             settings.shortcutBindings[id] = combo
         }
-        settings.save() // 发 .qqplayerSettingsDidChange → 本类清缓存
+        settings.save() // 发 .tingfiSettingsDidChange → 本类清缓存
         return effectiveCombo(for: allDefs.first { $0.id == id } ?? allDefs[0])
     }
 

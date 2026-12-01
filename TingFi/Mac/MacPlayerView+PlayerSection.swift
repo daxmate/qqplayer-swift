@@ -1,6 +1,6 @@
 //
 //  MacPlayerView+PlayerSection.swift
-//  QQPlayer
+//  TingFi
 //
 //  MacPlayerView 分片（2026-09-21 从 MacPlayerView.swift 原样搬出，纯搬家，无逻辑变更）：
 //  播放区（封面/曲目信息/进度条/控制条/频谱）+ 频谱 tap 生命周期 + 收藏态 / 睡眠定时器。

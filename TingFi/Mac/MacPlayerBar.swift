@@ -1,6 +1,6 @@
 //
 //  MacPlayerBar.swift
-//  QQPlayer
+//  TingFi
 //
 //  主窗底部播放条（2026-12-01「显示菜单 C 版」，TingFiMac target only）。
 //

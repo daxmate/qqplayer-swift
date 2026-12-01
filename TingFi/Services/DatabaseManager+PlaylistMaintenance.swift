@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+PlaylistMaintenance.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单维护：手动歌单去重 / 孤儿条目清理（自 DatabaseManager+Playlists.swift 拆出）。
 //  同族：DatabaseManager+Playlists.swift（歌单 CRUD）、

@@ -1,6 +1,6 @@
 //
 //  SettingsAboutView.swift
-//  QQPlayer
+//  TingFi
 // target: ios-only
 //
 //  设置 → 关于（原 SettingsView 的 information Section，2026-11-12 设置页分类化迁移）。
@@ -23,7 +23,7 @@ struct SettingsAboutView: View {
                 HStack {
                     Text(Localized.appName)
                     Spacer()
-                    Text(Localized.qqplayerName)
+                    Text(Localized.tingfiName)
                         .foregroundColor(.secondary)
                 }
 

@@ -1,6 +1,6 @@
 //
 //  PlaylistDetailScreen+PlaybackActions.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单详情页的**播放/行操作**分区：播放引擎门面 + 行操作反馈：
 //  playerEngine（AppCoordinator 门面） · markAsActed（1 秒内抑制重复滑动操作）。

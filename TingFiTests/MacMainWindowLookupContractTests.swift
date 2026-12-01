@@ -78,9 +78,9 @@ struct MacMainWindowLookupContractTests {
 
     @Test("检测器自证：命中标题比较、放过注释与非比较用法")
     func detectorSelfTest() {
-        #expect(Self.firstWindowTitleComparison(in: "guard window.title == \"QQPlayer\" else { return }") != nil)
+        #expect(Self.firstWindowTitleComparison(in: "guard window.title == \"TingFi\" else { return }") != nil)
         #expect(Self.firstWindowTitleComparison(in: "if window.title != other { return }") != nil)
-        #expect(Self.firstWindowTitleComparison(in: "// 旧判据：window.title == \"QQPlayer\"，已删除") == nil)
+        #expect(Self.firstWindowTitleComparison(in: "// 旧判据：window.title == \"TingFi\"，已删除") == nil)
         #expect(Self.firstWindowTitleComparison(in: "let name = track.title") == nil)
     }
 
@@ -100,7 +100,7 @@ struct MacMainWindowLookupContractTests {
 
     /// `TingFi/**` 下所有 Swift 源文件（相对仓库根的路径，已排序）。
     private static func allSwiftSources() throws -> [String] {
-        let root = repositoryRoot.appendingPathComponent("QQPlayer")
+        let root = repositoryRoot.appendingPathComponent("TingFi")
         guard let enumerator = FileManager.default.enumerator(
             at: root,
             includingPropertiesForKeys: [.isRegularFileKey]

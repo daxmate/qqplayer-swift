@@ -1,6 +1,6 @@
 //
 //  SyncManifest.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M3-3a）文件 manifest 模型：条目 / 请求 / 响应载荷（纯声明，无 IO）。
 //

@@ -1,6 +1,6 @@
 //
 //  UpdateFeedClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  并发查询 GitHub Release 与站点清单，合并成一次检查结果。
 //  两路各自独立超时/失败：一路成功即可给出结果；两路都失败才报错。
@@ -36,7 +36,7 @@ struct UpdateFeedClient: Sendable {
         async let githubPayload = fetchData(
             url: endpoints.github,
             timeout: endpoints.githubTimeout,
-            headers: ["Accept": "application/vnd.github+json", "User-Agent": "QQPlayer-Mac"]
+            headers: ["Accept": "application/vnd.github+json", "User-Agent": "TingFi-Mac"]
         )
         let siteData = await sitePayload
         let githubData = await githubPayload

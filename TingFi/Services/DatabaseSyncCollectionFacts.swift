@@ -1,6 +1,6 @@
 //
 //  DatabaseSyncCollectionFacts.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6（T2，2026-09-11）同步集合**曲库事实的生产实现**（契约 C2，平台无关，可单测）。
 //

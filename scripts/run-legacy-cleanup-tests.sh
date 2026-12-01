@@ -9,14 +9,14 @@
 #
 # 用法：
 #   bash scripts/run-legacy-cleanup-tests.sh
-# 环境变量：OUT_DIR（默认 /tmp/qqplayer-mac-legacy-cleanup-harness）
+# 环境变量：OUT_DIR（默认 /tmp/tingfi-mac-legacy-cleanup-harness）
 
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
 
-OUT_DIR="${OUT_DIR:-/tmp/qqplayer-mac-legacy-cleanup-harness}"
+OUT_DIR="${OUT_DIR:-/tmp/tingfi-mac-legacy-cleanup-harness}"
 mkdir -p "$OUT_DIR"
 VERBOSE="${VERBOSE:-0}"
 

@@ -1,6 +1,6 @@
 //
 //  MacAppearance.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 外观应用：三态主题（NSApp.appearance）与强调色 6 预设
 //  （色值对齐 web 版 ACCENT_OPTIONS）。TingFiMac target only。

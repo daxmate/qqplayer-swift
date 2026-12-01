@@ -1,6 +1,6 @@
 //
 //  MacLibraryView+SyncPanel.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacLibraryView` 的同步面板（2026-09-21 从 `MacLibraryView.swift` 纯搬家，零行为/UI 变化）：
 //  主窗口工具栏弹出的 sheet，内容完全复用设置页同一个 `MacSyncCenterView`；

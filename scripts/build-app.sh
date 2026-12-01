@@ -233,7 +233,7 @@ build_macos() {
 # 注意：**不要**只认 tunnelState=connected —— 隧道是按需建立的，可达设备也会报 disconnected，
 # 那样会误报「未发现真机」（2026-09-20 事故）。选择逻辑有自测：scripts/detect-device-test.py
 detect_udid() {
-  local OUT="/tmp/qqplayer-devices.json"
+  local OUT="/tmp/tingfi-devices.json"
   xcrun devicectl list devices --json-output "${OUT}" >/dev/null 2>&1 || return 1
   python3 scripts/detect-device.py --explain "${OUT}"
 }

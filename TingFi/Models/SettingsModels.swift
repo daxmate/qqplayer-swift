@@ -433,10 +433,10 @@ struct DeleteSettings: Codable {
             UserDefaults.standard.set(data, forKey: Self.storageKey)
             // 内联通知，避免 non-Sendable 闭包跨线程转换警告（2026-08-30 警告清理）
             if Thread.isMainThread {
-                NotificationCenter.default.post(name: .qqplayerSettingsDidChange, object: nil)
+                NotificationCenter.default.post(name: .tingfiSettingsDidChange, object: nil)
             } else {
                 DispatchQueue.main.async {
-                    NotificationCenter.default.post(name: .qqplayerSettingsDidChange, object: nil)
+                    NotificationCenter.default.post(name: .tingfiSettingsDidChange, object: nil)
                 }
             }
         }
@@ -445,7 +445,7 @@ struct DeleteSettings: Codable {
     // MARK: - 跨端续播默认开：一次性迁移（2026-11-25 用户拍板）
 
     /// marker：写过即视为已迁移（v1 定版，之后不再改语义）。
-    static let playbackPositionDefaultOnMigrationKey = "qqplayer.syncPlaybackPositionDefaultOnMigrated.v1"
+    static let playbackPositionDefaultOnMigrationKey = "tingfi.syncPlaybackPositionDefaultOnMigrated.v1"
 
     /// 把老用户设置里显式落盘的「跨端续播 = 关」一次性翻成「开」。
     ///

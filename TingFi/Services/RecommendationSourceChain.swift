@@ -1,6 +1,6 @@
 //
 //  RecommendationSourceChain.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 P2：iTunes 主源 + 降级链（源码级实现，不复制 HTTP）。
 //

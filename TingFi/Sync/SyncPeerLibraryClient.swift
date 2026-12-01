@@ -1,6 +1,6 @@
 //
 //  SyncPeerLibraryClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  T9（2026-09-12）「对端内容清单」**发起端客户端**（Mac 侧；平台无关）。
 //
@@ -45,7 +45,7 @@ final class SyncPeerLibraryClient: @unchecked Sendable {
 
     private let session: SyncPeerSession
     private let timeout: TimeInterval
-    private let timeoutQueue = DispatchQueue(label: "qqplayer.sync.peer-library.timeout", qos: .utility)
+    private let timeoutQueue = DispatchQueue(label: "tingfi.sync.peer-library.timeout", qos: .utility)
     private let lock = NSLock()
 
     /// 在途请求：requestID → continuation

@@ -1,6 +1,6 @@
 //
 //  SyncFileSender+Metrics.swift
-//  QQPlayer
+//  TingFi
 //
 //  发送端计时/错误映射（从 SyncFileSender 拆出的纯取值逻辑）：
 //  - `metricsLocked`：本轮计时行（含 2026-11-11 起的 conc= / slot= 并发字段）

@@ -1,6 +1,6 @@
 //
 //  MacSyncPreviewEnvironment.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2）macOS 视图 `#Preview` 的**装配入口**（批 6-8，方案 A，2026-09-20）。
 //

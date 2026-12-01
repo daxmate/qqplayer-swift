@@ -1,6 +1,6 @@
 //
 //  EQSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  Graphic equalizer settings and management UI
 //

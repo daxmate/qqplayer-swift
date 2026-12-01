@@ -1,6 +1,6 @@
 //
 //  MacViewMenuState.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS「显示」菜单与主窗版式的共享状态（TingFiMac target only，2026-12-01）。
 //
@@ -24,7 +24,7 @@ final class MacViewMenuState {
 
     /// 版式模式的 UserDefaults 键：**默认 false = 默认三栏**；
     /// 老版本存过 true 的（用户主动切过底部条）保持 true。
-    static let playerBarVisibleKey = "QQPlayer.macPlayerBarVisible"
+    static let playerBarVisibleKey = "tingfi.macPlayerBarVisible"
 
     /// 分栏可见性：三栏时 `.all` 三列齐全；两栏时 `.all` = 侧栏 + 列表。
     var columnVisibility: NavigationSplitViewVisibility = .all

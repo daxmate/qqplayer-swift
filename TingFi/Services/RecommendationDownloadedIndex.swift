@@ -1,6 +1,6 @@
 //
 //  RecommendationDownloadedIndex.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：已下载判定状态（平台无关纯逻辑，可单测）。
 //

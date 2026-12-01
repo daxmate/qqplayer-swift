@@ -1,6 +1,6 @@
 //
 //  LyricOffsetStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词时间偏移（延迟补偿）的 iOS 唯一入口。
 //
@@ -131,7 +131,7 @@ final class LyricOffsetStore {
             .store(in: &cancellables)
 
         // 设置页改动（Mac/web 的全局 lyricOffset、本页写入）→ 重新取快照
-        NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)
+        NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)
             .sink { [weak self] _ in
                 Task { @MainActor in
                     guard let self else { return }

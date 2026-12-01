@@ -1,6 +1,6 @@
 //
 //  MacLyricsSearchView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 歌词搜索页（sheet 形式）：双源搜索（网易云 + lrclib）候选列表，
 //  用户手动挑选；选中后持久化为该歌曲的手动指定歌词。

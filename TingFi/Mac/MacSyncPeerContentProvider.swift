@@ -1,6 +1,6 @@
 //
 //  MacSyncPeerContentProvider.swift
-//  QQPlayer
+//  TingFi
 //
 //  T10（2026-09-12）同步页**对端内容提供者**（TingFiMac target only）——下载方向的
 //  数据源：把「iPhone 上有什么」通过 T9 的清单协议（帧 15/16）取回来。

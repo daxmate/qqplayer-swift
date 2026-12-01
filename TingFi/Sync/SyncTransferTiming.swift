@@ -1,6 +1,6 @@
 //
 //  SyncTransferTiming.swift
-//  QQPlayer
+//  TingFi
 //
 //  同步文件传输「分段计时埋点」（2026-11-13 立，诊断专用）。
 //

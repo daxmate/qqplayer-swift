@@ -1,6 +1,6 @@
 //
 //  MacSearchView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS search: sidebar-top search field + grouped results view
 //  (歌曲 / 专辑 / 艺术家 / 播放列表) for the library content column.

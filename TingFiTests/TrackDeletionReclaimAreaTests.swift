@@ -377,7 +377,7 @@ private enum ReclaimPathContract {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     /// 唯一允许出现回收区目录名字面量的文件（回收区路径的单一事实源）。
     ///
     /// 定案（maintainer 2026-09-22）：目录名的**唯一常量入口是 `LibraryRoot`**

@@ -1,6 +1,6 @@
 //
 //  CloudFileAvailability.swift
-//  QQPlayer
+//  TingFi
 //
 //  iCloud 文件"本地可用性"唯一判定（单一事实源）。
 //

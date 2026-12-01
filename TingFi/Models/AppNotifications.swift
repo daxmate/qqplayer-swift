@@ -1,6 +1,6 @@
 //
 //  AppNotifications.swift
-//  QQPlayer
+//  TingFi
 //
 //  全 App 通知名的**唯一入口**（2026-09-16 事件层收口）：
 //  其它文件只能引用下面的 `.xxx` 常量，不得再写 `Notification.Name("…")` 字面量
@@ -22,7 +22,7 @@ extension Notification.Name {
 
     // 已退役：`backgroundColorChanged`（"BackgroundColorChanged"）。
     // 2026-09-17 事件层收口：iOS 设置页写配色时本就调 `DeleteSettings.save()`，而 save()
-    // 每次写入都发 `.qqplayerSettingsDidChange`——「配色变更」不再需要第二个事件。
+    // 每次写入都发 `.tingfiSettingsDidChange`——「配色变更」不再需要第二个事件。
     // 死事件清单见 `TingFiTests/AppNotificationContractTests.swift` 的 retiredValues（防复活）。
 
     /// 曲库文件夹内容变化（导入落盘 / 在线下载完成 / 刮削落库）→ 触发重扫收录。
@@ -33,7 +33,7 @@ extension Notification.Name {
 
     /// 当前曲目封面被重写（刮削保存 forceRefreshArtwork）后广播：
     /// stableId 不变，视图必须显式重拉封面。
-    static let qqplayerArtworkRefreshed = Notification.Name("QQPlayerArtworkRefreshed")
+    static let tingfiArtworkRefreshed = Notification.Name("TingFiArtworkRefreshed")
 
     /// 播放页点歌手名 → 跳转到该歌手详情（userInfo 携带跳转参数）。
     static let navigateToArtistFromPlayer = Notification.Name("NavigateToArtistFromPlayer")
@@ -64,11 +64,11 @@ extension Notification.Name {
     /// 曲库文件夹增删（设置页写入）→ 触发重扫。
     static let libraryFoldersChanged = Notification.Name("LibraryFoldersChanged")
 
-    /// Posted only when QQPlayer UI settings change. Playback persistence also
+    /// Posted only when TingFi UI settings change. Playback persistence also
     /// writes to UserDefaults, so views must not observe the broad
     /// UserDefaults.didChangeNotification or every state save rebuilds the
     /// library hierarchy while audio is playing.
-    static let qqplayerSettingsDidChange = Notification.Name("QQPlayerSettingsDidChange")
+    static let tingfiSettingsDidChange = Notification.Name("TingFiSettingsDidChange")
 
     /// 曲库扫描条件变化（文件类型设置改动等）→ 需重扫曲库。与
     /// LibraryFoldersChanged 分开：语义不同（文件夹增删 vs 收录条件变化），
@@ -90,5 +90,5 @@ extension Notification.Name {
     /// App 内界面语言变了（设置 → 外观 → 语言热切换）：object = nil。
     /// 显示字形方向随之改变，订阅方重推已发布的锁屏 / 控制中心文案即可；
     /// 视图树本身由 @AppStorage(AppLanguage.storageKey) + .id(...) 重建，不靠这条通知。
-    static let qqplayerLanguageDidChange = Notification.Name("QQPlayerLanguageDidChange")
+    static let tingfiLanguageDidChange = Notification.Name("TingFiLanguageDidChange")
 }

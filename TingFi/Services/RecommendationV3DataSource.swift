@@ -1,6 +1,6 @@
 //
 //  RecommendationV3DataSource.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：轻量 I/O（只读）。画像输入的完整读取复用 `RecommendationDataSource`（一次 DB 读，不重复开第二份）。
 //

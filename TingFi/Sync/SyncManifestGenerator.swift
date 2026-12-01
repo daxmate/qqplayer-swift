@@ -1,6 +1,6 @@
 //
 //  SyncManifestGenerator.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M3-3a）manifest 生成纯逻辑（零 IO）：
 //  输入 = 一次目录扫描得到的文件列表（相对曲库根的路径 + size + mtime + 可选

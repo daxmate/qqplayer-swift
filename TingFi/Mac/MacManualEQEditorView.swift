@@ -1,6 +1,6 @@
 //
 //  MacManualEQEditorView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS manual parametric EQ (对齐 iOS CreateManualEQView +
 //  ManualEQEditorView)：创建页（名称 + 0-16 段）+ 编辑器（波段列表、

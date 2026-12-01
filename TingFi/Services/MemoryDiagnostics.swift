@@ -1,6 +1,6 @@
 //
 //  MemoryDiagnostics.swift
-//  QQPlayer
+//  TingFi
 //
 //  内存诊断打点：读 task_vm_info.phys_footprint（MB），统一走 AppLog 落盘。
 //

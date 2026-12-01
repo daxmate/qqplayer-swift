@@ -1,6 +1,6 @@
 //
 //  LyricAlignmentController.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词时间轴对齐的 UI 状态机 + 编排（iOS / macOS 共用）。
 //  视图只读 `state`，动作只有 start / cancel / revert / dismiss；

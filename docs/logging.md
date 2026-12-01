@@ -1,6 +1,6 @@
 # 日志与同步状态可见 🔎
 
-> 为什么有这份文档：诊断日志此前基本靠 `print()` 落到 `~/Library/Logs/QQPlayerMac/stdout.log`，
+> 为什么有这份文档：诊断日志此前基本靠 `print()` 落到 `~/Library/Logs/TingFiMac/stdout.log`，
 > 该文件一度涨到 **49MB 且没有任何轮转**——排查同步问题时只能 grep 一个大文件；而
 > 「为什么停住了」这类关键信息只存在于日志里，界面上只能感觉到「慢」。
 
@@ -21,7 +21,7 @@
   2. 轮转文件 `app.log`（**有体积上限**，见下）
 
 阈值来源（优先级从高到低）：环境变量 `QQPLAYER_LOG_LEVEL` → `UserDefaults` 键
-`qqplayer.log.level` → 构建默认（Debug = `debug`，Release = `info`）。
+`tingfi.log.level` → 构建默认（Debug = `debug`，Release = `info`）。
 
 ### 分类与级别的权威映射（迁移时照这份，不各自发挥）
 
@@ -74,11 +74,11 @@ if AppLog.isEnabled(.debug, .transfer) { … }             // 昂贵消息先短
 
 | 文件 | 内容 | 上限 |
 |---|---|---|
-| `~/Library/Logs/QQPlayerMac/app.log` | `AppLog` 全部记录（分级/分类） | 8MB × 4 份 |
-| `~/Library/Logs/QQPlayerMac/stdout.log` | 尚未迁移的 `print()`（重定向） | 8MB × 2 份 |
-| `~/Library/Logs/QQPlayerMac/stderr.log` | fatal / 运行时错误 | 8MB × 2 份 |
-| `~/Library/Logs/QQPlayerMac/scan.log` | 扫描/导入诊断（`MacScanLogger`） | 4MB × 2 份 |
-| `~/Library/Logs/QQPlayerMac/trash.log` | 删除/废纸篓诊断（`MacTrashLogger`） | 4MB × 2 份 |
+| `~/Library/Logs/TingFiMac/app.log` | `AppLog` 全部记录（分级/分类） | 8MB × 4 份 |
+| `~/Library/Logs/TingFiMac/stdout.log` | 尚未迁移的 `print()`（重定向） | 8MB × 2 份 |
+| `~/Library/Logs/TingFiMac/stderr.log` | fatal / 运行时错误 | 8MB × 2 份 |
+| `~/Library/Logs/TingFiMac/scan.log` | 扫描/导入诊断（`MacScanLogger`） | 4MB × 2 份 |
+| `~/Library/Logs/TingFiMac/trash.log` | 删除/废纸篓诊断（`MacTrashLogger`） | 4MB × 2 份 |
 | iPhone 容器 `Documents/app.log` | `AppLog`（真机 print 取不到，必须落盘） | 8MB × 4 份 |
 | iPhone 容器 `Documents/sync-diag.log` | 同步链路诊断（`SyncConnectDiag`，环形截断） | 超 256KB 留尾部 64KB |
 | iPhone 容器 `Documents/db-debug.log` | 库打开/降级诊断（`dbDiag`） | 超 256KB 留尾部 64KB |
@@ -93,12 +93,12 @@ if AppLog.isEnabled(.debug, .transfer) { … }             // 昂贵消息先短
 
 ```bash
 # 通用日志：按级别/分类 grep（app.log 是有界文件，随便 grep）
-grep "\[WARN\]\|\[ERROR\]" ~/Library/Logs/QQPlayerMac/app.log
-grep "\[transfer\]" ~/Library/Logs/QQPlayerMac/app.log | tail -20
+grep "\[WARN\]\|\[ERROR\]" ~/Library/Logs/TingFiMac/app.log
+grep "\[transfer\]" ~/Library/Logs/TingFiMac/app.log | tail -20
 
 # 文件传输计时（每文件一行，含 rate=MB/s；两端各一行，同 fileID 可对照）
-grep "transfer send"   ~/Library/Logs/QQPlayerMac/app.log   # 或 stdout.log（既有通道保留）
-grep "transfer receive" ~/Library/Logs/QQPlayerMac/app.log
+grep "transfer send"   ~/Library/Logs/TingFiMac/app.log   # 或 stdout.log（既有通道保留）
+grep "transfer receive" ~/Library/Logs/TingFiMac/app.log
 
 # 结构化过滤（macOS 系统日志通道，按 subsystem + category）
 log show --last 10m --predicate 'subsystem == "com.daxmate.qqplayer" && category == "sync"'

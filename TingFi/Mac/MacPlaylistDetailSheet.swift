@@ -1,6 +1,6 @@
 //
 //  MacPlaylistDetailSheet.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS manual playlist detail: track list with double-click playback
 //  (queue = playlist tracks), play-all, rename (alert), delete (confirmation

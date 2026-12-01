@@ -1,6 +1,6 @@
 //
 //  SyncOutcomeTally.swift
-//  QQPlayer
+//  TingFi
 //
 //  L6（2026-09-15）失败 / 结果**枚举化 + 计数派生 + 两套账目收口**（行为零变化）。
 //

@@ -1,6 +1,6 @@
 //
 //  MacLyricsView+EmptyStates.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacLyricsView` 的空态类型与玻璃卡（2026-09-21 从 `MacLyricsView.swift` 纯搬家，零行为/UI 变化）。
 //

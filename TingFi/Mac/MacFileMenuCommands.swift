@@ -1,6 +1,6 @@
 //
 //  MacFileMenuCommands.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS「文件」菜单动作层（TingFiMac target only，2026-11-30 文件菜单 v1）。
 //

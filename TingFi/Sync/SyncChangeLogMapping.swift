@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogMapping.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-2a）跨端歌曲引用映射收口：本地 stable_id ↔ content_hash
 //  双向解析 + 线上 entry 的本地化改写。

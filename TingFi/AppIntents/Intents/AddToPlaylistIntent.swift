@@ -1,6 +1,6 @@
 //
 //  AddToPlaylistIntent.swift
-//  QQPlayer
+//  TingFi
 //
 //  "Add this song to my <playlist>" via the .audio.addToPlaylist schema.
 //

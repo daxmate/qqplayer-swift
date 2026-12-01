@@ -1,6 +1,6 @@
 //
 //  MacSearchAnythingLayer+Rows.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacSearchAnythingLayer` 的结果行视图（2026-09-21 从 `MacSearchAnythingLayer.swift` 纯搬家，零行为/UI 变化）。
 //

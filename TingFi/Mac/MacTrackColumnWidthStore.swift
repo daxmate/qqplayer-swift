@@ -1,6 +1,6 @@
 //
 //  MacTrackColumnWidthStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  曲目列表三根弹性列（标题 / 艺人 / 专辑）列宽的 UserDefaults 持久化（Mac 专属，2026-11-24）。
 //

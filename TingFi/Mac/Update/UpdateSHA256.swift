@@ -1,6 +1,6 @@
 //
 //  UpdateSHA256.swift
-//  QQPlayer
+//  TingFi
 //
 //  SHA-256 计算（CryptoKit；流式读文件，避免把 DMG 整个读进内存）。
 //

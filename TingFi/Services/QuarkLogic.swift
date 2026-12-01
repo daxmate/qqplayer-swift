@@ -1,6 +1,6 @@
 //
 //  QuarkLogic.swift
-//  QQPlayer
+//  TingFi
 //
 //  夸克网盘纯逻辑（web quark_provider.py 语义对齐，可单测）。
 //  原 QuarkClient.swift「纯逻辑」段，纯移动：类型/函数/访问级别逐字未改。

@@ -1,6 +1,6 @@
 //
 //  DisplayText+Models.swift
-//  QQPlayer
+//  TingFi
 //
 //  模型字段的显示字形访问器：UI 一律读这些属性，而不是直接读原始字段，
 //  从而保证曲名/专辑名/流派/歌词的简繁字形跟随系统 UI 语言（DisplayScriptNormalizer）。

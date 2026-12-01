@@ -1,6 +1,6 @@
 //
 //  ScrapeCoverLoader.swift
-//  QQPlayer
+//  TingFi
 //
 //  刮削封面下载**唯一入口**（2026-11-14，自动刮削/批量刮削批）。
 //

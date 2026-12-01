@@ -136,13 +136,13 @@ struct LyricAlignmentFeatureTests {
     @Test("有同步歌词 + 判据满足 → 入口可用；文件缺失 / 时长 0 → 不可用")
     func canOfferTimelineAnalysisMatchesEntryGuards() throws {
         try #require(LyricAlignmentFeature.isSupported, "当前系统不支持时本用例不适用")
-        let track = makeTrack(durationMs: 20_000, path: "/tmp/qqplayer-not-exists.mp3")
+        let track = makeTrack(durationMs: 20_000, path: "/tmp/tingfi-not-exists.mp3")
         let lyrics = makeLyrics(lines: ["第一句", "第二句"])
 
         #expect(!LyricAlignmentFeature.canOfferTimelineAnalysis(track: track, fileExists: false, lyrics: lyrics))
         #expect(LyricAlignmentFeature.canOfferTimelineAnalysis(track: track, fileExists: true, lyrics: lyrics))
 
-        let noDuration = makeTrack(durationMs: 0, path: "/tmp/qqplayer-not-exists.mp3")
+        let noDuration = makeTrack(durationMs: 0, path: "/tmp/tingfi-not-exists.mp3")
         #expect(!LyricAlignmentFeature.canOfferTimelineAnalysis(track: noDuration, fileExists: true, lyrics: lyrics))
     }
 
@@ -190,7 +190,7 @@ struct LyricAlignmentFeatureTests {
 
     @Test("绝对路径经 LibraryRoot 解析保持幂等")
     func absoluteStoredPathResolutionIsIdempotent() {
-        let absolute = "/tmp/qqplayer-outside/song.flac"
+        let absolute = "/tmp/tingfi-outside/song.flac"
 
         #expect(LibraryRoot.absoluteURL(forStoredPath: absolute).path == absolute)
         #expect(LibraryRoot.absolutePath(forStoredPath: absolute) == absolute)
@@ -200,7 +200,7 @@ struct LyricAlignmentFeatureTests {
 
     @Test("入口反馈判定：已在跑 > 歌词加载中 > 无同步歌词 > 准备中")
     func entryNoticeCoversTapStates() {
-        let track = makeTrack(durationMs: 20_000, path: "/tmp/qqplayer-not-exists.mp3")
+        let track = makeTrack(durationMs: 20_000, path: "/tmp/tingfi-not-exists.mp3")
         let lyrics = makeLyrics(lines: ["第一句", "第二句"])
 
         // 没有曲目：无话可说（也不开跑）

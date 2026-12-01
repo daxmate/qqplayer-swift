@@ -1,6 +1,6 @@
 //
 //  MacUpdateView.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  更新窗内容：检查中 / 已是最新 / 发现新版本（markdown 说明）/

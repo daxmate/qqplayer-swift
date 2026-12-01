@@ -1,6 +1,6 @@
 //
 //  SettingsLyricsView.swift
-//  QQPlayer
+//  TingFi
 // target: ios-only
 //
 //  设置 → 歌词显示（原 SettingsView 的 lyricsDisplay Section，2026-11-12 设置页分类化迁移）。

@@ -311,7 +311,7 @@ class ShareViewController: SLComposeServiceViewController {
     }
 
     private func openMainApp() {
-        guard let url = URL(string: "qqplayer://refresh") else {
+        guard let url = URL(string: "tingfi://refresh") else {
             print("❌ Failed to create URL for main app")
             return
         }

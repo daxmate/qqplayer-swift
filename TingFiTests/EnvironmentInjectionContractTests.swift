@@ -30,7 +30,7 @@ private enum EnvironmentInjectionContract {
         .deletingLastPathComponent()
 
     /// 扫描根目录（与直连单例棘轮同源：全 `TingFi/`，只看声明了 View 的文件）。
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     /// Mac 专属视图目录前缀 —— 决定该由哪个组合根装配。
     static let macViewPrefix = "TingFi/Mac/"
 

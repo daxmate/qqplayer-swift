@@ -56,7 +56,7 @@ private enum ViewDataAccessContract {
         .deletingLastPathComponent()
 
     /// 扫描根目录：全 `TingFi/**`（2026-09-20 口径补齐——根目录 / `AppIntents/**` 视图此前不可见）。
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     /// 视图层 helper 目录：`TingFi/Views/**` 全部文件仍计入（含不声明 `: View` 的视图层 helper）。
     static let legacyViewDirectory = "TingFi/Views"
     static let baselinePath: String = "TingFiTests/Fixtures/view-data-access-baseline.tsv"

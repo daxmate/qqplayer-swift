@@ -150,7 +150,7 @@ extension PlaybackOrderIconContract {
     static func appSourceFiles(repoRoot: URL) -> [URL] {
         var result: [URL] = []
         let fileManager = FileManager.default
-        let base = repoRoot.appendingPathComponent("QQPlayer")
+        let base = repoRoot.appendingPathComponent("TingFi")
         guard let enumerator = fileManager.enumerator(at: base, includingPropertiesForKeys: nil) else {
             return []
         }

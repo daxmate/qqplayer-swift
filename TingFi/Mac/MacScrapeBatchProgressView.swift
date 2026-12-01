@@ -1,6 +1,6 @@
 //
 //  MacScrapeBatchProgressView.swift
-//  QQPlayer
+//  TingFi
 //
 //  批量刮削进度 sheet（两入口复用：曲库右键多选 paths 模式 / 设置「刮削」里
 //  library 模式，E1 刮削批 2026-09）。跑批用 ScrapeBatchService.runBatch 固定签名。

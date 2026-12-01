@@ -32,7 +32,7 @@ struct LibraryIndexerMetadataRefreshTests {
     /// 在临时目录下造一个**真实存在**的文件（充当「现容器里的那份」）。
     private func makeExistingFile() throws -> URL {
         let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-metadata-refresh-\(UUID().uuidString)/Documents", isDirectory: true)
+            .appendingPathComponent("tingfi-metadata-refresh-\(UUID().uuidString)/Documents", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let file = directory.appendingPathComponent("song.flac")
         try Data("x".utf8).write(to: file)

@@ -1,6 +1,6 @@
 //
 //  DSQShared.swift
-//  QQPlayer
+//  TingFi
 //
 //  `DSQSharedPaths` 的 App 侧入口：解析路径 + 走 AppLog 记录实际分支（线上排查用）。
 //

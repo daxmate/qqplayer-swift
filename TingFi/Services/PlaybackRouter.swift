@@ -1,6 +1,6 @@
 //
 //  PlaybackRouter.swift
-//  QQPlayer
+//  TingFi
 //
 //  格式识别（UI 展示用）。路由决策实际由 SFBAudioEngineManager.canHandle 决定。
 //

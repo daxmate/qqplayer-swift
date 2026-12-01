@@ -1,6 +1,6 @@
 //
 //  SyncLastResultStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  同步「最近一次结果」持久化（2026-09-27 批 persist-last-sync-result）。
 //

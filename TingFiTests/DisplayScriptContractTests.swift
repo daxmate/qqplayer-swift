@@ -271,7 +271,7 @@ extension DisplayScriptContract {
 
     /// 全仓 Swift 源（形状守卫用：归一器与数据表都在 Services/，不只渲染路径）
     static func allSwiftFiles(repoRoot: URL) -> [URL] {
-        let roots = ["QQPlayer", "SiriIntentsExtension"]
+        let roots = ["TingFi", "SiriIntentsExtension"]
         var result: [URL] = []
         let fileManager = FileManager.default
         for root in roots {

@@ -1,6 +1,6 @@
 //
 //  MacLibraryRootAccess.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲库根的**安全作用域授权唯一入口**（MAS 沙盒化，批 2B 2026-10-29）。
 //

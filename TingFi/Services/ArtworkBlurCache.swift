@@ -1,6 +1,6 @@
 //
 //  ArtworkBlurCache.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放页「封面毛玻璃」背景的预渲染 + LRU 缓存（iOS + macOS 共用）。
 //

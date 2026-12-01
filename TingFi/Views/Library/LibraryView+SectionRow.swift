@@ -1,6 +1,6 @@
 //
 //  LibraryView+SectionRow.swift
-//  QQPlayer
+//  TingFi
 //
 //  音乐库主页**分区行**：图标 + 标题 + 副标题 + 计数徽标的通用行视图
 //  （`LibrarySectionRowView`，被 `homeSectionView` 的每个分区入口复用）。
@@ -74,7 +74,7 @@ struct LibrarySectionRowView: View {
         )
         .cornerRadius(DesignTokens.radius12)
         .shadow(color: accentColor.opacity(0.15), radius: 4, x: 0, y: 2)
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             settings = DeleteSettings.load()
         }
     }

@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+ReplayGain.swift
-//  QQPlayer
+//  TingFi
 //
 //  ReplayGain 后台补算的数据库侧读写：
 //   - 找出「无 ReplayGain 数据」的曲目 / 专辑；

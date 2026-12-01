@@ -1,8 +1,8 @@
 //
 //  MacSearchAnythingLayer.swift
-//  QQPlayer
+//  TingFi
 //
-//  search anything（web 版 SearchAnything 对齐，2026-09 C 组②；QQPlayerMac only）。
+//  search anything（web 版 SearchAnything 对齐，2026-09 C 组②；TingFiMac only）。
 //  Spotlight 式主窗内全屏浮层：⌘K 唤起（TingFiMacApp .commands 切换本层开关），
 //  Esc/点空白收起。分组结果：本地歌曲 / 在线（下载）/ 歌手 / 专辑 / 设置——
 //  与侧栏 MacSearchView（库内检索含歌单）共存，本层为全局超集（web 语义：歌单不入）。
@@ -107,7 +107,7 @@ struct MacSearchAnythingLayer: View {
         // 会被静默丢弃（实测「面板打开后打字进不去」的根因就是这个时序，不是绑定写错）。
         .defaultFocus($focused, true)
         .task {
-            // 诊断（仅 Debug，落 ~/Library/Logs/QQPlayerMac/stdout.log）：面板出现这一刻的
+            // 诊断（仅 Debug，落 ~/Library/Logs/TingFiMac/stdout.log）：面板出现这一刻的
             // 第一响应者 = 焦点问题的根因证据（真机取证用，验完可删）
             #if DEBUG
                 if AppLog.isEnabled(.debug, .ui) { AppLog.debug(.ui, "[SearchAnything] 面板出现 firstResponder=\(Self.describeFirstResponder())") }

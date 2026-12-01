@@ -1,6 +1,6 @@
 //
 //  SyncManifestReconciler.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M3-3a）manifest 对账纯逻辑（零 IO、可测）：
 //  远端 manifest vs 本地 manifest →

@@ -1,6 +1,6 @@
 //
 //  SyncDataSyncCoordinator+Ledger.swift
-//  QQPlayer
+//  TingFi
 //
 //  协调器的「收帧账目」扩展（2026-11-12 T1 从 SyncDataSyncCoordinator.swift 抽出）：
 //  peer 回调 → 账目累加 → 收尾。逻辑逐字不变（仅 private → internal，供扩展访问共享状态）。

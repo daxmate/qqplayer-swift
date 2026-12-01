@@ -1,6 +1,6 @@
 //
 //  MacSheetGlass.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  sheet 页统一玻璃底（唯一入口，2026-11-24）。

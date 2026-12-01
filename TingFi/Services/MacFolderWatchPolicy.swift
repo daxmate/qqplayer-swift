@@ -1,5 +1,5 @@
 //  MacFolderWatchPolicy.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲库文件夹 FSEvents 实时监控的决策纯逻辑（平台无关，可单测）。
 //

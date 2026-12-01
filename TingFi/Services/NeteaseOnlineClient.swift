@@ -1,9 +1,9 @@
 //
 //  NeteaseOnlineClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  网易云在线搜索/直链/下载客户端（web 版 /api/online/* + backend/netease_provider.py
-//  对齐，2026-09 C 组「在线搜索下载」）。QQPlayer 共享层：iOS folder-sync 自动含，
+//  对齐，2026-09 C 组「在线搜索下载」）。TingFi 共享层：iOS folder-sync 自动含，
 //  TingFiMac target 走 B1A 白名单（pbxproj membershipExceptions）。
 //
 //  语义对齐（web 后端为唯一事实源，此处逐条注释）：

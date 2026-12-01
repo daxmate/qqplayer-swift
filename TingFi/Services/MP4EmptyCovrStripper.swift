@@ -1,6 +1,6 @@
 //
 //  MP4EmptyCovrStripper.swift
-//  QQPlayer
+//  TingFi
 //
 //  清理 SFB 写 MP4 产生的损坏空 covr atom（E1 刮削批 2026-09 发现）。
 //

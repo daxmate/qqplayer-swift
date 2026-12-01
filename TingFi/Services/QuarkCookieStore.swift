@@ -1,6 +1,6 @@
 //
 //  QuarkCookieStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  会话 cookie 持久化后端（系统钥匙串 / 明文文件测试后端）与旧版明文文件一次性迁移。
 //  原 QuarkClient.swift「Cookie 持久化后端 / 明文文件迁移」段，纯移动：类型/函数/访问级别逐字未改。

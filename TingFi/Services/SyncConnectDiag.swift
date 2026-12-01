@@ -1,6 +1,6 @@
 //
 //  SyncConnectDiag.swift
-//  QQPlayer
+//  TingFi
 //
 //  同步连接链路的真机落盘诊断（2026-09-17 立，长期保留）。
 //
@@ -28,7 +28,7 @@
 //  落点按平台取各自**已有**的通道：
 //    - iOS：App 容器 `Documents/sync-diag.log`（真机 print 取不到，必须落盘；用
 //      `xcrun devicectl device copy from` 拉回）
-//    - macOS：`print` → `~/Library/Logs/QQPlayerMac/stdout.log`（TingFiMacApp 启动时
+//    - macOS：`print` → `~/Library/Logs/TingFiMac/stdout.log`（TingFiMacApp 启动时
 //      已把 stdout 重定向到该文件，与 scan.log/stderr.log 同口径）
 //
 // target: shared（两端都编；见上「目标归属」）

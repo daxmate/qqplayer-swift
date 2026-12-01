@@ -1,9 +1,9 @@
 //
 //  SyncListener.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2a）Host 侧传输层：NWListener + Bonjour 广播
-//  （_qqplayer-sync._tcp，TXT protoVer=1 + name）+ 接受连接 →
+//  （_tingfi-sync._tcp，TXT protoVer=1 + name）+ 接受连接 →
 //  SyncPeerSession（host 角色）。
 //
 //  网络行为（发现/握手/配对）需真机验证（本里程碑只编译级；CI/真机覆盖），
@@ -221,7 +221,7 @@ final class NWPeerChannel: SyncPeerTransport, @unchecked Sendable {
 /// Host 侧监听：Bonjour 广播 + 接受连接 → host 角色 SyncPeerSession。
 final class SyncListener: @unchecked Sendable {
     /// Bonjour 服务类型（与 SyncBrowser 浏览类型一致；文档 §3）
-    static let serviceType = "_qqplayer-sync._tcp"
+    static let serviceType = "_tingfi-sync._tcp"
     /// TXT 协议版本键
     static let txtProtoVersion = "1"
 

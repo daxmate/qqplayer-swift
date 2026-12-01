@@ -1,6 +1,6 @@
 //
 //  MacOnlineSearchView.swift
-//  QQPlayer
+//  TingFi
 //
 //  在线搜索 + 下载面板（网易云 / 歌曲海两源，web 版 OnlineSearch.vue 对齐，
 //  2026-09 C 组① + E2 批2b；TingFiMac target only）。

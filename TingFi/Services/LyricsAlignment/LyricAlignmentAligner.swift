@@ -1,6 +1,6 @@
 //
 //  LyricAlignmentAligner.swift
-//  QQPlayer
+//  TingFi
 //
 //  纯逻辑：把歌词行对齐到 ASR 时间轴（字符级单调 DP）。
 //  禁止 import Speech / AVFoundation —— 本文件只吃 AsrToken，可离线单测。

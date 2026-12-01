@@ -1,6 +1,6 @@
 //
 //  LyricAlignmentService.swift
-//  QQPlayer
+//  TingFi
 //
 //  对齐编排：取歌词行 → 认语言 → ASR 转写 → 单调对齐 → 写 aligned 歌词库。
 //  依赖全部注入（引擎工厂 + 写库协议），单测不需要真机/真模型。

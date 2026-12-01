@@ -1,6 +1,6 @@
 //
 //  MacAlbumGrid.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS「歌曲」列表的专辑封面网格（视图模式 = albums）。TingFiMac target only.
 //

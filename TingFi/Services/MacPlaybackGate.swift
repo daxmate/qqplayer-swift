@@ -1,5 +1,5 @@
 //  MacPlaybackGate.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 播放链路的纯决策逻辑（平台无关，可单测）：
 //  - canStartPlayback：play() 的前置条件（audioFile 已加载、非 loading 中、非 loading 态）

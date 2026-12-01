@@ -1,6 +1,6 @@
 //
 //  SyncDiag.swift
-//  QQPlayer
+//  TingFi
 //
 //  同步「一次尝试」的结构化量化诊断（2026-11-08 立，V1 观测批）。
 //

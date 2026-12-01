@@ -1,6 +1,6 @@
 //
 //  MacEQSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS EQ settings (对齐 iOS EQSettingsView)：EQ 开关、常用预设网格、
 //  手动 EQ 预设、导入预设、全局增益、GraphicEQ 格式说明。

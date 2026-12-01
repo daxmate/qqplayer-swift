@@ -3,7 +3,7 @@
 //  TingFiTests
 //
 //  StateManager 本地持久化防回归测试（favorites / playlists / playerState /
-//  Cosmos→QQPlayer legacy 路径迁移）。
+//  Cosmos→TingFi legacy 路径迁移）。
 //
 //  背景：状态文件管理（iCloud 优先、本地 Documents 兜底）在 8-29 架构改名后新增
 //  migrateLegacyPaths 幂等迁移，只在真机升级路径验证过一次。CI 模拟器无 iCloud
@@ -15,7 +15,7 @@
 //  `LibraryRoot.documentsRootOverride`（该静态被并行套件互相改写 ⇒ 本套件 5 条红，
 //  见 CI run `35704744895`）。
 //  注意：StateManager 是单例 shared，测试共享实例 → suite 仍串行（.serialized），
-//  每个用例前清场自己临时根下的状态文件（qqplayer-* / cosmos-*），避免用例间串扰。
+//  每个用例前清场自己临时根下的状态文件（tingfi-* / cosmos-*），避免用例间串扰。
 //
 
 import Foundation
@@ -29,7 +29,7 @@ struct StateManagerTests {
     /// 临时 Documents 根（真实文件系统） + 指向它的注入式 `FileManager`（每用例独立，结束即删除）。
     private func withDocumentsRoot(_ body: (FileManager) throws -> Void) throws {
         let root = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-state-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-state-\(UUID().uuidString)", isDirectory: true)
             .appendingPathComponent("Documents", isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root.deletingLastPathComponent()) }

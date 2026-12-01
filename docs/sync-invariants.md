@@ -301,7 +301,7 @@
 - **现有守护：✅ 已收（2026-09-15；2026-11-25 口径更新为默认开 + 一次性迁移）**
   - 设置：`DeleteSettings.syncPlaybackPositionEnabled` 默认 **true**（`decodeIfPresent ?? true` 兜底旧设置）；
     老用户保存过设置时 false 已是显式值 → 由 `DeleteSettings.migratePlaybackPositionDefaultOnIfNeeded`
-    在两端 App 启动（iOS / macOS 各一处）**一次性**翻转；marker `qqplayer.syncPlaybackPositionDefaultOnMigrated.v1`
+    在两端 App 启动（iOS / macOS 各一处）**一次性**翻转；marker `tingfi.syncPlaybackPositionDefaultOnMigrated.v1`
     保证幂等（写过后用户再手动关 = 永远保持关，不反弹）；
   - 出站：`PlaybackPositionCapture.recordIfEnabled` 开关关 → **直接 return（零 DB 访问）**；开 → 换歌必记 / 同曲 60s 节流；
   - 入站：`SyncChangeLogApplier.playbackPositionSyncEnabled` 关 → 不落点 + 计 `unsupportedEntries`；开且同曲才落（`PlaybackPositionResumeSink`，LWW，**绝不改 isPlaying**）；

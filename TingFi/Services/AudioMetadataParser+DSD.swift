@@ -1,6 +1,6 @@
 //
 //  AudioMetadataParser+DSD.swift
-//  QQPlayer
+//  TingFi
 //
 //  DSD 解析域：DSF 头/ID3v2 标签解析、文本帧解码、little-endian 读取辅助
 //

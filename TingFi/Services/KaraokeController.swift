@@ -1,10 +1,10 @@
 //
 //  KaraokeController.swift
-//  QQPlayer
+//  TingFi
 //
 //  跟唱模式控制器：状态 + 句末决策（纯逻辑可单测）+ 与 PlayerEngine 的薄桥。
 //
-//  语义对齐桌面版（qqplayer 前端 useAbLoop.ts）：
+//  语义对齐桌面版（tingfi 前端 useAbLoop.ts）：
 //  - 双击歌词（小歌词窗/全屏歌词页）进入/退出跟唱模式
 //  - 跟唱模式默认「句末自动停」：每句播完停回本句句首（方便反复跟读）
 //  - 单句循环：句末自动重播本句

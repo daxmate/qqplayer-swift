@@ -1,6 +1,6 @@
 //
 //  SyncCollectionSyncCoordinator+Models.swift
-//  QQPlayer
+//  TingFi
 //
 //  E1（2026-09-21）：`SyncCollectionSyncCoordinator` 拆分片 —— 纯逻辑与账目模型
 //  （差集规划 + 配置 / 状态 / 账目）。**纯搬家**：正文与主片逐字相同，仅换文件。

@@ -112,9 +112,9 @@ struct SyncConnectDiagDescribeTests {
     @Test("service：name/type/domain 齐全，interface 为 nil 时显式写 nil（不省略）")
     func serviceWithoutInterface() {
         let output = SyncConnectDiag.describe(
-            .service(name: "Mac", type: "_qqplayer-sync._tcp", domain: "local.", interface: nil)
+            .service(name: "Mac", type: "_tingfi-sync._tcp", domain: "local.", interface: nil)
         )
-        #expect(output == "service(name=Mac type=_qqplayer-sync._tcp domain=local. if=nil)")
+        #expect(output == "service(name=Mac type=_tingfi-sync._tcp domain=local. if=nil)")
     }
 
     @Test("unix：socket 路径")
@@ -133,7 +133,7 @@ struct SyncConnectDiagDescribeTests {
         let outputs = [
             SyncConnectDiag.describe(.hostPort(host: "10.0.0.7", port: 52_000)),
             SyncConnectDiag.describe(
-                .service(name: "Mac", type: "_qqplayer-sync._tcp", domain: "local.", interface: nil)
+                .service(name: "Mac", type: "_tingfi-sync._tcp", domain: "local.", interface: nil)
             ),
             SyncConnectDiag.describe(.unix(path: "/tmp/qqp.sock")),
             SyncConnectDiag.describe(.url(URL(string: "http://192.168.1.9:8080/path")!)),

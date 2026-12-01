@@ -1,6 +1,6 @@
 //
 //  GequhaiClient+Logic.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌曲海（gequhai.com）纯解析逻辑（web 版 backend/gequhai_provider.py 语义逐字对齐）：
 //  `GequhaiLogic` = HTML 实体解码 / 搜索页与播放页解析 / limit 归一化与翻页 /

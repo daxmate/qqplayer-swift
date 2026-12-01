@@ -1,6 +1,6 @@
 //
 //  RecommendationProfile.swift
-//  QQPlayer
+//  TingFi
 //
 //  本地 AI 推荐 P1：听歌画像（纯逻辑、可单测）。
 //

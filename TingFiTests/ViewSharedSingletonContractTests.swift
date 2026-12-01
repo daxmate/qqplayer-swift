@@ -88,7 +88,7 @@ private enum ViewSharedSingletonContract {
         .deletingLastPathComponent()
 
     /// 扫描根目录：全 `TingFi/**`（2026-09-20 口径补齐——根目录 / `AppIntents/**` 的视图此前不可见）。
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     /// 视图层 helper 目录：`TingFi/Views/**` 全部文件仍计入（含不声明 `: View` 的视图层 helper）。
     /// **口径只紧不松**：新口径（声明 View 的文件）是并集的一侧，通配保留不放松既有覆盖。
     static let legacyViewDirectory = "TingFi/Views"

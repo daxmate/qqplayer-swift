@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogDeletionPolicy.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, v2 语义修订）**删除不跨端传播**的单一事实源。
 //

@@ -1,6 +1,6 @@
 //
 //  MacLyricsOverlay.swift
-//  QQPlayer
+//  TingFi
 //
 //  主窗内歌词覆盖层（2026-12-01「显示菜单 C 版」，TingFiMac target only）。
 //

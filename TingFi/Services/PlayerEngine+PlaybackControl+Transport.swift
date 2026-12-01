@@ -1,5 +1,5 @@
 //  PlayerEngine+PlaybackControl+Transport.swift
-//  QQPlayer
+//  TingFi
 //
 //  Playback transport for PlayerEngine (iOS): play, pause, stop and
 //  cancelling pending completion handlers.

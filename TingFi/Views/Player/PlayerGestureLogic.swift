@@ -1,6 +1,6 @@
 //
 //  PlayerGestureLogic.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放页/歌词页手势与歌词时间轴的纯逻辑（不依赖 SwiftUI，可单元测试）
 //

@@ -1,6 +1,6 @@
 //
 //  SyncCrypto.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2a）握手与会话加密——纯 CryptoKit，无证书（相对
 //  docs/lan-sync-design.md §5 的 TLS+自签证书方案改用 HomeKit 同款
@@ -198,9 +198,9 @@ struct SyncDirectionKeys: Equatable, Sendable {
 
 /// X25519 ECDH + HKDF-SHA256 派生。
 enum SyncKeyExchange {
-    private static let masterInfo = "qqplayer-sync/v1/master"
-    private static let c2hInfo = "qqplayer-sync/v1/dir/c2h"
-    private static let h2cInfo = "qqplayer-sync/v1/dir/h2c"
+    private static let masterInfo = "tingfi-sync/v1/master"
+    private static let c2hInfo = "tingfi-sync/v1/dir/c2h"
+    private static let h2cInfo = "tingfi-sync/v1/dir/h2c"
 
     /// 双方各持 (本方 ephemeral 私钥, 对端 hello 里的 ephemeral 公钥) 调用本函数，
     /// 得到同一组方向密钥（Diffie-Hellman 对称性由 CryptoKit 保证，测试锁定）。

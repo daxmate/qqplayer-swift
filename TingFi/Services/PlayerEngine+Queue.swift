@@ -1,5 +1,5 @@
 //  PlayerEngine+Queue.swift
-//  QQPlayer
+//  TingFi
 //
 //  Queue management, playback order modes, shuffle, and loop handling for
 //  PlayerEngine.

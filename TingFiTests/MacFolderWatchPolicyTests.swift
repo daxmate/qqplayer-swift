@@ -21,7 +21,7 @@ struct MacFolderWatchPolicyTests {
 
     @Test("重复路径去重且保留顺序")
     func duplicateFoldersDeduplicated() {
-        let url = URL(fileURLWithPath: NSTemporaryDirectory() + "qqplayer-dedup-test")
+        let url = URL(fileURLWithPath: NSTemporaryDirectory() + "tingfi-dedup-test")
         try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: url) }
 
@@ -32,7 +32,7 @@ struct MacFolderWatchPolicyTests {
 
     @Test("不存在的目录被过滤（FSEvents 对不存在路径无事件）")
     func nonexistentFolderFiltered() {
-        let missing = URL(fileURLWithPath: NSTemporaryDirectory() + "qqplayer-nonexistent-" + UUID().uuidString)
+        let missing = URL(fileURLWithPath: NSTemporaryDirectory() + "tingfi-nonexistent-" + UUID().uuidString)
         let result = MacFolderWatchPolicy.relevantFolders([missing])
         #expect(result.isEmpty)
     }

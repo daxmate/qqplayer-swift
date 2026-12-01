@@ -1,6 +1,6 @@
 //
 //  MusicBrainzClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  MusicBrainz recording 搜索 + Cover Art Archive + iTunes Search fallback
 //  （web 版 backend/tag_scraper.py 移植，E1 刮削批 2026-09）。web 为唯一事实源。
@@ -23,7 +23,7 @@
 //    https://coverartarchive.org/release/{mbid}/front，非 4xx 即认为有封面；
 //    同 MBID 结果缓存）
 //  - 单源失败返回空数组，整体不抛异常；任何外部源挂掉不影响其他
-//  - UA 必须自定义（MusicBrainz 拒绝默认 UA）："QQPlayer/1.0 (https://github.com/daxmate/qqplayer)"
+//  - UA 必须自定义（MusicBrainz 拒绝默认 UA）："TingFi/1.0 (https://github.com/daxmate/qqplayer)"
 //
 //  测试：URLProtocol mock（MockURLProtocol 既有模式）；sleep 注入（protocol 或闭包）
 
@@ -58,7 +58,7 @@ struct MusicBrainzClient: @unchecked Sendable {
     static let jsonHeaders = ["User-Agent": userAgent, "Accept": "application/json"]
     static let coverArtArchiveFront = "https://coverartarchive.org/release/{mbid}/front"
     static let itunesSearch = URL(string: "https://itunes.apple.com/search")!
-    static let userAgent = "QQPlayer/1.0 (https://github.com/daxmate/qqplayer)"
+    static let userAgent = "TingFi/1.0 (https://github.com/daxmate/qqplayer)"
 
     /// 供测试注入的时钟/休眠
     var sleep: (TimeInterval) async throws -> Void = { try await Task.sleep(nanoseconds: UInt64($0 * 1_000_000_000)) }

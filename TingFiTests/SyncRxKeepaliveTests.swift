@@ -67,7 +67,7 @@ struct SyncRxKeepaliveTests {
 
     @Test func pacerRunsWithSerialQueue() {
         let pacer = SyncRxKeepalivePacer(
-            queueProvider: { DispatchQueue(label: "qqplayer.test.rx-keepalive") },
+            queueProvider: { DispatchQueue(label: "tingfi.test.rx-keepalive") },
             sendPing: {}
         )
         #expect(!pacer.isRunning)
@@ -126,7 +126,7 @@ struct SyncRxKeepaliveTests {
 
     @Test func disabledPacerDoesNotStart() {
         let pacer = SyncRxKeepalivePacer(
-            queueProvider: { DispatchQueue(label: "qqplayer.test.rx-keepalive.off") },
+            queueProvider: { DispatchQueue(label: "tingfi.test.rx-keepalive.off") },
             sendPing: {},
             enabled: false
         )

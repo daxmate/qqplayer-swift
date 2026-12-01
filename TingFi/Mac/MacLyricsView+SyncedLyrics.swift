@@ -1,6 +1,6 @@
 //
 //  MacLyricsView+SyncedLyrics.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacLyricsView` 的跟唱 / 距离分级排版与逐行视图（2026-09-21 从 `MacLyricsView.swift` 纯搬家，零行为/UI 变化）。
 //

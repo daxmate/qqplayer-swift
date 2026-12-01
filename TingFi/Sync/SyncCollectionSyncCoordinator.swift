@@ -1,6 +1,6 @@
 //
 //  SyncCollectionSyncCoordinator.swift
-//  QQPlayer
+//  TingFi
 //
 //  T7（2026-09-11）同步方向改造 · **选中集合的单向补齐编排**（Mac 发起，方向由用户显式选择）。
 //
@@ -88,7 +88,7 @@ final class SyncCollectionSyncCoordinator: @unchecked Sendable {
 
     /// 等对端清单的超时定时（专用串行队列，与 `SyncPeerLibraryClient.timeoutQueue` 同款）。
     private let manifestTimeoutQueue = DispatchQueue(
-        label: "qqplayer.sync.collection.manifest-timeout",
+        label: "tingfi.sync.collection.manifest-timeout",
         qos: .utility
     )
 
@@ -96,7 +96,7 @@ final class SyncCollectionSyncCoordinator: @unchecked Sendable {
     /// 重发要做真实帧发送（可能阻塞在会话写路径 / 对端不回读上）；与超时同队列时
     /// 一次卡住的发送就会把「到点判定」一起推后 —— 终态必须有界，重发只许「多发几次请求」。
     private let manifestResendQueue = DispatchQueue(
-        label: "qqplayer.sync.collection.manifest-resend",
+        label: "tingfi.sync.collection.manifest-resend",
         qos: .utility
     )
 

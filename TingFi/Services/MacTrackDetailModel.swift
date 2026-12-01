@@ -1,6 +1,6 @@
 //
 //  MacTrackDetailModel.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS「歌曲详情」sheet 的**唯一数据组装入口**（2026-11-16）。
 //

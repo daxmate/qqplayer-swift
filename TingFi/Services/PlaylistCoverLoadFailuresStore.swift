@@ -1,6 +1,6 @@
 //
 //  PlaylistCoverLoadFailuresStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  自定义封面**读取失败**的登记处（INV-22 另一半：定位不到必须计数，不许静默）。
 //

@@ -116,13 +116,13 @@ private enum LocateScrollShapeContract {
 
     /// 生产源码根下全部 `.swift`（相对仓库根路径 + URL）；读不出来 → throw（fail-closed）。
     static func swiftFiles() throws -> [(relativePath: String, url: URL)] {
-        let base: URL = repositoryRoot.appendingPathComponent("QQPlayer", isDirectory: true)
+        let base: URL = repositoryRoot.appendingPathComponent("TingFi", isDirectory: true)
         guard let enumerator = FileManager.default.enumerator(
             at: base,
             includingPropertiesForKeys: [.isRegularFileKey],
             options: [.skipsHiddenFiles]
         ) else {
-            throw ContractError.directoryUnreadable("QQPlayer")
+            throw ContractError.directoryUnreadable("TingFi")
         }
         let prefix: String = repositoryRoot.path + "/"
         var files: [(relativePath: String, url: URL)] = []

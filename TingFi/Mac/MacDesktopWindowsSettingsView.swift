@@ -1,6 +1,6 @@
 //
 //  MacDesktopWindowsSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  设置「迷你窗与桌面歌词」分类面板（E3→v2，TingFiMac target only）：
 //  - 迷你窗入口开关（DeleteSettings.showMiniWindowButton）：开 = 主窗工具栏显示
@@ -10,7 +10,7 @@
 //    窗；与迷你窗内歌词按钮同源（设置页 ↔ mini 窗双向一致），状态记忆。
 //  - 字号滑杆（desktopLyricFontSize，译文行字号按比例派生；译文行显示跟随「歌词」
 //    分类的 lyricShowTranslation 开关——桌面歌词窗与歌词面板共用同一译文偏好）
-//  - 存储：DeleteSettings v2 namespace，改动即 save() → .qqplayerSettingsDidChange
+//  - 存储：DeleteSettings v2 namespace，改动即 save() → .tingfiSettingsDidChange
 //    → DesktopWindowsManager.reconcile() 收敛歌词窗显隐 / 浮窗视图刷新字号
 //
 //  形态说明：v1 的分类是「桌面歌词」（开关×2 直接开窗 + 字号）；v2 用户拍板改为
@@ -63,7 +63,7 @@ struct MacDesktopWindowsSettingsView: View {
         }
         .formStyle(.grouped)
         .macSettingsGlassListBackground()
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
         }
     }

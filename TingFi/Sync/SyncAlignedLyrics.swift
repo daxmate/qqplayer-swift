@@ -1,6 +1,6 @@
 //
 //  SyncAlignedLyrics.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-2b）aligned 歌词随歌同步——**线上命名空间 + manifest 条目 + 映射**（纯逻辑，无 IO/DB）。
 //

@@ -1,6 +1,6 @@
 //
 //  SyncDataSyncReport.swift
-//  QQPlayer
+//  TingFi
 //
 //  「同步数据」的状态 / 账目模型（2026-11-12 T1 从 SyncDataSyncCoordinator.swift 抽出）：
 //  协调器文件已到 600 行结构预算上限（StructuralBudgetContractTests），账目模型是纯数据、

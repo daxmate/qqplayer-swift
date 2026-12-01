@@ -1,5 +1,5 @@
 //  PlayerEngine+AudioEngineSetup.swift
-//  QQPlayer
+//  TingFi
 //
 //  AVAudioEngine assembly for PlayerEngine (iOS): create or rebuild the engine for a
 //  new format and connect playerNode → timePitch → EQ → mainMixerNode.

@@ -1,6 +1,6 @@
 //
 //  LyricsAlignmentAudioFile.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词对齐用音频转码：把任意源音频解码成 16 kHz 单声道 Int16 WAV 临时文件。
 //  - 为什么落成文件：把 PCM 逐块塞进 SpeechAnalyzer 的 AsyncStream 输入，会在

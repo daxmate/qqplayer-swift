@@ -1,6 +1,6 @@
 //
 //  SyncDeadlineScheduler.swift
-//  QQPlayer
+//  TingFi
 //
 //  同步子系统「一次性截止时间」的**唯一调度入口**（ack 超时 / 握手超时）。
 //

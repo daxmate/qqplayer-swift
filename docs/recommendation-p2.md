@@ -93,7 +93,7 @@ TasteProfile（P1 画像）
 
 ## 9. MLX 依赖接入（2026-11-03）
 
-- 依赖：`https://github.com/ml-explore/mlx-swift-examples.git`，**exact `2.29.1`**，产品 `MLXLLM` + `MLXLMCommon`，**只挂 QQPlayerMac**。
+- 依赖：`https://github.com/ml-explore/mlx-swift-examples.git`，**exact `2.29.1`**，产品 `MLXLLM` + `MLXLMCommon`，**只挂 TingFiMac**。
   iOS target 不链接、也不编译 MLX 文件；`#if canImport(MLXLLM) && arch(arm64) && os(macOS)` 保证 Intel Mac / iOS 自动走规则 planner。
 - `project.pbxproj` 里写的是 GitHub 远端 URL；`Package.resolved` 只记录远端 tag，**不含任何本地路径或本地镜像 SHA**。
 - 首次编译需要 **Metal Toolchain**（Xcode 26 起独立分发）：`xcodebuild -downloadComponent MetalToolchain`。
@@ -122,7 +122,7 @@ mlx `ee18e1c`、mlx-c `d5b8715` 的源码放进 `build/SourcePackagesShared/chec
 
 ### 9.2 验证（2026-11-03）
 
-- Mac Debug：`BUILD SUCCEEDED`，项目代码 0 警告；`QQPlayer.debug.dylib` 含 102 个 `MLXRecommendationPlanner` 符号（canImport 生效）。
+- Mac Debug：`BUILD SUCCEEDED`，项目代码 0 警告；`TingFi.debug.dylib` 含 102 个 `MLXRecommendationPlanner` 符号（canImport 生效）。
 - Mac Release：`BUILD SUCCEEDED`；仅剩 3 条 MLX 上游 Metal 头文件的 `-Wc++17-extensions` 警告（第三方源码，仓库内改不了）+ 1 条 appintents 工具提示。
 - iOS（generic/platform=iOS Simulator）：构建通过，日志里没有 MLX / Cmlx 目标，确认不链接。
 - 模型下载改为硬编码清单 + HEAD，见 §3；不再请求 `/api/models`。

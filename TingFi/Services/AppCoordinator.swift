@@ -1,6 +1,6 @@
 //
 //  AppCoordinator.swift
-//  QQPlayer
+//  TingFi
 //  Main app coordinator that manages all services
 //  核心：状态属性/初始化流程/公开业务 API/播放入口。
 //  拆分见 AppCoordinator+iCloud/ImportExport/Models/Siri.swift。
@@ -46,7 +46,7 @@ class AppCoordinator {
             MemoryDiagnostics.log("启动 v\(version) (\(build))")
         #endif
 
-        // Cosmos → QQPlayer rebrand: rename legacy data paths once so
+        // Cosmos → TingFi rebrand: rename legacy data paths once so
         // playlists/favorites/player-state created by older installs stay
         // readable and don't linger under the old names in the Files app.
         await Task.detached(priority: .userInitiated) {
@@ -170,10 +170,10 @@ class AppCoordinator {
             }
             .store(in: &cancellables)
 
-        // 配色变更 → 刷新小组件主题（2026-09-17 事件层收口）：唯一信号 = `.qqplayerSettingsDidChange`
+        // 配色变更 → 刷新小组件主题（2026-09-17 事件层收口）：唯一信号 = `.tingfiSettingsDidChange`
         // （`DeleteSettings.save()` 每次写入都发它）；旧 `.backgroundColorChanged` 已退役。
         lastSyncedAccentKey = IOSAppearance.currentAccentKey
-        NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)
+        NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)
             .sink { [weak self] _ in
                 Task { @MainActor in
                     guard let self else { return }

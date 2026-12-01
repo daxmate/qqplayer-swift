@@ -1,6 +1,6 @@
 //
 //  PlaylistDetailScreen+CustomCover.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单详情页的**自定义封面**分区：封面小图 + 自定义封面读写：
 //  artworkView（封面小图，含自定义封面优先） · customCoverFailure（读取失败登记查询） ·

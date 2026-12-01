@@ -1,6 +1,6 @@
 //
 //  SyncEntityRegistry+Shape.swift
-//  QQPlayer
+//  TingFi
 //
 //  实体登记表的「形状」类型：同步承诺等级 / 通道 / 本地真值 / 装配点与登记项（自 SyncEntityRegistry.swift 拆出）。
 //  同族：SyncEntityRegistry.swift（唯一声明处：实体清单字面量 + 平台常量）、

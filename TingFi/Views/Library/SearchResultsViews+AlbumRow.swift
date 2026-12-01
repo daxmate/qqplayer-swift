@@ -1,6 +1,6 @@
 //
 //  SearchResultsViews+AlbumRow.swift
-//  QQPlayer
+//  TingFi
 //
 //  搜索结果**专辑行**：封面缩略图、专辑名 / 专辑歌手、歌曲数，
 //  点击进入专辑详情（曲目列表在出现时异步加载）。

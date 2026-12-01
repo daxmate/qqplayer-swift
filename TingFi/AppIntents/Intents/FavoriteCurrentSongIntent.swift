@@ -1,10 +1,10 @@
 //
 //  FavoriteCurrentSongIntent.swift
-//  QQPlayer
+//  TingFi
 //
-//  Explicit App Shortcut for phrases such as "Like this song in QQPlayer".
+//  Explicit App Shortcut for phrases such as "Like this song in TingFi".
 //  The audio affinity schema can handle named SongEntity values on iOS 27,
-//  but Siri does not consistently bind "this song" to the current QQPlayer
+//  but Siri does not consistently bind "this song" to the current TingFi
 //  track. This parameter-free intent makes that use case deterministic.
 //
 
@@ -14,7 +14,7 @@ import AppIntents
 struct FavoriteCurrentSongIntent: AppIntent {
     static let title: LocalizedStringResource = "Favorite Current Song"
     static let description = IntentDescription(
-        "Adds the currently playing QQPlayer song to Liked Songs.",
+        "Adds the currently playing TingFi song to Liked Songs.",
         categoryName: "Playback"
     )
     static let openAppWhenRun = false
@@ -47,7 +47,7 @@ enum FavoriteCurrentSongError: Error, CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .nothingPlaying:
-            "There isn't a song playing in QQPlayer right now."
+            "There isn't a song playing in TingFi right now."
         }
     }
 }

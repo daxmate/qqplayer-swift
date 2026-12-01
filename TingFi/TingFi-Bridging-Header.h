@@ -1,6 +1,6 @@
 //
-//  QQPlayer-Bridging-Header.h
-//  QQPlayer
+//  TingFi-Bridging-Header.h
+//  TingFi
 //
 //  Objective-C to Swift bridging header
 //

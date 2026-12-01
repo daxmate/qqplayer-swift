@@ -1,4 +1,4 @@
-# QQPlayer 架构分析报告
+# TingFi 架构分析报告
 
 > 只读分析（2026-08-29），基于当前仓库状态（git log 仅 1 个 commit: 1.2.4）。
 > 统计口径：77 个 Swift 文件，约 34,199 行（含 Widget/Share/Siri 扩展与测试）。
@@ -16,7 +16,7 @@
 | 构建方式 | **xcodeproj 直接构建**，无 project.yml/Package.swift；Xcode 16 的 folder-synchronized groups（文件自动纳入 target） |
 | SPM 依赖 | ① **GRDB.swift**（upToNextMajorVersion，SQLite ORM）② **SFBAudioEngine 0.13.0**（exactVersion，sbooth，FLAC/Opus/Vorbis/DSD 解码 + 元数据读写） |
 | 系统框架 | AVFoundation/AVFAudio、SwiftUI、UIKit、Intents/AppIntents、CarPlay（CPTemplate）、WidgetKit、UniformTypeIdentifiers、CryptoKit、ImageIO |
-| Target 清单 | QQPlayer（主 App）、PlayerWidgetExtension、Share（SLComposeServiceViewController）、SiriIntentsExtension（legacy SiriKit）、TingFiSiriTests（XCUITest bundle） |
+| Target 清单 | TingFi（主 App）、PlayerWidgetExtension、Share（SLComposeServiceViewController）、SiriIntentsExtension（legacy SiriKit）、TingFiSiriTests（XCUITest bundle） |
 | Bundle ID | com.daxmate.qqplayer.ios |
 | 密钥 | .env 模板（Spotify client id/secret、Discogs consumer key/secret），EnvironmentLoader 注入 |
 
@@ -30,7 +30,7 @@
 - **数据流**：
   1. `AppCoordinator.initialize()`（App 入口 `.task`）→ iCloud 状态检查 → `LibraryIndexer.start()` 扫描 → GRDB 落库 → `@Published tracks` → 各 Screen 刷新；
   2. 播放：`PlayerView`/`MiniPlayerView` 持 `@StateObject playerEngine`，`PlayerEngine.progress`（独立 ObservableObject）以 **10Hz Timer** 驱动进度条/歌词，避免整个播放页高频重建；
-  3. 跨组件通信用 **NotificationCenter**：`LibraryNeedsRefresh`、`MinimizePlayer`、`BackgroundColorChanged`、`qqplayerSettingsDidChange`（刻意不用 UserDefaults.didChange 避免整库重绘）、`iCloudAuthStatusChanged`、`NavigateToPlaylist`。
+  3. 跨组件通信用 **NotificationCenter**：`LibraryNeedsRefresh`、`MinimizePlayer`、`BackgroundColorChanged`、`tingfiSettingsDidChange`（刻意不用 UserDefaults.didChange 避免整库重绘）、`iCloudAuthStatusChanged`、`NavigateToPlaylist`。
 - **状态持久化**：设置 `DeleteSettings`（UserDefaults JSON，带 Codable 默认值容错）；曲库 GRDB SQLite；收藏/播放列表/播放器状态双写 iCloud（JSON 文件）与本地 Documents；播放器状态 `PlayerState`（含当前曲、队列、进度、循环/随机开关，列表截断 100 首）。
 - **并发**：主 App Swift 6 严格并发，Service 大量 `@MainActor`，耗时 IO 用 `Task.detached`/nonisolated 方法；DB 读写 `DatabaseManager.read/write` 同步封装。
 - **坑点意识强**：代码里有大量针对真实场景的注释（CarPlay 下勿重配 audio session、后台 10Hz timer 触发 watchdog、旧版 silent-pause 循环的废除说明等），工程质量高于一般开源播放器。

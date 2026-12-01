@@ -1,5 +1,5 @@
 //  PlayerEngine+NowPlaying+Mac.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS Now Playing / media-key handling for PlayerEngine: MPRemoteCommandCenter
 //  wiring plus MPNowPlayingInfoCenter updates and the macOS playback timer.

@@ -1,6 +1,6 @@
 //
 //  PlaylistDetailScreen.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单**详情页**主体：全部 stored property（曲目/编辑态/封面/排序/歌手名缓存）+ `body`
 //  （封面区 + 歌单信息 + 曲目列表 + 滑动操作 + 排序菜单 + 封面选择）。
@@ -368,7 +368,7 @@ struct PlaylistDetailScreen: View {
         .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in
             loadPlaylistTracks()
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             settings = DeleteSettings.load()
         }
         .confirmationDialog(NSLocalizedString("playlist_cover", value: "Playlist Cover", comment: ""), isPresented: $showCoverOptions) {

@@ -1,6 +1,6 @@
 //
 //  MacReclaimAreaView.swift
-//  QQPlayer
+//  TingFi
 //
 //  设置 →「音乐库」→「回收区」（macOS）：生产回收区 `<曲库根>/.Trash` 的
 //  **查看 / 恢复 / 彻底删除**（2026-09-29 回收区管理批）。

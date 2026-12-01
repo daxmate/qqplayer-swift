@@ -1,6 +1,6 @@
 //
 //  AudioMetadataParser+Basic.swift
-//  QQPlayer
+//  TingFi
 //
 //  基础解析域：内嵌封面检测、文件名基础解析（避免 SFB 解析挂起）。
 //

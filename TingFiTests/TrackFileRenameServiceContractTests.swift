@@ -28,7 +28,7 @@ private enum TrackFileRenameContract {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
 
     /// 文件系统改名/搬迁调用的标记（代码域内匹配，**按标识符边界判定，不是裸子串**）。
     ///

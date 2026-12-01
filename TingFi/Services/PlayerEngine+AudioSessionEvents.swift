@@ -1,5 +1,5 @@
 //  PlayerEngine+AudioSessionEvents.swift
-//  QQPlayer
+//  TingFi
 //
 //  Audio-session notification wiring and handlers for PlayerEngine (iOS):
 //  interruption, route change, engine reconfiguration and memory warnings.

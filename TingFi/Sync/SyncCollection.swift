@@ -1,6 +1,6 @@
 //
 //  SyncCollection.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M3-3a）同步集合语义 + manifest 过滤（纯逻辑，零 IO）。
 //

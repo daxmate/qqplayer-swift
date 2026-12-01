@@ -1,6 +1,6 @@
 //
 //  MacTrackColumnFit.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  曲目列表三根弹性列的渲染期宽度收敛（2026-11-25 从 MacTrackColumnResizer.swift 拆出，

@@ -397,7 +397,7 @@ extension UIAccentContract {
 
     /// App 源码（不含测试：测试里会出现「反例写法」字符串，不该自判）
     static func appSourceFiles(repoRoot: URL) -> [URL] {
-        swiftFiles(under: ["QQPlayer"], repoRoot: repoRoot)
+        swiftFiles(under: ["TingFi"], repoRoot: repoRoot)
     }
 }
 
@@ -640,7 +640,7 @@ struct UIAccentContractTests {
     /// 被守住的 bug：旧写法在 App/Scene body 与浮窗装配里直接求值
     /// `MacAppearance.currentAccentColor`（静态计算属性，读 `DeleteSettings`，本身不可观察）。
     /// 那些 body 没有可观察依赖 ⇒ 换色后不重新求值 ⇒ 环境值/ tint 仍是启动时那份，
-    /// 只有自带 `.onReceive(.qqplayerSettingsDidChange)` 的视图变色（用户看到的
+    /// 只有自带 `.onReceive(.tingfiSettingsDidChange)` 的视图变色（用户看到的
     /// 「只有部分 UI 变色」）。这是**语义**错误，编译器、`Color.accentColor` 规则、
     /// 截图都抓不到，只能守源码形状。
     ///

@@ -1,5 +1,5 @@
 //  FavoriteBatchLogic.swift
-//  QQPlayer
+//  TingFi
 //
 //  批量「加入喜欢 / 移出喜欢」的决策纯逻辑（审计 B5 · 🔴-1）。
 //

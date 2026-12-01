@@ -1,6 +1,6 @@
 //
 //  MacSettingsWindowGlass.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  设置窗「整窗玻璃」—— v2（2026-11-24）：与主窗**同一套封面模糊底**。

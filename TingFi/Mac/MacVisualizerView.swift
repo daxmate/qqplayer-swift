@@ -1,6 +1,6 @@
 //
 //  MacVisualizerView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS player spectrum visualizer (D4, web 版 Visualizer 对齐——bars 起步)。
 //  画 32 段对数频谱条（MacSpectrumAnalyzer 数据），数据到达即重绘（~30fps）。
@@ -14,7 +14,7 @@ import SwiftUI
 /// 系统强调色而非 App tint，故读 App 根注入的 `\.appAccentColor` 环境值
 /// （2026-09-05 改为直读 MacAppearance，2026-09-15 M2 收口为 currentAccentColor；
 /// 2026-11-13 改为读环境值——刷新由 `AccentInjector` 的可观察 store 负责，
-/// 本视图不再自带 `.onReceive(.qqplayerSettingsDidChange)` 第二条刷新路径）。
+/// 本视图不再自带 `.onReceive(.tingfiSettingsDidChange)` 第二条刷新路径）。
 ///
 /// ⚠️ 重绘驱动（2026-09-12 修「播放中频谱条恒为最低高度、贴成一条虚线」）：
 /// 2026-09-08 曾把数据订阅换成「直读 levels + TimelineView(.animation) 驱动」，

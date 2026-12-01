@@ -1,6 +1,6 @@
 //
 //  MacUpdateController.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  更新功能的唯一状态机（App 级对象，App 场景根注入）：

@@ -1,6 +1,6 @@
 //
 //  EnvironmentLoader.swift
-//  QQPlayer
+//  TingFi
 //
 //  Environment variable loader for API keys and configuration
 //

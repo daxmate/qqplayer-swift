@@ -1,6 +1,6 @@
 //
 //  MacTrackListView+LocateScroll.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲库列表「定位当前播放」的滚动落地（Mac 专属，2026-09-28）。
 //

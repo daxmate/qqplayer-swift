@@ -1,6 +1,6 @@
 //
 //  LibraryIndexer+SharedImport.swift
-//  QQPlayer
+//  TingFi
 //
 //  共享容器导入（App Group / Share Extension）：processSharedURLs /
 //  processLegacySharedFiles。

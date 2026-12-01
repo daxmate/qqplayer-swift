@@ -1,6 +1,6 @@
 //
 //  SyncLibraryPushController+Concurrency.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步阶段 C（2026-11-11）：推送控制器的**文件级并发派发**（与状态机/账目分离，
 //  沿用 SyncCollectionSyncCoordinator+Execution 的「主类放状态、扩展放流程」写法）。

@@ -1,6 +1,6 @@
 //
 //  CarPlay+PlayerPageCache.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放页渲染缓存（纯内存，不碰模板 API）。
 //

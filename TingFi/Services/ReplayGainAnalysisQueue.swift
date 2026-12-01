@@ -1,6 +1,6 @@
 //
 //  ReplayGainAnalysisQueue.swift
-//  QQPlayer
+//  TingFi
 //
 //  ReplayGain 后台补算队列（Phase 2）：对缺 ReplayGain 数据的曲目本地分析，
 //  专辑模式在整张可分析时算 album gain。

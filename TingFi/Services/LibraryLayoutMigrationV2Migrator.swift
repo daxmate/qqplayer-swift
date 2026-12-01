@@ -1,6 +1,6 @@
 //
 //  LibraryLayoutMigrationV2Migrator.swift
-//  QQPlayer
+//  TingFi
 //
 // target: ios-only（iOS 沙盒：`Documents/` 根部收敛为「只留 `Music/` 可见」）
 //

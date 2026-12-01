@@ -1,6 +1,6 @@
 //
 //  MacDownloadProgressRing.swift
-//  QQPlayer
+//  TingFi
 //
 //  下载进度圆环（在线下载行尾 / search anything 徽标共用，2026-09 B2 批；
 //  TingFiMac target only）。语义对齐 web 下载进度展示：

@@ -1,6 +1,6 @@
 //
 //  SettingsLibraryView.swift
-//  QQPlayer
+//  TingFi
 // target: ios-only
 //
 //  设置 → 资料库（原 SettingsView 的 librarySection Section + 回收区入口 +

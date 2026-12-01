@@ -1,9 +1,9 @@
 //
 //  QuarkClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  夸克网盘客户端（web 版 backend/quark_provider.py 538 行移植，E2 下载批 2026-09）。
-//  QQPlayer 共享层：Services 文件 iOS 也编译（禁 AppKit/UIKit），TingFiMac target
+//  TingFi 共享层：Services 文件 iOS 也编译（禁 AppKit/UIKit），TingFiMac target
 //  走 B1A 白名单（pbxproj membershipExceptions）。web 为唯一事实源，语义逐字对齐。
 //
 //  语义对齐（web quark_provider.py，此处逐条注释）：
@@ -14,7 +14,7 @@
 //    service/account 见 QuarkKeychainCookieStore；与 SyncIdentity 同步私钥同款
 //    系统安全存储，不再落明文盘）。每次请求都从钥匙串重载 cookie，
 //    登录态变更（扫码/退出）立即可见（web _get_drive_client 语义）
-//  - 旧版明文文件（Application Support/QQPlayerMac/quark_cookies.json）首次读取时
+//  - 旧版明文文件（Application Support/TingFiMac/quark_cookies.json）首次读取时
 //    迁入钥匙串并安全删除（migrateLegacyCookieFileIfNeeded）；迁移/钥匙串失败有
 //    日志，并保留旧文件降级可读（不静默丢登录态）
 //  - 分享解析：resolve_share(share_url) 匿名列文件（sharepage/token + sharepage/detail，
@@ -131,9 +131,9 @@ struct QuarkClient {
     static let maxShareDepth = 3              // 目录递归深度上限，防炸
     static let sharePageSize = 50
 
-    /// 旧版明文 cookie 文件默认路径：Application Support/QQPlayerMac/quark_cookies.json
+    /// 旧版明文 cookie 文件默认路径：Application Support/TingFiMac/quark_cookies.json
     /// （与 DatabasePathResolver macDatabaseURL 同目录惯例；web 存 Application
-    /// Support/qqplayer——Mac 端沿用 QQPlayerMac 目录）。
+    /// Support/tingfi——Mac 端沿用 TingFiMac 目录）。
     /// ⚠️ **已不再是主存储**：仅作迁移来源与降级读路径（主存储在钥匙串
     /// QuarkKeychainCookieStore）；路径注入便于测试。
     /// ⚠️ 本默认值仅供 macOS 运行期使用：iOS 沙盒无 homeDirectoryForCurrentUser
@@ -143,7 +143,7 @@ struct QuarkClient {
         let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? fileManager.temporaryDirectory
         return appSupport
-            .appendingPathComponent("QQPlayerMac", isDirectory: true)
+            .appendingPathComponent("TingFiMac", isDirectory: true)
             .appendingPathComponent("quark_cookies.json")
     }
 
@@ -164,7 +164,7 @@ struct QuarkClient {
     let cookieStore: any QuarkCookieStoring
 
     /// 旧版明文 cookie 文件路径：仅作**迁移来源**与降级读路径；
-    /// nil = 不迁移（测试注入文件后端时）。默认 App Support/QQPlayerMac/quark_cookies.json。
+    /// nil = 不迁移（测试注入文件后端时）。默认 App Support/TingFiMac/quark_cookies.json。
     let legacyCookieFileURL: URL?
 
     /// 旧文件迁移只尝试一次（避免每次请求都扫盘）

@@ -41,7 +41,7 @@ func expectEqual<T: Equatable>(_ actual: T, _ expected: T, _ message: String) {
 
 @MainActor
 func runChecks() -> Int {
-    let suiteName = "qqplayer.macViewMenuState.harness"
+    let suiteName = "tingfi.macViewMenuState.harness"
     guard let defaults = UserDefaults(suiteName: suiteName) else {
         print("❌ 无法创建 UserDefaults suite \(suiteName)")
         return 1

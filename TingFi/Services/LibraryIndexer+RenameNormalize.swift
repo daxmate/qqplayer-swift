@@ -1,6 +1,6 @@
 //
 //  LibraryIndexer+RenameNormalize.swift
-//  QQPlayer
+//  TingFi
 //
 //  索引自愈改名（2026-09-28「曲库命名对齐」批 A）。
 //

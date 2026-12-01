@@ -1,6 +1,6 @@
 //
 //  LibraryView+SyncFeedback.swift
-//  QQPlayer
+//  TingFi
 //
 //  音乐库主页**同步反馈 + 下拉刷新编排**：
 //    · toast 唯一呈现点（`presentToast`）与结果分级（`showSyncFeedback`）；

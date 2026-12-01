@@ -1,6 +1,6 @@
 //
 //  CarPlay+SmartPlaylists.swift
-//  QQPlayer
+//  TingFi
 //
 //  CarPlay 歌单页「自动歌单」区：快照组装（最近添加 / 最近播放 / 常听排行 / 年代）
 //  与二级页推入。条目组装走 SmartPlaylistSections（不依赖 CarPlay，另有单测）。

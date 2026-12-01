@@ -1,6 +1,6 @@
 //
 //  RecommendationEngine+Observability.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 P1 观测：一次推荐一条 summary（AppLog.info）+ 每道闸 in/out 计数。
 //  从 RecommendationEngine.swift 拆出：加观测后文件触及 600 行结构预算，本次只搬家、不改行为。

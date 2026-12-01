@@ -480,7 +480,7 @@ struct IdentityTableListUniquenessTests {
     @Test("(c) identityCoupledTables 全仓只 1 处定义，且声明文件与白名单双向一致")
     func declarationAppearsExactlyOnce() throws {
         let swiftFiles: [(relativePath: String, url: URL)] = try IdentityTableContract.swiftFiles(
-            under: ["QQPlayer", "TingFiTests"]
+            under: ["TingFi", "TingFiTests"]
         )
         #expect(!swiftFiles.isEmpty, "扫不到任何 Swift 源文件 —— 仓库根路径推导失效（fail-closed）")
 
@@ -538,7 +538,7 @@ struct IdentityTableListUniquenessTests {
     @Test("(c2) 生产代码不得出现第二份「引用表集合」（集合字面量里含 ≥2 张引用表名）")
     func noSecondReferenceTableList() throws {
         // 只扫生产代码：测试里引用表名做断言是正当的，生产里第二份名单才是问题。
-        let swiftFiles: [(relativePath: String, url: URL)] = try IdentityTableContract.swiftFiles(under: ["QQPlayer"])
+        let swiftFiles: [(relativePath: String, url: URL)] = try IdentityTableContract.swiftFiles(under: ["TingFi"])
         var offenders: [String] = []
         for file in swiftFiles {
             if Self.listOwnerWhitelist.contains(file.relativePath) { continue }

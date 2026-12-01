@@ -1,6 +1,6 @@
 //
 //  SyncSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1-UI）iOS 同步设置页（docs §10 Client 侧）：
 //  1. 本机 Device ID（短格式；本端是移动端身份，展示便于主机核对/手输反向配对）

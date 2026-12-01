@@ -1,6 +1,6 @@
 //
 //  KaraokeControlBar.swift
-//  QQPlayer
+//  TingFi
 //
 //  跟唱模式底部控制条：播放控制三键 + 倍速 / 单句循环 / AB 循环（对齐桌面 ControlBar 语义）
 //

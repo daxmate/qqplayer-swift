@@ -1,4 +1,4 @@
-# QQPlayer 局域网配对与同步设计（S2）
+# TingFi 局域网配对与同步设计（S2）
 
 > 2026-09-08 定稿方向：配对 = Ed25519 TOFU + QR 扫码（主）/ 手动输 ID（备）；
 > 同步 = 主机(Host)-移动端(Client) 模型，纯 Swift 闭环（不依赖 Python）。
@@ -13,7 +13,7 @@
 ## 1. 角色与拓扑
 
 ```
-macOS QQPlayer（Host / 服务端）        iOS QQPlayer（Client / 移动端）
+macOS TingFi（Host / 服务端）        iOS TingFi（Client / 移动端）
 ├─ 曲库 ~/Music/QQPlayer（内容源）      ├─ 本地沙盒 Documents 曲库（镜像/子集）
 ├─ 内嵌 SyncServer（App 运行即服务）    ├─ SyncClient（活跃时自动同步）
 ├─ 同步 UI（设备/集合/推送拉取）        ├─ 配对管理（多台主机）
@@ -37,7 +37,7 @@ macOS QQPlayer（Host / 服务端）        iOS QQPlayer（Client / 移动端）
 
 ## 3. 发现（mDNS / Bonjour）
 
-- 服务类型 `_qqplayer-sync._tcp`；Host 广播：设备名 + 协议版本（**不广播完整 Device ID**）
+- 服务类型 `_tingfi-sync._tcp`；Host 广播：设备名 + 协议版本（**不广播完整 Device ID**）
 - Client 活跃时浏览并解析；连接后以指纹验证身份（广播内容本身不可信）
 - Bonjour 为跨平台标准（未来 Android NsdManager / 手动 IP 兜底）
 

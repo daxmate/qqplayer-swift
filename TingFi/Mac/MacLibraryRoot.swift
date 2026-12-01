@@ -1,6 +1,6 @@
 //
 //  MacLibraryRoot.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS「曲库 = 单一地址」的**唯一 IO 入口**（TingFiMac target only）。
 //

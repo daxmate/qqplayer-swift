@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogNotReadyResponder.swift
-//  QQPlayer
+//  TingFi
 //
 //  门控期的「轻量应答端」（2026-11-03）：曲库索引未到终态时，iOS 不装配完整的数据同步端
 //  （SyncChangeLogPeer），但**不能沉默**——沉默会让 Mac 端每轮都等满 20s 应答窗口，

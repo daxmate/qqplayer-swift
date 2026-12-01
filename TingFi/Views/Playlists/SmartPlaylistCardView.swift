@@ -1,6 +1,6 @@
 //
 //  SmartPlaylistCardView.swift
-//  QQPlayer
+//  TingFi
 //
 //  Pinned card for one automatic playlist (自动歌单) on the playlist page.
 //  Visually mirrors PlaylistCardView (square artwork area plus two text

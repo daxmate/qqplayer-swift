@@ -1,6 +1,6 @@
 //
 //  MacSpectrumDSP.swift
-//  QQPlayer
+//  TingFi
 //
 //  实时频谱 DSP 核（2026-09-12 审计批次 B4 · M3；Accelerate/AVFoundation 双端可用，
 //  故放共享 Services 层以便在 iOS 测试 target 单测）。

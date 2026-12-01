@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+Tracks.swift
-//  QQPlayer
+//  TingFi
 //
 //  曲目写入真值：upsert / 重复判定与陈旧清理、身份迁移（stableId·路径）、按路径查曲目、
 //  歌手关联写入、批量刮削目标查询。

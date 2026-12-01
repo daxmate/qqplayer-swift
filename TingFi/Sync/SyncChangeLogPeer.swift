@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogPeer.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-1）播放数据 changeLog 帧的会话层处理器：把对端推来的
 //  change_log_pull / change_log_push 解码 → 接 LWW 对账逻辑 → 应用胜出条目。

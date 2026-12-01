@@ -35,7 +35,7 @@ private enum FolderPlaylistRemovalFixtures {
         .deletingLastPathComponent()
 
     /// 被移除符号的来源面（应用码 + 共享扩展）。
-    static let scannedDirectories = ["QQPlayer", "Share"]
+    static let scannedDirectories = ["TingFi", "Share"]
 
     static let scanningPath = "TingFi/Services/LibraryIndexer+Scanning.swift"
     static let sharedImportPath = "TingFi/Services/LibraryIndexer+SharedImport.swift"
@@ -63,7 +63,7 @@ private enum FolderPlaylistRemovalFixtures {
     ]
 
     /// 每个扫描目录的文件数下限（防“目录枚举失败但返回空数组”把契约变成恒真）。
-    static let minimumScannedFiles: [String: Int] = ["QQPlayer": 100, "Share": 1]
+    static let minimumScannedFiles: [String: Int] = ["TingFi": 100, "Share": 1]
 
     enum FixtureError: Error, CustomStringConvertible {
         case sourceUnreadable(String)
@@ -171,7 +171,7 @@ private enum FolderPlaylistRemovalFixtures {
         throw FixtureError.functionNotFound(name)
     }
 
-    /// 全仓（QQPlayer + Share）剥注释/字符串后的残留命中：`相对路径: 符号`。
+    /// 全仓（TingFi + Share）剥注释/字符串后的残留命中：`相对路径: 符号`。
     static func residueHits() throws -> [String] {
         var hits: [String] = []
         for directory in scannedDirectories {
@@ -391,7 +391,7 @@ struct FolderPlaylistRemovalMigrationTests {
 struct FolderPlaylistResidueContractTests {
     private typealias Fixtures = FolderPlaylistRemovalFixtures
 
-    @Test("剥注释/字符串后，QQPlayer + Share 全仓不再出现被移除的符号")
+    @Test("剥注释/字符串后，TingFi + Share 全仓不再出现被移除的符号")
     func repositoryHasNoResidue() throws {
         let hits = try Fixtures.residueHits()
         #expect(hits.isEmpty, "仍有 folder 歌单残留符号：\(hits)")

@@ -26,7 +26,7 @@ struct LocalDeviceNameTests {
 
     /// 独立 suite 的 UserDefaults（用完即清，不碰 standard）。
     private func makeDefaults() throws -> (defaults: UserDefaults, suite: String) {
-        let suite = "qqplayer.tests.local-device-name.\(UUID().uuidString)"
+        let suite = "tingfi.tests.local-device-name.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defaults.removePersistentDomain(forName: suite)
         return (defaults, suite)

@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+TracksRead.swift
-//  QQPlayer
+//  TingFi
 //
 //  Track read queries (by id / stableId / album / artist / pagination / counts / favorite
 //  list) for DatabaseManager.

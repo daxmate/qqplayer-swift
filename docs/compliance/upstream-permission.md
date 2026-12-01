@@ -8,11 +8,11 @@
 |---|---|
 | 授权人（版权人） | **Raphael Boullay Le Fur** — GitHub [`clquwu`](https://github.com/clquwu) · 邮箱 `raphaelboullaylefur@proton.me` |
 | 上游项目 | [Cosmos Music Player](https://github.com/clquwu/Cosmos-Music-Player)（GPL-3.0，上游版权人；83 次提交中 82 次为其本人） |
-| 被授权项目 | **QQPlayer**（本仓库 `daxmate/qqplayer-swift`）及其衍生作品 |
+| 被授权项目 | **TingFi**（本仓库 `daxmate/qqplayer-swift`）及其衍生作品 |
 | 授权内容 | GPLv3 **§7 additional permission**：允许通过 **Apple App Store** 分发，不受与 GPL-3.0 冲突的平台条款（DRM 包装、设备数限制、Apple 单方下架权等）限制 |
 | 授权形式 | 电子邮件回复（回复我们 2026-09-14 发出的书面请求） |
 | 授权时间 | **2026-09-14 19:49（Asia/Shanghai）** |
-| 我方请求主题 | `Additional permission request under GPLv3 §7 — QQPlayer, a GPL-3.0 fork of Cosmos Music Player` |
+| 我方请求主题 | `Additional permission request under GPLv3 §7 — TingFi, a GPL-3.0 fork of Cosmos Music Player` |
 
 ## 二、授权人回复原文（逐字转录）
 
@@ -28,7 +28,7 @@ Sent from Proton Mail for Android
 
 ## 三、凭据解读与边界
 
-1. **指向明确**：该回复的邮件主题即为我们的 §7 附加许可请求（点名 QQPlayer），"that" 指向该请求本身 → 构成版权人对该请求的**明示同意**。
+1. **指向明确**：该回复的邮件主题即为我们的 §7 附加许可请求（点名 TingFi），"that" 指向该请求本身 → 构成版权人对该请求的**明示同意**。
 2. **覆盖范围**：覆盖 Cosmos Music Player 中由 Raphael Boullay Le Fur 持有的全部版权。上游另一位贡献者（`mariana0pachon`）仅有一次 README 文档改动，不涉及代码版权。
 3. **不改变 GPL 义务**：本附加许可仅解除"App Store 分发条款与 GPL-3.0 §10 冲突"这一项限制；本仓库整体仍为 GPL-3.0，**LICENSE / NOTICE / 完整对应源码继续公开**。
 4. **非法律意见**：本文档为工程侧的合规凭据归档与事实陈述，不构成法律意见；重大商业决策建议咨询执业律师。

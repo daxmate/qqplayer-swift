@@ -1,6 +1,6 @@
 //
 //  SyncPeerSession+Frames.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2a）会话收帧分发与各阶段处理器（SyncPeerSession extension）。
 //

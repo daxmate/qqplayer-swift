@@ -1,6 +1,6 @@
 //
 //  WidgetData.swift
-//  QQPlayer
+//  TingFi
 //
 //  Shared data models for widget communication
 //

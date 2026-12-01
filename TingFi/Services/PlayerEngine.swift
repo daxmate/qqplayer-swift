@@ -1,5 +1,5 @@
 //  PlayerEngine.swift
-//  QQPlayer
+//  TingFi
 //
 //  Audio playback engine using AVAudioEngine for high-resolution FLAC playback
 //
@@ -251,7 +251,7 @@ class PlayerEngine: NSObject {
         // 语言热切换：显示方向变了，已推送的锁屏 / 控制中心文案要重发一次。
         notificationObservers.append(
             NotificationCenter.default.addObserver(
-                forName: .qqplayerLanguageDidChange,
+                forName: .tingfiLanguageDidChange,
                 object: nil,
                 queue: nil
             ) { @Sendable [weak self] _ in
@@ -363,7 +363,7 @@ class PlayerEngine: NSObject {
             "lastSavedAt": Date(),
         ]
 
-        UserDefaults.standard.set(playerState, forKey: "QQPlayerState")
+        UserDefaults.standard.set(playerState, forKey: "TingFiState")
         UserDefaults.standard.synchronize()
         AppLog.info(.general, "✅ Player state saved to UserDefaults (offline, per-device)")
 
@@ -413,7 +413,7 @@ class PlayerEngine: NSObject {
     }
 
     func restoreUIStateOnly() async {
-        guard let playerStateDict = UserDefaults.standard.dictionary(forKey: "QQPlayerState") else {
+        guard let playerStateDict = UserDefaults.standard.dictionary(forKey: "TingFiState") else {
             AppLog.info(.general, "📭 No saved player state found in UserDefaults")
             return
         }

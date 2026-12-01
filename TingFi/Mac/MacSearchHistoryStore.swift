@@ -1,8 +1,8 @@
 //
 //  MacSearchHistoryStore.swift
-//  QQPlayer
+//  TingFi
 //
-//  在线搜索历史存储（网易云/歌曲海合并列表，2026-09 B2 批；QQPlayerMac only）。
+//  在线搜索历史存储（网易云/歌曲海合并列表，2026-09 B2 批；TingFiMac only）。
 //  用户拍板：合并一个历史列表 + 点历史项 = 填词 + 切源 + 立即搜索。
 //  持久化 UserDefaults（key "onlineSearchHistory.v1"，JSON [SearchHistoryEntry]）：
 //  - add 同 keyword 去重置顶（同词更新 source）、上限 10 条

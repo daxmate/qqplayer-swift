@@ -1,6 +1,6 @@
 //
 //  SettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  iOS 设置首页（齿轮 → sheet）。
 //  2026-11-12 设置页分类化（用户拍板 A 方案）：原「一个 Form 平铺约 10 个 Section」

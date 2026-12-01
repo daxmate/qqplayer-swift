@@ -118,9 +118,9 @@ struct MacUpdateSHA256Tests {
     @Test("文件流式摘要与内存摘要一致")
     func fileDigestMatchesDataDigest() throws {
         let url = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("qqplayer-update-sha-" + UUID().uuidString + ".bin")
+            .appendingPathComponent("tingfi-update-sha-" + UUID().uuidString + ".bin")
         defer { try? FileManager.default.removeItem(at: url) }
-        let payload = Data("QQPlayer update fixture".utf8)
+        let payload = Data("TingFi update fixture".utf8)
         try payload.write(to: url)
         let fileDigest = try UpdateSHA256.hexDigest(ofFileAt: url)
         #expect(fileDigest == UpdateSHA256.hexDigest(of: payload))

@@ -39,7 +39,7 @@ scripts/preflight.sh --full     # quick + iOS / macOS 编译级验证，目标 <
 | quick | `python3 scripts/check-target-membership.py`（有 `HEAD~1` 时带 `--base HEAD~1`） | Swift job「Target membership (guard)」 |
 | quick | `bash scripts/run-local-sync-tests.sh` | local-harness job（swiftc 直编，无模拟器） |
 | full | `xcbuild.sh build -scheme TingFi -destination 'generic/platform=iOS Simulator' -configuration Debug` | Swift job 的编译面（不含 test） |
-| full | `xcbuild.sh build -scheme TingFiMac -configuration Debug`（`QQPLAYER_DD=build/DerivedDataMac`） | macOS job「Build QQPlayerMac」 |
+| full | `xcbuild.sh build -scheme TingFiMac -configuration Debug`（`QQPLAYER_DD=build/DerivedDataMac`） | macOS job「Build TingFiMac」 |
 
 ## 四、实测耗时（2026-11-13，xmini / Xcode 27.2）
 

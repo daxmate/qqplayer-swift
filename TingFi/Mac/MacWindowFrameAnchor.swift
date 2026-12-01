@@ -1,6 +1,6 @@
 //
 //  MacWindowFrameAnchor.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  掩码手术（`styleMask` 增删 `.fullSizeContentView`）的**帧锚定唯一实现**（2026-11-24）。

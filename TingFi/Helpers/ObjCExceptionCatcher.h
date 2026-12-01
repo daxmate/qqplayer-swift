@@ -1,6 +1,6 @@
 //
 //  ObjCExceptionCatcher.h
-//  QQPlayer
+//  TingFi
 //
 //  Catches Objective-C exceptions that Swift can't handle
 //

@@ -1,6 +1,6 @@
 //
 //  SyncLyricsResend.swift
-//  QQPlayer
+//  TingFi
 //
 //  F2（2026-09-16）对齐歌词**补发通道**的纯逻辑：对账计划 + 账目形状 + 状态机。
 //

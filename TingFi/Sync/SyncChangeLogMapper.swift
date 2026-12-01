@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogMapper.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-2a）**收发两侧的映射变换**：行内歌曲引用提取（`SyncTrackReference`）、
 //  未定位原因 / 本地化结果 / 发送侧身份缺口诊断（`SyncEntryUnresolvedReason` /

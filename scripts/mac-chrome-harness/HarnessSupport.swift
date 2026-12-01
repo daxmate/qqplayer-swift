@@ -121,7 +121,7 @@ final class ChromeFixture {
             backing: .buffered,
             defer: false
         )
-        window.title = "QQPlayer"
+        window.title = "TingFi"
         window.isOpaque = true
 
         split = NSSplitViewController()
@@ -145,7 +145,7 @@ final class ChromeFixture {
         }
 
         toolbarDelegate = ChromeToolbarDelegate(identifiers: identifiers)
-        toolbar = NSToolbar(identifier: "qqplayer-mac-chrome-harness")
+        toolbar = NSToolbar(identifier: "tingfi-mac-chrome-harness")
         toolbar.delegate = toolbarDelegate
         toolbar.displayMode = .iconOnly
         toolbar.allowsUserCustomization = false

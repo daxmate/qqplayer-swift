@@ -1,6 +1,6 @@
 //
 //  DatabaseSuspensionCoordinator.swift
-//  QQPlayer
+//  TingFi
 //
 //  iOS 进程被挂起前暂停 GRDB（0xdead10cc 防护）：仅「后台且未播放」时暂停。
 //

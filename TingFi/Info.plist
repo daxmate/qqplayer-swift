@@ -25,7 +25,7 @@
 			<string>com.daxmate.qqplayer.ios</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>qqplayer</string>
+				<string>tingfi</string>
 			</array>
 		</dict>
 	</array>
@@ -34,6 +34,13 @@
 	<key>INAlternativeAppNames</key>
 	<array>
 		<dict>
+			<key>INAlternativeAppName</key>
+			<string>TingFi</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>ting fi</string>
+		</dict>
+		<dict>
+			<!-- 历史 Siri 名称：老用户的口头指令继续可用（更名不破坏既有习惯） -->
 			<key>INAlternativeAppName</key>
 			<string>QQPlayer</string>
 			<key>INAlternativeAppNamePronunciationHint</key>
@@ -104,7 +111,7 @@
 	<string>用于发现并连接同一局域网内的婷听设备（Mac/Windows/NAS），以配对并同步音乐库。</string>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_qqplayer-sync._tcp</string>
+		<string>_tingfi-sync._tcp</string>
 	</array>
 </dict>
 </plist>

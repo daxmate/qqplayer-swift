@@ -1,6 +1,6 @@
 //
 //  StateManagerModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  Player state persistence model and StateManager errors
 //

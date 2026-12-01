@@ -1,6 +1,6 @@
 //
 //  MacTagEditorView+RenameSave.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacTagEditorView` 的重命名段 / 重命名预览 / 保存 / 播放队列跟随（2026-09-21 从 `MacTagEditorView.swift` 纯搬家，零行为/UI 变化）。
 //

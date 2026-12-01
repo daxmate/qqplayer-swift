@@ -1,6 +1,6 @@
 //
 //  SyncUIState.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6（T3，2026-09-11）同步界面**决策纯逻辑**（平台无关，可单测）。
 //

@@ -1,6 +1,6 @@
 //
 //  MacAutoScrapeService.swift
-//  QQPlayer
+//  TingFi
 //
 //  「下载完成 → 后台自动刮削」编排（2026-11-14 用户拍板口径）。
 //

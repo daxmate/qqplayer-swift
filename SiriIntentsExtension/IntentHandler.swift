@@ -112,7 +112,7 @@ extension String {
         }
 
         let ignoredWords: Set<String> = [
-            "a", "an", "the", "song", "music", "track", "play", "please", "by", "from", "in", "on", "qqplayer",
+            "a", "an", "the", "song", "music", "track", "play", "please", "by", "from", "in", "on", "tingfi",
             "le", "la", "les", "un", "une", "chanson", "musique", "titre", "joue", "de", "du", "des", "dans", "sur",
         ]
         let queryTokens = query.split(separator: " ").map(String.init).filter { !ignoredWords.contains($0) }
@@ -403,7 +403,7 @@ struct SimpleFavorite: Codable, FetchableRecord {
             }.joined(separator: "\n")
 
             let prompt = """
-            A person asked Siri to play a song from their private QQPlayer library.
+            A person asked Siri to play a song from their private TingFi library.
             Spoken words can be misspelled or transcribed phonetically. Select the
             one catalog entry that most likely means the requested song. Consider
             title, artist, album, soundtrack/franchise names, abbreviations and
@@ -471,11 +471,11 @@ class IntentHandler: INExtension, INPlayMediaIntentHandling, INAddMediaIntentHan
             if mediaItems.isEmpty {
                 // A successful sentinel lets handling return a normal Siri
                 // failure response. Returning .unsupported makes Siri offer
-                // to "continue in QQPlayer", even though opening the app cannot
+                // to "continue in TingFi", even though opening the app cannot
                 // repair a genuinely missing library item.
                 let missing = INMediaItem(
-                    identifier: "qqplayer_not_found",
-                    title: "I couldn't find that song in QQPlayer",
+                    identifier: "tingfi_not_found",
+                    title: "I couldn't find that song in TingFi",
                     type: .song,
                     artwork: nil,
                     artist: nil
@@ -526,7 +526,7 @@ class IntentHandler: INExtension, INPlayMediaIntentHandling, INAddMediaIntentHan
 
     func handle(intent: INPlayMediaIntent, completion: @escaping (INPlayMediaIntentResponse) -> Void) {
         SiriDiag.log("EXT handle -> handleInApp items=\(intent.mediaItems?.compactMap { $0.identifier }.joined(separator: ",") ?? "none")")
-        if intent.mediaItems?.contains(where: { $0.identifier == "qqplayer_not_found" }) == true {
+        if intent.mediaItems?.contains(where: { $0.identifier == "tingfi_not_found" }) == true {
             completion(INPlayMediaIntentResponse(code: .failure, userActivity: nil))
             return
         }
@@ -845,7 +845,7 @@ class IntentHandler: INExtension, INPlayMediaIntentHandling, INAddMediaIntentHan
                 }
                 // Do not manufacture a successful item for a failed lookup.
                 // That forces Siri to launch the app and say "continue in
-                // QQPlayer" even though there is no matching library content.
+                // TingFi" even though there is no matching library content.
                 return []
             }
             print("❌ Unsupported media type with no name: \(mediaSearch.mediaType)")

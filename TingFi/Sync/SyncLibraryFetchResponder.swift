@@ -1,6 +1,6 @@
 //
 //  SyncLibraryFetchResponder.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M3-3b）Host 侧「按路径拉取」应答器：收 sync_fetch_request →
 //  曲库根内逐个解析 → **串行**用 M2b 的 SyncFileSender 推送 → 全部结束回

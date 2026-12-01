@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+Diagnostics.swift
-//  QQPlayer
+//  TingFi
 //
 //  身份缺失普查（只读诊断）：身份键缺口的三个面。
 //

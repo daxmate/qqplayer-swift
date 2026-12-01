@@ -1,6 +1,6 @@
 //
 //  PeerFileStateStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  同步覆盖确认台账 `sync_peer_file_state` 的存储层（批 2）：每 peer 一查，`(peer_id,
 //  relative_path)` 主键幂等 upsert。

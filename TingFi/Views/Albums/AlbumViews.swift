@@ -1,6 +1,6 @@
 //
 //  AlbumViews.swift
-//  QQPlayer
+//  TingFi
 //
 //  专辑**列表 / 网格主体**：`AlbumsScreen`（专辑网格 + 曲目索引预取 + 刷新）、
 //  空态 `EmptyAlbumsView`、专辑卡片 `AlbumCardView`（封面缩略图 + 曲目数）。
@@ -61,7 +61,7 @@ struct AlbumsScreen: View {
         .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in
             loadAlbums()
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             settings = DeleteSettings.load()
         }
     }

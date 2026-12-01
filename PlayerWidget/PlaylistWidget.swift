@@ -133,7 +133,7 @@ struct PlaylistCard: View {
     let themeColor: Color
 
     var body: some View {
-        Link(destination: URL(string: "qqplayer://playlist/\(playlist.id)")!) {
+        Link(destination: URL(string: "tingfi://playlist/\(playlist.id)")!) {
             VStack(spacing: 8) {
                 // Show custom cover if available, otherwise show album cover mashup (2x2 grid)
                 if let customPath = playlist.customCoverImagePath,

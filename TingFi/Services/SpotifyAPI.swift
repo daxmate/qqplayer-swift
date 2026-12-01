@@ -1,6 +1,6 @@
 //
 //  SpotifyAPI.swift
-//  QQPlayer
+//  TingFi
 //
 //  Spotify API service for fetching artist information
 //

@@ -1,6 +1,6 @@
 //
 //  ReplayGainModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  ReplayGain 设置数据模型：模式三态 + 预放大 + 防削波 + 后台补算开关。
 //  持久化走 UserDefaults（键值见 StorageKey）；视图层只依赖 ReplayGainManager。
@@ -90,13 +90,13 @@ struct ReplayGainSettings: Equatable, Sendable {
     }
 
     enum StorageKey {
-        static let mode = "qqplayer.replayGain.mode"
-        static let preampDB = "qqplayer.replayGain.preampDB"
-        static let preventClipping = "qqplayer.replayGain.preventClipping"
-        static let analyzeMissingTracks = "qqplayer.replayGain.analyzeMissingTracks"
-        static let lastActiveMode = "qqplayer.replayGain.lastActiveMode"
+        static let mode = "tingfi.replayGain.mode"
+        static let preampDB = "tingfi.replayGain.preampDB"
+        static let preventClipping = "tingfi.replayGain.preventClipping"
+        static let analyzeMissingTracks = "tingfi.replayGain.analyzeMissingTracks"
+        static let lastActiveMode = "tingfi.replayGain.lastActiveMode"
         /// 后台分析暂停状态（跨启动记住，用户暂停后不自动续跑）。
-        static let analysisPaused = "qqplayer.replayGain.analysisPaused"
+        static let analysisPaused = "tingfi.replayGain.analysisPaused"
     }
 
     /// 从 UserDefaults 读取；键缺失 → 默认值（默认开启、按曲目）。

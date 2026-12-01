@@ -1,5 +1,5 @@
 //  PlayerEngine+NowPlaying+Artwork.swift
-//  QQPlayer
+//  TingFi
 //
 //  Cover-art loading for PlayerEngine (iOS): ArtworkManager cache probe plus the
 //  AVAsset / FLAC PICTURE / DSD file parsers and the image-shaping helpers.

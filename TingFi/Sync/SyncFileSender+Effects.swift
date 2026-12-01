@@ -1,6 +1,6 @@
 //
 //  SyncFileSender+Effects.swift
-//  QQPlayer
+//  TingFi
 //
 //  发送端「效果执行」层（2026-11-13 从 SyncFileSender 拆出）：状态机在锁内只产出
 //  Action，所有发帧 / 落盘 / 用户回调都在锁外执行（同步回环下 ack 会重入，锁内回调必死锁）。

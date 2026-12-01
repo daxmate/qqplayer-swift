@@ -1,6 +1,6 @@
 //
 //  TagWriterService.swift
-//  QQPlayer
+//  TingFi
 //
 //  标签写入服务（web 版 backend/tag_editor.py 移植，E1 刮削批 2026-09）。
 //  引擎 = SFBAudioEngine writeMetadata（S0 冒烟已验证：mp3/flac/m4a 写 title/artist/
@@ -23,7 +23,7 @@
 //    → .mp3 时 year 渲染 "\(year)-01-01T00:00:00Z"（已验证写入 TDRC/TYER，读回 2018）；
 //    flac/m4a/ogg/opus 无此门槛，写 "\(year)" 即可
 //  ② SFB 读回 M4A albumTitle 为空（写入正确）→ 本服务不依赖 SFB 读回验证/回填；
-//    读侧统一走 AudioMetadataParser（QQPlayer 自家解析器）
+//    读侧统一走 AudioMetadataParser（TingFi 自家解析器）
 //
 //  调用方（MacTagEditorView / 批量）写完后：
 //  - 通知 UI 刷新（LibraryFolderContentChanged / LibraryNeedsRefresh）

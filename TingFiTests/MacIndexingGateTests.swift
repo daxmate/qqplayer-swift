@@ -86,7 +86,7 @@ private enum MacIndexingGateWiring {
         }
     }
 
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     /// 扫描面下限（防“目录枚举失败但返回空数组”把唯一写入入口变成恒真）
     static let minimumScannedFiles = 100
 

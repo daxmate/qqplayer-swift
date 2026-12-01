@@ -1,6 +1,6 @@
 //
 //  SyncFileSender.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2b）发送端：单文件分块上传。
 //

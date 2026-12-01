@@ -1,6 +1,6 @@
 //
 //  LibraryRoot.swift
-//  QQPlayer
+//  TingFi
 //
 //  曲库根与「存储路径 ↔ 绝对 URL」的**唯一入口**（2026-09-22 曲库文件夹化）。
 //
@@ -26,7 +26,7 @@
 //  `PlayerWidgetExtension` 立刻编译不过。⇒ 本文件**只允许 Foundation**。
 //
 //  macOS（2026-10-10 App 数据迁出 ~/Documents）：App 数据（封面 / 歌词 / 缓存 / 状态 /
-//  日志 / 元数据）的落点基准改为 `<Application Support>/QQPlayerMac`
+//  日志 / 元数据）的落点基准改为 `<Application Support>/TingFiMac`
 //  （`macAppSupportRootURL`，唯一入口）—— `~/Documents` 被 iCloud「桌面与文稿」接管后
 //  不该再落 App 数据。曲库根仍是 `~/Music/QQPlayer`（`MusicFolderResolver`），不受影响。
 //
@@ -99,16 +99,16 @@ enum LibraryRoot {
 
     // MARK: - macOS App 数据根（2026-10-10 从 ~/Documents 迁出）
 
-    /// macOS App 数据根目录名（`<Application Support>/QQPlayerMac`）。
+    /// macOS App 数据根目录名（`<Application Support>/TingFiMac`）。
     /// **唯一事实源**：`macAppSupportRootURL` 与 `DatabasePathResolver.macDatabaseURL` 共用。
-    static let macAppSupportDirectoryName = "QQPlayerMac"
+    static let macAppSupportDirectoryName = "TingFiMac"
 
     /// macOS Application Support 根（未追加 App 目录名那一层；DB 侧解析共用同一处）。
     static func macApplicationSupportDirectoryURL(fileManager: FileManager = .default) -> URL? {
         fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
     }
 
-    /// macOS App 数据根 = `<Application Support>/QQPlayerMac` —— macOS 下各 App 数据落点的
+    /// macOS App 数据根 = `<Application Support>/TingFiMac` —— macOS 下各 App 数据落点的
     /// **唯一基准**（替代此前的 `Documents` 根）。iOS 不走本函数（仍落 `.qqplayer/` 隐藏根）。
     static func macAppSupportRootURL(fileManager: FileManager = .default) -> URL? {
         macApplicationSupportDirectoryURL(fileManager: fileManager)?
@@ -129,7 +129,7 @@ enum LibraryRoot {
 
     /// 「iOS 隐藏布局 / macOS App Support 布局」的**唯一换算**（路径解析只此一处，禁散落拼接）：
     /// · iOS  → `<Documents>/.qqplayer/<hidden…>`
-    /// · macOS → `<Application Support>/QQPlayerMac/<macOS…>`（空列表 = App 数据根本身）
+    /// · macOS → `<Application Support>/TingFiMac/<macOS…>`（空列表 = App 数据根本身）
     ///
     /// - Parameters:
     ///   - hidden: iOS 隐藏根下的相对组件
@@ -206,7 +206,7 @@ enum LibraryRoot {
         )
     }
 
-    /// 封面缓存目录（iOS = `.qqplayer/artwork`；macOS = `<App Support>/QQPlayerMac/Artwork`）。
+    /// 封面缓存目录（iOS = `.qqplayer/artwork`；macOS = `<App Support>/TingFiMac/Artwork`）。
     static func artworkDirectoryURL(fileManager: FileManager = .default) -> URL? {
         scopedURL(
             hidden: [hiddenArtworkDirectoryName],
@@ -226,7 +226,7 @@ enum LibraryRoot {
     /// 封面映射表的**旧位置**（只读兼容；顺序 = 优先级，新位置仍高于全部旧位置）。
     /// · ① v1 位置 `Documents/Artwork/ArtworkMapping.plist`
     /// · ② 改名前的旧位置 `Documents/ArtworkMapping.plist`
-    /// 本批（2026-10-10）起 macOS 新位置 = `<App Support>/QQPlayerMac/Artwork/`，
+    /// 本批（2026-10-10）起 macOS 新位置 = `<App Support>/TingFiMac/Artwork/`，
     /// 故这两个 Documents 旧位置在 macOS 下也留作只读兼容（iOS 逐字节不变）。
     /// 映射内容由 `ArtworkManager.loadMapping` 合并（新位置优先），合并结果只写新位置。
     static func legacyArtworkMappingFileURLs(fileManager: FileManager = .default) -> [URL] {
@@ -239,7 +239,7 @@ enum LibraryRoot {
         ]
     }
 
-    /// 手工歌词目录（iOS = `.qqplayer/lyrics/manual`；macOS = `<App Support>/QQPlayerMac/Lyrics`）。
+    /// 手工歌词目录（iOS = `.qqplayer/lyrics/manual`；macOS = `<App Support>/TingFiMac/Lyrics`）。
     static func manualLyricsDirectoryURL(fileManager: FileManager = .default) -> URL? {
         scopedURL(
             hidden: [hiddenLyricsDirectoryName, hiddenManualLyricsDirectoryName],
@@ -247,7 +247,7 @@ enum LibraryRoot {
         )
     }
 
-    /// 对齐歌词目录（iOS = `.qqplayer/lyrics/aligned`；macOS = `<App Support>/QQPlayerMac/lyrics-aligned`）。
+    /// 对齐歌词目录（iOS = `.qqplayer/lyrics/aligned`；macOS = `<App Support>/TingFiMac/lyrics-aligned`）。
     static func alignedLyricsDirectoryURL(fileManager: FileManager = .default) -> URL? {
         scopedURL(
             hidden: [hiddenLyricsDirectoryName, hiddenAlignedLyricsDirectoryName],
@@ -255,7 +255,7 @@ enum LibraryRoot {
         )
     }
 
-    /// 逐曲歌词缓存目录（iOS = `.qqplayer/lyrics/cache/tracks`；macOS = `<App Support>/QQPlayerMac/lyrics-cache/tracks`）。
+    /// 逐曲歌词缓存目录（iOS = `.qqplayer/lyrics/cache/tracks`；macOS = `<App Support>/TingFiMac/lyrics-cache/tracks`）。
     static func lyricsCacheTracksDirectoryURL(fileManager: FileManager = .default) -> URL? {
         scopedURL(
             hidden: [hiddenLyricsDirectoryName, hiddenLyricsCacheDirectoryName, "tracks"],
@@ -263,7 +263,7 @@ enum LibraryRoot {
         )
     }
 
-    /// 歌词搜索缓存目录（iOS = `.qqplayer/lyrics/cache/search`；macOS = `<App Support>/QQPlayerMac/lyrics-cache/search`）。
+    /// 歌词搜索缓存目录（iOS = `.qqplayer/lyrics/cache/search`；macOS = `<App Support>/TingFiMac/lyrics-cache/search`）。
     static func lyricsSearchCacheDirectoryURL(fileManager: FileManager = .default) -> URL? {
         scopedURL(
             hidden: [hiddenLyricsDirectoryName, hiddenLyricsCacheDirectoryName, "search"],
@@ -277,8 +277,8 @@ enum LibraryRoot {
             ?? scratchDirectoryURL(hiddenLyricsCacheDirectoryName)
     }
 
-    /// 日志目录（iOS = `.qqplayer/logs`；macOS = `<App Support>/QQPlayerMac/Logs`；macOS 的
-    /// AppLog 主日志另有 `~/Library/Logs/QQPlayerMac`，见 `AppLog`）。
+    /// 日志目录（iOS = `.qqplayer/logs`；macOS = `<App Support>/TingFiMac/Logs`；macOS 的
+    /// AppLog 主日志另有 `~/Library/Logs/TingFiMac`，见 `AppLog`）。
     static func logsDirectoryURL(fileManager: FileManager = .default) -> URL? {
         scopedURL(
             hidden: [hiddenLogsDirectoryName],
@@ -286,7 +286,7 @@ enum LibraryRoot {
         )
     }
 
-    /// 元数据目录（iOS = `.qqplayer/meta`；macOS = `<App Support>/QQPlayerMac/meta`）。
+    /// 元数据目录（iOS = `.qqplayer/meta`；macOS = `<App Support>/TingFiMac/meta`）。
     static func metaDirectoryURL(fileManager: FileManager = .default) -> URL? {
         scopedURL(
             hidden: [hiddenMetaDirectoryName],
@@ -300,17 +300,17 @@ enum LibraryRoot {
     }
 
     /// 具名网络缓存目录（`SpotifyCache` / `DiscogsCache` / `HybridMusicCache`）。
-    /// iOS = `.qqplayer/cache/<name>`；macOS = `<App Support>/QQPlayerMac/<name>`。
+    /// iOS = `.qqplayer/cache/<name>`；macOS = `<App Support>/TingFiMac/<name>`。
     static func namedCacheDirectoryURL(_ name: String, fileManager: FileManager = .default) -> URL? {
         scopedURL(hidden: [hiddenCacheDirectoryName, name], macOS: [name], fileManager: fileManager)
     }
 
-    /// 临时 scratch 目录（`<tmp>/qqplayer-scratch/<name>`）。
+    /// 临时 scratch 目录（`<tmp>/tingfi-scratch/<name>`）。
     ///
     /// **用途唯一**：给「缓存类落点」当 Documents 不可解析时的兜底 —— 见 `scratchCacheDirectoryURL`。
     static func scratchDirectoryURL(_ name: String) -> URL {
         FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-scratch", isDirectory: true)
+            .appendingPathComponent("tingfi-scratch", isDirectory: true)
             .appendingPathComponent(name, isDirectory: true)
     }
 
@@ -327,7 +327,7 @@ enum LibraryRoot {
         namedCacheDirectoryURL(name, fileManager: fileManager) ?? scratchDirectoryURL(name)
     }
 
-    /// 回收区目录（iOS = `.qqplayer/trash`；macOS = `<App Support>/QQPlayerMac/.Trash`）。
+    /// 回收区目录（iOS = `.qqplayer/trash`；macOS = `<App Support>/TingFiMac/.Trash`）。
     /// ⚠️ 生产回收区**不在这里**：删除落点必须是「曲库根内」的隐藏目录（见 `DeleteReclaimArea`，
     /// 差集语义要求文件移出曲库根才可见）。本函数只解析**旧根残留**的回收区 ——
     /// macOS 侧的 `Documents/.Trash` 残留不在本批搬迁清单内（生产不落这里，留着无害、不动）。

@@ -1,5 +1,5 @@
 //  PlayerEngine+PlaybackControl.swift
-//  QQPlayer
+//  TingFi
 //
 //  Playback control for PlayerEngine (iOS): playback rate, the loadTrack
 //  chain (native file open, preloaded next-track buffer) and the cleanup of

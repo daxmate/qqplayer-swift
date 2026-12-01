@@ -4443,7 +4443,7 @@ do {
     checkEqual(SyncRxKeepalivePacer.pingFrameBytes, 38, "S52 单帧 38B（10B 头 + nonce12 + tag16）")
 
     // pacer 启停（无墙上时间等待）：有串行队列才起；无队列 = 不启用（回环/夹具不受影响）
-    let pacerQueue = DispatchQueue(label: "qqplayer.harness.rx-keepalive")
+    let pacerQueue = DispatchQueue(label: "tingfi.harness.rx-keepalive")
     let pacer = SyncRxKeepalivePacer(queueProvider: { pacerQueue }, sendPing: {})
     check(!pacer.isRunning, "S52 pacer 初始未运行")
     pacer.start(fileID: "s52-file")
@@ -4523,7 +4523,7 @@ do {
     let gateDir = FileManager.default.temporaryDirectory
         .appendingPathComponent("s53-keepalive-gate", isDirectory: true)
     try? FileManager.default.createDirectory(at: gateDir, withIntermediateDirectories: true)
-    let gateQueue = DispatchQueue(label: "qqplayer.harness.s53-keepalive")
+    let gateQueue = DispatchQueue(label: "tingfi.harness.s53-keepalive")
     let gatePacer = SyncRxKeepalivePacer(queueProvider: { gateQueue }, sendPing: {},
                                          prewarmCount: 0)
     let gateReceiver = SyncFileReceiver(session: gateFixture.clientSession, directory: gateDir,

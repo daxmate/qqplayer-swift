@@ -1,6 +1,6 @@
 //
 //  PlaylistDetailScreen+DataLoading.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单详情页的**数据加载**分区：曲目/歌手名缓存加载：
 //  loadPlaylistTracks（曲目 + 封面 + 歌手名缓存） · loadArtworks（前 4 首封面缩略图） ·

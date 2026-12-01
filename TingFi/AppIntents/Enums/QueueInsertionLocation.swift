@@ -1,6 +1,6 @@
 //
 //  QueueInsertionLocation.swift
-//  QQPlayer
+//  TingFi
 //
 //  Where PlayAudioIntent places the requested tracks in the playback queue.
 //

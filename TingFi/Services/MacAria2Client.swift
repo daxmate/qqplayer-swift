@@ -1,9 +1,9 @@
 //
 //  MacAria2Client.swift
-//  QQPlayer
+//  TingFi
 //
 //  aria2 JSON-RPC 客户端（web backend/app/services/download.py 的 _aria2_rpc_call +
-//  _download_with_engine aria2 分支移植，2026-09 B1 下载引擎批）。QQPlayer 共享层：
+//  _download_with_engine aria2 分支移植，2026-09 B1 下载引擎批）。TingFi 共享层：
 //  Foundation only（禁 AppKit/UIKit，iOS 编译无害），TingFiMac target 走 B1A 白名单
 //  （pbxproj membershipExceptions）。web 为唯一事实源，语义逐字对齐。
 //

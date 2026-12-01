@@ -184,7 +184,7 @@
 "force_dark_mode" = "ダークモードを強制";
 "version" = "バージョン";
 "app_name" = "App名";
-"qqplayer" = "TingFi";
+"tingfi" = "TingFi";
 "github_repository" = "GitHubリポジトリ";
 "use_simple_icons" = "ライブラリの各セクションで色付き背景のないシンプルなアイコンを使用します。";
 "override_system_appearance" = "システムの外観設定を上書きし、常にダークモードを使用します。";
@@ -212,19 +212,19 @@
 "all" = "すべて";
 
 /* Tutorial/Onboarding */
-"welcome_to_qqplayer" = "TingFiへようこそ";
+"welcome_to_tingfi" = "TingFiへようこそ";
 "if_signed_in_continue" = "サインイン済みの場合は続行できます";
 "add_your_music" = "音楽を追加";
 "how_to_add_music" = "このデバイスのTingFiフォルダに音楽ファイルを追加します（「ファイル」App → 「このiPhone内」 → TingFi）：";
 "open_files_app" = "「ファイル」Appを開く";
 "navigate_to_on_my_iphone" = "「このiPhone内」へ移動";
-"find_qqplayer_folder" = "TingFiフォルダを探す";
+"find_tingfi_folder" = "TingFiフォルダを探す";
 "add_your_music_instruction" = "音楽を追加";
 
 /* Tutorial Instructions */
 "find_open_files_app" = "デバイスで「ファイル」Appを開きます";
 "tap_on_my_iphone_sidebar" = "サイドバーで「このiPhone内」を選び、TingFiフォルダを開きます";
-"look_for_qqplayer_folder" = "「TingFi」フォルダを見つけて開きます";
+"look_for_tingfi_folder" = "「TingFi」フォルダを見つけて開きます";
 "copy_music_files" = "FLACまたはMP3ファイルをこのフォルダにコピーします";
 
 /* Library Processing */
@@ -459,17 +459,17 @@
 "Resumes playing your music where you left off." = "前回停止した位置から音楽の再生を再開します。";
 "Audio" = "オーディオ";
 "Play Music" = "音楽を再生";
-"Plays a song, album, artist or playlist from your QQPlayer library." = "TingFiライブラリの曲、アルバム、アーティスト、プレイリストを再生します。";
+"Plays a song, album, artist or playlist from your TingFi library." = "TingFiライブラリの曲、アルバム、アーティスト、プレイリストを再生します。";
 "Playback" = "再生";
 "Add to Playlist" = "プレイリストに追加";
 "Generate Mix" = "ミックスを生成";
-"Builds a mix from your QQPlayer library matching a mood or description and starts playing it." = "気分や説明に合うミックスをTingFiライブラリから作成して再生します。";
+"Builds a mix from your TingFi library matching a mood or description and starts playing it." = "気分や説明に合うミックスをTingFiライブラリから作成して再生します。";
 "Toggle Favorite" = "お気に入りを切り替え";
 "Favorite Current Song" = "再生中の曲をお気に入りに追加";
-"Adds the currently playing QQPlayer song to Liked Songs." = "再生中のTingFiの曲をお気に入りに追加します。";
+"Adds the currently playing TingFi song to Liked Songs." = "再生中のTingFiの曲をお気に入りに追加します。";
 "%@ is already in your Liked Songs." = "%@はすでにお気に入りにあります。";
 "Added %@ to your Liked Songs." = "%@をお気に入りに追加しました。";
-"There isn't a song playing in QQPlayer right now." = "現在TingFiで再生中の曲はありません。";
+"There isn't a song playing in TingFi right now." = "現在TingFiで再生中の曲はありません。";
 "Add to Queue" = "キューに追加";
 "Play Playlist" = "プレイリストを再生";
 "Save Mix as Playlist" = "ミックスをプレイリストとして保存";
@@ -493,7 +493,7 @@
 "Now playing" = "再生中";
 
 /* Errors */
-"There's no music in your QQPlayer library yet." = "TingFiライブラリにはまだ音楽がありません。";
+"There's no music in your TingFi library yet." = "TingFiライブラリにはまだ音楽がありません。";
 "No matching music was found in your library." = "ライブラリに一致する音楽が見つかりませんでした。";
 "You can only take that action on individual songs." = "その操作は個別の曲にのみ実行できます。";
 "That song is already in this playlist." = "その曲はすでにこのプレイリストにあります。";
@@ -553,7 +553,7 @@
 "whats_new_item_guide" = "機能とジェスチャガイド：設定内の完全なマニュアルをいつでも参照できます";
 "whats_new_item_announcement" = "新機能ポップアップ：更新のたびに起動時に新着内容を表示します";
 
-// MARK: - macOS (QQPlayerMac)
+// MARK: - macOS (TingFiMac)
 "title" = "タイトル";
 "duration" = "時間";
 "close" = "閉じる";
@@ -1122,7 +1122,7 @@
 "library_access_gate_default" = "既定の場所：%@";
 "library_access_grant_failed" = "フォルダの許可を保存できませんでした：%@";
 "library_import_legacy" = "以前のバージョンからデータベースを読み込む…";
-"library_import_legacy_prompt" = "Application Support内のQQPlayerMacフォルダを選択してください";
+"library_import_legacy_prompt" = "Application Support内のTingFiMacフォルダを選択してください";
 "library_import_legacy_done" = "%d件のファイルを読み込みました。ライブラリが更新されない場合はTingFiを再起動してください。";
 "library_import_legacy_failed" = "読み込みに失敗しました：%@（以前のデータベースは変更されていません）";
 "library_import_legacy_missing" = "選択したフォルダにqqplayer.dbが見つかりません";
@@ -1324,7 +1324,7 @@
 "update.ready_title" = "インストールの準備ができました";
 "update.open_installer" = "インストーラを開く";
 "update.show_in_finder" = "Finder に表示";
-"update.install_instructions" = "QQPlayer を「アプリケーション」にドラッグして旧バージョンと置き換え、再度開いてください。";
+"update.install_instructions" = "TingFi を「アプリケーション」にドラッグして旧バージョンと置き換え、再度開いてください。";
 "update.failed_title" = "アップデートに失敗しました";
 "update.retry" = "再試行";
 "update.open_release_page" = "リリースページを開く";

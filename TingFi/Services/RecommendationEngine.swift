@@ -1,6 +1,6 @@
 //
 //  RecommendationEngine.swift
-//  QQPlayer
+//  TingFi
 //
 //  本地 AI 推荐 P1：规则召回 + 去重 + 打分 + N 选（不接模型）。
 //

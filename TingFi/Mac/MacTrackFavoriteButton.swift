@@ -1,6 +1,6 @@
 //
 //  MacTrackFavoriteButton.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲目行尾「♥ 收藏」按钮的**唯一实现**：歌曲 Table 行与分组折叠行共用。
 //  TingFiMac target only.

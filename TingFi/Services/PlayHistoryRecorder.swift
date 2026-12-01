@@ -1,6 +1,6 @@
 //
 //  PlayHistoryRecorder.swift
-//  QQPlayer
+//  TingFi
 //
 //  Play history instrumentation: one play session = a song that started
 //  playing and was later switched away, stopped, or finished naturally.

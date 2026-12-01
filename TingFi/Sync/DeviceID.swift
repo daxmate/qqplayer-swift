@@ -1,6 +1,6 @@
 //
 //  DeviceID.swift
-//  QQPlayer
+//  TingFi
 //
 //  Device ID = Ed25519 公钥 SHA-256 指纹（仿 Syncthing 设备 ID 模型，
 //  docs/lan-sync-design.md §2）。纯函数、无 IO，重点单测。

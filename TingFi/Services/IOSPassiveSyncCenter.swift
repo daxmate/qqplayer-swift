@@ -1,6 +1,6 @@
 //
 //  IOSPassiveSyncCenter.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6 · T4/T5（2026-09-11）iOS App 级被动同步中心。
 //

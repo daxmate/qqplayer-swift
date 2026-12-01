@@ -1,5 +1,5 @@
 //  SFBAudioEngineManager+Mac.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS SFB playback chain for SFBAudioEngineManager: AudioPlayer (SFBAudioEngine)
 //  is cross-platform. No CarPlay / AVAudioSession / DSD DoP preference on macOS —

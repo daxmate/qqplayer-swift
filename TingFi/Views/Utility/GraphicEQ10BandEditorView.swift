@@ -1,6 +1,6 @@
 //
 //  GraphicEQ10BandEditorView.swift
-//  QQPlayer
+//  TingFi
 //
 //  10 段图形 EQ 自定义编辑器（固定频点，±12dB，拖拽实时应用）
 //

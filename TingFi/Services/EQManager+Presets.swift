@@ -1,6 +1,6 @@
 //
 //  EQManager+Presets.swift
-//  QQPlayer
+//  TingFi
 //
 //  DB 预设管理（增删改查）/ 设置持久化（loadSettings / saveSettings）/ GraphicEQ 导入导出。
 //  E4（2026-09-21）自 EQManager.swift 拆出——纯搬家。

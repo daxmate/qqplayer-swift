@@ -194,7 +194,7 @@ Requirements: Xcode 16 or newer (26+ recommended) and Git; Swift packages are pi
 - **FSEvents 实时监控**：文件夹增删改自动重扫（去抖 2s），新增歌曲即播
 - **iCloud Drive dataless 文件处理**：跳过未落地文件 + 预触发批量下载实体化 + 下载完成自动补扫，索引不被云端文件卡死
 - 文件类型设置（chips 多选，按启用格式过滤，取消格式自动移出索引不删文件）
-- 索引中增量刷新（新解析的歌陆续出现）、扫描诊断日志（`~/Library/Logs/QQPlayerMac/scan.log`）
+- 索引中增量刷新（新解析的歌陆续出现）、扫描诊断日志（`~/Library/Logs/TingFiMac/scan.log`）
 - **拖入导入**：拖文件到窗口或歌单行即导入并加入歌单
 - **多选批量管理**：⌘ / ⇧ 多选 + 右键批量「移到废纸篓」（`FileManager.trashItem`，可恢复），删除联动清理歌单 / 收藏引用与播放队列（当前播放被删自动续播）
 
@@ -242,7 +242,7 @@ Requirements: Xcode 16 or newer (26+ recommended) and Git; Swift packages are pi
 - 主题三态（浅 / 深 / 跟随系统）+ 强调色 6 预设（全局 NSApp 生效）
 - 设置窗口系统化（Settings scene，⌘,），左侧分类导航（含「同步」分类：本机二维码 / 已配对设备 / 配对批准）；封面 artwork 全接入（专辑 / 歌单 / 搜索行 + `cover.jpg` 兜底）
 - 帮助中心 / 新功能弹窗（WhatsNew）/ 首次提示气泡
-- 运行时日志落盘（`~/Library/Logs/QQPlayerMac/stdout.log` 等），问题可直接读日志定位
+- 运行时日志落盘（`~/Library/Logs/TingFiMac/stdout.log` 等），问题可直接读日志定位
 
 ---
 
@@ -271,7 +271,7 @@ macOS TingFi（主机 / 内容源）          iOS TingFi（移动端）
 
 **发现**
 
-- Bonjour / mDNS 服务类型 `_qqplayer-sync._tcp`（广播设备名 + 协议版本，**不广播完整 Device ID**）
+- Bonjour / mDNS 服务类型 `_tingfi-sync._tcp`（广播设备名 + 协议版本，**不广播完整 Device ID**）
 - 广播内容仅用于发现与展示，真实身份在握手中以配对记录里的公钥 pinning 校验
 
 **加密会话**
@@ -298,7 +298,7 @@ macOS TingFi（主机 / 内容源）          iOS TingFi（移动端）
 
 - macOS：设置 →「同步」——本机设备名 / Device ID / 二维码、已配对设备管理与撤销、配对请求批准卡
 - iOS：设置 →「同步」——扫码配对 / 手动输入主机 ID / 已配对主机管理
-- iOS 需**本地网络权限**：`NSLocalNetworkUsageDescription` 文案 + `NSBonjourServices`（`_qqplayer-sync._tcp`）已随 App 声明（macOS 版非沙盒，无需额外授权）
+- iOS 需**本地网络权限**：`NSLocalNetworkUsageDescription` 文案 + `NSBonjourServices`（`_tingfi-sync._tcp`）已随 App 声明（macOS 版非沙盒，无需额外授权）
 
 ---
 
@@ -361,7 +361,7 @@ TingFiApp.swift（iOS 入口）      TingFiMacApp.swift（macOS 入口）
 ### 测试与 CI
 - TingFiTests：覆盖共享 Core 与双平台决策逻辑的 Swift Testing 套件（数据库、歌词、跟唱、EQ、刮削、在线客户端、迷你模式状态机、快捷键决策、格式解析、局域网同步全链等）；含 Fixtures / Mock 辅助文件并全部注册进 target，用例与 suite 数以 CI 最新日志为准
 - 无模拟器 harness：`scripts/run-local-sync-tests.sh` 用 `swiftc` 直编生产源码（Sync 纯逻辑 + 扫描器）真跑断言，覆盖帧编解码 / 路径解析 / 应答器计划 / 控制器状态机 / 端到端场景
-- CI（GitHub Actions）四个 job：`Swift (swiftlint + swiftformat + xcodebuild test)`、`Local sync harness (swiftc, no simulator)`、`macOS (build QQPlayerMac + 资源产物断言)`、`Siri tests (self-hosted, runtime-gated)`；`Swift`、`macOS`、`Siri tests` 三个 job 均带**编译警告零容忍**检测 step；CI 在推送到 `main` 后运行，是**事后门禁**而非合入前置（见下方「参与贡献」的分支流程）
+- CI（GitHub Actions）四个 job：`Swift (swiftlint + swiftformat + xcodebuild test)`、`Local sync harness (swiftc, no simulator)`、`macOS (build TingFiMac + 资源产物断言)`、`Siri tests (self-hosted, runtime-gated)`；`Swift`、`macOS`、`Siri tests` 三个 job 均带**编译警告零容忍**检测 step；CI 在推送到 `main` 后运行，是**事后门禁**而非合入前置（见下方「参与贡献」的分支流程）
 - 本地提交钩子（`scripts/git-hooks/pre-commit`）同样拦截增量编译警告，不等 CI
 - ⚠️ 钩子要**每个克隆装一次**（仓库不把 hooks 放在默认路径，未设置时 `scripts/git-hooks/{pre-commit,pre-push}` 静默不生效）：`git config core.hooksPath scripts/git-hooks`（相对路径；仓根 / 子目录 / worktree 均实测可解析）
 
@@ -485,7 +485,7 @@ TingFi/
 ├── Helpers/                  # EnvironmentLoader / LocalizationHelper / ObjCExceptionCatcher
 ├── Resources/                # 8 语言本地化（zh-Hans / zh-Hant / en / ja / ko / es / fr / ru）
 ├── Assets.xcassets
-└── QQPlayer.entitlements
+└── TingFi.entitlements
 PlayerWidget/                 # iOS 主屏幕小组件
 Share/                        # iOS 分享扩展
 SiriIntentsExtension/         # iOS Siri 意图扩展
@@ -541,7 +541,7 @@ LICENSE / NOTICE.md / PRIVACY.md
 确认文件在「文件」App → 我的 iPhone → 婷听（或经应用内导入 / 分享导入）；再确认格式是否受支持。旧版放在 iCloud 的音乐会在首次启动时自动迁移到本地沙盒，请保持 App 在前台等迁移完成。
 
 **macOS：曲库是空的？**
-确认音乐在曲库文件夹（默认 `~/Music/QQPlayer`）或已添加的外部文件夹内；可在设置中「立即扫描」或查看 `~/Library/Logs/QQPlayerMac/scan.log`。
+确认音乐在曲库文件夹（默认 `~/Music/QQPlayer`）或已添加的外部文件夹内；可在设置中「立即扫描」或查看 `~/Library/Logs/TingFiMac/scan.log`。
 
 **macOS：下载歌曲失败？**
 查看面板红字原因——会员 / VIP / 版权受限歌曲（网易云）无可用源属正常；夸克源需先扫码登录。
@@ -552,7 +552,7 @@ LICENSE / NOTICE.md / PRIVACY.md
 **歌手信息空白？（iOS）**
 网络歌手资料需要 Spotify / Discogs API key（可选配置）；未配置时无网络档案，不影响播放与曲库。
 
-**报告问题**：请说明平台与版本（iOS / macOS、App 版本号）、复现步骤、预期与实际行为；macOS 可附 `~/Library/Logs/QQPlayerMac/` 下的日志。
+**报告问题**：请说明平台与版本（iOS / macOS、App 版本号）、复现步骤、预期与实际行为；macOS 可附 `~/Library/Logs/TingFiMac/` 下的日志。
 
 ---
 

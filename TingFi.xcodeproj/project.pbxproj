@@ -160,6 +160,7 @@
 		E6C1DB0A33E7465C8C77A131 /* SyncQRCodecTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB16C6D1F5F499DB836D594 /* SyncQRCodecTests.swift */; };
 		E90C7A42116E48608F2F5069 /* MacShortcutLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF62B63461AC4CDA88AFAB60 /* MacShortcutLogicTests.swift */; };
 		EE49A8EDD4423396C78DABE2 /* StableIdTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6793C3A51095FE68378E031D /* StableIdTests.swift */; };
+		A1B2C3D4E5F60718293A7E01 /* TingFiRenameMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A7E02 /* TingFiRenameMigrationTests.swift */; };
 		A1B2C3D4E5F60718293A4002 /* LyricAlignmentTextNormalizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4001 /* LyricAlignmentTextNormalizerTests.swift */; };
 		A1B2C3D4E5F60718293A4004 /* LyricAlignmentAlignerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4003 /* LyricAlignmentAlignerTests.swift */; };
 		A1B2C3D4E5F60718293A4006 /* LyricAlignmentServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4005 /* LyricAlignmentServiceTests.swift */; };
@@ -388,6 +389,7 @@
 		63393694A2E147DEA008B193 /* SyncUIDirectionContentTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncUIDirectionContentTests.swift; sourceTree = "<group>"; };
 		6451820FE00C4C7595BF21A2 /* SyncUIStateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncUIStateTests.swift; sourceTree = "<group>"; };
 		6793C3A51095FE68378E031D /* StableIdTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StableIdTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A7E02 /* TingFiRenameMigrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TingFiRenameMigrationTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4001 /* LyricAlignmentTextNormalizerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LyricAlignmentTextNormalizerTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4003 /* LyricAlignmentAlignerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LyricAlignmentAlignerTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293A4005 /* LyricAlignmentServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LyricAlignmentServiceTests.swift; sourceTree = "<group>"; };
@@ -806,6 +808,7 @@
 				Mac/MacKaraokeControlBar.swift,
 				Mac/MacKeyboardShortcuts.swift,
 				Mac/MacLegacyAppCleanup.swift,
+				Services/MacLegacyDataDirectoryMigrator.swift,
 				Mac/MacLegacyLibraryImporter.swift,
 				Mac/MacLibraryAccessGate.swift,
 				Mac/MacLibraryRoot.swift,
@@ -946,6 +949,7 @@
 				"Services/AppCoordinator+Siri.swift",
 				Services/AppLog.swift,
 				Services/AppServices.swift,
+				Services/UserDefaultsKeyMigrator.swift,
 				TingFiMacApp.swift,
 				Resources/SimplifiedToTraditional.tsv,
 				Resources/TraditionalToSimplified.tsv,
@@ -1431,6 +1435,7 @@
 			isa = PBXGroup;
 			children = (
 				6793C3A51095FE68378E031D /* StableIdTests.swift */,
+			A1B2C3D4E5F60718293A7E02 /* TingFiRenameMigrationTests.swift */,
 				A1B2C3D4E5F60718293A4001 /* LyricAlignmentTextNormalizerTests.swift */,
 				A1B2C3D4E5F60718293A4003 /* LyricAlignmentAlignerTests.swift */,
 				A1B2C3D4E5F60718293A4005 /* LyricAlignmentServiceTests.swift */,
@@ -2004,6 +2009,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EE49A8EDD4423396C78DABE2 /* StableIdTests.swift in Sources */,
+			A1B2C3D4E5F60718293A7E01 /* TingFiRenameMigrationTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4002 /* LyricAlignmentTextNormalizerTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4004 /* LyricAlignmentAlignerTests.swift in Sources */,
 				A1B2C3D4E5F60718293A4006 /* LyricAlignmentServiceTests.swift in Sources */,
@@ -2422,7 +2428,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = TingFi/QQPlayer.entitlements;
+				CODE_SIGN_ENTITLEMENTS = TingFi/TingFi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = B6FA37AYT5;
 				ENABLE_PREVIEWS = YES;
@@ -2441,7 +2447,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/QQPlayer-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/TingFi-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -2452,7 +2458,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = TingFi/QQPlayer.entitlements;
+				CODE_SIGN_ENTITLEMENTS = TingFi/TingFi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = B6FA37AYT5;
 				ENABLE_PREVIEWS = YES;
@@ -2471,7 +2477,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/QQPlayer-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/TingFi-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -2675,7 +2681,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = QQPlayerMac.entitlements;
+				CODE_SIGN_ENTITLEMENTS = TingFiMac.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGNING_REQUIRED = YES;
@@ -2685,7 +2691,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				MARKETING_VERSION = 2.4.0;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "QQPlayerMac-Info.plist";
+				INFOPLIST_FILE = "TingFiMac-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = TingFi;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used to discover and connect TingFi devices (Mac/Windows/NAS) on the same local network, so you can pair and sync your music library.";
@@ -2700,7 +2706,7 @@
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/QQPlayer-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/TingFi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -2709,7 +2715,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = QQPlayerMac.entitlements;
+				CODE_SIGN_ENTITLEMENTS = TingFiMac.entitlements;
 				CODE_SIGN_IDENTITY = "Developer ID Application";
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGNING_ALLOWED = YES;
@@ -2720,7 +2726,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				MARKETING_VERSION = 2.4.0;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "QQPlayerMac-Info.plist";
+				INFOPLIST_FILE = "TingFiMac-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = TingFi;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Used to discover and connect TingFi devices (Mac/Windows/NAS) on the same local network, so you can pair and sync your music library.";
@@ -2735,7 +2741,7 @@
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/QQPlayer-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/TingFi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;

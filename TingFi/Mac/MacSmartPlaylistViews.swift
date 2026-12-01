@@ -1,6 +1,6 @@
 //
 //  MacSmartPlaylistViews.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS automatic playlists (自动歌单): a pinned card grid at the top of
 //  the playlist page plus a detail sheet (track list for recentAdded /

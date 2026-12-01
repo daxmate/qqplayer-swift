@@ -1,6 +1,6 @@
 //
 //  PlayerVolumeModel.swift
-//  QQPlayer
+//  TingFi
 //
 //  App 级音量模型（macOS 播放音量）：夹取 / 两位小数 / 步进 / 静音记忆的**唯一事实源**。
 //  纯值语义、平台无关（只有 Foundation）——UI、快捷键、菜单、播放引擎全部经由这里，
@@ -82,9 +82,9 @@ struct PlayerVolumeModel: Equatable {
 /// 实际音量——这样静音退出 App、下次启动仍是静音，但一按「取消静音」能回到原音量。
 enum PlayerVolumePersistence {
     /// App 级音量（非零值）。
-    static let volumeKey = "qqplayer.playback.volume.v1"
+    static let volumeKey = "tingfi.playback.volume.v1"
     /// 静音状态。
-    static let mutedKey = "qqplayer.playback.muted.v1"
+    static let mutedKey = "tingfi.playback.muted.v1"
 
     /// 读取：缺省（老用户/首启）为 100% 不静音。
     static func load(from defaults: UserDefaults = .standard) -> PlayerVolumeModel {

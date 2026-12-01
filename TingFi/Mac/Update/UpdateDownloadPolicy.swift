@@ -1,6 +1,6 @@
 //
 //  UpdateDownloadPolicy.swift
-//  QQPlayer
+//  TingFi
 //
 //  下载切源判据（纯逻辑，注入时钟/样本，单测不 sleep）。
 //  规则（任务包 4.3）：连接失败 / HTTP 非 2xx 由下载器直接判错；

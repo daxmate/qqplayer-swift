@@ -1,6 +1,6 @@
 //
 //  MacShortcutsSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  设置「快捷键」分类（web ShortcutsSettingsPanel.vue 移植子集，E4 2026-09-06）：
 //  - 全量快捷键列表（MacKeyboardShortcuts.allDefs）：名称 + 当前组合 + 恢复默认
@@ -8,7 +8,7 @@
 //    录制期间暂停，避免按下的键先触发播放动作）
 //  - 冲突检测：新组合与其它快捷键有效组合相同 → 拒绝并红字提示
 //  - 存储：DeleteSettings.shortcutBindings（== 默认组合不存储；save() 自动广播
-//    .qqplayerSettingsDidChange → MacKeyboardShortcuts 清缓存即时生效）
+//    .tingfiSettingsDidChange → MacKeyboardShortcuts 清缓存即时生效）
 //
 //  TingFiMac target only。
 //

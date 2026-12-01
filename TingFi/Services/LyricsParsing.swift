@@ -1,6 +1,6 @@
 //
 //  LyricsParsing.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词解析：LRC 时间戳解析、内嵌歌词二进制提取（ID3v2/Vorbis/FLAC）、编码解码。
 //

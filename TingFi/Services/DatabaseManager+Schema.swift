@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+Schema.swift
-//  QQPlayer
+//  TingFi
 //
 //  生产 schema 建表 + 老库补列（genre / content_hash，幂等）。
 //

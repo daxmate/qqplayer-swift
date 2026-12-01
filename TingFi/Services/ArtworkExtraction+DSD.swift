@@ -1,6 +1,6 @@
 //
 //  ArtworkExtraction+DSD.swift
-//  QQPlayer
+//  TingFi
 //
 //  DSD / DSF 内嵌封面提取 + ID3v2 帧解析（自 ArtworkExtraction.swift 拆出）。
 //  同族：ArtworkExtraction.swift（入口分派 + MP3/FLAC/M4A 提取）、

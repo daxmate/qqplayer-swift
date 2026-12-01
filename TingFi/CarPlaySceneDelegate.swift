@@ -1,6 +1,6 @@
 //
 //  CarPlaySceneDelegate.swift
-//  QQPlayer
+//  TingFi
 //
 //  CarPlay 场景生命周期、根界面（Tab 模板）装配、列表模板构建与导航、
 //  列表封面/文字渲染。拆分见 CarPlay+Playback.swift（播放队列/NowPlaying）。

@@ -1,5 +1,5 @@
 //  PlaybackModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  Playback models used by PlayerEngine: playback order modes, the fast
 //  playback-position observable, and playback errors.

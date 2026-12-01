@@ -1,6 +1,6 @@
 //
 //  SyncFileSender+Probe.swift
-//  QQPlayer
+//  TingFi
 //
 //  T2：发送端的「探针门控」与「终态记账」小工具（从 SyncFileSender.swift 拆出，
 //  控制主文件行数预算；行为全在主状态机里调用，本文件不持状态）。

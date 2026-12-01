@@ -1,6 +1,6 @@
 //
 //  SyncHostGate.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6（T1，2026-09-11）同步 Host 常驻监听 · **启停判定纯逻辑**（平台无关，可单测）。
 //

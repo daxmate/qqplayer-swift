@@ -1,6 +1,6 @@
 //
 //  MacWindowGlass.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  整窗玻璃底（最小实现，2026-11-22 重做）：

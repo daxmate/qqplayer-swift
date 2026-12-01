@@ -1,5 +1,5 @@
 //  SFBAudioEngineManager+Playback.swift
-//  QQPlayer
+//  TingFi
 //
 //  Playback control for SFBAudioEngineManager (iOS): loadAndPlay, play/pause/stop,
 //  seek, timer and EQ support.

@@ -3,7 +3,7 @@
 //  TingFiTests
 //
 //  网易云歌词源（eapi）测试：
-//  - eapi 加密基准向量对齐（与桌面版 QQPlayer 后端算法一致，向量经 Node/openssl 交叉验证）
+//  - eapi 加密基准向量对齐（与桌面版 TingFi 后端算法一致，向量经 Node/openssl 交叉验证）
 //  - 解密回环
 //  - 逐字歌词（JSON-lines）转 LRC
 //  - 翻译按时间戳合并进歌词行

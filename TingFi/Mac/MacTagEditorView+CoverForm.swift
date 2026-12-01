@@ -1,6 +1,6 @@
 //
 //  MacTagEditorView+CoverForm.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacTagEditorView` 的封面列 / 表单列（2026-09-21 从 `MacTagEditorView.swift` 纯搬家，零行为/UI 变化）。
 //

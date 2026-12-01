@@ -1,6 +1,6 @@
 //
 //  MacEQImportView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS GraphicEQ 导入页（对齐 iOS GraphicEQImportView + TextImportView，
 //  按任务裁剪：不做 NSOpenPanel 文件选择，直接粘贴 GraphicEQ 文本导入）。

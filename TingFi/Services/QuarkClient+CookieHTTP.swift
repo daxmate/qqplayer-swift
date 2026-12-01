@@ -1,6 +1,6 @@
 //
 //  QuarkClient+CookieHTTP.swift
-//  QQPlayer
+//  TingFi
 //
 //  夸克会话 cookie 存取（读取 / 持久化 / 删除）+ 请求头组装 + 网络原语（ephemeral
 //  URLSession、JSON 编解码、表单编码 URL 构造）——web _load_cookies_into /

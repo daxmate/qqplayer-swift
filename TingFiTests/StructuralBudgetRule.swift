@@ -76,7 +76,7 @@ struct StructuralBudgetBaseline: Equatable {
 /// 结构预算棘轮：口径 + 四条契约判定（纯逻辑，返回违规清单）。
 enum StructuralBudgetRule {
     /// 扫描范围（相对仓库根）。
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     /// 超长文件阈值（行）。
     static let fileSizeThreshold = 600
     /// 唯一日志出口的相对路径：允许自身含 `print(`。AppLog 落地后把它的路径加进来。

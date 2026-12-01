@@ -1,6 +1,6 @@
 //
 //  NeteaseOnlineClient+Logic.swift
-//  QQPlayer
+//  TingFi
 //
 //  网易云在线「纯逻辑 + 错误类型」分片（web 版 backend/netease_provider.py 语义对齐）：
 //  `NeteaseOnlineLogic` = 音质等级归一化 / Meting br 参数 / 文件名清洗 / 扩展名推断 /

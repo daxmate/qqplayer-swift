@@ -1,6 +1,6 @@
 //
 //  LibraryReads.swift
-//  QQPlayer
+//  TingFi
 //
 //  视图层「只读查询」的唯一入口（2026-09-17 P0 收口）。
 //

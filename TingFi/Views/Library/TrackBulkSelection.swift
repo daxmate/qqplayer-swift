@@ -1,6 +1,6 @@
 //
 //  TrackBulkSelection.swift
-//  QQPlayer
+//  TingFi
 //
 //  Shared multi-select behaviour for track lists.
 //
@@ -88,7 +88,7 @@ struct TrackBulkActionsModifier: ViewModifier {
             } message: {
                 Text(Localized.deleteFilesConfirmationMessage(selectedTracks.count))
             }
-            .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 settings = DeleteSettings.load()
             }
     }

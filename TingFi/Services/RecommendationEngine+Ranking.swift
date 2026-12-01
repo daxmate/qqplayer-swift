@@ -1,6 +1,6 @@
 //
 //  RecommendationEngine+Ranking.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐重排：逐条打分 + 意图置信度加成（榜单热度在 rank 里换成分量）。
 //

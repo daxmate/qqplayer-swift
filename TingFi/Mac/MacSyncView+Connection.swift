@@ -1,6 +1,6 @@
 //
 //  MacSyncView+Connection.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacSyncRunSection` 的 B 方向区（原文件含 A 连接状态区 / B 方向区；2026-09-26 批 B1
 //  把 A 区随设备语义整体迁到「设备」页 —— 见 `SyncDevicePane.swift` 的 `connectionSection`）。

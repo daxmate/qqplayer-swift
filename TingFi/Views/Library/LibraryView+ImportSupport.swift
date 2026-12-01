@@ -1,6 +1,6 @@
 //
 //  LibraryView+ImportSupport.swift
-//  QQPlayer
+//  TingFi
 //
 //  音乐库主页**导入支撑**：导入结果分桶 `ImportOutcomeTally`（只消费唯一入口
 //  `LibraryIndexer.processExternalFileOutcome` 的返回值，不重复判定）与外部文件

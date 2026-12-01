@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+Migration.swift
-//  QQPlayer
+//  TingFi
 //
 //  启动迁移：路径去重 + filename→path stableId 两步全表迁移（含 sync_outbox 重写），
 //  完成门见 LegacyTrackMigrationGate。

@@ -1,11 +1,11 @@
 //
 //  AppLog.swift
-//  QQPlayer
+//  TingFi
 //
 //  **唯一**的结构化日志出口（2026-09-20 立，日志治理批 1 地基）。
 //
 //  设计源：`tmp/docs/logging.md` §一 / §二。为什么立这个入口：诊断日志此前基本靠 `print()`
-//  落到 `~/Library/Logs/QQPlayerMac/stdout.log`，该文件一度涨到 49MB 且没有任何轮转
+//  落到 `~/Library/Logs/TingFiMac/stdout.log`，该文件一度涨到 49MB 且没有任何轮转
 //  —— 排查同步问题时只能 grep 一个巨型文件。AppLog 把「级别 / 分类 / 行格式 / 落点 / 上限」
 //  收成一处：新写的诊断输出都从这里走（存量 print 属后续批次，本批不动）。
 //
@@ -17,7 +17,7 @@
 //    ① `os.Logger`（subsystem `com.daxmate.qqplayer`，category = 分类）→ `log show` 结构化过滤
 //    ② 轮转文件 `app.log`
 //
-//  阈值优先级（高 → 低）：env `QQPLAYER_LOG_LEVEL` → UserDefaults `qqplayer.log.level`
+//  阈值优先级（高 → 低）：env `QQPLAYER_LOG_LEVEL` → UserDefaults `tingfi.log.level`
 //  → 构建默认（Debug = debug / Release = info）。
 //
 //  体积控制**全部**委托 `LogRotation`（初始化 + 每次写入的封顶都调它）——
@@ -28,7 +28,7 @@
 //    if AppLog.isEnabled(.debug, .transfer) { … }          // 昂贵消息先短路
 //    AppLog.debug(.transfer, "\(expensiveDescription())")  // @autoclosure：被滤掉时零成本
 //
-// target: shared（两端都编：macOS `~/Library/Logs/QQPlayerMac/app.log`；iOS 容器 `Documents/app.log`）
+// target: shared（两端都编：macOS `~/Library/Logs/TingFiMac/app.log`；iOS 容器 `Documents/app.log`）
 //
 
 import Foundation
@@ -95,10 +95,10 @@ protocol AppLogSink: Sendable {
 // MARK: - 唯一出口
 
 enum AppLog {
-    /// 系统日志通道标识（`log show --predicate 'subsystem == "com.daxmate.qqplayer"'`）。
-    static let subsystem = "com.daxmate.qqplayer"
+    /// 系统日志通道标识（`log show --predicate 'subsystem == "com.daxmate.tingfi"'`）。
+    static let subsystem = "com.daxmate.tingfi"
     static let levelEnvironmentKey = "QQPLAYER_LOG_LEVEL"
-    static let levelDefaultsKey = "qqplayer.log.level"
+    static let levelDefaultsKey = "tingfi.log.level"
 
     /// 构建默认阈值（Debug = debug / Release = info）。
     static var buildDefaultLevel: AppLogLevel {
@@ -197,13 +197,13 @@ enum AppLog {
     /// 同款：只由测试在用例内写入（串行用例 + 结束即复原），生产只读。
     nonisolated(unsafe) static var logFileURLOverride: URL?
 
-    /// 落点（唯一出口）：macOS `~/Library/Logs/QQPlayerMac/app.log`；iOS 容器 `Documents/Logs/app.log`
+    /// 落点（唯一出口）：macOS `~/Library/Logs/TingFiMac/app.log`；iOS 容器 `Documents/Logs/app.log`
     /// （2026-09-22 曲库文件夹化：日志收进 `Logs/` 子目录）。
     static func logFileURL(fileManager: FileManager = .default) -> URL? {
         if let logFileURLOverride { return logFileURLOverride }
         #if os(macOS)
             return fileManager.homeDirectoryForCurrentUser
-                .appendingPathComponent("Library/Logs/QQPlayerMac", isDirectory: true)
+                .appendingPathComponent("Library/Logs/TingFiMac", isDirectory: true)
                 .appendingPathComponent("app.log", isDirectory: false)
         #else
             return LibraryRoot.logsDirectoryURL(fileManager: fileManager)?

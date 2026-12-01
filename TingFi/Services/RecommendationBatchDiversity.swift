@@ -1,6 +1,6 @@
 //
 //  RecommendationBatchDiversity.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v2 P3：单批多样性（纯函数、确定性、可单测）。
 //

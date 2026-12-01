@@ -1,11 +1,11 @@
 //
 //  DSQSharedPaths.swift
-//  QQPlayer
+//  TingFi
 //
-//  三个 macOS App（QQPlayer / DDReader / SSTypist）共享资源目录的**唯一解析层**。
+//  三个 macOS App（TingFi / DDReader / SSTypist）共享资源目录的**唯一解析层**。
 //
 //  背景（2026-11-04）：DDReader / SSTypist 要上 Mac App Store，必须开 App Sandbox，
-//  只能访问 App Group 容器；QQPlayer Mac 走 Developer ID 直发，保持非沙盒。三者需要
+//  只能访问 App Group 容器；TingFi Mac 走 Developer ID 直发，保持非沙盒。三者需要
 //  共享同一批资源（Books / Dictionaries / Audiobooks / Models）。
 //
 //  根目录优先级（**只有本文件允许出现 Group Containers 字面量**）：
@@ -198,15 +198,15 @@ struct DSQSharedResolver {
 
 // MARK: - 模型目录约定
 
-/// 跨 App 共享的模型目录命名约定（QQPlayer 目前只有推荐模型）。
+/// 跨 App 共享的模型目录命名约定（TingFi 目前只有推荐模型）。
 enum DSQSharedModelCatalog {
     /// 模型 kind 目录名（仅旧目录迁移兼容；v3 起 App 不再下载模型）。
     static let recommendationKind = "Recommendation"
     /// 当前模型目录布局版本。
     static let currentVersion = "v1"
-    /// QQPlayer 旧 App 目录名（仅迁移 / 只读兼容使用）。
-    static let legacyAppDirectoryName = "QQPlayer"
-    /// QQPlayer 旧模型目录名（仅迁移 / 只读兼容使用）。
+    /// TingFi 旧 App 目录名（仅迁移 / 只读兼容使用）。
+    static let legacyAppDirectoryName = "TingFi"
+    /// TingFi 旧模型目录名（仅迁移 / 只读兼容使用）。
     static let legacyModelsDirectoryName = "RecommendationModels"
 }
 

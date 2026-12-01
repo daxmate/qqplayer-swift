@@ -184,7 +184,7 @@
 "force_dark_mode" = "강제 다크 모드";
 "version" = "버전";
 "app_name" = "앱 이름";
-"qqplayer" = "TingFi";
+"tingfi" = "TingFi";
 "github_repository" = "GitHub 리포지토리";
 "use_simple_icons" = "라이브러리 섹션에서 색상 배경이 없는 단순한 아이콘을 사용합니다.";
 "override_system_appearance" = "시스템 모양 설정을 무시하고 앱을 항상 다크 모드로 사용합니다.";
@@ -212,19 +212,19 @@
 "all" = "전체";
 
 /* Tutorial/Onboarding */
-"welcome_to_qqplayer" = "TingFi에 오신 것을 환영합니다";
+"welcome_to_tingfi" = "TingFi에 오신 것을 환영합니다";
 "if_signed_in_continue" = "이미 로그인했다면 계속할 수 있습니다";
 "add_your_music" = "음악 추가";
 "how_to_add_music" = "이 기기의 TingFi 폴더에 음악 파일을 추가합니다('파일' 앱 → '나의 iPhone' → TingFi):";
 "open_files_app" = "'파일' 앱 열기";
 "navigate_to_on_my_iphone" = "'나의 iPhone'으로 이동";
-"find_qqplayer_folder" = "TingFi 폴더 찾기";
+"find_tingfi_folder" = "TingFi 폴더 찾기";
 "add_your_music_instruction" = "음악 추가";
 
 /* Tutorial Instructions */
 "find_open_files_app" = "기기에서 '파일' 앱을 찾아 엽니다";
 "tap_on_my_iphone_sidebar" = "사이드바에서 '나의 iPhone'을 선택한 다음 TingFi 폴더를 엽니다";
-"look_for_qqplayer_folder" = "'TingFi' 폴더를 찾아 엽니다";
+"look_for_tingfi_folder" = "'TingFi' 폴더를 찾아 엽니다";
 "copy_music_files" = "FLAC 또는 MP3 파일을 이 폴더에 복사합니다";
 
 /* Library Processing */
@@ -459,17 +459,17 @@
 "Resumes playing your music where you left off." = "마지막으로 멈춘 위치에서 음악 재생을 다시 시작합니다.";
 "Audio" = "오디오";
 "Play Music" = "음악 재생";
-"Plays a song, album, artist or playlist from your QQPlayer library." = "TingFi 라이브러리의 곡, 앨범, 아티스트, 재생목록을 재생합니다.";
+"Plays a song, album, artist or playlist from your TingFi library." = "TingFi 라이브러리의 곡, 앨범, 아티스트, 재생목록을 재생합니다.";
 "Playback" = "재생";
 "Add to Playlist" = "재생목록에 추가";
 "Generate Mix" = "믹스 생성";
-"Builds a mix from your QQPlayer library matching a mood or description and starts playing it." = "기분이나 설명에 맞는 믹스를 TingFi 라이브러리에서 만들어 재생합니다.";
+"Builds a mix from your TingFi library matching a mood or description and starts playing it." = "기분이나 설명에 맞는 믹스를 TingFi 라이브러리에서 만들어 재생합니다.";
 "Toggle Favorite" = "즐겨찾기 전환";
 "Favorite Current Song" = "현재 곡 즐겨찾기";
-"Adds the currently playing QQPlayer song to Liked Songs." = "현재 재생 중인 TingFi 곡을 좋아하는 곡에 추가합니다.";
+"Adds the currently playing TingFi song to Liked Songs." = "현재 재생 중인 TingFi 곡을 좋아하는 곡에 추가합니다.";
 "%@ is already in your Liked Songs." = "%@은(는) 이미 좋아하는 곡에 있습니다.";
 "Added %@ to your Liked Songs." = "%@을(를) 좋아하는 곡에 추가했습니다.";
-"There isn't a song playing in QQPlayer right now." = "지금 TingFi에서 재생 중인 곡이 없습니다.";
+"There isn't a song playing in TingFi right now." = "지금 TingFi에서 재생 중인 곡이 없습니다.";
 "Add to Queue" = "대기열에 추가";
 "Play Playlist" = "재생목록 재생";
 "Save Mix as Playlist" = "믹스를 재생목록으로 저장";
@@ -493,7 +493,7 @@
 "Now playing" = "재생 중";
 
 /* Errors */
-"There's no music in your QQPlayer library yet." = "TingFi 라이브러리에 아직 음악이 없습니다.";
+"There's no music in your TingFi library yet." = "TingFi 라이브러리에 아직 음악이 없습니다.";
 "No matching music was found in your library." = "라이브러리에서 일치하는 음악을 찾지 못했습니다.";
 "You can only take that action on individual songs." = "해당 작업은 개별 곡에서만 할 수 있습니다.";
 "That song is already in this playlist." = "그 곡은 이미 이 재생목록에 있습니다.";
@@ -553,7 +553,7 @@
 "whats_new_item_guide" = "기능 및 제스처 안내: 설정에 있는 전체 설명서를 언제든 볼 수 있습니다";
 "whats_new_item_announcement" = "새로운 기능 팝업: 업데이트할 때마다 실행 시 새로운 내용을 표시합니다";
 
-// MARK: - macOS (QQPlayerMac)
+// MARK: - macOS (TingFiMac)
 "title" = "제목";
 "duration" = "길이";
 "close" = "닫기";
@@ -1122,7 +1122,7 @@
 "library_access_gate_default" = "기본 위치: %@";
 "library_access_grant_failed" = "폴더 권한을 저장하지 못했습니다: %@";
 "library_import_legacy" = "이전 버전에서 데이터베이스 가져오기…";
-"library_import_legacy_prompt" = "Application Support 안의 QQPlayerMac 폴더를 선택하세요";
+"library_import_legacy_prompt" = "Application Support 안의 TingFiMac 폴더를 선택하세요";
 "library_import_legacy_done" = "파일 %d개를 가져왔습니다. 라이브러리가 새로 고쳐지지 않으면 TingFi를 재시작하세요.";
 "library_import_legacy_failed" = "가져오기 실패: %@(이전 데이터베이스는 그대로 유지됨)";
 "library_import_legacy_missing" = "선택한 폴더에서 qqplayer.db를 찾을 수 없습니다";
@@ -1324,7 +1324,7 @@
 "update.ready_title" = "설치 준비 완료";
 "update.open_installer" = "설치 프로그램 열기";
 "update.show_in_finder" = "Finder에서 보기";
-"update.install_instructions" = "QQPlayer를 응용 프로그램 폴더로 드래그해 이전 버전을 덮어쓴 다음 다시 여세요.";
+"update.install_instructions" = "TingFi를 응용 프로그램 폴더로 드래그해 이전 버전을 덮어쓴 다음 다시 여세요.";
 "update.failed_title" = "업데이트 실패";
 "update.retry" = "다시 시도";
 "update.open_release_page" = "릴리스 페이지 열기";

@@ -1,6 +1,6 @@
 //
 //  SyncUIDirectionContent.swift
-//  QQPlayer
+//  TingFi
 //
 //  T10（2026-09-12）同步界面**方向优先**内容源的决策纯逻辑（平台无关，可单测）。
 //

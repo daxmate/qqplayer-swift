@@ -1,6 +1,6 @@
 //
 //  RecommendationEngine+Selection.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 P1/P2：N 选（同艺人 / 同专辑 / 意图 / 来源上限 + 多样性放宽）。
 //  从 RecommendationEngine.swift 拆出：加 P2 专辑上限后文件触及 600 行结构预算，本次只搬家。

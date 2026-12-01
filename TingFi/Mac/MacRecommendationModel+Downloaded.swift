@@ -1,6 +1,6 @@
 //
 //  MacRecommendationModel+Downloaded.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：已下载标记（渲染层判定）。
 //

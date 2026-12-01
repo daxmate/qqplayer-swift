@@ -1,6 +1,6 @@
 //
 //  SyncFileTransferModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2b）文件传输协议载荷 + 错误模型（纯声明，无 IO）：
 //  - FileMetaPayload：file_meta 帧（type 4）——传输声明（文件名/大小/分块/SHA-256/续传起点）

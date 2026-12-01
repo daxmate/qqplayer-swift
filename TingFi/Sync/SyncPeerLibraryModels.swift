@@ -1,6 +1,6 @@
 //
 //  SyncPeerLibraryModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  T9（2026-09-12）「对端内容清单」协议载荷（帧 15/16）：纯声明 + JSON 编解码，
 //  平台无关、无 IO。

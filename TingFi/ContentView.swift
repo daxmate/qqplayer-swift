@@ -67,7 +67,7 @@ struct ContentView: View {
                 await refreshLibrary()
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             settings = DeleteSettings.load()
             AppearanceResolver.apply(forceDark: settings.forceDarkMode)
         }
@@ -242,7 +242,7 @@ struct SheetModifier: ViewModifier {
                     // （玻璃未生效时 Form 的 .automatic 分组底自己铺满，外观与接入前一致）
                     .presentationBackground(.clear)
             }
-            .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 settings = DeleteSettings.load()
             }
             // 歌词时间轴对齐进度 / 结果 sheet：全局唯一宿主（菜单入口在任意列表行都能弹）

@@ -1,6 +1,6 @@
 //
 //  LibraryScanGate.swift
-//  QQPlayer
+//  TingFi
 //
 //  启动 / 回前台「要不要自动扫曲库」的**唯一决策点**（纯函数，可单测）。
 //
@@ -29,7 +29,7 @@
 //  平台边界（`forcesScanWhenLibraryIsEmpty`）：**iOS 生效、macOS 关闭**。
 //  理由：① 事故形态是 iOS 数据容器/App Group 容器与 `lastLibraryScanDate` 的生命周期错位，
 //  macOS 无此形态（库 = `~/Music/QQPlayer` + 用户添加的文件夹，DB 落
-//  `Application Support/QQPlayerMac`，都不随重装换容器）；② macOS 空库是**合法稳态**
+//  `Application Support/TingFiMac`，都不随重装换容器）；② macOS 空库是**合法稳态**
 //  （用户还没往曲库目录放歌 / 只用外部来源），加这条会让它每次启动都对全部文件夹做一轮
 //  枚举，收益为零；③ 按本仓既有口径「决策上收为纯函数 + 平台差异显式表态」
 //  （见 `IndexingGate` / `MacIndexingGate`），这里用编译期常量表态，macOS 行为逐字节不变。

@@ -1,6 +1,6 @@
 //
 //  MacSyncCoordinatorFactory.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6（T2，2026-09-11）Mac 侧同步编排**装配工厂**（契约 C2；TingFiMac target only）。
 //

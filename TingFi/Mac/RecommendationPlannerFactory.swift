@@ -1,6 +1,6 @@
 //
 //  RecommendationPlannerFactory.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 planner 选择点（macOS only）。
 //

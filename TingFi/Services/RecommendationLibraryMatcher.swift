@@ -1,6 +1,6 @@
 //
 //  RecommendationLibraryMatcher.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v4：曲库匹配 / 已下载标记的唯一归一化入口（纯逻辑、无 IO）。
 //
@@ -157,8 +157,6 @@ enum RecommendationLibraryMatcher {
         }
         return out
     }
-
-
 
     /// 全部艺人键（多艺人拆开；去重保序）。
     static func artistKeys(_ raw: String) -> [String] {

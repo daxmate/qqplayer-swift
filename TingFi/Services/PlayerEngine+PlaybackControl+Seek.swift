@@ -1,5 +1,5 @@
 //  PlayerEngine+PlaybackControl+Seek.swift
-//  QQPlayer
+//  TingFi
 //
 //  Seek for PlayerEngine (iOS).
 //

@@ -1,6 +1,6 @@
 //
 //  CarPlay+Playback.swift
-//  QQPlayer
+//  TingFi
 //
 //  CarPlay 播放相关：播放队列构建、曲目格式兼容过滤、NowPlaying 按钮与模板。
 //

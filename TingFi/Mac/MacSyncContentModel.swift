@@ -1,6 +1,6 @@
 //
 //  MacSyncContentModel.swift
-//  QQPlayer
+//  TingFi
 //
 //  T10（2026-09-12）同步页**内容面板**（TingFiMac target only）——「同步什么」。
 //

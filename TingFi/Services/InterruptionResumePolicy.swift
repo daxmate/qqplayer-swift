@@ -1,6 +1,6 @@
 //
 //  InterruptionResumePolicy.swift
-//  QQPlayer
+//  TingFi
 //
 //  音频中断「保存位置 / 恢复起点」决策的纯逻辑（不依赖 AVAudioEngine，可单元测试）。
 //  背景（2026-08-30 中断后从头播诊断）：后台/锁屏时 0.25s UI timer 故意不跑，

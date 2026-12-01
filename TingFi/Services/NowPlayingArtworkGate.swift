@@ -1,6 +1,6 @@
 //
 //  NowPlayingArtworkGate.swift
-//  QQPlayer
+//  TingFi
 //
 //  target: ios-only
 //

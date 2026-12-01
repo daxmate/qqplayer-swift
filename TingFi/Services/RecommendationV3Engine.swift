@@ -1,6 +1,6 @@
 //
 //  RecommendationV3Engine.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：三通道召回（A 种子艺人热歌 / B 相似艺人热歌 / C 风格探索）+ 过滤 + 排序。
 //

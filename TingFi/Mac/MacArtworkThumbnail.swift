@@ -1,6 +1,6 @@
 //
 //  MacArtworkThumbnail.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS reusable artwork views: async thumbnail loading with placeholder
 //  fallback, plus representative-track resolution for album / playlist /
@@ -63,7 +63,7 @@ struct MacArtworkThumbnail: View {
             // 标签保存（封面被 forceRefreshArtwork 重写）后，stableId 不变不会自动
             // 重载 → 显式监听刷新通知重拉（2026-09-06 刮削保存封面后不刷新修复）
             .onReceive(NotificationCenter.default.publisher(
-                for: .qqplayerArtworkRefreshed
+                for: .tingfiArtworkRefreshed
             )) { notification in
                 guard let stableId = track?.stableId,
                       (notification.object as? String) == stableId else { return }
@@ -133,7 +133,7 @@ struct MacArtworkCollage: View {
             }
             // 封面被重写（标签保存刮削）后，stableId 不变不会自动重载 → 监听重拉
             .onReceive(NotificationCenter.default.publisher(
-                for: .qqplayerArtworkRefreshed
+                for: .tingfiArtworkRefreshed
             )) { notification in
                 guard let refreshedId = notification.object as? String,
                       tracks.contains(where: { $0.stableId == refreshedId }) else { return }

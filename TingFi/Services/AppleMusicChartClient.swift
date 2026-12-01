@@ -1,6 +1,6 @@
 //
 //  AppleMusicChartClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐热度（chart popularity）：Apple Music「most-played 100」日榜（tw + us 双店区）。
 //

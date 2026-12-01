@@ -1,6 +1,6 @@
 //
 //  PlayerEngine+Volume+Mac.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS App 级音量：把 PlayerVolumeModel 的语义落到 AVAudioEngine.mainMixerNode。
 //  口径（任务包 §3-B）：

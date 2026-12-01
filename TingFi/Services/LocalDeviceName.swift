@@ -1,6 +1,6 @@
 //
 //  LocalDeviceName.swift
-//  QQPlayer
+//  TingFi
 //
 //  本机展示名（局域网同步用）——用户可命名的设备名 + UserDefaults 持久化。
 //

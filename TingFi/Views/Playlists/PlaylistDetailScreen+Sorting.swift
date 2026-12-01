@@ -1,6 +1,6 @@
 //
 //  PlaylistDetailScreen+Sorting.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单详情页的**排序**分区：排序求值 + 排序偏好持久化：
 //  sortedTracks（按 sortOption 求值 + CarPlay 过滤） · loadSortPreference / saveSortPreference

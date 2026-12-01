@@ -1,6 +1,6 @@
 //
 //  LyricsView+LyricsContent.swift
-//  QQPlayer
+//  TingFi
 //
 //  全屏歌词页**正文渲染**：同步歌词滚动视图（逐行排版、距离分级字号 / 颜色 / 透明度）、
 //  纯文本歌词视图、活动行自动滚动。

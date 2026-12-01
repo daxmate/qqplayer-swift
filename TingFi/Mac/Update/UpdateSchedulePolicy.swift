@@ -1,6 +1,6 @@
 //
 //  UpdateSchedulePolicy.swift
-//  QQPlayer
+//  TingFi
 //
 //  自动检查的节奏与跳过版本判定（纯逻辑；时间/记录由调用方注入）。
 //

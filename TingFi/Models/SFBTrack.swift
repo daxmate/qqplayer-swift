@@ -1,6 +1,6 @@
 //
 //  SFBTrack.swift
-//  QQPlayer
+//  TingFi
 //
 //  Audio track model for SFBAudioEngine integration
 //

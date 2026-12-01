@@ -1,6 +1,6 @@
 //
 //  ScrapeBatchService.swift
-//  QQPlayer
+//  TingFi
 //
 //  批量刮削编排服务（web 版 app/routers/tags.py 的 scrape-batch 语义移植，
 //  E1 刮削批 2026-09；2026-11-14 按用户新口径改造）。

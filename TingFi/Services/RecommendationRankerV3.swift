@@ -1,6 +1,6 @@
 //
 //  RecommendationRankerV3.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：过滤（顺序固定）+ 打分 + 稳定排序 + 多样性上限。纯逻辑。
 //

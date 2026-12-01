@@ -9,18 +9,18 @@
 **CI 两个 job，没有一个在 macOS 上跑测试**
 
 - `.github/workflows/ci.yml:50-141`：iOS job（`xcodebuild test -only-testing:TingFiTests`，
-  跑在 iOS 模拟器）＋ macOS job（`build QQPlayerMac` + 资源产物断言）。
+  跑在 iOS 模拟器）＋ macOS job（`build TingFiMac` + 资源产物断言）。
 - macOS job 的步骤只有：checkout → 缓存 → Build → 警告门禁 → 产物断言，**无 test 步骤**。
 - `.github/workflows/ci.yml:90-93` 自述：
   > 编译级验证无法覆盖布局/行为，macOS 单测 target 后续补齐。
 
 **工程里没有 Mac 测试 target**
 
-- test bundle target 只有一个：`QQPlayer.xcodeproj/project.pbxproj:1045`
+- test bundle target 只有一个：`TingFi.xcodeproj/project.pbxproj:1045`
   （`productType = "com.apple.product-type.bundle.unit-test"`，`name = TingFiTests`）。
 - 另有 `TingFiSiriTests`（`project.pbxproj:1021`），但不被任何 scheme 引用 → 不构建不运行。
-- `QQPlayerMac`（`project.pbxproj:1059`）无 test 依赖；`xcschemes/` 只有
-  `QQPlayer / Share / SiriIntentsExtension` 三个 scheme，**没有 Mac 测试 scheme**。
+- `TingFiMac`（`project.pbxproj:1059`）无 test 依赖；`xcschemes/` 只有
+  `TingFi / Share / SiriIntentsExtension` 三个 scheme，**没有 Mac 测试 scheme**。
 
 **Mac 代码的分布决定了「其实已经覆盖了多少」**
 
@@ -62,17 +62,17 @@ $ for f in TingFi/Mac/*.swift; do grep -qE ': View' "$f" || echo "  $f"; done
 
 ## 2. 可行做法
 
-### 方案 A：新建 macOS 单测 target（`QQPlayerMacTests`）
+### 方案 A：新建 macOS 单测 target（`TingFiMacTests`）
 
-- 形态：新 `PBXNativeTarget`（unit-test bundle）+ `TEST_HOST` 指向 `QQPlayerMac.app`；
-  新 build configuration list；`QQPlayerMac` 加 target dependency；新 shared scheme
+- 形态：新 `PBXNativeTarget`（unit-test bundle）+ `TEST_HOST` 指向 `TingFiMac.app`；
+  新 build configuration list；`TingFiMac` 加 target dependency；新 shared scheme
   （含 `Testables`，否则重蹈 `TingFiSiriTests` 不被任何 scheme 引用的覆辙）；
   CI 的 macOS job 加一步 `xcodebuild test`。
 - 改动面：**pbxproj 手术**（新 target / 配置 / 依赖 / phase / 分组，5-8 处插入，
   本仓是手写 pbxproj，`scripts/add-test-file.py` 只解决「文件进既有 target」，
   不解决「新建 target」）＋ 新 scheme 文件 ＋ ci.yml 一处。
 - 风险：
-  - 测试包要 `@testable import QQPlayerMac`，会**全量重编 Mac target**（195 个文件）
+  - 测试包要 `@testable import TingFiMac`，会**全量重编 Mac target**（195 个文件）
     一次；CI 的 mac job 时长上升（当前无 `timeout-minutes` 之外的预算，见 🟡-8）。
   - `TingFi/Mac/**` 的视图文件需要宿主 App 起来才有意义，能断言的多是
     「装配是否接线」「纯数据结构」，与直接把这些逻辑挪进 `Services/` 后可测的收益重叠。

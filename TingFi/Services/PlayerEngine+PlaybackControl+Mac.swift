@@ -1,5 +1,5 @@
 //  PlayerEngine+PlaybackControl+Mac.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS native playback chain for PlayerEngine: AVAudioEngine +
 //  AVAudioPlayerNode (loadTrack, play/pause, seek, engine setup).

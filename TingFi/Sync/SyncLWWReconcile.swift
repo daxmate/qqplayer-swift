@@ -1,6 +1,6 @@
 //
 //  SyncLWWReconcile.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-1）播放数据 LWW 对账纯逻辑——无 IO、无 GRDB、可单测。
 //

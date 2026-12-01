@@ -1,6 +1,6 @@
 //
 //  SyncPlaybackCarryPeer.swift
-//  QQPlayer
+//  TingFi
 //
 //  R3b（2026-09-11）同步方向改造 · **播放数据「跟歌走」的生产接线**（帧 8/9 原语）。
 //

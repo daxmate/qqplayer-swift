@@ -1,6 +1,6 @@
 //
 //  PlayerGlassSetting.swift
-//  QQPlayer
+//  TingFi
 //
 //  「封面毛玻璃背景」开关的单一事实源（iOS + macOS 共用）。
 //
@@ -15,7 +15,7 @@ import Foundation
 
 enum PlayerGlassBackground {
     /// UserDefaults 键（两端共用，唯一）
-    static let storageKey = "qqplayer.playerGlassBackground"
+    static let storageKey = "tingfi.playerGlassBackground"
 
     /// 默认开
     static let enabledByDefault = true

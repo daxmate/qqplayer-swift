@@ -1,6 +1,6 @@
 //
 //  LibraryFileNaming.swift
-//  QQPlayer
+//  TingFi
 //
 //  曲库规范化文件命名的**纯逻辑**单一入口（无 IO、无 UI 依赖、可单测）。
 //

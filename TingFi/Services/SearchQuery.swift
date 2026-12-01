@@ -1,6 +1,6 @@
 //
 //  SearchQuery.swift
-//  QQPlayer
+//  TingFi
 //
 //  用户搜索串的唯一归一入口（2026-11-13 收口）。
 //

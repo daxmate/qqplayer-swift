@@ -1,6 +1,6 @@
 //
 //  TingFiAppShortcuts.swift
-//  QQPlayer
+//  TingFi
 //
 //  Phrases the system pre-registers with Siri so they work without any
 //  Shortcuts app setup. Localized phrases (FR) land in the Phase 5 pass.

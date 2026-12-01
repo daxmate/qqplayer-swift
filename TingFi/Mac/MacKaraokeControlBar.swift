@@ -1,6 +1,6 @@
 //
 //  MacKaraokeControlBar.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 跟唱控制条（TingFiMac target only）：单行 · 通栏 · accent 实心播放键。
 //

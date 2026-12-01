@@ -1,6 +1,6 @@
 //
 //  AppServices.swift
-//  QQPlayer
+//  TingFi
 //
 //  App 级「无状态服务入口」容器（2026-09-19 立，方案 A）。
 //

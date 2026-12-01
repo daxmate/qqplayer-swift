@@ -115,13 +115,13 @@ private enum PlaylistMenuShapeContract {
     /// 生产源码根（TingFi/）下全部 .swift：相对仓库根路径 + **已剥离注释/字符串**的源码。
     /// 读不出来 → throw（fail-closed，不算通过）。
     static func scannedSources() throws -> [(relativePath: String, code: String)] {
-        let base: URL = repositoryRoot.appendingPathComponent("QQPlayer", isDirectory: true)
+        let base: URL = repositoryRoot.appendingPathComponent("TingFi", isDirectory: true)
         guard let enumerator = FileManager.default.enumerator(
             at: base,
             includingPropertiesForKeys: [.isRegularFileKey],
             options: [.skipsHiddenFiles]
         ) else {
-            throw ContractError.directoryUnreadable("QQPlayer")
+            throw ContractError.directoryUnreadable("TingFi")
         }
         let prefix: String = repositoryRoot.path + "/"
         var files: [(relativePath: String, code: String)] = []

@@ -1,6 +1,6 @@
 //
 //  TutorialViewModel.swift
-//  QQPlayer
+//  TingFi
 //
 //  View model for the tutorial flow
 //
@@ -12,7 +12,7 @@
 import Foundation
 import Observation
 
-// target: ios-only（TingFi/ViewModels 不在 QQPlayerMac 白名单）
+// target: ios-only（TingFi/ViewModels 不在 TingFiMac 白名单）
 //
 // 2026-09-18 批 1「叶子」：ObservableObject → @Observable（按属性追踪）。
 // 本类型无跨对象订阅、无 fanout（唯一消费点 TutorialView）、无显式 objectWillChange 依赖，

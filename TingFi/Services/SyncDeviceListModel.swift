@@ -1,6 +1,6 @@
 //
 //  SyncDeviceListModel.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6（T11，2026-09-12）macOS「同步」**设备区**纯逻辑（iOS + Mac 共享 Core）：
 //  已配对移动设备（role == .client）过滤 → 行模型（展示名 / 短码 / 在线态）→

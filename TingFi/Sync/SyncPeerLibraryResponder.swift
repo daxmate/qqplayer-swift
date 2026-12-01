@@ -1,6 +1,6 @@
 //
 //  SyncPeerLibraryResponder.swift
-//  QQPlayer
+//  TingFi
 //
 //  T9（2026-09-12）「对端内容清单」**应答端**：收 `peer_library_request`（帧 15）→
 //  读本端曲库事实（`SyncPeerLibraryCatalog`）→ 回 `peer_library_response`（帧 16）。

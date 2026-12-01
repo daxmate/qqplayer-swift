@@ -30,7 +30,7 @@ struct TrackStoredPathGuardTests {
         .deletingLastPathComponent()
 
     /// 扫描根（相对仓库根）：只扫 App 源码。
-    static let appSourceDirectory = "QQPlayer"
+    static let appSourceDirectory = "TingFi"
 
     /// 扫描下限：`TingFi/` 下现有 400+ 个 .swift，低于此值说明扫描逻辑坏了。
     static let minimumScannedFiles = 300

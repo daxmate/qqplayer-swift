@@ -1,6 +1,6 @@
 //
 //  SyncPairingApprovalModel.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2a）Host 侧批准卡模型——PendingPairRequest → 批准卡
 //  呈现数据的纯映射（无 IO / 无 UI / 无传输，可单测）：

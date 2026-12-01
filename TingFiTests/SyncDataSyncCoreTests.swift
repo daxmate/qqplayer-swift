@@ -615,7 +615,7 @@ struct SyncDataSyncCoreTests {
 
     /// 隔离 UserDefaults（独立 suite，测完删域——不碰 standard）。
     private func withIsolatedDefaults(_ body: (UserDefaults) throws -> Void) throws {
-        let suiteName = "qqplayer.tests.playbackPositionMigration.\(UUID().uuidString)"
+        let suiteName = "tingfi.tests.playbackPositionMigration.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
         try body(defaults)

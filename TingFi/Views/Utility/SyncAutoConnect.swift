@@ -1,6 +1,6 @@
 //
 //  SyncAutoConnect.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2 接线）iOS 扫码确认后的自动回连：本地落库完成后启动
 //  SyncBrowser 浏览 → 按 QR hostName 挑主机（case-insensitive 优先，无匹配

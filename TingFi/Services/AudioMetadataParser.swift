@@ -1,6 +1,6 @@
 //
 //  AudioMetadataParser.swift
-//  QQPlayer
+//  TingFi
 //
 //  音频元数据解析：入口与格式分发（FLAC→FLAC 域、MP3/WAV→MP3WAV 域、
 //  Opus/Vorbis→基础解析域、DSD→DSD 域）+ AudioMetadata/AudioParseError。

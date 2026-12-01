@@ -38,7 +38,7 @@ enum AppNotificationContract {
         ("PlaylistsChanged", "playlistsChanged"),
         ("LibraryFolderContentChanged", "libraryFolderContentChanged"),
         ("FavoritesChanged", "favoritesChanged"),
-        ("QQPlayerArtworkRefreshed", "qqplayerArtworkRefreshed"),
+        ("TingFiArtworkRefreshed", "tingfiArtworkRefreshed"),
         ("NavigateToArtistFromPlayer", "navigateToArtistFromPlayer"),
         ("NavigateToAlbumFromPlayer", "navigateToAlbumFromPlayer"),
         ("MinimizePlayer", "minimizePlayer"),
@@ -48,12 +48,12 @@ enum AppNotificationContract {
         ("TrackFound", "trackFound"),
         ("MacSettingsOpenCategory", "macSettingsOpenCategory"),
         ("LibraryFoldersChanged", "libraryFoldersChanged"),
-        ("QQPlayerSettingsDidChange", "qqplayerSettingsDidChange"),
+        ("TingFiSettingsDidChange", "tingfiSettingsDidChange"),
         ("LibraryScanCriteriaChanged", "libraryScanCriteriaChanged"),
         ("LibraryImportFinished", "libraryImportFinished"),
         ("MacSyncDevicesChanged", "macSyncDevicesChanged"),
         ("LyricsDidChange", "lyricsDidChange"),
-        ("QQPlayerLanguageDidChange", "qqplayerLanguageDidChange"),
+        ("TingFiLanguageDidChange", "tingfiLanguageDidChange"),
     ]
 
     /// 收口时**删除的死事件**（0 订阅方，审计核实）：不得再出现在源码里，
@@ -61,7 +61,7 @@ enum AppNotificationContract {
     /// - `PlayerStateChanged` / `PlayerSeekFailed`：2026-09-16 通知收口时删（CarPlay 态改由
     ///   MPNowPlayingInfoCenter / MPRemoteCommandCenter 驱动）。
     /// - `BackgroundColorChanged`：2026-09-17 设置字段层收口时删（**冗余事件**：iOS 设置页写配色
-    ///   本就调 `DeleteSettings.save()`，而 save() 每次都发 `QQPlayerSettingsDidChange`；
+    ///   本就调 `DeleteSettings.save()`，而 save() 每次都发 `TingFiSettingsDidChange`；
     ///   11 个订阅方里 3 个还是重复订阅同一动作）。
     static let retiredValues = ["PlayerStateChanged", "PlayerSeekFailed", "BackgroundColorChanged"]
 
@@ -360,7 +360,7 @@ extension AppNotificationContract {
 
     /// App 源码（**只扫 App，不扫测试**：测试里会出现反例写法字符串，不该自判）
     static func appSourceFiles(repoRoot: URL) -> [URL] {
-        swiftFiles(under: ["QQPlayer"], repoRoot: repoRoot)
+        swiftFiles(under: ["TingFi"], repoRoot: repoRoot)
     }
 }
 
@@ -488,7 +488,7 @@ struct AppNotificationContractTests {
             "        object: nil,",
             "        userInfo: [\"count\": 1]",
             "    )",
-            "    _ = NotificationCenter.default.publisher(for: .qqplayerArtworkRefreshed)",
+            "    _ = NotificationCenter.default.publisher(for: .tingfiArtworkRefreshed)",
             "    NotificationCenter.default.addObserver(forName: .trackFound, object: nil, queue: nil) { _ in }",
             "    NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { _ in }",
             "    let raw = Notification.Name(rawValue: \"LibraryNeedsRefresh\")",
@@ -607,7 +607,7 @@ struct AppNotificationContractTests {
             case "playlistsChanged": matched = Notification.Name.playlistsChanged.rawValue
             case "libraryFolderContentChanged": matched = Notification.Name.libraryFolderContentChanged.rawValue
             case "favoritesChanged": matched = Notification.Name.favoritesChanged.rawValue
-            case "qqplayerArtworkRefreshed": matched = Notification.Name.qqplayerArtworkRefreshed.rawValue
+            case "tingfiArtworkRefreshed": matched = Notification.Name.tingfiArtworkRefreshed.rawValue
             case "navigateToArtistFromPlayer": matched = Notification.Name.navigateToArtistFromPlayer.rawValue
             case "navigateToAlbumFromPlayer": matched = Notification.Name.navigateToAlbumFromPlayer.rawValue
             case "minimizePlayer": matched = Notification.Name.minimizePlayer.rawValue
@@ -616,12 +616,12 @@ struct AppNotificationContractTests {
             case "trackFound": matched = Notification.Name.trackFound.rawValue
             case "macSettingsOpenCategory": matched = Notification.Name.macSettingsOpenCategory.rawValue
             case "libraryFoldersChanged": matched = Notification.Name.libraryFoldersChanged.rawValue
-            case "qqplayerSettingsDidChange": matched = Notification.Name.qqplayerSettingsDidChange.rawValue
+            case "tingfiSettingsDidChange": matched = Notification.Name.tingfiSettingsDidChange.rawValue
             case "libraryScanCriteriaChanged": matched = Notification.Name.libraryScanCriteriaChanged.rawValue
             case "libraryImportFinished": matched = Notification.Name.libraryImportFinished.rawValue
             case "macSyncDevicesChanged": matched = Notification.Name.macSyncDevicesChanged.rawValue
             case "lyricsDidChange": matched = Notification.Name.lyricsDidChange.rawValue
-            case "qqplayerLanguageDidChange": matched = Notification.Name.qqplayerLanguageDidChange.rawValue
+            case "tingfiLanguageDidChange": matched = Notification.Name.tingfiLanguageDidChange.rawValue
             case "locateCurrentTrack": matched = Notification.Name.locateCurrentTrack.rawValue
             default:
                 Issue.record("契约清单里出现了未登记的常量：\(property)")

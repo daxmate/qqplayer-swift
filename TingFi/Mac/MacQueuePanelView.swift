@@ -1,6 +1,6 @@
 //
 //  MacQueuePanelView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 播放队列面板（2026-09-21 从 MacPlayerView.swift 原样搬出，纯搬家，无逻辑变更）。
 //  同族文件：
@@ -18,7 +18,7 @@ import SwiftUI
 /// 点行跳转。每次变更经 PlayerEngine.moveQueueItems/removeQueueItem(stableId:)/jumpToQueueIndex
 /// 立即持久化（savePlayerState 落盘 queueTrackIds），重启 restoreUIStateOnly 恢复——
 /// web 版 persistQueueOrder/applyQueueOrder 语义的 Swift 端形态（队列=播放引擎队列，
-/// 启动恢复 = 现成 QQPlayerState 恢复链路）。
+/// 启动恢复 = 现成 TingFiState 恢复链路）。
 /// 分片：跨文件可见（原 private）
 struct MacQueuePanelView: View {
     /// App 强调色（macOS 上 Color.accentColor 跟随系统而非 App tint，统一读环境值）

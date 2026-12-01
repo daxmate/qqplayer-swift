@@ -1,6 +1,6 @@
 //
 //  MacVolumeControl.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放条 App 级音量控件（喇叭按钮 + 滑杆）：只做展示与转调。
 //  音量数学 / 静音语义在 PlayerVolumeModel，引擎落地在 PlayerEngine+Volume+Mac

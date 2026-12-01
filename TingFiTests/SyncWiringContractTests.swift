@@ -430,7 +430,7 @@ enum SyncIdentityContract {
     static let mappingDefinitionPath = "TingFi/Sync/SyncAlignedLyrics.swift"
 
     /// 生产码扫描根（测试 / harness 是 seam，允许内存查表实现，不在扫描范围）。
-    static let productionRoot = "QQPlayer"
+    static let productionRoot = "TingFi"
 
     /// 身份解析 SQL 的形态（stableId → content_hash / content_hash → stableId /
     /// 路径 → 身份）。
@@ -736,7 +736,7 @@ enum SyncOutcomeContract {
     static let tallyDefinitionPath = "TingFi/Sync/SyncOutcomeTally.swift"
 
     /// 生产码扫描根（测试是 seam，不在扫描范围）。
-    static let productionRoot = "QQPlayer"
+    static let productionRoot = "TingFi"
 
     /// 结果计数的**槽位名**：新口径 + 收口前的旧字段名（旧名再出现即「第二处账目」）。
     static let slotNames = [
@@ -1111,8 +1111,8 @@ struct SyncOutcomeContractTests {
 
     @Test("INV-9：iOS 侧没有任何游标重置入口（显式不支持重置，入口只在 Mac）")
     func iosHasNoCursorResetEntryPoint() {
-        let sources = SyncWiringContract.swiftSources(repoRoot: Self.repoRoot, at: "QQPlayer")
-        #expect(!sources.isEmpty, "QQPlayer 源码枚举为空 = 契约空转")
+        let sources = SyncWiringContract.swiftSources(repoRoot: Self.repoRoot, at: "TingFi")
+        #expect(!sources.isEmpty, "TingFi 源码枚举为空 = 契约空转")
         // 白名单 = 合法出现处：Mac 侧 UI / 编排（重置入口就在这）与 store 定义本身。
         let allowed: Set<String> = [
             "TingFi/Mac/MacSyncDataViewModel.swift",
@@ -1182,7 +1182,7 @@ enum SyncEntityRegistryContract {
     /// 唯一声明处（白名单：只有这个文件可以持有实体清单与「引用歌曲」判定）。
     static let registryPath = "TingFi/Sync/SyncEntityRegistry.swift"
     /// 生产码扫描根（测试是 seam，不在扫描范围）。
-    static let productionRoot = "QQPlayer"
+    static let productionRoot = "TingFi"
     /// L0 契约文档（实体编号的真相；`docs/` 在 .gitignore，本文件 `git add -f` 入库）。
     static let contractDocPath = "docs/sync-contract.md"
 
@@ -1873,7 +1873,7 @@ enum SyncIndexingPreconditionContract {
     static let macAssemblyPath = "TingFi/Mac/SyncHostCenter.swift"
 
     /// 生产码扫描根（测试 / harness 是 seam，允许假事实源，不在扫描范围）。
-    static let productionRoot = "QQPlayer"
+    static let productionRoot = "TingFi"
 
     /// 纯函数：一份生产源码里违禁的标记（空 = 该文件合规）。
     static func violations(inSource source: String, relativePath: String) -> [String] {

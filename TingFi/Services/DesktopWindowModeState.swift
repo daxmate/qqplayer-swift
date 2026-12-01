@@ -1,6 +1,6 @@
 //
 //  DesktopWindowModeState.swift
-//  QQPlayer
+//  TingFi
 //
 //  迷你模式/桌面歌词窗的纯状态机（E3 v2：主窗 ⇄ 迷你窗 + 桌面歌词，2026-09-06 用户拍板）。
 //  决策上收（DesktopWindowsManager 只执行窗口副作用）。不变量：

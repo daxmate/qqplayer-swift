@@ -1,6 +1,6 @@
 //
 //  MacSyncLocalContentProvider.swift
-//  QQPlayer
+//  TingFi
 //
 //  T10（2026-09-12）同步页**本端内容提供者**（TingFiMac target only）。
 //

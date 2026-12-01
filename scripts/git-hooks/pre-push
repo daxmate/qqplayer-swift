@@ -3,7 +3,7 @@
 #
 #  ① main 上不得出现 merge 提交（历史必须线性；违反 = 「提交线又乱了」）
 #  ② swiftformat --lint + swiftlint（本次推送范围内改动的 .swift）
-#  ③ target 成员归属（QQPlayer 新增文件必须显式表态，纯 python，毫秒级）
+#  ③ target 成员归属（TingFi 新增文件必须显式表态，纯 python，毫秒级）
 #  ④ 非 main **分支**一律拦（2026-09-22 用户拍板）：只允许直推 main；
 #     推候选分支 = PR 流程的前置步骤，会绕过「本地自验 → 合入本地 main → 直推 main」的口径；
 #     本项**不可绕过**（2026-09-22 拆掉 QQPLAYER_ALLOW_BRANCH_PUSH=1 例外开关）。本项最前置、fail-fast。

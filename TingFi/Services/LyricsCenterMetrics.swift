@@ -1,6 +1,6 @@
 //
 //  LyricsCenterMetrics.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词高亮行垂直居中：行高 / 占位 / 目标档位字号的**纯函数**（macOS `MacLyricsView` 与 iOS `LyricsView` 共用）。
 //  背景（2026-11-22）：切句时字号与 padding 曾随 emphasis 逐帧插值，`scrollTo` 按旧布局算偏移 → 高亮行偏上；

@@ -210,12 +210,12 @@ private enum FactsReadPathContract {
     }
 
     static func swiftFiles() throws -> [URL] {
-        let directory = repositoryRoot.appendingPathComponent("QQPlayer")
+        let directory = repositoryRoot.appendingPathComponent("TingFi")
         guard let enumerator = FileManager.default.enumerator(
             at: directory,
             includingPropertiesForKeys: [.isRegularFileKey]
         ) else {
-            throw ContractError.unreadable("QQPlayer")
+            throw ContractError.unreadable("TingFi")
         }
         var files: [URL] = []
         for case let url as URL in enumerator where url.pathExtension == "swift" {

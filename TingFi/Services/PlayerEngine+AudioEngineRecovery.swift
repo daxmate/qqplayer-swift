@@ -1,5 +1,5 @@
 //  PlayerEngine+AudioEngineRecovery.swift
-//  QQPlayer
+//  TingFi
 //
 //  iOS 18 audio-engine reset path for PlayerEngine: rebuild the engine and nodes
 //  after a media-services reset, restoring playback at the previous position.

@@ -1,6 +1,6 @@
 //
 //  SyncLibraryPassiveHost.swift
-//  QQPlayer
+//  TingFi
 //
 //  R1b-1（2026-09-11）同步方向改造 · **被动端装配**（发起方恒为 Mac，移动端纯被动）。
 //

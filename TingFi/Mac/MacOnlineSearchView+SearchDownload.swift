@@ -1,6 +1,6 @@
 //
 //  MacOnlineSearchView+SearchDownload.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacOnlineSearchView` 的搜索 / 源切换 / 下载分发与两源下载（2026-09-21 从 `MacOnlineSearchView.swift` 纯搬家，零行为/UI 变化）。
 //

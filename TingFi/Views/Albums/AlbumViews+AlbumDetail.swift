@@ -1,6 +1,6 @@
 //
 //  AlbumViews+AlbumDetail.swift
-//  QQPlayer
+//  TingFi
 //
 //  专辑**详情页** `AlbumDetailScreen`：封面/信息头 + 播放/随机 + 多碟分组曲目列表 +
 //  批量选择（trackBulkActions）+ 收藏状态 / 歌手名缓存加载。

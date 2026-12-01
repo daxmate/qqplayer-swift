@@ -1,6 +1,6 @@
 //
 //  SyncDataSyncModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-1）播放数据 LWW 同步模型：outbox 变更日志 / per-peer
 //  游标 / 线载荷模型。纯声明层（Codable + GRDB Record），无 IO 无业务逻辑；

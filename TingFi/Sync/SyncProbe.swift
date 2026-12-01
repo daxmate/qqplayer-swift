@@ -1,6 +1,6 @@
 //
 //  SyncProbe.swift
-//  QQPlayer
+//  TingFi
 //
 //  T2 合成探针（测速）：用既有文件传输通道发一个 8 MiB 临时载荷，报告「用户实际会拿到的速度」。
 //

@@ -1,6 +1,6 @@
 //
 //  StateManager.swift
-//  QQPlayer
+//  TingFi
 //
 //  Manages JSON state files for favorites/playlists/player-state in local
 //  sandbox Documents (M3-2: iCloud ubiquity mirror retired)
@@ -16,9 +16,9 @@ class StateManager: @unchecked Sendable {
         // 音乐/收藏/歌单/播放状态的持久化全部在本地 Documents（沙盒）。
     }
 
-    /// One-time migration for paths renamed during the Cosmos → QQPlayer rebrand.
+    /// One-time migration for paths renamed during the Cosmos → TingFi rebrand.
     /// Older installs created files/folders under the Cosmos names; the new code
-    /// reads the QQPlayer names, so without this the old data would be orphaned
+    /// reads the TingFi names, so without this the old data would be orphaned
     /// (and the old folder would linger in the Files app). Idempotent: safe to
     /// call on every launch, each item migrates at most once.
     /// - Parameter fileManager: **Documents 根解析缝**（测试注入临时根用；生产一律默认 `.default`）。
@@ -27,7 +27,7 @@ class StateManager: @unchecked Sendable {
         let fm = fileManager
         let documentsURL = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
 
-        // 旧 Cosmos 名一律在 Documents 根；新的 QQPlayer 名落到隐藏布局的落点
+        // 旧 Cosmos 名一律在 Documents 根；新的 TingFi 名落到隐藏布局的落点
         // （2026-09-22 隐藏布局：iOS = `.qqplayer/state/…`；macOS 仍平铺在 Documents）。
         let migrations: [(from: String, to: URL?)] = [
             ("cosmos-playlists", LibraryRoot.playlistsDirectoryURL(fileManager: fm)),
@@ -391,7 +391,7 @@ extension StateManager {
 
 // MARK: - 跨端续播（播放位置）：落点 + 捕获（2026-09-15）
 
-/// 跨端续播**落点**：把对端播放位置写进本机 `QQPlayerState`（**只改 playbackTime 一个键**）。
+/// 跨端续播**落点**：把对端播放位置写进本机 `TingFiState`（**只改 playbackTime 一个键**）。
 ///
 /// 语义（用户 2026-09-14 拍板：功能默认关，开关在同步面板）：
 /// - **同一首歌续播**：远端位置必须指向本机当前曲目（`currentTrackStableId` 相同）；
@@ -403,7 +403,7 @@ enum PlaybackPositionResumeSink {
     /// 位置差小于该值视为无意义（毫秒）。
     static let minDeltaMs: Int64 = 3_000
     /// 播放状态在 UserDefaults 里的键（`PlayerEngine.savePlayerState` 写入）。
-    static let playerStateKey = "QQPlayerState"
+    static let playerStateKey = "TingFiState"
 
     /// 纯判定（可单测）：远端这条是否应落到本机状态。
     static func shouldApply(

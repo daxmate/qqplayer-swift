@@ -1,12 +1,12 @@
 //
 //  AppLanguage.swift
-//  QQPlayer
+//  TingFi
 //
 //  设置 → 外观 → 语言：App 内语言选择 + 切换热生效。
 //
 //  为什么需要它：此前 App 语言只能跟随系统（NSLocalizedString），改语言必须
 //  去系统设置且重启 App。这里把「用户选择的语言」变成 App 级状态：
-//  - 选择持久化在 UserDefaults[`qqplayer.appLanguage`]（跟随系统 = 空字符串）
+//  - 选择持久化在 UserDefaults[`tingfi.appLanguage`]（跟随系统 = 空字符串）
 //  - 同时写 AppleLanguages，让下次启动后的系统级文案（应用名/权限弹窗/Siri/
 //    小组件/分享扩展）也跟随；当前进程热生效只依赖下面的 lproj Bundle。
 //  - `String.localized` 每次按当前选择查对应 lproj 的 Bundle，所以 `Localized`
@@ -28,7 +28,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case es
 
     /// 持久化 key（`UserDefaults`）
-    static let storageKey = "qqplayer.appLanguage"
+    static let storageKey = "tingfi.appLanguage"
     /// 系统语言偏好 key（下次启动生效，不负责当前进程热切换）
     static let appleLanguagesKey = "AppleLanguages"
 
@@ -85,7 +85,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         } else {
             defaults.set([language.rawValue], forKey: appleLanguagesKey)
         }
-        NotificationCenter.default.post(name: .qqplayerLanguageDidChange, object: nil)
+        NotificationCenter.default.post(name: .tingfiLanguageDidChange, object: nil)
     }
 
     private static var storedCode: String {

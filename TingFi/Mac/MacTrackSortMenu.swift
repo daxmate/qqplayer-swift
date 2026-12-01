@@ -1,6 +1,6 @@
 //
 //  MacTrackSortMenu.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 歌曲列表的工具条「排序」菜单（TingFiMac target only）。
 //

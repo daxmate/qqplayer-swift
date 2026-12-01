@@ -1,5 +1,5 @@
 //  MacIndexingGate.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 音乐库扫描的状态决策纯逻辑（平台无关，可单测）。
 //

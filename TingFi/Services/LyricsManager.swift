@@ -1,6 +1,6 @@
 //
 //  LyricsManager.swift
-//  QQPlayer
+//  TingFi
 //
 //  Manages lyrics fetching from embedded metadata and lrclib.net
 //

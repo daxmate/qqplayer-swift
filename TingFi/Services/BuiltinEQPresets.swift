@@ -1,6 +1,6 @@
 //
 //  BuiltinEQPresets.swift
-//  QQPlayer
+//  TingFi
 //
 //  10 段经典图形 EQ 预设（照搬桌面端 frontend/src/composables/useEq.ts）
 //  频点与增益数值与桌面端保持一致，勿改。

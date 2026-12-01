@@ -1,6 +1,6 @@
 //
 //  MacSyncCenterView.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M6 T11, 2026-09-12；2026-09-26 批 B1 收敛为**壳**）macOS「同步中心」入口：
 //  两个入口共用同一个 View 类型 ——

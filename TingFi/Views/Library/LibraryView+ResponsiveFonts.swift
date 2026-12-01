@@ -1,6 +1,6 @@
 //
 //  LibraryView+ResponsiveFonts.swift
-//  QQPlayer
+//  TingFi
 //
 //  视图层**响应式字号 helper**：标题 / 分区标题的单行 + 缩放适配
 //  （`View` 扩展，供音乐库主页与其分片复用）。

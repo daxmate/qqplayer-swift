@@ -1,6 +1,6 @@
 //
 //  LibraryLayoutMigrationV2Plan.swift
-//  QQPlayer
+//  TingFi
 //
 // target: ios-only（迁移执行器与消费端全在 iOS；macOS 曲库根在 `~/Music/QQPlayer`，
 // 根部布局与隐藏根无关 ⇒ 本文件不参与 macOS 行为）

@@ -1,6 +1,6 @@
 //
 //  LibraryLayoutMigrator.swift
-//  QQPlayer
+//  TingFi
 //
 // target: ios-only（iOS 沙盒语义：曲库根 = `<Documents>/Music`；macOS 曲库在
 // `~/Music/QQPlayer`，跑本迁移器只会去动用户的 `~/Documents`）

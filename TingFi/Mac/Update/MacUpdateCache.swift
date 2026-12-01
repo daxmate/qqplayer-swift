@@ -1,6 +1,6 @@
 //
 //  MacUpdateCache.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  更新包缓存目录（任务包 4.3 固定路径）：
@@ -26,7 +26,7 @@ enum MacUpdateCache {
         architecture: UpdateArchitecture,
         fileManager: FileManager = .default
     ) -> URL {
-        let name = "QQPlayer-" + version.displayString + "-" + architecture.rawValue + ".dmg"
+        let name = "TingFi-" + version.displayString + "-" + architecture.rawValue + ".dmg"
         return directory(fileManager: fileManager).appendingPathComponent(name)
     }
 

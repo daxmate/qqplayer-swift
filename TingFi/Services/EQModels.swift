@@ -1,6 +1,6 @@
 //
 //  EQModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  EQ helper types: Double rounding extension and EQError
 //

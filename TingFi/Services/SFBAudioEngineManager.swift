@@ -1,5 +1,5 @@
 //  SFBAudioEngineManager.swift
-//  QQPlayer
+//  TingFi
 //
 //  Manages SFBAudioEngine playback for Opus, Vorbis, and DSD formats
 //

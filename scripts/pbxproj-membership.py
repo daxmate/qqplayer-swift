@@ -42,9 +42,9 @@ TARGET_BY_KEY = {
 }
 
 
-def find_block(lines, target_id, folder="QQPlayer"):
+def find_block(lines, target_id, folder="TingFi"):
     """定位 target = <target_id> **且 folder = <folder>** 的 exception set 的 membershipExceptions 区间。
-    块结构：... /* Exceptions for "QQPlayer" folder in "X" target */ = {
+    块结构：... /* Exceptions for "TingFi" folder in "X" target */ = {
                isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
       membershipExceptions = ( ... );  target = <id> /* ... */;  };
     返回 (list_start, list_end) 行号。
@@ -70,7 +70,7 @@ def find_block(lines, target_id, folder="QQPlayer"):
                 block.append(lines[j])
                 j += 1
             # 块头注释在 `isa = PBXFileSystemSynchronizedBuildFileExceptionSet;` 的**前一行**
-            # （Xcode 写法：<ID> /* Exceptions for "QQPlayer" folder in "X" target */ = { …）
+            # （Xcode 写法：<ID> /* Exceptions for "TingFi" folder in "X" target */ = { …）
             header = lines[i - 1] if i > 0 else ""
             if f"target = {target_id}" in "".join(block) and f'"{folder}" folder' in header:
                 list_start = list_end = None

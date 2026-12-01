@@ -404,7 +404,7 @@ SwiftUI View）故不在棘轮范围内，属批 7「扫描范围补洞」的欠
 
 ### 批 6-5：`ArtworkManager` 走 `AppServices` 容器（热点里唯一「零观察面」的一个）—— 实测完成（2026-09-20）
 
-**先侦察后开工**（核算存档：workspace `memory/qqplayer/batch6-5-artworkmanager-recon.md`）。开工前把 23 处站点逐条列出
+**先侦察后开工**（核算存档：workspace `memory/tingfi/batch6-5-artworkmanager-recon.md`）。开工前把 23 处站点逐条列出
 （复刻扫描器与基线逐文件零差异自证），结果**推翻了「热点 = 必须 `@Environment(T.self)`」的默认假设**：
 
 - **判据实测（三条独立证据）**：本体 `@Published` = **0**（只有裸存储属性 + `NSCache`）；视图侧 **0 处读属性**
@@ -479,7 +479,7 @@ SwiftUI View）故不在棘轮范围内，属批 7「扫描范围补洞」的欠
 
 ### 批 6-1：`MacSpectrumAnalyzer` 迁 `@Observable` —— 实测完成（2026-09-20）
 
-Mac 专属实时频谱分析器（77 行，`TingFi/Mac/`，仅 `QQPlayerMac` target）。挑它先做（而不是计划里的 `LibraryIndexer`）
+Mac 专属实时频谱分析器（77 行，`TingFi/Mac/`，仅 `TingFiMac` target）。挑它先做（而不是计划里的 `LibraryIndexer`）
 的理由：**爆炸半径＝一个可视化视图**，而 `LibraryIndexer` 的订阅链挂在**同步前置门**上（`IndexingGate.isReadyForChangeLogSync` +
 `SyncHostCenter` / `MacLyricsResendAutoRunner` / `AppCoordinator` / `SpotlightLibraryIndexer` 四处消费者）⇒ 单独一批、先改机制再迁。
 

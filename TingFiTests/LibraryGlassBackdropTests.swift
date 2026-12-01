@@ -80,7 +80,7 @@ private enum GlassBackdropContract {
 
     /// 递归枚举 `TingFi/` 下的 .swift 文件（相对仓库根路径）
     static func swiftFiles() -> [String] {
-        let root = repositoryRoot.appendingPathComponent("QQPlayer")
+        let root = repositoryRoot.appendingPathComponent("TingFi")
         let enumerator = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)
         var result: [String] = []
         while let url = enumerator?.nextObject() as? URL {

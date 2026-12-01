@@ -1,6 +1,6 @@
 //
 //  PairingModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1）配对协议消息模型（纯 Codable 契约，平台无关）：
 //  - PairQRPayload：Host「添加设备」展示的 QR 内容

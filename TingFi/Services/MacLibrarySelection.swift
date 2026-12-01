@@ -1,6 +1,6 @@
 //
 //  MacLibrarySelection.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲库侧栏的**选择语义唯一事实源**（2026-09-27）：一级分区
 //  （`MacLibrarySection`）/ 自动歌单（`SmartPlaylistKind`）/ 用户自建歌单（id）。

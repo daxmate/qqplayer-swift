@@ -1,6 +1,6 @@
 //
 //  SyncCollectionSelection.swift
-//  QQPlayer
+//  TingFi
 //
 //  R3a（2026-09-11）同步方向改造 · **选择集模型 + 展开器**（纯逻辑，零 IO）。
 //

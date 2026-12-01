@@ -1,8 +1,8 @@
-# QQPlayer iOS lint 配置（保守：禁用结构性/命名类规则，只保留纯质量问题检查）
-# 与桌面 QQPlayer 同源；代码里大量单字母变量（闭包参数 t/g/v 等）是既有风格，不动。
+# TingFi iOS lint 配置（保守：禁用结构性/命名类规则，只保留纯质量问题检查）
+# 与桌面 TingFi 同源；代码里大量单字母变量（闭包参数 t/g/v 等）是既有风格，不动。
 
 included:
-  - QQPlayer
+  - TingFi
   - Share
   - SiriIntentsExtension
   - PlayerWidgetExtension

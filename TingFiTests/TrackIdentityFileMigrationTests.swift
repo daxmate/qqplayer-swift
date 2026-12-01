@@ -52,7 +52,7 @@ private enum FileMigrationFixture {
     /// 临时库根（代替 Documents）。每次调用独立 → 测试可并行、互不干扰。
     static func makeLibraryRoot() throws -> URL {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-track-identity-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-track-identity-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

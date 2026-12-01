@@ -1,6 +1,6 @@
 //
 //  NeteaseOnlineClient+Transport.swift
-//  QQPlayer
+//  TingFi
 //
 //  网易云在线客户端「网络传输层」分片：`NetworkTransport` 抽象（测试注入用）、
 //  真实实现 `URLSessionNetworkTransport`（普通请求 / 302 不跟随取 Location / 流式下载），
@@ -115,7 +115,7 @@ private final class DownloadProgressDelegate: NSObject, URLSessionDownloadDelega
     ) {
         // 临时文件在本方法返回后即被系统删除：立刻搬到本方 staging 目录（同卷 move 便宜）
         let staged = FileManager.default.temporaryDirectory
-            .appendingPathComponent("QQPlayerDL-\(UUID().uuidString).part")
+            .appendingPathComponent("TingFiDL-\(UUID().uuidString).part")
         try? FileManager.default.moveItem(at: location, to: staged)
         lock.lock()
         stagedURL = staged

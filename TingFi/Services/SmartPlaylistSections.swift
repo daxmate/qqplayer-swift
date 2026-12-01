@@ -1,6 +1,6 @@
 //
 //  SmartPlaylistSections.swift
-//  QQPlayer
+//  TingFi
 //
 //  自动歌单区（App 内歌单页 / CarPlay 歌单页共用）的纯数据组装：
 //  - 第一层：按 SmartPlaylistKind.allCases 顺序，一条都没有的类别不出现

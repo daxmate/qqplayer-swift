@@ -1,6 +1,6 @@
 //
 //  MacLibraryFactsStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲库「卡片事实」缓存（2026-09-12 审计批次 B4 · M2；无 AppKit → 双 target 共享、
 //  可在 iOS 测试 target 单测）。

@@ -1,6 +1,6 @@
 //
 //  MacLegacyAppCleanup.swift
-//  QQPlayer
+//  TingFi
 //
 //  旧版 QQPlayer.app 清理提示（TingFiMac target only，2026-12-01）。
 //
@@ -135,9 +135,9 @@ enum MacLegacyAppCleanupPresenter {
     private static func presentAlert(for installed: [URL], logic: MacLegacyAppCleanupLogic) {
         let alert = NSAlert()
         alert.alertStyle = .informational
-        alert.messageText = "检测到旧版本 QQPlayer"
+        alert.messageText = "检测到旧版本 TingFi"
         alert.informativeText = """
-        本 App 已改名为 TingFi（功能与数据不变）。检测到机器上仍保留旧版 QQPlayer，        两个 App 会同时存在：
+        本 App 已改名为 TingFi（功能与数据不变）。检测到机器上仍保留旧版 TingFi，        两个 App 会同时存在：
         \(installed.map(\.path).joined(separator: "\n"))
 
         建议删除旧版，避免误开旧版或重复占用磁盘空间。删除只是移到废纸篓，可随时恢复。

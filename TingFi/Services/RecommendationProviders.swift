@@ -1,6 +1,6 @@
 //
 //  RecommendationProviders.swift
-//  QQPlayer
+//  TingFi
 //
 //  在线召回契约 + 两个适配器（网易云 / 歌曲海）。
 //  从 RecommendationEngine.swift 原样拆出：加观测后文件触及 600 行结构预算，本次只搬家、不改行为。

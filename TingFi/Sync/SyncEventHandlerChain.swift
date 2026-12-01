@@ -1,6 +1,6 @@
 //
 //  SyncEventHandlerChain.swift
-//  QQPlayer
+//  TingFi
 //
 //  E2（2026-09-21）：自 `SyncPeerSession+Frames.swift` 拆出的「会话事件分发链」子系统
 //  （槽位常量 + 挂接句柄 + 分发链 + 注册表 + 槽位挂接门面）。**纯搬家**：正文逐字相同。

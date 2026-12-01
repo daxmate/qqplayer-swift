@@ -1,6 +1,6 @@
 //
 //  RecommendationStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  本地 AI 推荐 P1：黑名单本地持久化（App Support JSON，**不建表、不迁移**）。
 //
@@ -107,7 +107,7 @@ struct RecommendationBlacklist: Codable, Equatable, Sendable {
 enum RecommendationBlacklistStore {
     static let fileName = "recommendation-blacklist.json"
 
-    /// 默认落点：`<Application Support>/QQPlayerMac/recommendation-blacklist.json`。
+    /// 默认落点：`<Application Support>/TingFiMac/recommendation-blacklist.json`。
     static func defaultURL(fileManager: FileManager = .default) -> URL? {
         guard let root = LibraryRoot.macAppSupportRootURL(fileManager: fileManager) else { return nil }
         return root.appendingPathComponent(fileName)

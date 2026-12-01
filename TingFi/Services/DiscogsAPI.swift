@@ -1,6 +1,6 @@
 //
 //  DiscogsAPI.swift
-//  QQPlayer
+//  TingFi
 //
 //  Discogs API service for fetching artist information
 //
@@ -222,7 +222,7 @@ class DiscogsAPIService: ObservableObject, @unchecked Sendable {
 
         var request = URLRequest(url: url)
         request.setValue("Discogs key=\(consumerKey ?? ""), secret=\(consumerSecret ?? "")", forHTTPHeaderField: "Authorization")
-        request.setValue("QQPlayer/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("TingFi/1.0", forHTTPHeaderField: "User-Agent")
 
         AppLog.info(.scrape, "🌐 Discogs: Making request to: \(urlString)")
 
@@ -274,7 +274,7 @@ class DiscogsAPIService: ObservableObject, @unchecked Sendable {
 
         var request = URLRequest(url: url)
         request.setValue("Discogs key=\(consumerKey ?? ""), secret=\(consumerSecret ?? "")", forHTTPHeaderField: "Authorization")
-        request.setValue("QQPlayer/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("TingFi/1.0", forHTTPHeaderField: "User-Agent")
 
         AppLog.info(.scrape, "🌐 Discogs: Fetching artist details from: \(resourceUrl)")
 

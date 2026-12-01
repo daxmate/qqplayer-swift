@@ -1,6 +1,6 @@
 //
 //  MacSyncView.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2/M6；2026-11-16 P1a「设备入口外移」）macOS **同步中心主体**
 //  （TingFiMac target only）：同步中心内容区主体（自带 `Form` 壳 + 置顶标题行）。

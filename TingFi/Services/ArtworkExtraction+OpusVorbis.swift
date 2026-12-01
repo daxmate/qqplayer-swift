@@ -1,6 +1,6 @@
 //
 //  ArtworkExtraction+OpusVorbis.swift
-//  QQPlayer
+//  TingFi
 //
 //  Opus / OGG 内嵌封面提取 + Vorbis comment 与 FLAC picture 块解析（自 ArtworkExtraction.swift 拆出）。
 //  同族：ArtworkExtraction.swift（入口分派 + MP3/FLAC/M4A 提取）、

@@ -1,6 +1,6 @@
 //
 //  SearchResultsViews+ArtistRows.swift
-//  QQPlayer
+//  TingFi
 //
 //  搜索结果**歌手行**（图标 / 名称 / 进入歌手页）与其下的**歌手专辑横滑区**
 //  （含专辑卡片 `SearchArtistAlbumCard`：封面加载 + 标题）。两者总是成对渲染。

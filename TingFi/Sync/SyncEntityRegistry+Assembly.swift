@@ -1,6 +1,6 @@
 //
 //  SyncEntityRegistry+Assembly.swift
-//  QQPlayer
+//  TingFi
 //
 //  注册表的平台常量、共享装配点与派生访问器（自 SyncEntityRegistry.swift 拆出）。
 //  唯一声明处仍是 SyncEntityRegistry.swift（实体清单字面量留在那里）；本片只放常量与派生。

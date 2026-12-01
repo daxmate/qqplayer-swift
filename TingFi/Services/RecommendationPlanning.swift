@@ -1,6 +1,6 @@
 //
 //  RecommendationPlanning.swift
-//  QQPlayer
+//  TingFi
 //
 //  本地 AI 推荐：计划来源与画像摘要（纯逻辑层）。
 //

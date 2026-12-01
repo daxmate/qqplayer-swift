@@ -1,5 +1,5 @@
 //  SFBAudioEngineManager+Queue.swift
-//  QQPlayer
+//  TingFi
 //
 //  Playback progress updates and format compatibility for SFBAudioEngineManager.
 //  SFBAudioEngine has no queue API; gapless preload state lives on the core

@@ -1,6 +1,6 @@
 //
 //  SyncFileSender+Timing.swift
-//  QQPlayer
+//  TingFi
 //
 //  发送端「每块往返」分段埋点（2026-11-13 诊断用，不改任何发送行为）。
 //

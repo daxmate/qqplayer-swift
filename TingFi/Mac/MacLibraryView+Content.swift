@@ -1,6 +1,6 @@
 //
 //  MacLibraryView+Content.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacLibraryView` 的内容区与播放动作（2026-09-21 从 `MacLibraryView.swift` 纯搬家，零行为/UI 变化）：
 //  内容列表四态（歌曲/喜欢/专辑/歌手/歌单）本体，以及列表行点击后的播放与跳转动作

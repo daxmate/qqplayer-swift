@@ -35,7 +35,7 @@ struct LibraryRootAccessPlanTests {
     func bookmarkPathIsNormalized() {
         let state = LibraryRootAccessPlan.decide(
             desiredRootPath: desired + "/",
-            bookmarkRootPath: "/Users/test/Music/./QQPlayer",
+            bookmarkRootPath: "/Users/test/Music/./TingFi",
             bookmarkScopeActive: true,
             rootIsReadable: false
         )

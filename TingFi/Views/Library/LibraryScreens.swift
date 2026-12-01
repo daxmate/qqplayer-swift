@@ -34,7 +34,7 @@ struct AllSongsScreen: View {
                     .disabled(tracks.isEmpty)
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 settings = DeleteSettings.load()
             }
             .overlay(alignment: .top) {
@@ -103,7 +103,7 @@ struct LikedSongsScreen: View {
             .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in
                 loadLikedTracks()
             }
-            .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 settings = DeleteSettings.load()
             }
     }

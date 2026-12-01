@@ -1,6 +1,6 @@
 //
 //  SyncPairingViews.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1-UI）iOS 配对流程共享视图组件：
 //  - SyncPairConfirmCardView：待确认候选卡（设备名 + ID 分组 + 来源/

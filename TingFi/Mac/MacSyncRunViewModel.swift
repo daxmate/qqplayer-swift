@@ -1,6 +1,6 @@
 //
 //  MacSyncRunViewModel.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6（T3，2026-09-11；T10 2026-09-12 改造）Mac 同步页**执行侧视图模型**
 //  （TingFiMac target only）。

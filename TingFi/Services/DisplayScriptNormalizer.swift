@@ -1,6 +1,6 @@
 //
 //  DisplayScriptNormalizer.swift
-//  QQPlayer
+//  TingFi
 //
 //  显示层简繁字形归一的**唯一入口**（曲名/专辑名/流派/歌词/歌手名全走这里）。
 //  只转换"显示出来的字符串"，数据库里的原始 tag 一个字都不动。
@@ -36,7 +36,7 @@ enum DisplayScriptNormalizer {
     /// App 内语言选择的 UserDefaults 键；值必须与 `AppLanguage.storageKey` 一致。
     /// 本文件同时编进 Siri 扩展 / Mac target（那两个 target 没有 AppLanguage.swift），
     /// 故这里不能引用 AppLanguage —— 由 `DisplayScriptNormalizerTests` 断言两边一致。
-    static let appLanguageDefaultsKey = "qqplayer.appLanguage"
+    static let appLanguageDefaultsKey = "tingfi.appLanguage"
 
     /// 启动期的系统语言偏好 = 「跟随系统」时的回退值。
     /// AppleLanguages 的改动只对下次启动生效，进程内不会变，故可安全缓存；

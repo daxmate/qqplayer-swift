@@ -1,6 +1,6 @@
 //
 //  ReplayGainManager.swift
-//  QQPlayer
+//  TingFi
 //
 //  ReplayGain 运行时协调者：持用户设置 + 当前曲目增益，把最终增益交给 EQManager
 //  （EQManager 负责下发 native EQ / SFBAudioEngine EQ 两条后端）。

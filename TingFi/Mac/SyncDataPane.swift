@@ -1,6 +1,6 @@
 //
 //  SyncDataPane.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放数据流（2026-09-26 批 B1「拆 Pane + 顶层两页」；批 D 改为独立 `struct`；TingFiMac target only）——
 //  原 `MacSyncView+Run.swift` 的 **F 数据同步区**整体迁到本文件（内容零改动，只换文件）。

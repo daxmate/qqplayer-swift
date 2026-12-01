@@ -1,5 +1,5 @@
 //  MusicDirectoryScanner.swift
-//  QQPlayer
+//  TingFi
 //
 //  音乐目录扫描共享实现（iOS/macOS 共用，可单测）。
 //

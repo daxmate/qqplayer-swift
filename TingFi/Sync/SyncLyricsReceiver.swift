@@ -1,6 +1,6 @@
 //
 //  SyncLyricsReceiver.swift
-//  QQPlayer
+//  TingFi
 //
 //  R1b-1（2026-09-11）同步方向改造 · 被动侧能力——**接收到的 aligned 歌词安装编排**
 //  （控制器与被动端共用同一实现，避免第二套歌词落库路径）。

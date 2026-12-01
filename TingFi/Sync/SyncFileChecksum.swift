@@ -1,6 +1,6 @@
 //
 //  SyncFileChecksum.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2b）SHA-256 助手：文件走流式（FileHandle 1MB 窗口分段读，
 //  大文件不整进内存），另提供 Data 入口 + 小写 hex 输出（协议 sha256Hex 格式）。

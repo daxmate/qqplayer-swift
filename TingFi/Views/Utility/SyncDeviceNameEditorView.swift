@@ -1,6 +1,6 @@
 //
 //  SyncDeviceNameEditorView.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2）iOS「本机名称」编辑页（设置 → 同步 → 本机设备 → 本机名称）：
 //  1. 预填当前展示名（`LocalDeviceNameStore`）→ 改名 → 保存走 `setName`

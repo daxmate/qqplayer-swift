@@ -453,7 +453,7 @@ struct SyncFileOverwriteWiringTests {
         let repoRoot = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
             .deletingLastPathComponent()
-        let productionRoot = repoRoot.appendingPathComponent("QQPlayer")
+        let productionRoot = repoRoot.appendingPathComponent("TingFi")
         var hits: [String] = []
         if let enumerator = FileManager.default.enumerator(at: productionRoot, includingPropertiesForKeys: nil) {
             for case let url as URL in enumerator where url.pathExtension == "swift" {

@@ -1,6 +1,6 @@
 //
 //  SyncHostCenter.swift
-//  QQPlayer
+//  TingFi
 //
 //  M6（T1，2026-09-11）局域网同步（S2）macOS Host 侧**App 级常驻监听中心**
 //  （TingFiMac target only）。

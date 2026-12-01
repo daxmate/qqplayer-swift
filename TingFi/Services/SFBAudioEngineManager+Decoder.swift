@@ -1,5 +1,5 @@
 //  SFBAudioEngineManager+Decoder.swift
-//  QQPlayer
+//  TingFi
 //
 //  Decoder-facing audio-session support for SFBAudioEngineManager (iOS): apply a
 //  decoder's exact format requirements (critical for DSD DoP) and detect an

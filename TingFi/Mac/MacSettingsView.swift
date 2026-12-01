@@ -1,6 +1,6 @@
 //
 //  MacSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS settings（对齐 web 版「左侧分类导航 + 右侧内容区」布局；macOS
 //  13+ Settings scene 内的 TabView 自动渲染成系统设置式左侧导航）。
@@ -128,8 +128,8 @@ struct MacSettingsView: View {
                 .macSettingsGlassScene()
         }
         // 与 MacLibraryView 双向同步：任何一处写入 DeleteSettings 都会发
-        // .qqplayerSettingsDidChange，这里重读。
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        // .tingfiSettingsDidChange，这里重读。
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
         }
         // search anything 设置行：定位分类 + 项（通知路径：窗口已开时命中）
@@ -210,7 +210,7 @@ private struct MacPlaybackSettingsView: View {
         }
         .formStyle(.grouped)
         .macSettingsGlassListBackground()
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
         }
     }
@@ -219,7 +219,7 @@ private struct MacPlaybackSettingsView: View {
 // MARK: - 歌词
 
 /// 歌词分类（D3，web 版 lyric 设置对齐，平台裁剪）：字号 / 译文行 / 整体延迟校准。
-/// 改动即 save() → .qqplayerSettingsDidChange → MacLyricsView.applyLyricSettings() 生效。
+/// 改动即 save() → .tingfiSettingsDidChange → MacLyricsView.applyLyricSettings() 生效。
 private struct MacLyricsSettingsView: View {
     @State private var deleteSettings = DeleteSettings.load()
 
@@ -282,7 +282,7 @@ private struct MacLyricsSettingsView: View {
         }
         .formStyle(.grouped)
         .macSettingsGlassListBackground()
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
         }
     }
@@ -352,7 +352,7 @@ private struct MacAppearanceSettingsView: View {
         }
         .formStyle(.grouped)
         .macSettingsGlassListBackground()
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
         }
     }
@@ -446,7 +446,7 @@ private struct MacAboutSettingsView: View {
                 HStack {
                     Text(Localized.appName)
                     Spacer()
-                    Text(Localized.qqplayerName)
+                    Text(Localized.tingfiName)
                         .foregroundColor(.secondary)
                 }
                 .settingsAnchor(MacSettingsCatalog.aboutAppName)

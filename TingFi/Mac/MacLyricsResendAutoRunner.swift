@@ -1,6 +1,6 @@
 //
 //  MacLyricsResendAutoRunner.swift
-//  QQPlayer
+//  TingFi
 //
 //  F2（2026-09-16）对齐歌词**补发通道**的 Mac 侧自动触发（TingFiMac target only）。
 //

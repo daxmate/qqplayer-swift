@@ -1,6 +1,6 @@
 //
 //  ChartPopularityIndex.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐热度索引：把榜单条目变成「候选 → 热度分」的纯查询结构。
 //

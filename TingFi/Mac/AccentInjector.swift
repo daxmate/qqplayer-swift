@@ -1,6 +1,6 @@
 //
 //  AccentInjector.swift
-//  QQPlayer
+//  TingFi
 //
 //  强调色注入点（TingFiMac target only）：在两个场景根与桌面浮窗装配处统一使用。
 //  2026-11-13 新增，取代「在 App/Scene body 里直接读 `MacAppearance.currentAccentColor`」。
@@ -9,7 +9,7 @@
 // `.tint(...)` / `.environment(\.appAccentColor, ...)` 的实参在 SwiftUI 求值该 body 时
 // 才算出来。App / Scene 的 `body` 没有可观察依赖（`MacAppearance` 是静态计算属性），
 // 换色时根本不会重新求值 ⇒ 注入的环境值仍是启动时那一份，只有自带
-// `.onReceive(.qqplayerSettingsDidChange)` 刷新的视图（如频谱）会变色。
+// `.onReceive(.tingfiSettingsDidChange)` 刷新的视图（如频谱）会变色。
 // 把 `@State` 的 `AccentStore` 放进这个 View 后，`store.color` 的读取发生在**本 View
 // body 求值期**，可观察依赖才会被登记：设置变化 → `store.key` 变 → body 重算 →
 // tint / 环境值更新 → 所有消费者立即跟随，不需要重启。

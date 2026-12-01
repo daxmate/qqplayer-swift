@@ -1,6 +1,6 @@
 //
 //  PlayAudioIntent.swift
-//  QQPlayer
+//  TingFi
 //
 //  The .audio.playAudio schema intent — Siri fills `audioEntity` from
 //  Spotlight-indexed entities, the entity string queries, or
@@ -22,12 +22,12 @@
         )
         static let description = IntentDescription(
             LocalizedStringResource(
-                "Plays a song, album, artist or playlist from your QQPlayer library.",
+                "Plays a song, album, artist or playlist from your TingFi library.",
                 comment: "Description of the Play Music intent shown in the Shortcuts gallery."
             ),
             categoryName: LocalizedStringResource(
                 "Playback",
-                comment: "Shortcuts gallery category name for QQPlayer playback intents."
+                comment: "Shortcuts gallery category name for TingFi playback intents."
             )
         )
 
@@ -134,7 +134,7 @@
     @available(iOS 27.0, *)
     extension Logger {
         static let appIntents = Logger(
-            subsystem: Bundle.main.bundleIdentifier ?? "QQPlayer",
+            subsystem: Bundle.main.bundleIdentifier ?? "TingFi",
             category: "AppIntents"
         )
     }

@@ -1,6 +1,6 @@
 //
 //  MacTrackGroupedView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS「歌曲」第三种视图模式：分组折叠列表（grouped）。TingFiMac target only.
 //

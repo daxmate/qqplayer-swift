@@ -1,6 +1,6 @@
 //
 //  SimplifiedTraditionalMap.swift
-//  QQPlayer
+//  TingFi
 //
 //  简体→繁体单字映射表（用于歌词搜索繁体源补搜）。
 //  数据源: OpenCC STCharacters.txt（Apache-2.0，https://github.com/BYVoid/OpenCC）

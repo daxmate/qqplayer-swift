@@ -1,6 +1,6 @@
 //
 //  LibraryIndexerModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  LibraryIndexer 的顶层值类型：错误/外部导入结果语义 + 解析中间结构。
 //  纯搬家自 LibraryIndexer.swift（无行为变化；ParsedAudioFile / FileFingerprint

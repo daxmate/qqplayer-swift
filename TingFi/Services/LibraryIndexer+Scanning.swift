@@ -1,6 +1,6 @@
 //
 //  LibraryIndexer+Scanning.swift
-//  QQPlayer
+//  TingFi
 //
 //  扫描与调度：本地 Documents 扫描（iOS）、macOS 音乐文件夹
 //  扫描/自动补扫、dataless 分区。纯搬家自 LibraryIndexer.swift（无行为变化；

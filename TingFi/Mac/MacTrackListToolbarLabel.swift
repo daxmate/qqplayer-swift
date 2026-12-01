@@ -1,6 +1,6 @@
 //
 //  MacTrackListToolbarLabel.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  「定位当前播放」按钮的标题视图（2026-11-25 从 MacTrackListView 外移：那个文件已经贴到

@@ -1,9 +1,9 @@
 //
 //  GequhaiClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌曲海（gequhai.com）客户端（web 版 backend/gequhai_provider.py 210 行移植，
-//  E2 下载批 2026-09）。QQPlayer 共享层：Services 文件 iOS 也编译（禁 AppKit/UIKit），
+//  E2 下载批 2026-09）。TingFi 共享层：Services 文件 iOS 也编译（禁 AppKit/UIKit），
 //  TingFiMac target 走 B1A 白名单（pbxproj membershipExceptions）。web 为唯一事实源，
 //  语义逐字对齐。
 //

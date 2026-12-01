@@ -1,6 +1,6 @@
 //
 //  AudioMetadataParser+FLAC.swift
-//  QQPlayer
+//  TingFi
 //
 //  FLAC 解析域：FLAC 块结构解析（STREAMINFO/VORBIS_COMMENT/PICTURE）、
 //  Vorbis Comments 解析、ReplayGain 解析。

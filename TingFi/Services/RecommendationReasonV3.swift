@@ -1,6 +1,6 @@
 //
 //  RecommendationReasonV3.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：理由文案（模板，无 LLM）。
 //

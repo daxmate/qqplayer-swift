@@ -1,6 +1,6 @@
 //
 //  MacHelpers.swift
-//  QQPlayer
+//  TingFi
 //
 //  Shared helpers for the macOS UI (TingFiMac target only).
 //

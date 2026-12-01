@@ -1,6 +1,6 @@
 //
 //  ArtworkGlassBackdrop.swift
-//  QQPlayer
+//  TingFi
 //
 //  封面毛玻璃底的**唯一视觉实现**（iOS 播放页 + 库列表页共用；文件编进双端 target，
 //  macOS 目前不消费 —— 窗口玻璃仍是 `MacWindowGlass`，数值不动）。

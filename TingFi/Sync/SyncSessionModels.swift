@@ -1,6 +1,6 @@
 //
 //  SyncSessionModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2a）会话支撑类型：信任表抽象、配对 nonce 注册表、
 //  会话阶段/关闭原因/配置、传输通道协议。纯声明层，无业务逻辑；

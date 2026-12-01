@@ -1,6 +1,6 @@
 //
 //  QuarkClient+Share.swift
-//  QQPlayer
+//  TingFi
 //
 //  夸克分享解析与下载直链（web resolve_share / resolve_share_verbose / get_download_url /
 //  refresh_puus 语义）：匿名解析分享目录（递归 ≤3 层、翻页、fid 去重）、登录后换取

@@ -1,6 +1,6 @@
 //
 //  MacMainWindowResolver.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  主窗解析的 **AppKit 侧唯一实现**（2026-11-25）。

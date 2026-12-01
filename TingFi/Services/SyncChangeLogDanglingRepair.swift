@@ -1,6 +1,6 @@
 //
 //  SyncChangeLogDanglingRepair.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, T15b）**出站悬空引用对账修复**：本端 `sync_outbox` 里引用的
 //  `stable_id` 在本端 `track` 表查无此歌的行——按 `played_at` 对账改写（可修复）/

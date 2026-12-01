@@ -1,7 +1,7 @@
-# macOS / iOS UI 设计令牌 · L0 契约表（QQPlayer-swift）
+# macOS / iOS UI 设计令牌 · L0 契约表（TingFi-swift）
 
 - 日期：2026-09-15 · 状态：**已拍板（用户 22:48：几何令牌做、B1→B2→B3 全做）**
-- 范围：**macOS `TingFi/Mac/**` + iOS `TingFi/Views/**`**。Web 端各自成文，见 `qqplayer/docs/ui-design-tokens.md`。
+- 范围：**macOS `TingFi/Mac/**` + iOS `TingFi/Views/**`**。Web 端各自成文，见 `tingfi/docs/ui-design-tokens.md`。
 - 起源：同步子系统「反屎山」（同一语义多处手工维护 → 唯一入口 + 形状测试）推广到 UI 层。
 
 ## 0. 前提（用户已拍板）
@@ -51,7 +51,7 @@
 - 证据：`MacDesktopWindowsManager.swift:79/145/200` 自读 `DeleteSettings.load().accentColorName` → `MacAppearance.accentColor(forKey:)` 再注入，与主窗环境值并行，刷新点也是两处。
 - 历史复发：曾出现「迷你窗不跟随强调色」（memory 2026-09-05）。
 - 收口：把「当前强调色」收成**一处读取 + 一处刷新通知**，两个窗口注入都从它取（不改视觉）。
-- **实施记录（未动窗口生命周期/通知机制，在范围内）**：`MacAppearance` 新增唯一读取入口 `currentAccentKey` / `currentAccentColor`；`DesktopWindowsManager`（3 处自读）与 `MacVisualizerView`（2 处自读，清单外同类点）全部改从该入口取；刷新点仍唯一（`.qqplayerSettingsDidChange` → `reconcile()` → `refreshPanelRootViews()`）。`TingFiMacApp` 主窗/设置窗注入也改从同一入口取。桌面歌词窗不消费强调色（只用白色文字），无需注入（实测）。
+- **实施记录（未动窗口生命周期/通知机制，在范围内）**：`MacAppearance` 新增唯一读取入口 `currentAccentKey` / `currentAccentColor`；`DesktopWindowsManager`（3 处自读）与 `MacVisualizerView`（2 处自读，清单外同类点）全部改从该入口取；刷新点仍唯一（`.tingfiSettingsDidChange` → `reconcile()` → `refreshPanelRootViews()`）。`TingFiMacApp` 主窗/设置窗注入也改从同一入口取。桌面歌词窗不消费强调色（只用白色文字），无需注入（实测）。
 - 测试：形状断言「桌面窗注入点唯一」。
 
 ### M3 · 两套 hex 解析（B1）✅ 已收口（2026-09-15）
@@ -70,7 +70,7 @@
   macOS 用 `DeleteSettings.accentColorName`（String token，6 色，对齐 web `ACCENT_OPTIONS`）；macOS 侧无人写旧字段
   ⇒ 旧字段在 macOS 上是死值，11 个订阅方在 macOS 侧是死订阅。
 - 另一处取证（审计未提）：`.backgroundColorChanged` **是 100% 冗余事件**——iOS 设置页本就在 post 前调
-  `deleteSettings.save()`，而 `save()` 每次写入都发 `.qqplayerSettingsDidChange`；11 个订阅方里 3 个
+  `deleteSettings.save()`，而 `save()` 每次写入都发 `.tingfiSettingsDidChange`；11 个订阅方里 3 个
   （`LibraryView` / `PlayerView` / `QueueManagementView`）甚至**同时订阅两个事件、动作逐字相同**；
   `BackgroundTextureView` 还有个只赋值、从不读取的 `@State settings`（死状态）。
 - 用户拍板（2026-09-17）：走「**iOS 迁到 `accentColorName`**」（而非让 macOS 改用 iOS 的 8 色枚举——那会让 macOS
@@ -82,7 +82,7 @@
      从未写入过的 `accentColorName = "orange"` 占位值不作数），**iOS 用户视觉零变化**；
      默认值按端不同（`AppAccentDefault`：iOS `violet` / macOS `orange`，= 各自色表首项）。
   2. **事件唯一**：删 `.backgroundColorChanged`（已登记进 `AppNotificationContractTests.retiredValues`）；
-     订阅方收回唯一设置信号 `.qqplayerSettingsDidChange`；widget 主题刷新收成一个**带去重的刷新点**
+     订阅方收回唯一设置信号 `.tingfiSettingsDidChange`；widget 主题刷新收成一个**带去重的刷新点**
      （`AppCoordinator` 比较上次已同步的 token——无关设置项不再触发写盘同步）。
   3. **形状契约**：旧字段禁复活 / 字段声明唯一 + 两端设置页写同一字段 / iOS 视图禁直读 `accentColorName`
      （白名单 = iOS 设置页两行）——见第 5 节表格。
@@ -311,7 +311,7 @@
 | 禁 `TingFi/Views/**` 直读 `accentColorName`（A1：字段名随收口改为两端共用的那个） | iOS 设置页读写两行（`Views/Utility/SettingsView.swift`）；非空转佐证 = 注入点 `ContentView.swift` 仍命中 |
 | 配色字段唯一：`var accentColorName` 声明恰好 1 处 + 写点恰好 2 处（iOS / macOS 设置页） | 无（写点即白名单本身） |
 | 禁旧配色字段 `backgroundColorChoice` 复活（A1 退役） | `Models/SettingsModels.swift` 的 `LegacyCodingKeys` 声明行 + 迁移读取行 |
-| 禁 `.backgroundColorChanged` 事件复活（A1 退役：与 `.qqplayerSettingsDidChange` 冗余） | 无——由 `AppNotificationContractTests.retiredValues` 兜（常量清单里也不得有它） |
+| 禁 `.backgroundColorChanged` 事件复活（A1 退役：与 `.tingfiSettingsDidChange` 冗余） | 无——由 `AppNotificationContractTests.retiredValues` 兜（常量清单里也不得有它） |
 | macOS 当前强调色只由 `MacAppearance` 唯一读取 | `MacAppearance.swift`（读）+ `MacSettingsView.swift`（设置页读写） |
 | hex→Color 解析唯一（`init(hex:)` 恰好 1 处，无第二套 `color(hex:)`） | 唯一工具 `Models/AppearanceTheme.swift` |
 | 强调色环境值定义唯一 + iOS 注入点唯一（`ContentView`） | `Models/AppearanceTheme.swift`；预览注入算 seam |

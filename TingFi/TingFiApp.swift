@@ -1,6 +1,6 @@
 //
 //  TingFiApp.swift
-//  QQPlayer
+//  TingFi
 //
 //  Created by CLQ on 28/08/2025.
 //
@@ -117,6 +117,8 @@ struct TingFiApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        // 更名一次性迁移：旧前缀 qqplayer. / QQPlayer. → tingfi.（必须早于下面任何设置读取）
+        UserDefaultsKeyMigrator.migrateIfNeeded()
         // 「封面毛玻璃背景」默认开：未写过该键的用户读到 true（两端同一份默认值）
         PlayerGlassBackground.registerDefaults()
         // 跨端续播默认开（2026-11-25）：老用户显式落盘的「关」一次性翻成「开」
@@ -317,7 +319,7 @@ struct TingFiApp: App {
     private func handleWillResignActive() {
         guard PlayerEngine.shared.isPlaying else {
             releaseAudioSessionIfIdle()
-            AppLog.info(.general, "🎧 QQPlayer is not playing - leaving audio focus with the current app")
+            AppLog.info(.general, "🎧 TingFi is not playing - leaving audio focus with the current app")
             return
         }
 
@@ -350,7 +352,7 @@ struct TingFiApp: App {
     private func handleOpenURL(_ url: URL) {
         AppLog.info(.general, "🔗 Received URL: \(url.absoluteString)")
 
-        guard url.scheme == "qqplayer" else {
+        guard url.scheme == "tingfi" else {
             AppLog.error(.general, "❌ Unknown URL scheme: \(url.scheme ?? "nil")")
             return
         }

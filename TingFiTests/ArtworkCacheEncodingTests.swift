@@ -11,7 +11,7 @@
 //    - `ArtworkManager.jpegData(_:compressionQuality:)`（macOS 用 NSBitmapImageRep）
 //
 //  说明：iOS 测试 target 无法编译/执行 `#if os(macOS)` 分支，故本文件锁定的是
-//  两端共用入口的契约（封顶 + 可解码 JPEG），macOS 分支由 QQPlayerMac 编译覆盖。
+//  两端共用入口的契约（封顶 + 可解码 JPEG），macOS 分支由 TingFiMac 编译覆盖。
 //
 
 import Foundation

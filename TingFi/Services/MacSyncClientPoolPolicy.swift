@@ -1,6 +1,6 @@
 //
 //  MacSyncClientPoolPolicy.swift
-//  QQPlayer
+//  TingFi
 //
 //  对端内容客户端池的「退役保活」策略（2026-09-12 审计批次 B4 · M5；无 AppKit →
 //  双 target 共享、可在 iOS 测试 target 单测）。

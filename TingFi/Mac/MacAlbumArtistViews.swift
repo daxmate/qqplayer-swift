@@ -1,6 +1,6 @@
 //
 //  MacAlbumArtistViews.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS album grid, artist list, and playlist list (content columns for the
 //  专辑 / 艺术家 / 播放列表 sections). TingFiMac target only.

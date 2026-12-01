@@ -168,7 +168,7 @@
 "force_dark_mode" = "Mode sombre forcé";
 "version" = "Version";
 "app_name" = "Nom de l'app";
-"qqplayer" = "TingFi";
+"tingfi" = "TingFi";
 "github_repository" = "Dépôt GitHub";
 "use_simple_icons" = "Utilisez des icônes simples sans arrière-plans colorés dans les sections de la bibliothèque.";
 "override_system_appearance" = "Remplacer l'apparence du système et forcer l'application à utiliser le mode sombre.";
@@ -196,19 +196,19 @@
 "all" = "Tout";
 
 /* Tutorial/Onboarding */
-"welcome_to_qqplayer" = "Bienvenue dans TingFi";
+"welcome_to_tingfi" = "Bienvenue dans TingFi";
 "if_signed_in_continue" = "Si vous êtes connecté, vous pouvez continuer";
 "add_your_music" = "Ajoutez votre musique";
 "how_to_add_music" = "Ajoutez vos musiques dans le dossier TingFi de cet appareil (Fichiers → \'Sur mon iPhone\' → TingFi) :";
 "open_files_app" = "Ouvrir l'app Fichiers";
 "navigate_to_on_my_iphone" = "Allez dans \'Sur mon iPhone\'";
-"find_qqplayer_folder" = "Trouver le dossier TingFi";
+"find_tingfi_folder" = "Trouver le dossier TingFi";
 "add_your_music_instruction" = "Ajoutez votre musique";
 
 /* Tutorial Instructions */
 "find_open_files_app" = "Trouvez et ouvrez l'app Fichiers";
 "tap_on_my_iphone_sidebar" = "Choisissez \'Sur mon iPhone\' dans la barre latérale, puis le dossier TingFi";
-"look_for_qqplayer_folder" = "Trouvez le dossier 'TingFi' et ouvrez-le";
+"look_for_tingfi_folder" = "Trouvez le dossier 'TingFi' et ouvrez-le";
 "copy_music_files" = "Copiez vos fichiers FLAC ou MP3 dans ce dossier";
 
 /* Library Processing */
@@ -443,17 +443,17 @@
 "Resumes playing your music where you left off." = "Reprend la lecture de votre musique là où vous vous étiez arrêté.";
 "Audio" = "Audio";
 "Play Music" = "Lire de la musique";
-"Plays a song, album, artist or playlist from your QQPlayer library." = "Lit un titre, un album, un artiste ou une playlist de votre bibliothèque TingFi.";
+"Plays a song, album, artist or playlist from your TingFi library." = "Lit un titre, un album, un artiste ou une playlist de votre bibliothèque TingFi.";
 "Playback" = "Lecture";
 "Add to Playlist" = "Ajouter à une playlist";
 "Generate Mix" = "Générer un mix";
-"Builds a mix from your QQPlayer library matching a mood or description and starts playing it." = "Crée un mix à partir de votre bibliothèque TingFi selon une ambiance ou une description, puis lance la lecture.";
+"Builds a mix from your TingFi library matching a mood or description and starts playing it." = "Crée un mix à partir de votre bibliothèque TingFi selon une ambiance ou une description, puis lance la lecture.";
 "Toggle Favorite" = "Basculer le favori";
 "Favorite Current Song" = "Ajouter le morceau en cours aux favoris";
-"Adds the currently playing QQPlayer song to Liked Songs." = "Ajoute le morceau en cours de lecture dans TingFi aux favoris.";
+"Adds the currently playing TingFi song to Liked Songs." = "Ajoute le morceau en cours de lecture dans TingFi aux favoris.";
 "%@ is already in your Liked Songs." = "%@ est déjà dans vos favoris.";
 "Added %@ to your Liked Songs." = "%@ a été ajouté à vos favoris.";
-"There isn't a song playing in QQPlayer right now." = "Aucun morceau n'est en cours de lecture dans TingFi.";
+"There isn't a song playing in TingFi right now." = "Aucun morceau n'est en cours de lecture dans TingFi.";
 "Add to Queue" = "Ajouter à la file d'attente";
 "Play Playlist" = "Lire la playlist";
 "Save Mix as Playlist" = "Enregistrer le mix comme playlist";
@@ -477,7 +477,7 @@
 "Now playing" = "En cours de lecture";
 
 /* Erreurs */
-"There's no music in your QQPlayer library yet." = "Il n'y a pas encore de musique dans votre bibliothèque TingFi.";
+"There's no music in your TingFi library yet." = "Il n'y a pas encore de musique dans votre bibliothèque TingFi.";
 "No matching music was found in your library." = "Aucune musique correspondante n'a été trouvée dans votre bibliothèque.";
 "You can only take that action on individual songs." = "Cette action n'est possible que sur des titres individuels.";
 "That song is already in this playlist." = "Ce titre est déjà dans cette playlist.";
@@ -531,7 +531,7 @@
 "whats_new_item_guide" = "Guide Fonctions et gestes : un manuel complet dans les Réglages, consultable à tout moment";
 "whats_new_item_announcement" = "Annonce des nouveautés : après chaque mise à jour, les nouveautés s'affichent au lancement";
 
-// MARK: - macOS (QQPlayerMac)
+// MARK: - macOS (TingFiMac)
 "title" = "Titre";
 "duration" = "Durée";
 "close" = "Fermer";
@@ -1120,7 +1120,7 @@
 "library_access_gate_default" = "Emplacement par défaut : %@";
 "library_access_grant_failed" = "Impossible d'enregistrer l'autorisation : %@";
 "library_import_legacy" = "Importer la base d'une version précédente…";
-"library_import_legacy_prompt" = "Sélectionnez le dossier QQPlayerMac dans Application Support";
+"library_import_legacy_prompt" = "Sélectionnez le dossier TingFiMac dans Application Support";
 "library_import_legacy_done" = "%d fichier(s) importé(s). Redémarrez TingFi si la bibliothèque ne se met pas à jour.";
 "library_import_legacy_failed" = "Échec de l'import : %@ (votre base précédente est intacte)";
 "library_import_legacy_missing" = "Aucun qqplayer.db dans le dossier sélectionné";
@@ -1322,7 +1322,7 @@
 "update.ready_title" = "Prêt à installer";
 "update.open_installer" = "Ouvrir l'installateur";
 "update.show_in_finder" = "Afficher dans le Finder";
-"update.install_instructions" = "Faites glisser QQPlayer dans Applications pour remplacer l'ancienne version, puis rouvrez-le.";
+"update.install_instructions" = "Faites glisser TingFi dans Applications pour remplacer l'ancienne version, puis rouvrez-le.";
 "update.failed_title" = "Échec de la mise à jour";
 "update.retry" = "Réessayer";
 "update.open_release_page" = "Ouvrir la page de la version";

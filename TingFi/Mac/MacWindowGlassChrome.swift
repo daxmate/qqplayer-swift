@@ -1,6 +1,6 @@
 //
 //  MacWindowGlassChrome.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  整窗玻璃「通到标题栏」的窗口 chrome（2026-11-22 用户拍板）：

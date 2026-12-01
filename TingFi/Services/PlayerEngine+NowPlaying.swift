@@ -1,5 +1,5 @@
 //  PlayerEngine+NowPlaying.swift
-//  QQPlayer
+//  TingFi
 //
 //  Now Playing / Control Center info plus the playback timers and remote commands
 //  for PlayerEngine (iOS); artwork loading, widget integration and the macOS

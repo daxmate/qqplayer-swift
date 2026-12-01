@@ -1,6 +1,6 @@
 //
 //  MacTrackListView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS track list (content column for the 歌曲 section). TingFiMac target only.
 //

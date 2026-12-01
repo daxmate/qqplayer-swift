@@ -1,6 +1,6 @@
 //
 //  MacLibraryView+Sidebar.swift
-//  QQPlayer
+//  TingFi
 //
 //  `MacLibraryView` 的侧栏（2026-09-21 从 `MacLibraryView.swift` 纯搬家）：
 //  分区/歌单选择、侧栏搜索框、曲库卡统计行。

@@ -1,6 +1,6 @@
 //
 //  SyncLocalLibraryScanner.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M3-3b）本端曲库清单采集（iOS/macOS 共用）：一次同步扫描
 //  → manifest 生成输入 / 条目。两端（Mac Host 应答 manifest、iOS Client 对账）

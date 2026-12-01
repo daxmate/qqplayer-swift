@@ -1,6 +1,6 @@
 //
 //  SettingsAudioView.swift
-//  QQPlayer
+//  TingFi
 // target: ios-only
 //
 //  设置 → 音频设置（原 SettingsView 的 audioSettings + playerControls 两个 Section，

@@ -1,6 +1,6 @@
 //
 //  ArtistAvatarView.swift
-//  QQPlayer
+//  TingFi
 //
 //  艺人头像（iOS）：**纯本地、零网络**，三级回退与 macOS 一致
 //  ① 曲库根 `artists/<艺人名>.jpg|jpeg|png`（本地照片）
@@ -178,7 +178,7 @@ private struct ArtistCoverCollage: View {
         }
         // 封面被重写（标签保存刮削）后，stableId 不变不会自动重载 → 监听重拉
         .onReceive(NotificationCenter.default.publisher(
-            for: .qqplayerArtworkRefreshed
+            for: .tingfiArtworkRefreshed
         )) { notification in
             guard let refreshedId = notification.object as? String,
                   tracks.contains(where: { $0.stableId == refreshedId })

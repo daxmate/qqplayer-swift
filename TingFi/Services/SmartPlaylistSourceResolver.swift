@@ -1,6 +1,6 @@
 //
 //  SmartPlaylistSourceResolver.swift
-//  QQPlayer
+//  TingFi
 //
 //  S2 同步页「内容来源 → 成员曲目」的**生产解析实现**（DB 注入、共享 Core、**绝不抛**）。
 //

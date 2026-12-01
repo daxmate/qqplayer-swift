@@ -1,6 +1,6 @@
 //
 //  ReclaimAreaCatalog.swift
-//  QQPlayer
+//  TingFi
 //
 //  应用回收区（`<曲库根>/.Trash`）的**只读枚举**与条目模型（2026-09-29 回收区管理批）。
 //

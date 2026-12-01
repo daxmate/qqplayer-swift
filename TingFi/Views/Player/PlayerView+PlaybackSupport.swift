@@ -1,6 +1,6 @@
 //
 //  PlayerView+PlaybackSupport.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放页**非 UI 支撑**：睡眠定时（启动 / 取消）、曲库全量加载、收藏状态查询，
 //  以及 AirPlay 路由选择器的程序化弹出。

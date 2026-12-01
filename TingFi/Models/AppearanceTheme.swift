@@ -1,6 +1,6 @@
 //
 //  AppearanceTheme.swift
-//  QQPlayer
+//  TingFi
 //
 //  外观三态主题（跟随系统/深色/浅色）：纯逻辑枚举，跨 iOS/macOS 共享。
 //  macOS 设置页写入 DeleteSettings.appearanceTheme（String），应用逻辑在

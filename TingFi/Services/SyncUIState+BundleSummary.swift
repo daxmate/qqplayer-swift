@@ -1,6 +1,6 @@
 //
 //  SyncUIState+BundleSummary.swift
-//  QQPlayer
+//  TingFi
 //
 //  P1b（2026-11-16）：从 `SyncUIState.swift` 原样搬出的「结果摘要 / 失败提示」一族
 //  （结构预算：单文件 ≤ 600 行，语义零变化）。

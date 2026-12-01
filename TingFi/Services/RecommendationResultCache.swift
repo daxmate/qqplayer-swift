@@ -1,12 +1,12 @@
 //
 //  RecommendationResultCache.swift
-//  QQPlayer
+//  TingFi
 //
 //  本地 AI 推荐 P3：结果级缓存（**纯 Foundation，可单测**）。
 //
 //  语义：同一份输入（请求原话 + 画像摘要 + 曲库指纹 + planner/模型 + locale）不重复跑
 //  规则 / 本地模型，直接返回缓存结果；手动刷新显式绕过并覆盖。
-//  存储：<App Support>/QQPlayerMac/Cache/Recommendations/<sha256>.json
+//  存储：<App Support>/TingFiMac/Cache/Recommendations/<sha256>.json
 //        （用户私有数据，不进 DSQ 共享目录、不参与同步）。
 //  淘汰：LRU，最多 20 条（按 lastAccessedAt 最旧删）。
 //  失效：键任一输入变化 / 超过 24h / schemaVersion 不匹配 / JSON 损坏（损坏文件删除后按 miss 处理）。

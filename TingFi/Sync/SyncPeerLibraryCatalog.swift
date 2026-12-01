@@ -1,6 +1,6 @@
 //
 //  SyncPeerLibraryCatalog.swift
-//  QQPlayer
+//  TingFi
 //
 //  T9（2026-09-12）「对端内容清单」的**纯逻辑**一层：把对端曲库事实（歌单 + 曲目 +
 //  歌单成员关系）整理成可上线的分页响应。零 IO、零 DB 依赖——生产事实由

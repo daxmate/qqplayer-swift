@@ -1,6 +1,6 @@
 //
 //  AppCoordinatorModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  AppCoordinator 配套顶层类型：Dictionary 工具扩展、协调器错误枚举。
 //  M3-2：iCloudStatus 枚举随 iCloud 状态机退役删除。

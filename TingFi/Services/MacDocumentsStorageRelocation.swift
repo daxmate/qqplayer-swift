@@ -1,11 +1,11 @@
 //
 //  MacDocumentsStorageRelocation.swift
-//  QQPlayer
+//  TingFi
 //
 //  target: shared（**唯一调用方是 macOS 组合根** TingFiMacApp；逻辑保持平台无关，
 //  以便 iOS 测试 target 用合成目录覆盖 —— 纯 Foundation，无 AppKit / 平台分支）
 //
-//  macOS App 数据**一次性迁出** ~/Documents → ~/Library/Application Support/QQPlayerMac/
+//  macOS App 数据**一次性迁出** ~/Documents → ~/Library/Application Support/TingFiMac/
 //  （2026-10-10）：用户开了 iCloud「桌面与文稿文件夹」后 ~/Documents 即 iCloud 云盘，
 //  App 数据不该落那里。**iOS 端零变化**（iOS 仍落 .qqplayer/… 沙盒隐藏根）。
 //

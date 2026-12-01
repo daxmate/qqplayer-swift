@@ -1,6 +1,6 @@
 //
 //  MacTrackContextMenu.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲目右键菜单的**唯一实现**（2026-11-14，用户拍板：搜索结果的右键菜单必须与曲库完全一致）。
 //

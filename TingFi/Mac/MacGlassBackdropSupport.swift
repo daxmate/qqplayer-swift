@@ -1,6 +1,6 @@
 //
 //  MacGlassBackdropSupport.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  主窗玻璃模式的「背板剥离」支撑件（2026-11-25 拆出 MacWindowGlass.swift，控结构预算）：

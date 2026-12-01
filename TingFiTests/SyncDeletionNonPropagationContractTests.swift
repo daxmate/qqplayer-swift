@@ -35,7 +35,7 @@ private enum DeletionPolicyContract {
         .deletingLastPathComponent()
 
     static let policyPath = "TingFi/Sync/SyncChangeLogDeletionPolicy.swift"
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
 
     /// 消费点：删除判定必须经由策略文件，不许各自实现。
     static let consumerPaths: [String] = [

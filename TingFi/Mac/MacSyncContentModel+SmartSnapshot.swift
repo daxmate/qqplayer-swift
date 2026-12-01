@@ -1,6 +1,6 @@
 //
 //  MacSyncContentModel+SmartSnapshot.swift
-//  QQPlayer
+//  TingFi
 //
 //  P1b（2026-11-16）：选择集入口（含智能源整组勾选 = 快照）——从
 //  `MacSyncContentModel.swift` 原样搬出（结构预算：单文件 ≤ 600 行，语义零变化）。

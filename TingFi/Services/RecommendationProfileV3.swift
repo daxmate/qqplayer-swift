@@ -1,6 +1,6 @@
 //
 //  RecommendationProfileV3.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v3：口味画像（歌手亲和度 + 风格簇）。纯逻辑，不读 DB、不发网络。
 //

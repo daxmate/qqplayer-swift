@@ -1,6 +1,6 @@
 //
 //  HintCardView.swift
-//  QQPlayer
+//  TingFi
 //
 //  通用首次提示气泡卡片：
 //  - 圆角毛玻璃背景 + 阴影，顶部 lightbulb 图标 + 标题，多行正文，右下角 X 关闭

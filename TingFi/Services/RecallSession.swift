@@ -1,6 +1,6 @@
 //
 //  RecallSession.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 P2：会话池 + 游标 + 已推集合（「换一批」不重新请求网络）。
 //

@@ -1,6 +1,6 @@
 //
 //  RecommendationTypes.swift
-//  QQPlayer
+//  TingFi
 //
 //  本地 AI 推荐 P1：候选模型 / 归一化键 / 打分权重（纯逻辑、可单测，不读 DB 不发网络）。
 //  全部权重与阈值集中在 `RecommendationWeights` / `RecommendationScorer`，

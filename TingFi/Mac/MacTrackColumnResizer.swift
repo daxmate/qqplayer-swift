@@ -1,6 +1,6 @@
 //
 //  MacTrackColumnResizer.swift
-//  QQPlayer
+//  TingFi
 //
 //  无表头曲目列表的「拖拽改列宽」热区（Mac 专属，2026-11-23）。
 //

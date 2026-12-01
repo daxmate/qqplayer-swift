@@ -1,6 +1,6 @@
 //
 //  LyricAlignmentTypes.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词时间轴自动对齐（核心层）的公共值类型。
 //  与 UI 无关：只描述「ASR 产物」「对齐结果」「统计报告」「错误」。

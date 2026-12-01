@@ -1,6 +1,6 @@
 //
 //  SyncRxKeepalive.swift
-//  QQPlayer
+//  TingFi
 //
 //  接收端「上行 keep-alive」：正在接收文件期间，每 10ms 给对端发一个既有 `.ping` 帧，
 //  把手机的无线维持在唤醒态。冷启动时先突发送 12 帧（4ms 间隔 ≈ 48ms）把无线**强制拉醒**

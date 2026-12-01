@@ -1,6 +1,6 @@
 //
 //  LyricsSearch.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词网络获取编排（网易云/lrclib）与磁盘缓存（正缓存 + 负面缓存 + LRU 上限）。
 //
@@ -158,7 +158,7 @@ extension LyricsManager {
         }
 
         var request = URLRequest(url: url)
-        request.setValue("QQPlayer/1.0 (https://github.com/daxmate/qqplayer-ios)", forHTTPHeaderField: "User-Agent")
+        request.setValue("TingFi/1.0 (https://github.com/daxmate/qqplayer-ios)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 10
 
         do {
@@ -245,7 +245,7 @@ extension LyricsManager {
         guard let url = components?.url else { return [] }
 
         var request = URLRequest(url: url)
-        request.setValue("QQPlayer/1.0 (https://github.com/daxmate/qqplayer-ios)", forHTTPHeaderField: "User-Agent")
+        request.setValue("TingFi/1.0 (https://github.com/daxmate/qqplayer-ios)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 10
 
         do {

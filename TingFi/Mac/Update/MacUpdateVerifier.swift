@@ -1,6 +1,6 @@
 //
 //  MacUpdateVerifier.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  下载完成后的两道校验与安装包操作：

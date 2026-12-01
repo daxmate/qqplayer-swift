@@ -1,5 +1,5 @@
 //  MusicFolderResolver.swift
-//  QQPlayer
+//  TingFi
 //
 //  音乐文件夹位置决策纯逻辑（平台无关，可单测）。仿 DatabasePathResolver 范式。
 //
@@ -28,7 +28,7 @@ enum MusicFolderResolver {
     static func macDefaultFolderURL(homeDirectory: URL) -> URL {
         homeDirectory
             .appendingPathComponent("Music", isDirectory: true)
-            .appendingPathComponent("QQPlayer", isDirectory: true)
+            .appendingPathComponent("TingFi", isDirectory: true)
     }
 
     /// **同步子系统的曲库根（缺省值语义）**：与各装配点注入的根同源。

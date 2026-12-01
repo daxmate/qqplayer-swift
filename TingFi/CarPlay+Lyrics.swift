@@ -1,6 +1,6 @@
 //
 //  CarPlay+Lyrics.swift
-//  QQPlayer
+//  TingFi
 //
 //  CarPlay 歌词内容（纯逻辑）：把播放态映射成「当前句 + 后续句」的行窗口。
 //

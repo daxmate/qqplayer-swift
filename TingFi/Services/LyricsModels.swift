@@ -1,6 +1,6 @@
 //
 //  LyricsModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词数据模型（LyricsLine / Lyrics / 来源枚举）。
 //

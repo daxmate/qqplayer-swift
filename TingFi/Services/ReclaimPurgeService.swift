@@ -1,6 +1,6 @@
 //
 //  ReclaimPurgeService.swift
-//  QQPlayer
+//  TingFi
 //
 //  回收区「彻底删除 / 清空」的**唯一入口**（2026-09-29 回收区管理批）。
 //

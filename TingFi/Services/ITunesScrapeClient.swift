@@ -1,6 +1,6 @@
 //
 //  ITunesScrapeClient.swift
-//  QQPlayer
+//  TingFi
 //
 //  iTunes / Apple Music Search API 刮削源（E2 2026-10「iTunes 备用源」）。
 //

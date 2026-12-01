@@ -28,7 +28,7 @@ private enum DangerousOperatorContract {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    static let scannedDirectory = "QQPlayer"
+    static let scannedDirectory = "TingFi"
     static let baselinePath = "TingFiTests/Fixtures/dangerous-operators-baseline.tsv"
 
     /// 受管写法（键名即基线里的「写法」列）。

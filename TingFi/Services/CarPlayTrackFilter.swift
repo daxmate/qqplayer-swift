@@ -1,6 +1,6 @@
 //
 //  CarPlayTrackFilter.swift
-//  QQPlayer
+//  TingFi
 //
 //  CarPlay 连接时「哪些曲目可播」的**唯一入口**（2026-09-20 立）。
 //

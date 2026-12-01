@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+PlaylistMetadata.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单访问·播放时间戳与自定义封面更新（自 DatabaseManager+Playlists.swift 拆出）。
 //  同族：DatabaseManager+Playlists.swift（歌单 CRUD）、

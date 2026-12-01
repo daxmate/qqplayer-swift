@@ -1,6 +1,6 @@
 //
 //  DatabaseManager+LibraryMigrations.swift
-//  QQPlayer
+//  TingFi
 //
 //  存量修复迁移：存量归名（简繁归一）、拆合唱歌手、合并分裂专辑、孤儿条目清理，
 //  以及迁移侧专辑分组键 albumMatchKey / normalizeAlbumTitle。

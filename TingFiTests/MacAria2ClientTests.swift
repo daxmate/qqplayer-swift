@@ -150,13 +150,13 @@ struct MacAria2ClientTests {
     func addUriOptionsWithLimitAndHeaders() {
         let opts = MacAria2Logic.addUriOptions(
             dir: "/tmp/dl", out: "x.flac.part",
-            headers: ["User-Agent": "QQPlayer/1.0", "Referer": "https://a.b"],
+            headers: ["User-Agent": "TingFi/1.0", "Referer": "https://a.b"],
             maxSpeedMbps: 2.9
         )
         #expect(opts["max-download-limit"] as? String == "2M")
         let header = opts["header"] as? [String]
         #expect(header?.count == 2)
-        #expect(header?.contains("User-Agent: QQPlayer/1.0") == true)
+        #expect(header?.contains("User-Agent: TingFi/1.0") == true)
         #expect(header?.contains("Referer: https://a.b") == true)
     }
 
@@ -257,7 +257,7 @@ struct MacAria2ClientTests {
 
         let gid = try await makeClient().addUri(
             url: "https://cdn.example/歌.mp3?token=1",
-            headers: ["User-Agent": "QQPlayer/1.0"],
+            headers: ["User-Agent": "TingFi/1.0"],
             dir: "/tmp/dl",
             out: "歌.mp3.part",
             maxSpeedMbps: 3
@@ -285,7 +285,7 @@ struct MacAria2ClientTests {
         #expect(opts["out"] as? String == "歌.mp3.part")
         #expect(opts["max-download-limit"] as? String == "3M")
         let header = try #require(opts["header"] as? [String])
-        #expect(header == ["User-Agent: QQPlayer/1.0"])
+        #expect(header == ["User-Agent: TingFi/1.0"])
     }
 
     @Test("addUri：opts 无 header/无限速时不带多余键（空 headers + 0 限速）")

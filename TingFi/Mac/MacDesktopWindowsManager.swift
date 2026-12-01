@@ -1,6 +1,6 @@
 //
 //  MacDesktopWindowsManager.swift
-//  QQPlayer
+//  TingFi
 //
 //  桌面浮窗管理器（E3→v2；TingFiMac target only）：迷你播放器窗 + 桌面歌词窗
 //  两个 NSPanel 悬浮窗的生命周期、frame 记忆与显隐收敛。
@@ -14,7 +14,7 @@
 //  - 设置页「显示迷你窗按钮」只决定主窗工具栏入口可见性，不直接开关窗口；
 //    窗口显隐是瞬态——启动恒回主窗态，不自动弹窗（去掉 v1 重启恢复弹窗语义）。
 //  - 显隐收敛：歌词窗显隐 = 迷你模式激活 && miniLyricsEnabled；迷你窗显隐 =
-//    迷你模式激活。设置变化（miniLyricsEnabled）走 .qqplayerSettingsDidChange →
+//    迷你模式激活。设置变化（miniLyricsEnabled）走 .tingfiSettingsDidChange →
 //    reconcile()，与窗内按钮同一条路径，不重复实现。
 //
 //  形态说明（v1→v2）：原双窗独立共存改为互斥模式切换（web 迷你窗语义对齐：
@@ -104,7 +104,7 @@ final class DesktopWindowsManager {
         didStart = true
         lastInjectedAccentName = MacAppearance.currentAccentKey
         settingsObserver = NotificationCenter.default.addObserver(
-            forName: .qqplayerSettingsDidChange,
+            forName: .tingfiSettingsDidChange,
             object: nil,
             queue: .main
         ) { [weak self] _ in
@@ -168,7 +168,7 @@ final class DesktopWindowsManager {
     /// 「桌面歌词」菜单项：切换桌面歌词显隐。
     /// 主窗态（此时不存在桌面歌词）→ 先确保 miniLyricsEnabled = true，再进入迷你模式；
     /// 迷你态 → 直接翻转现有开关——setMiniLyricsEnabled 内 save() 会 post
-    /// .qqplayerSettingsDidChange，reconcile() 负责收敛歌词窗，与迷你窗按钮同一条路径。
+    /// .tingfiSettingsDidChange，reconcile() 负责收敛歌词窗，与迷你窗按钮同一条路径。
     func toggleDesktopLyrics() {
         guard isMiniActive else {
             var settings = DeleteSettings.load()
@@ -199,7 +199,7 @@ final class DesktopWindowsManager {
     /// 浮窗是手动 NSHostingView，不继承 App 场景（WindowGroup/Settings）的
     /// .environment(\\.appAccentColor)/.tint 注入 → 强调色需在此显式注入；
     /// **重建条件只有强调色**（2026-09-12 审计 L3：原注释写「设置变化重建 rootView」
-    /// 与实现不符——其余设置项由浮窗内部自订阅 .qqplayerSettingsDidChange 刷新，
+    /// 与实现不符——其余设置项由浮窗内部自订阅 .tingfiSettingsDidChange 刷新，
     /// 不需要重建整个 rootView；这里只负责强调色。
     private func refreshPanelRootViews() {
         let accentName = MacAppearance.currentAccentKey

@@ -1,6 +1,6 @@
 //
 //  IOSPassiveSyncCenter+Reachability.swift
-//  QQPlayer
+//  TingFi
 //
 //  iOS 被动同步中心分片：网络可达性门控 + 回前台去抖（A/C/F）。
 //

@@ -1,6 +1,6 @@
 //
 //  LyricAlignmentTextNormalizer.swift
-//  QQPlayer
+//  TingFi
 //
 //  对齐前的文本归一化：NFKC + 小写 + 去空白/标点/符号 + 中文繁→简。
 //  只用于「比较」；落库永远是原始歌词文本。

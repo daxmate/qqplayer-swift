@@ -1,6 +1,6 @@
 //
 //  RecommendationSelectionV4.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v4：批次选择（通道下限 + MMR 多样性 + 批内上限），纯逻辑、无 IO。
 //

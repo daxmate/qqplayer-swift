@@ -1,6 +1,6 @@
 //
 //  AccentStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  App 强调色的唯一可观察源（2026-11-13，修「换色后只有部分 UI 变色」）。
 //  TingFiMac target only。
@@ -9,7 +9,7 @@
 // 读 `DeleteSettings`，本身不可观察）直接写进 `TingFiMacApp` 的 WindowGroup /
 // Settings modifier 参数，以及 `MacDesktopWindowsManager` 的浮窗装配里。App / Scene
 // body 只在自身可观察状态变化时求值，那些地方没有任何被观察的值 ⇒ 换色后注入点
-// 不重新求值，只有自带 `.onReceive(.qqplayerSettingsDidChange)` 刷新的视图变色。
+// 不重新求值，只有自带 `.onReceive(.tingfiSettingsDidChange)` 刷新的视图变色。
 // 这里把「当前强调色」做成可观察存储；注入发生在被观察的 View body 里（见
 // `AccentInjector`）。
 //
@@ -45,7 +45,7 @@ final class AccentStore {
         self.readKey = readKey
         self.key = initialKey
         NotificationCenter.default
-            .publisher(for: .qqplayerSettingsDidChange)
+            .publisher(for: .tingfiSettingsDidChange)
             .sink { [weak self] _ in
                 // 通知也可能从后台线程发出（`DeleteSettings.save()` 的兜底分支）→ 回主线程刷新。
                 Task { @MainActor in self?.refresh() }

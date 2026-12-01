@@ -1,6 +1,6 @@
 //
 //  ActionFeedback.swift
-//  QQPlayer
+//  TingFi
 //
 //  曲目行「滑动操作」反馈的**唯一入口**（2026-10-12 新增）：
 //    · `ActionFeedbackCenter` —— `@Observable` 反馈中心：轻震 + 顶部提示条状态，约 2s 自动隐藏；

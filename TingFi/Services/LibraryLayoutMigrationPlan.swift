@@ -1,6 +1,6 @@
 //
 //  LibraryLayoutMigrationPlan.swift
-//  QQPlayer
+//  TingFi
 //
 // target: ios-only（本文件被 `LibraryLayoutMigrator` 与 iOS 单测消费；消费端全在 iOS）
 //

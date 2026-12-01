@@ -148,7 +148,7 @@ struct SearchResultsRefreshContractTests {
         struct FakeView: View {
             var body: some View {
                 content
-                    .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+                    .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                         settings = DeleteSettings.load()
                     }
             }

@@ -1,6 +1,6 @@
 //
 //  UpdateFeedModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  更新源（GitHub Release / 站点 latest.json）的公共数据模型（纯逻辑）。
 //

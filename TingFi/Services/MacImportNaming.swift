@@ -1,5 +1,5 @@
 //  MacImportNaming.swift
-//  QQPlayer
+//  TingFi
 //
 //  文件拖入导入的目标文件名决策纯逻辑（平台无关，可单测）。
 //

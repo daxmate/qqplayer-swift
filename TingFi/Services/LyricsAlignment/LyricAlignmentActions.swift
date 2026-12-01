@@ -1,6 +1,6 @@
 //
 //  LyricAlignmentActions.swift
-//  QQPlayer
+//  TingFi
 //
 //  视图层的动作入口：视图不得直连单例（TingFiTests/ViewSharedSingletonContractTests.swift），
 //  所以「取歌词 → 复核判据 → 交给 controller」全部收敛到本文件的非视图类型里。

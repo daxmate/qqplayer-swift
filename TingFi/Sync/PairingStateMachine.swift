@@ -1,6 +1,6 @@
 //
 //  PairingStateMachine.swift
-//  QQPlayer
+//  TingFi
 //
 //  配对流程纯逻辑状态机（M1 核心决策；无 IO/无 UI/无传输，全面单测）。
 //  状态：idle → awaitingConfirmation(peerCandidate) → approved/rejected/expired/failed

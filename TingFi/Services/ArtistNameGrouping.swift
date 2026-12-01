@@ -1,6 +1,6 @@
 //
 //  ArtistNameGrouping.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌手名按「归一 key」分组，供歌手列表/搜索结果/专辑详情做同字形合并显示。
 //

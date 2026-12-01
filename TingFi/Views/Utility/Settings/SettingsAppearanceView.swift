@@ -1,6 +1,6 @@
 //
 //  SettingsAppearanceView.swift
-//  QQPlayer
+//  TingFi
 // target: ios-only
 //
 //  设置 → 外观（原 SettingsView 的 appearance Section，2026-11-12 设置页分类化迁移）。
@@ -68,7 +68,7 @@ struct SettingsAppearanceView: View {
                         ForEach(IOSAppearance.accentPresets, id: \.key) { preset in
                             Button(action: {
                                 // 唯一配色字段（2026-09-17 字段层收口）：写 token。
-                                // save() 本身已发 .qqplayerSettingsDidChange（设置变更唯一信号）——
+                                // save() 本身已发 .tingfiSettingsDidChange（设置变更唯一信号）——
                                 // 不再补发第二个「配色变更」事件（.backgroundColorChanged 已退役）。
                                 deleteSettings.accentColorName = preset.key
                                 deleteSettings.save()

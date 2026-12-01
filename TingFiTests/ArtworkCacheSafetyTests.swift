@@ -126,7 +126,7 @@ struct ArtworkCacheSafetyTests {
     @Test("readMapping：文件不存在返回 nil；写入后可读回")
     func readMappingRoundTrip() throws {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-artwork-mapping-\(UUID().uuidString).plist")
+            .appendingPathComponent("tingfi-artwork-mapping-\(UUID().uuidString).plist")
         defer { try? FileManager.default.removeItem(at: url) }
 
         #expect(ArtworkManager.readMapping(at: url) == nil) // 不存在 → nil（不是空表）
@@ -142,7 +142,7 @@ struct ArtworkCacheSafetyTests {
     @Test("readMapping：文件存在但内容损坏 → nil，且判为「存在但读不出来」（未知）")
     func readMappingFlagsCorruptFile() throws {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-artwork-mapping-corrupt-\(UUID().uuidString).plist")
+            .appendingPathComponent("tingfi-artwork-mapping-corrupt-\(UUID().uuidString).plist")
         defer { try? FileManager.default.removeItem(at: url) }
         try Data("not a plist".utf8).write(to: url)
 

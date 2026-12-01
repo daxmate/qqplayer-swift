@@ -1,6 +1,6 @@
 //
 //  AppCoordinator+Siri.swift
-//  QQPlayer
+//  TingFi
 //
 //  Siri 意图处理（iOS 专用代码路径）：播放意图 / 加入收藏·歌单意图。
 //  E3（2026-09-21）自 AppCoordinator.swift 拆出——纯搬家，平台分支（#if os(iOS)）原样随搬。
@@ -124,7 +124,7 @@ extension AppCoordinator {
 
             AppLog.info(.general, "🎤 Handling Siri playback intent for: \(identifier)")
 
-            guard identifier != "qqplayer_not_found" else {
+            guard identifier != "tingfi_not_found" else {
                 completion(INPlayMediaIntentResponse(code: .failure, userActivity: nil))
                 return
             }

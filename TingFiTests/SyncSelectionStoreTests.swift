@@ -20,7 +20,7 @@ struct SyncSelectionStoreTests {
 
     /// 独立 suite 的 UserDefaults（用完即清，不碰 standard）。
     private func makeDefaults() throws -> (defaults: UserDefaults, suite: String) {
-        let suite = "qqplayer.tests.sync-selection.\(UUID().uuidString)"
+        let suite = "tingfi.tests.sync-selection.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defaults.removePersistentDomain(forName: suite)
         return (defaults, suite)

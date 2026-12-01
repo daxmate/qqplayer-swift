@@ -1,9 +1,9 @@
 //
 //  UpdateAudioAffinityIntent.swift
-//  QQPlayer
+//  TingFi
 //
 //  "Like this song" / "Unlike that" via the .audio.updateAudioAffinity
-//  schema. QQPlayer only has favorites: like adds one, dislike and unset
+//  schema. TingFi only has favorites: like adds one, dislike and unset
 //  both remove it.
 //
 

@@ -1,6 +1,6 @@
 //
 //  ArtworkBlurBackground.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放页封面毛玻璃背景（Apple Music 式）：当前封面铺满 → 强模糊 → 暗色渐变遮罩。
 //

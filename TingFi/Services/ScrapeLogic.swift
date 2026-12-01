@@ -1,6 +1,6 @@
 //
 //  ScrapeLogic.swift
-//  QQPlayer
+//  TingFi
 //
 //  刮削编排纯逻辑（web 版 tag_scraper.scrape + routers/tags.py 的候选合并移植，
 //  E1 刮削批 2026-09）。纯函数，全部可单测，无网络。

@@ -1,5 +1,5 @@
 //  PlayerEngine+AudioSession.swift
-//  QQPlayer
+//  TingFi
 //
 //  Audio session wiring for PlayerEngine (iOS): session category/activation and
 //  the native-reset entry points; notification wiring and session-event handlers

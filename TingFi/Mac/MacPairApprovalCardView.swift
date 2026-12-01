@@ -1,6 +1,6 @@
 //
 //  MacPairApprovalCardView.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1-UI）Host 侧配对请求批准卡片（可复用组件）。
 //

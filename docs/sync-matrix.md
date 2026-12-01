@@ -113,9 +113,9 @@
 | --- | --- | --- |
 | ① | **✅ 有**（2026-09-15，开关门控） | 捕获挂点 = `PlayerEngine.savePlayerState()` 末尾 → `PlaybackPositionCapture.recordIfEnabled`（换歌必记 / 同曲 60s 节流；**开关关 = 直接 return：零 DB 访问**）。rowKey = `stableId`，载荷 = `SyncPlaybackPositionSnapshot` |
 | ② | **✅ 有** | 有行可发：映射分支 `SyncChangeLogMapping.swift:160`（`case .favorite, .playbackPosition: return rowKey`）现拿到真实输入 |
-| ③ | **✅ 有**（开关开 + 同曲才落地） | `SyncChangeLogApplier.applyPlaybackPosition` **不再虚报**：关 / 无落点 / 落点未接受（不同曲 / 远端更旧 / 位置差 < 3s）一律 `return false` + `onPlaybackPositionUnsupported` → `unsupportedEntries`；开关开 + 同曲 + 远端更新 → `PlaybackPositionResumeSink.apply` 只改写本机 `QQPlayerState.playbackTime`（LWW；绝不改 isPlaying） |
+| ③ | **✅ 有**（开关开 + 同曲才落地） | `SyncChangeLogApplier.applyPlaybackPosition` **不再虚报**：关 / 无落点 / 落点未接受（不同曲 / 远端更旧 / 位置差 < 3s）一律 `return false` + `onPlaybackPositionUnsupported` → `unsupportedEntries`；开关开 + 同曲 + 远端更新 → `PlaybackPositionResumeSink.apply` 只改写本机 `TingFiState.playbackTime`（LWW；绝不改 isPlaying） |
 | ④ | 不适用 | 播放位置没有「本地缺歌」概念（业务载体不是 DB 行）；开关关 = 不接受、不挂起 |
-| ⑤ | 不适用 | 本地载体 = `UserDefaults QQPlayerState`（非 DB 行），不进 `reconcilableEntities`（那套是「业务表 → outbox」补发） |
+| ⑤ | 不适用 | 本地载体 = `UserDefaults TingFiState`（非 DB 行），不进 `reconcilableEntities`（那套是「业务表 → outbox」补发） |
 | ⑥ | **✅ 有** | `SyncDataSyncReport.unsupportedEntries` → `MacSyncView` 「未支持」账目行（>0 橙）+ hint（5 语） |
 | ⑦ | **✅ 有** | `SyncDataSyncCoreTests`：开关关 / 开但无落点 / 落点未接受 → 不计「已应用」；`PlaybackPositionResumeSink.shouldApply` 与 `PlaybackPositionCapture.shouldRecord` 纯逻辑用例 |
 

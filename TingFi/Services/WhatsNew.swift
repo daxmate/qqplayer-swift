@@ -1,6 +1,6 @@
 //
 //  WhatsNew.swift
-//  QQPlayer
+//  TingFi
 //
 //  新功能通告（What's New）：
 //  - WhatsNewItem：一个版本号的通告内容（id 用版本号）

@@ -1,6 +1,6 @@
 //
 //  MacUpdateWindowController.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  更新窗（AppKit 单实例 + SwiftUI 内容）。手动 hosting 根不继承 App 场景环境，

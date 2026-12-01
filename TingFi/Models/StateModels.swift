@@ -1,6 +1,6 @@
 //
 //  StateModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  JSON state models for favorites and playlists sync
 //

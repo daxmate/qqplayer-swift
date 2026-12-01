@@ -1,6 +1,6 @@
 //
 //  SyncLibrarySyncModels.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M3-3b）文件同步「按路径拉取」协议载荷 + 路径解析纯逻辑（无 IO）。
 //

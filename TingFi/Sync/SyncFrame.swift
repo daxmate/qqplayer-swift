@@ -1,6 +1,6 @@
 //
 //  SyncFrame.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M2a）帧协议编解码——纯函数、无 IO、全面单测。
 //

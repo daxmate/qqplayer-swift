@@ -1,6 +1,6 @@
 //
 //  MacTableScrollGeometry.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS 曲库列表「把某行滚到可视区垂直居中」的**纯几何计算唯一事实源**（2026-09-28）。
 //

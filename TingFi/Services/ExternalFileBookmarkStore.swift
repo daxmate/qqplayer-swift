@@ -1,6 +1,6 @@
 //
 //  ExternalFileBookmarkStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  外部文件书签 plist（Documents/ExternalFileBookmarks.plist）的**唯一入口**
 //  （审计 2026-09-12 B2 D2）。

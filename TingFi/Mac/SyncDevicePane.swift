@@ -1,6 +1,6 @@
 //
 //  SyncDevicePane.swift
-//  QQPlayer
+//  TingFi
 //
 //  「设备」页（2026-09-26 批 B1「拆 Pane + 顶层两页」；批 D 改为独立 `struct`；TingFiMac target only）。
 //

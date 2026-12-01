@@ -1,6 +1,6 @@
 //
 //  SyncPlaybackCarryPlan.swift
-//  QQPlayer
+//  TingFi
 //
 //  R3b（2026-09-11）同步方向改造 · **播放数据「跟歌走」计划器**（纯逻辑，零 IO）。
 //

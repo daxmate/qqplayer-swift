@@ -1,6 +1,6 @@
 //
 //  SyncDataSyncCoordinator.swift
-//  QQPlayer
+//  TingFi
 //
 //  S2-T12（2026-09-13）独立「同步数据」编排：一次动作 = **推本端增量 + 拉对端增量**
 //  （帧 8/9 既有原语），与文件传输**完全解耦**（不碰 file_* / manifest / 选择集）。
@@ -82,7 +82,7 @@ final class SyncDataSyncCoordinator: @unchecked Sendable {
     let resolvedPeerID: String
 
     /// 等对端应答帧 9 的超时定时（专用串行队列，同 `SyncPeerLibraryClient.timeoutQueue` 做法）。
-    private let timeoutQueue = DispatchQueue(label: "qqplayer.sync.data-sync.timeout", qos: .utility)
+    private let timeoutQueue = DispatchQueue(label: "tingfi.sync.data-sync.timeout", qos: .utility)
 
     /// ⚠️ internal：账目扩展（+Ledger）与本文件共享同一把锁。
     let lock = NSLock()

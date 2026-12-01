@@ -1,6 +1,6 @@
 //
 //  SnippetActionIntents.swift
-//  QQPlayer
+//  TingFi
 //
 //  Hidden intents backing the buttons inside interactive result snippets.
 //  Tapping a button performs one of these; the system then re-runs the

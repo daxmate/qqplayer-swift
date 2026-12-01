@@ -1,6 +1,6 @@
 //
 //  SyncIdentity.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1）本端长期身份：Ed25519 密钥对（CryptoKit
 //  Curve25519.Signing.PrivateKey）+ Keychain 持久化（kSecClassGenericPassword）。

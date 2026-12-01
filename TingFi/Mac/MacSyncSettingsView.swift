@@ -1,6 +1,6 @@
 //
 //  MacSyncSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1-UI；M6 T11 2026-09-12 收敛为**壳**；2026-09-26 批 B1 顶层两页）
 //  macOS「设置 → 同步」分类。

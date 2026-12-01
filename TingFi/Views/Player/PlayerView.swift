@@ -318,7 +318,7 @@ struct PlayerView: View {
                 loadLyrics()
                 loadTrackMetadata()
             }
-            .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 settings = DeleteSettings.load()
             }
             .sheet(isPresented: $showPlaylistDialog) {

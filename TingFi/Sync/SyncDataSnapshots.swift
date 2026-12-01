@@ -1,6 +1,6 @@
 //
 //  SyncDataSnapshots.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M4-1）outbox payload 快照模型：各被同步实体业务行的
 //  完整数据快照（JSON 编码后存 sync_outbox.payload_json）。对端 LWW 胜出时
@@ -99,7 +99,7 @@ struct SyncPlaylistItemSnapshot: Codable, Equatable, Sendable {
 
 // MARK: - playback_position
 
-/// 播放位置上下文快照。v1 本地载体 = UserDefaults QQPlayerState（非 DB 行，
+/// 播放位置上下文快照。v1 本地载体 = UserDefaults TingFiState（非 DB 行，
 /// 见 PlayerEngine.savePlayerState）；捕获挂点留待 M4-2 定本地存储后接入。
 /// entity 枚举/行模型/LWW/协议层已支持，本快照供协议与测试使用。
 struct SyncPlaybackPositionSnapshot: Codable, Equatable, Sendable {

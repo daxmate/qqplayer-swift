@@ -1,6 +1,6 @@
 //
 //  MacLibrarySettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  设置 →「音乐库」分类：曲库**唯一位置**（默认 `~/Music/QQPlayer` 或用户指定；M2 单值化）
 //  + 文件类型 chips。从 `MacSettingsView.swift` 拆出（该文件已超 600 行预算线；
@@ -160,7 +160,7 @@ struct MacLibrarySettingsView: View {
             MacReclaimAreaView()
                 .macSettingsGlassScene()
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
         }
     }
@@ -317,7 +317,7 @@ struct MacLibrarySettingsView: View {
         return alert.runModal() == .alertFirstButtonReturn
     }
 
-    /// 「导入旧版数据库…」：选旧目录（Application Support/QQPlayerMac）→ 拷进容器。
+    /// 「导入旧版数据库…」：选旧目录（Application Support/TingFiMac）→ 拷进容器。
     private func importLegacyDatabase() {
         // 本页导入时 App 正在运行（数据库已打开）：覆盖前必须让用户确认，
         // 且明确「完成后重启」（当前会话仍读写旧 inode）。

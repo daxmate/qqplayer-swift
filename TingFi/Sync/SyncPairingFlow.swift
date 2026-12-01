@@ -1,6 +1,6 @@
 //
 //  SyncPairingFlow.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M1-UI）配对流程接线薄层 + 设备列表辅助（纯逻辑，可单测）：
 //  - SyncPairingFlow：UI 输入（扫码 JSON 文本 / 手输 ID）→ 状态机事件映射。

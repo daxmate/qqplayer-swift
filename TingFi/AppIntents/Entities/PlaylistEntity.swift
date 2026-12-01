@@ -1,6 +1,6 @@
 //
 //  PlaylistEntity.swift
-//  QQPlayer
+//  TingFi
 //
 //  Assistant-schema playlist entity backed by the GRDB Playlist model.
 //

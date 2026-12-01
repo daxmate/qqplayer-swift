@@ -1,6 +1,6 @@
 //
 //  AudioMetadataParser+MP3WAV.swift
-//  QQPlayer
+//  TingFi
 //
 //  MP3/WAV 解析域（AVFoundation）：ID3/通用元数据加载、TRCK/TPOS/TYER/TDRC
 //  帧提取、track/disc 编号解析、AVAudioFile 采样率/时长/位深。

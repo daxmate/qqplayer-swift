@@ -1,6 +1,6 @@
 //
 //  ArtistAvatarStyle.swift
-//  QQPlayer
+//  TingFi
 //
 //  艺人头像的**纯文本规则**（不碰 AppKit / UIKit / 网络）：双 target 共享。
 //

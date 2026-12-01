@@ -1,5 +1,5 @@
 //  PlayerEngine+NowPlaying+Widget.swift
-//  QQPlayer
+//  TingFi
 //
 //  Home-screen widget bridge for PlayerEngine (iOS): push the current track,
 //  its artwork and the accent colour into the widget snapshot.

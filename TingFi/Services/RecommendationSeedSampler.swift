@@ -1,6 +1,6 @@
 //
 //  RecommendationSeedSampler.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v4：种子艺人抽样（纯逻辑，可注入随机源）。
 //

@@ -34,11 +34,11 @@ struct MusicFolderResolverTests {
         #expect(url.path == "/Users/test/Music/QQPlayer")
     }
 
-    @Test("macOS：默认目录与桌面版 qqplayer 区分（QQPlayerMac 命名空间）")
+    @Test("macOS：默认目录与桌面版 tingfi 区分（TingFiMac 命名空间）")
     func macDefaultSeparateFromDesktop() {
         let home = URL(fileURLWithPath: "/Users/test")
         let url = MusicFolderResolver.macDefaultFolderURL(homeDirectory: home)
-        #expect(url.lastPathComponent == "QQPlayer")
+        #expect(url.lastPathComponent == "TingFi")
     }
 
     // MARK: - macOS 多根列表（去重规则 = 旧 getMusicFolderURLs）

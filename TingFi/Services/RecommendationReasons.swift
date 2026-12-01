@@ -1,6 +1,6 @@
 //
 //  RecommendationReasons.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐：逐曲理由的「可替换来源」契约。
 //

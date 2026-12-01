@@ -1,6 +1,6 @@
 //
 //  TraditionalToSimplifiedMap.swift
-//  QQPlayer
+//  TingFi
 //
 //  **繁→简**单字映射表（显示层字形归一的繁→简方向唯一数据源；未收录的字形原样保留）。
 //  数据源: OpenCC TSCharacters.txt（Apache-2.0, https://github.com/BYVoid/OpenCC）

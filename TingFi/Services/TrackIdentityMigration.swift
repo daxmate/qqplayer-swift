@@ -1,6 +1,6 @@
 //
 //  TrackIdentityMigration.swift
-//  QQPlayer
+//  TingFi
 //
 //  **stableId 变更的唯一入口**（审计 2026-09-12 B2 D3/D5）。
 //

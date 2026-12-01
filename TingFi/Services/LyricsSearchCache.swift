@@ -1,6 +1,6 @@
 //
 //  LyricsSearchCache.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词搜索候选缓存：按搜索词缓存双源搜索结果（网易云 + lrclib），
 //  命中未过期缓存时直接返回，避免重复请求网络；TTL 过期自动清理。

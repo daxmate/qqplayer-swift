@@ -35,7 +35,7 @@ private enum DataIntegrityFixture {
     /// 临时 Documents（书签 plist / 歌词目录的文件侧迁移用）。
     static func makeTemporaryDocuments() throws -> URL {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("qqplayer-data-integrity-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("tingfi-data-integrity-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }
@@ -73,7 +73,7 @@ struct LegacyTrackMigrationGateTests {
     @Test("D1：完成门读写往返 + 键为 v3（旧 v2 门不再被认作已完成 → 误置位的库重跑一次）")
     func gateRoundTripUsesV3Key() throws {
         #expect(LegacyTrackMigrationGate.completionKey == "database.legacyTrackMigrationsCompleted.v3")
-        let suiteName = "qqplayer-tests-legacy-migration-gate-\(UUID().uuidString)"
+        let suiteName = "tingfi-tests-legacy-migration-gate-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
 

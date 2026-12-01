@@ -1,6 +1,6 @@
 //
 //  SyncManifestPeer.swift
-//  QQPlayer
+//  TingFi
 //
 //  局域网同步（S2, M3-3a）manifest 帧的会话层分发钩子：把对端发来的
 //  manifest_request 解码 → 交给本地 manifest 提供者 → 回 manifest_response；

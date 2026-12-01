@@ -1,6 +1,6 @@
 //
 //  RecommendationNormalization.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v2 P1：跨源候选的归一化与去重键（纯函数、可单测、不读网络不碰 DB）。
 //

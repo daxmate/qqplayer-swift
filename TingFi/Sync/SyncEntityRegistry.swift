@@ -1,6 +1,6 @@
 //
 //  SyncEntityRegistry.swift
-//  QQPlayer
+//  TingFi
 //
 //  L0 契约 → **实体注册表（唯一声明处）**：登记表 `entries` 与四个派生访问器在本文件；
 //  登记形状类型见 `SyncEntityRegistry+Shape.swift`，平台常量 / 共享装配点 / 装配类访问器见
@@ -188,7 +188,7 @@ enum SyncEntityRegistry {
             localTruth: SyncEntityLocalTruth(
                 table: nil,
                 rowKeyShape: "track_stable_id（= 歌）",
-                carrierNote: "UserDefaults `QQPlayerState` 的播放位置（非 DB 行）——没有「表 → outbox」补发语义，"
+                carrierNote: "UserDefaults `TingFiState` 的播放位置（非 DB 行）——没有「表 → outbox」补发语义，"
                     + "故不进 reconcilableEntities"
             ),
             referencesTrack: true,

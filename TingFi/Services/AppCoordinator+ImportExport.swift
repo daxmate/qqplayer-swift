@@ -1,6 +1,6 @@
 //
 //  AppCoordinator+ImportExport.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌单数据层（增删改查/文件夹同步）+ 索引后置维护（数据库关系校验、
 //  孤儿文件清理、缓存修剪）。

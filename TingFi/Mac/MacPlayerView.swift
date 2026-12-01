@@ -1,5 +1,5 @@
 //  MacPlayerView.swift
-//  QQPlayer
+//  TingFi
 //
 //  macOS player detail page: artwork, track info, playback controls, a
 //  draggable progress bar, and a lyrics panel with karaoke controls.
@@ -67,7 +67,7 @@ struct MacPlayerView: View {
     /// 分隔条拖动起始高度（拖动中非 nil）
     @State private var dragStartPanelHeight: CGFloat?
     /// 歌词面板高度持久化 key
-    private static let lyricsPanelHeightKey = "QQPlayer.lyricsPanelHeight"
+    private static let lyricsPanelHeightKey = "tingfi.lyricsPanelHeight"
     /// 歌词面板布局实测（布局放置子视图时写、居中日志读；见 `LyricsCenterMetrics.PanelGeometry`）
     @State private var panelGeometry = LyricsCenterMetrics.PanelGeometry()
     /// 播放区可用宽度（窄面板降档用；由 `playerSection` 背景几何量一次，2026-11-17）。
@@ -200,7 +200,7 @@ struct MacPlayerView: View {
             // 收藏在别处变更（列表心形/右键菜单）后同步当前曲目的心形状态
             favoriteIds = Set((try? appCoordinator.getFavorites()) ?? [])
         }
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             // 设置页改了睡眠定时器开关后同步按钮可见性
             let settings = DeleteSettings.load()
             showSleepTimerButton = settings.showSleepTimerButton
@@ -233,7 +233,7 @@ struct MacPlayerView: View {
         }
         // 当前曲目标签被刮削保存（封面 forceRefreshArtwork 重写）后重拉封面（stableId 不变 task(id:) 不重载；2026-09-06 播放页封面不刷新修复）
         .onReceive(NotificationCenter.default.publisher(
-            for: .qqplayerArtworkRefreshed
+            for: .tingfiArtworkRefreshed
         )) { notification in
             guard let stableId = track?.stableId,
                   (notification.object as? String) == stableId else { return }

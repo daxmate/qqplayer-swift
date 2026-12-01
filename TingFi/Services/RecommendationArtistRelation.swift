@@ -1,6 +1,6 @@
 //
 //  RecommendationArtistRelation.swift
-//  QQPlayer
+//  TingFi
 //
 //  推荐 v2 P4：MusicBrainz 艺人关系扩展（可选、默认关）。
 //

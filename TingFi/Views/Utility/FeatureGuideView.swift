@@ -1,6 +1,6 @@
 //
 //  FeatureGuideView.swift
-//  QQPlayer
+//  TingFi
 //
 //  帮助中心：设置 → 功能与手势。图文列出所有隐藏手势与功能入口。
 //  文案与代码真实行为一一对应（手势判定在 PlayerGestureLogic /
@@ -170,7 +170,7 @@ struct FeatureGuideView: View {
             .toolbarBackground(.clear, for: .navigationBar)
             .toolbarBackground(.clear, for: .automatic)
         #endif
-            .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 settings = DeleteSettings.load()
             }
     }

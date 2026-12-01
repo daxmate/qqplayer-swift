@@ -1,6 +1,6 @@
 //
 //  LibraryView.swift
-//  QQPlayer
+//  TingFi
 //
 //  音乐库主页面视图壳：stored property 装配 + `body` 分区装配 + 导入面板消费唯一入口
 //  （`importMusicFiles`——守卫 `LibraryImportOutcomeTests` 钉住 `processExternalFileOutcome(` 须留本文件）
@@ -315,7 +315,7 @@ struct LibraryView: View {
         .background(.clear)
         .toolbarBackground(.clear, for: .navigationBar)
         .toolbarBackground(.clear, for: .automatic)
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             settings = DeleteSettings.load()
         }
         .onReceive(NotificationCenter.default.publisher(for: .navigateToArtistFromPlayer)) { notification in

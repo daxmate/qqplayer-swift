@@ -1,5 +1,5 @@
 //  PlayerEngine+NowPlaying+ArtworkID3.swift
-//  QQPlayer
+//  TingFi
 //
 //  ID3v2 / DSF cover-art extraction for PlayerEngine (iOS): SFBAudioEngine probe,
 //  DSF metadata-pointer walk and APIC frame parsing.

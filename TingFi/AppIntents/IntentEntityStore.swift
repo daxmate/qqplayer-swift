@@ -1,6 +1,6 @@
 //
 //  IntentEntityStore.swift
-//  QQPlayer
+//  TingFi
 //
 //  Builds App Entities from the GRDB models for entity queries and the
 //  Spotlight index. Read-only; all data comes from DatabaseManager.

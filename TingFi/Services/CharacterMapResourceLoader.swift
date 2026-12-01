@@ -1,6 +1,6 @@
 //
 //  CharacterMapResourceLoader.swift
-//  QQPlayer
+//  TingFi
 //
 //  简繁单字映射表的**唯一读盘入口**（2026-09-17 P2-①：6900 行 Swift 字面量下沉为资源 + 懒加载）。
 //

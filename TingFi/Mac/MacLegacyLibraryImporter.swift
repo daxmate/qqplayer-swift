@@ -1,6 +1,6 @@
 //
 //  MacLegacyLibraryImporter.swift
-//  QQPlayer
+//  TingFi
 //
 //  **旧库一次性导入**（MAS 沙盒化，批 2B 2026-10-29）。
 //
@@ -10,7 +10,7 @@
 //
 //  口径（用户 2026-10-29 拍板 A 方案）：
 //    · 只搬**数据库三件套**（qqplayer.db / -wal / -shm），音频文件原地不动、不重扫；
-//    · 目标 = 容器内 `Library/Application Support/QQPlayerMac/`（与 `LibraryRoot` 同一口径）；
+//    · 目标 = App 数据根 `Library/Application Support/TingFiMac/`（与 `LibraryRoot` 同一口径）；
 //    · **先备份、失败回滚**：容器内已有的 db 先复制成 `.legacy-backup-<时间戳>`，
 //      任何一步失败都把容器恢复成导入前的样子；旧目录**全程只读**，绝不改动。
 //
@@ -63,7 +63,9 @@ enum MacLegacyLibraryImporter {
         return URL(fileURLWithPath: homePath, isDirectory: true)
             .appendingPathComponent("Library", isDirectory: true)
             .appendingPathComponent("Application Support", isDirectory: true)
-            .appendingPathComponent(LibraryRoot.macAppSupportDirectoryName, isDirectory: true)
+            // 历史路径：**故意**不走 LibraryRoot（改名后 App 数据根已是 TingFiMac，
+            // 这里读的是改名前的旧 App 目录，必须保持字面量 QQPlayerMac）。
+            .appendingPathComponent("QQPlayerMac", isDirectory: true)
     }
 
     /// 旧库目录里是否真的有数据库（沙盒下未授权时这里读不到 = false，属预期）。

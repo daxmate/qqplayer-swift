@@ -1,6 +1,6 @@
 //
 //  LyricAlignmentFeature.swift
-//  QQPlayer
+//  TingFi
 //
 //  歌词时间轴对齐的「能不能用」判定（纯函数，可单测）。
 //  入口可见性（菜单项）与真正开跑前的守门都收敛在这里，避免视图里各写一套。

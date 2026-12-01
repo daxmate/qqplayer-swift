@@ -1,6 +1,6 @@
 //
 //  MacScrapeSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  设置「刮削」分类面板（web ScrapeSettingsPanel.vue 子集移植，E1 刮削批 2026-09）：
 //  - 重命名模板：文本输入 + 占位符提示（{artist}/{title}/{album}/{track}/{year}，
@@ -12,7 +12,7 @@
 //    「一键补全整库（标签+封面）」按钮 + 限流说明，点击弹批量进度 sheet
 //    （MacScrapeBatchProgressView library 模式）
 //  - 存储：DeleteSettings scraping namespace（renameTemplate/sourceOrder/
-//    autoAfterDownload/batchEnabled），改动即 save() → .qqplayerSettingsDidChange 双向同步
+//    autoAfterDownload/batchEnabled），改动即 save() → .tingfiSettingsDidChange 双向同步
 //  - 本地化 key ×5（en/zh-Hans/zh-Hant/fr/ru）
 //
 //  TingFiMac target only。
@@ -77,7 +77,7 @@ struct MacScrapeSettingsView: View {
                     .settingsAnchor(MacSettingsCatalog.scrapingSourceOrder)
             }
 
-            // 下载完成后自动刮削（默认关；开关即存，随 .qqplayerSettingsDidChange 重读）
+            // 下载完成后自动刮削（默认关；开关即存，随 .tingfiSettingsDidChange 重读）
             Section {
                 Toggle("scraping_auto_after_download".localized, isOn: autoScrapeBinding)
                     .settingsAnchor(MacSettingsCatalog.scrapingAutoAfterDownload)
@@ -113,8 +113,8 @@ struct MacScrapeSettingsView: View {
             refreshRenamePreview()
         }
         // 与 MacLibraryView 双向同步：任何一处写入 DeleteSettings 都会发
-        // .qqplayerSettingsDidChange，这里重读（模板预览随之刷新）
-        .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
+        // .tingfiSettingsDidChange，这里重读（模板预览随之刷新）
+        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
             deleteSettings = DeleteSettings.load()
             refreshRenamePreview()
         }

@@ -2,7 +2,7 @@
 //  PlayerWidget.swift
 //  PlayerWidget
 //
-//  Now Playing Widget for QQPlayer
+//  Now Playing Widget for TingFi
 //
 
 import AppIntents
@@ -51,7 +51,7 @@ struct PlayerWidgetProvider: TimelineProvider {
                 trackData: WidgetTrackData(
                     trackId: "none",
                     title: "No Music Playing",
-                    artist: "Open QQPlayer to start",
+                    artist: "Open TingFi to start",
                     isPlaying: false,
                     backgroundColorHex: "FF6B9D"
                 )
@@ -75,7 +75,7 @@ struct PlayerWidgetProvider: TimelineProvider {
                 trackData: WidgetTrackData(
                     trackId: "none",
                     title: "No Music Playing",
-                    artist: "Open QQPlayer to start",
+                    artist: "Open TingFi to start",
                     isPlaying: false,
                     backgroundColorHex: "FF6B9D"
                 )

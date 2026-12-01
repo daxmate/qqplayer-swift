@@ -1,6 +1,6 @@
 //
 //  LyricsView+EmptyStates.swift
-//  QQPlayer
+//  TingFi
 //
 //  全屏歌词页**占位状态**：加载中 / 纯音乐（无人声）/ 无歌词 三种占位视图
 //  （共用同一套玻璃卡片 + 主题色光晕视觉）。

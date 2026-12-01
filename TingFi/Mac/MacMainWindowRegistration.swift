@@ -1,6 +1,6 @@
 //
 //  MacMainWindowRegistration.swift
-//  QQPlayer
+//  TingFi
 //  TingFiMac target only.
 //
 //  主窗登记探针（2026-11-25）—— 主窗身份的**唯一事实源**。

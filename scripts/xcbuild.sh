@@ -170,7 +170,7 @@ DERIVED_DATA="${QQPLAYER_DD:-$BUILD_DIR/DerivedData}"
 mkdir -p "$DERIVED_DATA"
 
 # ---- 构建锁（全局串行；mkdir 原子性做锁，macOS 无 flock）----
-LOCK_DIR="/tmp/qqplayer-xcbuild.lock"
+LOCK_DIR="/tmp/tingfi-xcbuild.lock"
 if [ "${QQPLAYER_NO_LOCK:-0}" != "1" ]; then
   waited=0
   while ! mkdir "$LOCK_DIR" 2>/dev/null; do
@@ -201,7 +201,7 @@ echo "▶︎ DerivedData：$DERIVED_DATA"
 echo "▶︎ 命令：xcodebuild $*"
 
 # ⚠️ 不能用 exec：exec 会替换 shell 进程 → EXIT trap 不执行 → 锁永不释放
-# （2026-09-13 实测：冒烟测试后 /tmp/qqplayer-xcbuild.lock 残留）。
+# （2026-09-13 实测：冒烟测试后 /tmp/tingfi-xcbuild.lock 残留）。
 xcodebuild \
   -clonedSourcePackagesDirPath "$SHARED_SPM" \
   -derivedDataPath "$DERIVED_DATA" \

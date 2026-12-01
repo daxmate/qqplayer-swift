@@ -13,7 +13,7 @@
 - 全仓**无任何读取点**：TingFiTests target 的 Resources phase 为空，这三个文件不进测试包；
   唯一的同名引用是**内嵌 base64 夹具**的**名字**（`GenreParsingTests.swift:70-72` 的用例名 +
   `TestAudioFixtures.swift` 的生成命令注释 + 字节数注释），不依赖本目录的磁盘文件。
-- 删除前复核：`grep -rn "smoke-empty" TingFiTests/ QQPlayer.xcodeproj/project.pbxproj`
+- 删除前复核：`grep -rn "smoke-empty" TingFiTests/ TingFi.xcodeproj/project.pbxproj`
   → 命中全是名字/注释，pbxproj 零引用（无注册项可清）。
 
 **现在测试用的夹具在哪**：`TingFiTests/TestAudioFixtures.swift`（内嵌 base64，唯一来源）。

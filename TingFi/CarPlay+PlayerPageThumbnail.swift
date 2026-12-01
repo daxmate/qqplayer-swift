@@ -1,6 +1,6 @@
 //
 //  CarPlay+PlayerPageThumbnail.swift
-//  QQPlayer
+//  TingFi
 //
 //  播放页页头缩略图绘制（封面 aspect-fill + 占位 + 底部进度条/时间文案）。
 //  CarPlay 列表模板没有滑块，进度只能自绘进封面里；这段从 CarPlay+PlayerPage.swift

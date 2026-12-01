@@ -1,6 +1,6 @@
 //
 //  ReplayGainSettingsView.swift
-//  QQPlayer
+//  TingFi
 //
 //  ReplayGain（音量归一化）设置 UI：
 //   - iOS：设置 → 音频 → 音量归一化（NavigationLink 推入，Form 布局）；

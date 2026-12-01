@@ -1,5 +1,5 @@
 //  IndexingGate.swift
-//  QQPlayer
+//  TingFi
 //
 //  等待曲库索引结束的**唯一实现**（审计 B5 · 🟡-2 / 🟡-3）。
 //
