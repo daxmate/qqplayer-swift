@@ -29,13 +29,24 @@ enum MacEditFind {
     /// 都找不到（设置窗在前台、侧栏被收起等）返回 false，不报错、不弹窗。
     @discardableResult
     static func perform() -> Bool {
-        if MacTextFieldFocus.makeFirstResponder(identifier: MacSearchAnythingLayer.searchFieldIdentifier) {
+        // 保留 placeholder 兜底：accessibilityIdentifier 在 SwiftUI TextField 上
+        // 会挂到包装视图甚至丢失，按 id 命中不了时只能靠 placeholder 定位。
+        if MacTextFieldFocus.makeFirstResponder(
+            identifier: MacSearchAnythingLayer.searchFieldIdentifier,
+            placeholderFallback: MacSearchAnythingLayer.searchPlaceholder
+        ) {
             return true
         }
-        if MacTextFieldFocus.makeFirstResponder(identifier: onlineFieldIdentifier) {
+        if MacTextFieldFocus.makeFirstResponder(
+            identifier: onlineFieldIdentifier,
+            placeholderFallback: "online_search_placeholder".localized
+        ) {
             return true
         }
-        return MacTextFieldFocus.makeFirstResponder(identifier: libraryFieldIdentifier)
+        return MacTextFieldFocus.makeFirstResponder(
+            identifier: libraryFieldIdentifier,
+            placeholderFallback: "search_placeholder".localized
+        )
     }
 }
 

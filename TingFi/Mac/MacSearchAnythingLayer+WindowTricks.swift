@@ -56,6 +56,8 @@ extension MacSearchAnythingLayer {
 
 /// 按 `accessibilityIdentifier`（或 placeholder 兜底）在 key window 里定位可编辑 `NSTextField`
 /// 并交成第一响应者。**全仓唯一实现**：⌘K 浮层兜底与编辑菜单「查找…」⌘F 共用，别再写第二份。
+/// placeholder 兜底必须保留：SwiftUI TextField 的 accessibilityIdentifier 不可靠
+/// （可能挂在包装视图上或直接丢失），按 id 命中不了时只能靠 placeholder 定位。
 @MainActor
 enum MacTextFieldFocus {
     /// 把 key window 里匹配的输入框设成第一响应者。
