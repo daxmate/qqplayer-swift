@@ -267,31 +267,31 @@ TraditionalToSimplified.tsv[CL6L]: F:繁体→简体字形映射表（TSV 逐字
 AppIntentVocabulary.plist[FL4T]: F:英文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句内品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/TingFiApp.swift | A:- | S:IntentName 须为系统 INIntent 类名；词表仅辅助识别，不改 Intent 路由
 AppShortcuts.strings[FL4T]: F:英文 App Shortcuts Siri 调用短语（key 即短语，${applicationName} 为 App 名占位符） | R:code:TingFi/Resources/zh-Hans.lproj/AppShortcuts.strings | A:- | S:key 必须与 TingFiAppShortcuts.swift 的短语逐字一致，否则 Siri 认不出
 InfoPlist.strings[FL3T]: F:英文 Info.plist 本地化：CFBundleDisplayName 与 CFBundleName 均为 TingFi，另含权限文案（相机=扫码配对、本地网络=发现同网设备） | R:code:TingFi/Resources/zh-Hans.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致（改单边会静默回退 base 文案）
-Localizable.strings[FL6L]: F:en 界面文案表（1156 键，含 34 条 update.*）；文件/窗口/播放/显示/编辑菜单 key（menu_find）；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余 7 语种相等；产品名 key "qqplayer"=TingFi | R:- | A:- | S:增删键必须 8 语同步；默认曲库目录改名时这些提示文案必须同改；键集一致性由契约测试校验（基准 en）
+Localizable.strings[FL6L]: F:en 界面文案表（1157 键，含 35 条 update.*）；文件/窗口/播放/显示/编辑菜单 key（menu_find）；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余 7 语种相等；产品名 key "qqplayer"=TingFi | R:- | A:- | S:增删键必须 8 语同步；默认曲库目录改名时这些提示文案必须同改；键集一致性由契约测试校验（基准 en）
 
 ===/<repository>/TingFi/Resources/fr.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:法文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:法文 App Shortcuts Siri 调用短语（key 同英文短语，${applicationName} 占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（仅 value 本地化）
 InfoPlist.strings[FL3T]: F:法文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:TingFi/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
-Localizable.strings[FL6L]: F:fr 界面文案表（1156 键）；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余 7 语种逐一相等；产品名 key "qqplayer"=TingFi | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:fr 界面文案表（1157 键）；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余 7 语种逐一相等；产品名 key "qqplayer"=TingFi | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/ru.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:俄文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:俄文 App Shortcuts Siri 调用短语（key 同英文短语，${applicationName} 占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（仅 value 本地化）
 InfoPlist.strings[FL3T]: F:俄文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:TingFi/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
-Localizable.strings[FL6L]: F:ru 界面文案表（1156 键）；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余 7 语种逐一相等；产品名 key "qqplayer"=TingFi | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:ru 界面文案表（1157 键）；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余 7 语种逐一相等；产品名 key "qqplayer"=TingFi | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/zh-Hans.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:简体中文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 婷听（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:简体中文 App Shortcuts Siri 调用短语（key 为英文短语，仅 value 本地化） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（${applicationName} 占位符保留）
 InfoPlist.strings[FL3T]: F:简体中文 Info.plist 权限文案本地化（相机扫码配对、本地网络发现设备）；CFBundleDisplayName/CFBundleName=婷听 | R:code:TingFi/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
-Localizable.strings[FL6L]: F:zh-Hans 界面文案表（1156 键），其余语种键集与它相等；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；产品名 key "qqplayer"=婷听 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:新增 key 先落这里再等量同步其余 7 语种；%d%% 的 %% 不能省；lyrics_display 与 settings_category_lyrics 同为「歌词」是有意
+Localizable.strings[FL6L]: F:zh-Hans 界面文案表（1157 键），其余语种键集与它相等；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；产品名 key "qqplayer"=婷听 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:新增 key 先落这里再等量同步其余 7 语种；%d%% 的 %% 不能省；lyrics_display 与 settings_category_lyrics 同为「歌词」是有意
 
 ===/<repository>/TingFi/Resources/zh-Hant.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:繁体中文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 婷聽（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:繁体中文 App Shortcuts Siri 调用短语（key 为英文短语，仅 value 本地化） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致
 InfoPlist.strings[FL3T]: F:繁体中文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=婷聽 | R:code:TingFi/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
-Localizable.strings[FL6L]: F:zh-Hant 界面文案表（1156 键），键集与 zh-Hans 相等；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；产品名 key "qqplayer"=婷聽 | R:code:TingFi/Resources/zh-Hans.lproj/Localizable.strings | A:- | S:译文手工维护，别整份重跑 gen-zh-hant.py；引导文案里的文件夹名随显示名同步
+Localizable.strings[FL6L]: F:zh-Hant 界面文案表（1157 键），键集与 zh-Hans 相等；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；产品名 key "qqplayer"=婷聽 | R:code:TingFi/Resources/zh-Hans.lproj/Localizable.strings | A:- | S:译文手工维护，别整份重跑 gen-zh-hant.py；引导文案里的文件夹名随显示名同步
 
 ===/<repository>/TingFi/Services/===
 AlignedLyricsStore.swift[PB7M]: F:局域网同步 aligned 歌词库唯一入口（docs/lan-sync-design §6.3）：写/读/删/枚举 + 接收侧安装；一歌一文件裸 Lyrics JSON、键=本端 stableId | R:code:TingFi/Sync/SyncAlignedLyrics.swift,code:TingFi/Services/LyricsManager.swift,code:TingFi/Services/LibraryRoot.swift | A:LyricsStoreKind,AlignedLyricsEntry,read,write,entries,install | S:install 移动原文件而非重编码，保字节原样使两侧 SHA-256 对得上；新位置=LibraryRoot.alignedLyricsDirectoryURL，旧 Documents/lyrics-aligned 只读兜底；只有 aligned 参与同步
@@ -1009,7 +1009,7 @@ sync-slo.md[SN7T]: F:同步 SLO 与失败分类（T1）：验收硬门禁（同 
 preflight.md[SQ6T]: F:preflight 使用说明：为什么需要、步骤与 CI 映射、覆盖边界与退出码约定 | R:code:scripts/preflight.sh,code:scripts/check-aoci-abs-paths.sh | A:preflight | S:文档明确『本地绿 ≠ 提交绿』，单测只在 CI 跑；不要拿本地 preflight 结果替代 CI 结论
 lyrics-alignment.md[SG6T]: F:歌词时间轴自动对齐设计文档：文件分工、五步流水线、阈值一览（相似度 0.6/窄带 ±8s/MAD 0.4/每字 0.22s/低质判据 覆盖率 0.45+锚点 3）、音频管线、资产等待口径、落库与展示优先级 | R:code:TingFi/Services/LyricsAlignment/LyricAlignmentAligner.swift,code:TingFi/Services/LyricsAlignment/LyricsAlignmentAudioFile.swift | A:- | S:改阈值必须同步本表与 Aligner 常量（文档即契约）；质量判据用识别覆盖率不用行命中率；assetInstallationRequest 返回 nil 只表示系统已在下载/排队
 recommendation-v4.md[SA7S]: F:推荐 v4 说明书：每次刷新重抽、画像行为化（半衰+完成率）、通道下限+MMR、已下载保留与归一化匹配、移除输入框；含参数、验收与回滚 | R:code:TingFi/Services/RecommendationV3Engine.swift | A:- | S:文中参数（下限 2/2/1、MMR 0.7/0.3、池级 4/2、已下载保留 3）与代码同源，改代码要同步本文
-mac-update.md[SV7S]: F:macOS 应用内更新设计：检查/下载/校验/打开、两源优先级与切源阈值、缓存调度、发版清单 | R:code:TingFi/Mac/Update/MacUpdateController.swift | A:- | S:发版后必须重跑站点 gen_update_manifest.py 更新 latest.json；改字段即破坏客户端，先改客户端；资产名改 TingFi-版本-架构.dmg 后客户端仍须兼容旧 QQPlayer- 前缀
+mac-update.md[SV7S]: F:macOS 应用内更新设计：检查/下载/校验/打开、两源优先级与切源阈值、缓存调度、发版清单；、打开安装包后自动退出的行为与原因 | R:code:TingFi/Mac/Update/MacUpdateController.swift | A:- | S:发版后必须重跑站点 gen_update_manifest.py 更新 latest.json；改字段即破坏客户端，先改客户端；资产名改 TingFi-版本-架构.dmg 后客户端仍须兼容旧 QQPlayer- 前缀
 
 ===/<repository>/scripts/===
 add-test-file.py[XV5M]: F:把新测试文件注册进 TingFiTests target 的 pbxproj（4 处插入） | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:任何定位锚点找不到即报错退出绝不写坏文件；写回前必须 plutil -lint 否则回滚；target 名已改 TingFiTests，脚本按新名定位
@@ -1035,6 +1035,7 @@ run-reco-v4-tests.sh[OQ7T]: F:推荐 v4 测试入口：swiftc 编译生产源码
 check-aoci-abs-paths.sh[XQ7S]: F:AOCI 索引结构位守卫：段标题必须是 ===/<repository>/...，R 引用不得为绝对路径；正文里 /tmp 或主目录的示例不误报；命中打 文件:行号:原文 并退出 1 | R:code:scripts/preflight.sh,code:.github/workflows/ci.yml | A:preflight,CI aoci-index-hygiene | S:根因：索引曾在隔离 worktree 生成，段根写死生成机绝对路径，worktree 一删 68 处全指空；只能用 aoci index relocate 修；只查结构位避免正文误报
 run-mac-view-menu-tests.sh[TQ6T]: F:跑 MacViewMenuState 的 swiftc harness（无模拟器/DerivedData）：直编生产源码 + 夹具，输出断言结果供 CI macOS 通道 | R:code:scripts/mac-view-menu-harness/main.swift, code:TingFi/Mac/MacViewMenuState.swift | A:- | S:与 run-mac-column-width-tests.sh 同策略；源码清单变了要同步；失败必须非零退出，不许静默跳过
 run-legacy-cleanup-tests.sh[TQ6T]: F:跑 MacLegacyAppCleanup 的 swiftc harness（无模拟器/DerivedData）：直编生产源码 + 夹具，输出断言结果供 CI macOS 通道 | R:code:scripts/mac-legacy-cleanup-harness/main.swift, code:TingFi/Mac/MacLegacyAppCleanup.swift | A:- | S:与 view-menu/column-width harness 同策略；源码清单变了要同步；失败必须非零退出
+make-dmg.sh[OV7M]: F:生成带 Finder 安装窗口布局的未签名 DMG：背景图 + 图标位置 + .DS_Store 双守卫，输出 UDZO；签名/公证/staple 仍由发版脚本负责 | R:code:scripts/build-app.sh, code:docs/mac-update.md | A:scripts/make-dmg.sh | S:需要 Finder 自动化权限；osascript 失败、.DS_Store 缺 bwsp 或缺 background.png 一律报错，不许静默产出白底包；窗口 660×420、图标 128pt、位置 App 160,250 / Applications 500,250；只出未签名包
 
 ===/<repository>/scripts/git-hooks/===
 pre-commit[XQ6S]: F:提交前钩子：swiftformat/swiftlint 加编译警告零容忍加 target 成员检查 | R:code:scripts/git-hooks/pre-push | A:- | S:构建一律走 scripts/xcbuild.sh 禁裸 xcodebuild；环境问题可 SKIP_WARNING_CHECK=1 绕过 CI 兜底
@@ -1084,19 +1085,19 @@ SpeechAssetInstallPlanner.swift[IG6S]: F:语音模型资产安装的纯决策层
 AppIntentVocabulary.plist[FL4T]: F:es Siri 词汇表（意图名词与例句），品牌名按语种写字面量 TingFi | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:es Siri 短语（11 条，含占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语用口语形，识别依赖固定结构，不要改成书面体
 InfoPlist.strings[FL5T]: F:es Info.plist 本地化：CFBundleDisplayName 与 CFBundleName 均为 TingFi，另含权限提示（相机/本地网络） | R:code:TingFi/Info.plist | A:- | S:键必须与 Info.plist 完全一致，不一致会静默回退基串
-Localizable.strings[FL6L]: F:es 界面文案表（1156 键），中性拉美西语；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余 7 语种相等；产品名 key "qqplayer"=TingFi | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:es 界面文案表（1157 键），中性拉美西语；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余 7 语种相等；产品名 key "qqplayer"=TingFi | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/ja.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:ja Siri 词汇表（意图名词与例句），例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:ja Siri 短语（11 条，含占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语用口语形，与主 UI 敬体不同是刻意的，别统一
 InfoPlist.strings[FL5T]: F:ja Info.plist 权限提示（相机/本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:TingFi/Info.plist | A:- | S:键必须与 Info.plist 完全一致，否则静默回退基串
-Localizable.strings[FL6L]: F:ja 界面文案表（1156 键），です・ます体；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余语种相等；产品名 key "qqplayer"=TingFi | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:ja 界面文案表（1157 键），です・ます体；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余语种相等；产品名 key "qqplayer"=TingFi | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/ko.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:ko Siri 词汇表（意图名词与例句），例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:ko Siri 短语（11 条，含占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语结构与识别绑定，不要改语序
 InfoPlist.strings[FL5T]: F:ko Info.plist 权限提示（相机/本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:TingFi/Info.plist | A:- | S:键必须与 Info.plist 完全一致，否则静默回退基串
-Localizable.strings[FL6L]: F:ko 界面文案表（1156 键），陈述句 합니다 体、命令句 하세요 体；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余语种相等 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:ko 界面文案表（1157 键），陈述句 합니다 体、命令句 하세요 体；文件/窗口/播放/显示/编辑菜单 key；空库与下载提示的默认曲库路径为 ~/Music/TingFi；键集与其余语种相等 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/scripts/mac-chrome-harness/===
 HarnessSupport.swift[TQ5M]: F:窗口 chrome harness 夹具：真 NSWindow + NavigationSplitView（侧栏 210）+ 4 个 ToolbarItem，布局泵、视图树计数、断言与失败明细助手 | R:- | A:- | S:断言只做结构与几何；不截图；停放在 1×1 容器的玻璃计为不可见；每轮 flip 需等布局稳定再采样
@@ -1112,8 +1113,8 @@ main.swift[TQ7M]: F:推荐 v4 本地 harness：直编生产源码跑 75 条断�
 shims.swift[TQ5T]: F:推荐 harness 的最小网络类型桩：只补齐编译依赖，不进 App target | R:- | A:- | S:桩不得复制生产逻辑，否则会掩盖真实行为差异
 
 ===/<repository>/TingFi/Mac/Update/===
-MacUpdateController.swift[AW8M]: F:更新功能唯一状态机：检查/下载/校验/就绪/失败相位与自动检查调度，App 级注入 | R:code:TingFi/Mac/Update/UpdateFeedClient.swift, code:TingFi/Mac/Update/MacUpdateDownloader.swift, code:TingFi/Mac/Update/MacUpdateVerifier.swift | A:MacUpdateController | S:自动检查只在启动注册一次（24h 门控+5s 延迟），失败静默回 idle；跳过版本只抑制自动弹窗；下载器回调里延后一拍释放
-MacUpdateView.swift[AU7M]: F:更新窗内容：七相位视图、Markdown 更新说明、进度与底栏按钮（稍后/跳过/下载） | R:code:TingFi/Mac/Update/MacUpdateController.swift, code:TingFi/Mac/Update/MacUpdateWindowController.swift | A:MacUpdateView | S:视图只投影控制器状态不自持下载；说明只解析标题/列表/段落三类块；缺 environment 注入会崩
+MacUpdateController.swift[AW8M]: F:更新功能唯一状态机：检查/下载/校验/就绪/失败相位与自动检查调度，App 级注入；打开安装包后延时 1.2s 调 NSApp.terminate，便于把新版拖入应用程序替换旧版 | R:code:TingFi/Mac/Update/UpdateFeedClient.swift, code:TingFi/Mac/Update/MacUpdateDownloader.swift, code:TingFi/Mac/Update/MacUpdateVerifier.swift | A:MacUpdateController | S:自动检查只在启动注册一次（24h 门控+5s 延迟），失败静默回 idle；跳过版本只抑制自动弹窗；下载器回调里延后一拍释放；只有 openInstaller 路径退出，reveal 定位不退出
+MacUpdateView.swift[AU7M]: F:更新窗内容：七相位视图、Markdown 更新说明、进度与底栏按钮（稍后/跳过/下载）；、安装后退出提示行（update.quit_hint） | R:code:TingFi/Mac/Update/MacUpdateController.swift, code:TingFi/Mac/Update/MacUpdateWindowController.swift | A:MacUpdateView | S:视图只投影控制器状态不自持下载；说明只解析标题/列表/段落三类块；缺 environment 注入会崩
 MacUpdateWindowController.swift[AU6T]: F:更新窗 AppKit 单例（560×620）：显式注入控制器与强调色，present/dismiss 只管开窗 | R:code:TingFi/Mac/Update/MacUpdateView.swift | A:MacUpdateWindowController | S:手动 hosting 根不继承 App 场景环境，environment 必须在这里补；窗口只由 present() 创建，init(coder:) 返回 nil
 UpdateFeedClient.swift[IN7S]: F:并发拉 GitHub releases/latest（3s）与站点 latest.json（5s）；一路成功即可用，两路皆败才报错 | R:code:TingFi/Mac/Update/UpdateFeedParser.swift, code:TingFi/Mac/Update/UpdateFeedModels.swift | A:UpdateFeedClient | S:必须 reloadIgnoringLocalCacheData；GitHub 资产无同名 .sha256 旁证不作主源；非 2xx 视为该路失败
 UpdateFeedParser.swift[IN7M]: F:两源 JSON 解析与合并（纯函数）：按架构取资产、按前缀择优选 dmg、取最高版本 | R:code:TingFi/Mac/Update/UpdateFeedModels.swift, code:TingFi/Mac/Update/UpdateVersion.swift | A:UpdateFeedParser | S:资产名先精确匹配 TingFi-版本-架构.dmg 再匹配旧名 QQPlayer-版本-架构.dmg（历史 release 仍是旧前缀），都未命中才退到 -架构.dmg 后缀兜底且大小写不敏感；站点键名 notesMarkdown/releasePageURL 与站点生成脚本同一契约；sha256 只认 64 位 hex
@@ -1148,4 +1149,7 @@ TingFiSiri.xcscheme[FV5S]: F:Siri 测试 scheme：构建 TingFiSiriTests 并挂�
 
 ===/<repository>/scripts/mac-legacy-cleanup-harness/===
 main.swift[TQ5S]: F:旧版清理逻辑的 swiftc 夹具与断言：候选路径、同版本只提示一次、跳过记忆、trash 成功与失败 | R:code:TingFi/Mac/MacLegacyAppCleanup.swift | A:- | S:不依赖模拟器与 Xcode 工程，直编生产源码；断言失败必须非零退出
+
+===/<repository>/assets/dmg/===
+background.svg[SZ5T]: F:DMG 安装窗口背景矢量源（1320×840 @2x）：浅色薄荷/珊瑚渐变、TingFi 标题与拖拽引导语、虚线箭头、声波装饰 | R:code:assets/dmg/background.png, code:scripts/make-dmg.sh | A:- | S:改文案或配色后必须用 rsvg-convert 重出 660×420 与 1320×840 两张 PNG；图标位置 160,250/500,250 须留白，不写图标标签文字（Finder 自绘）
 
