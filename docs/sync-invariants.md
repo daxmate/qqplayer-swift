@@ -14,14 +14,14 @@
 ### INV-1　outbox 必须是本地真值的**可重建派生**（业务表是唯一真值，outbox 只是变更流；业务表有一行而 outbox 没有对应 upsert ⇒ 该事实永不同步）
 
 - **现有守护**：`✗ 无守护`（**只活在文档里**）
-  - 只有部分实体的**运行时**补救：`SyncChangeLogDanglingRepair.reconcileLocalTruth`（`QQPlayer/Sync/SyncChangeLogMapping.swift:588`），覆盖 `.favorite / .playHistory / .playlistItem`（`reconcilableEntities` `:571`）——**不含 `.playlist`**。
-  - 行为用例只覆盖已覆盖的三类：`QQPlayerTests/SyncChangeLogContentMapTests.swift:793/:821/:843/:861/:881`。
+  - 只有部分实体的**运行时**补救：`SyncChangeLogDanglingRepair.reconcileLocalTruth`（`TingFi/Sync/SyncChangeLogMapping.swift:588`），覆盖 `.favorite / .playHistory / .playlistItem`（`reconcilableEntities` `:571`）——**不含 `.playlist`**。
+  - 行为用例只覆盖已覆盖的三类：`TingFiTests/SyncChangeLogContentMapTests.swift:793/:821/:843/:861/:881`。
 - **建议**：**静态契约**（新增）+ 行为用例（补齐）
-  - 静态：断言 `SyncChangeEntity.allCases` 的每个 case 都能被回答「本地真值在哪张表 / 由谁补发」——在 `SyncWiringContract.requirements` 里加一条，或在 `QQPlayerTests` 加「实体 × 补发归属表」全覆盖用例（`#expect` 每个 `allCases` 都有归属，防止新增实体漏通道）。
+  - 静态：断言 `SyncChangeEntity.allCases` 的每个 case 都能被回答「本地真值在哪张表 / 由谁补发」——在 `SyncWiringContract.requirements` 里加一条，或在 `TingFiTests` 加「实体 × 补发归属表」全覆盖用例（`#expect` 每个 `allCases` 都有归属，防止新增实体漏通道）。
   - 行为：为 `.playlist` 补 `reconcileLocalTruth` 分支 + 用例（现无，见矩阵 C⑤）。
 - **L0 守护（2026-09-15 立，实体注册表包——散名单收口到唯一声明处）**：
-  - 遍历 + 静态：`QQPlayerTests/SyncWiringContractTests.swift` → `everyEntityCaseIsRegistered`
-    （`SyncChangeEntity.allCases` 每个 case **必须**在唯一声明处 `QQPlayer/Sync/SyncEntityRegistry.swift`
+  - 遍历 + 静态：`TingFiTests/SyncWiringContractTests.swift` → `everyEntityCaseIsRegistered`
+    （`SyncChangeEntity.allCases` 每个 case **必须**在唯一声明处 `TingFi/Sync/SyncEntityRegistry.swift`
     有登记；登记字段 `localTruth`（真值表 + 行键形态）与 `reconcilesLocalTruth`（有没有「表 → outbox」
     补发）就是对「本地真值在哪张表 / 由谁补发」的可执行回答——新增实体漏登记即红）
   - 静态：`derivedListsComeFromRegistryOnly`（`v1Synced` / `reconcilableEntities` /
@@ -32,7 +32,7 @@
   - 合成自证（fail-closed，证明断言不空转）：`syntheticUnregisteredEntityIsCaught` /
     `syntheticSecondEntityListIsCaught` / `syntheticNotSyncedImplementationIsCaught` /
     `syntheticL0IDMismatchIsCaught`；登记自洽：`registryEntriesAreSelfConsistent`
-  - 行为用例仍为：`QQPlayerTests/SyncChangeLogContentMapTests.swift:793/:821/:843/:861/:881`
+  - 行为用例仍为：`TingFiTests/SyncChangeLogContentMapTests.swift:793/:821/:843/:861/:881`
 
 ### INV-2　本地写入点必须与 outbox 记录**同一事务**（绝不先改业务行后补 outbox，或反之）
 
@@ -52,7 +52,7 @@
 ### INV-4　引用歌曲的实体行，**没有可用身份键就不许落库**（落库会写出 `JOIN track` 永不匹配的孤儿行：界面无变化而面板显示「已应用 N」）
 
 - **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift:412`（缺身份键的 play_history 不落库、计数回调收到 1）；`SyncLWWReconcileTests.swift:276`（applier 身份兜底：favorite / play_history / playlist_item 一律跳过）；实现 `SyncChangeLogApplier.trackRowExists` `SyncChangeLogApplier.swift:96`。
-- **形状守护（2026-09-15 身份入口包，B1b 扩到三方向）**：`SyncIdentityContractTests.productionHasSingleIdentityImplementation`（静态扫描：生产码里 `stable_id ↔ content_hash` 与「曲库路径 → 身份」都**只有一处**实现，白名单只留 `QQPlayer/Sync/SyncChangeLogMapping.swift`；并且生产码里不得再用闭包构造身份映射）+ `SyncWiringContractTests` 的 `identity-entry-implemented-and-wired`（入口遵守声明与映射构造点存在）——防止「新增消费点各自写一套解析」，那正是「不落库也看不出来」的上游。
+- **形状守护（2026-09-15 身份入口包，B1b 扩到三方向）**：`SyncIdentityContractTests.productionHasSingleIdentityImplementation`（静态扫描：生产码里 `stable_id ↔ content_hash` 与「曲库路径 → 身份」都**只有一处**实现，白名单只留 `TingFi/Sync/SyncChangeLogMapping.swift`；并且生产码里不得再用闭包构造身份映射）+ `SyncWiringContractTests` 的 `identity-entry-implemented-and-wired`（入口遵守声明与映射构造点存在）——防止「新增消费点各自写一套解析」，那正是「不落库也看不出来」的上游。
 - **建议**：保持；**静态契约**补一条：`SyncChangeLogApplier` 的五个 `apply*` 分支中，凡 `SyncTrackReference.referencesTrack(entity) == true` 的必须在写业务行前调用 `trackRowExists`（防止新增实体漏查）。
 
 ### INV-5　引用歌曲的行上不了线时**必须被计数并披露**，不得静默填 nil
@@ -75,8 +75,8 @@
 
 - **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift:471`（挂起 → 歌带 `content_hash` 入库 → 自动补上）、`:504`（重放幂等）、`:522`（重放走 LWW）、`:549`（挂起幂等）。
 - **装配守护：✅ 已收（2026-11-09，`replay-trigger-attached`）**
-  - 注册表申报：`QQPlayer/Sync/SyncEntityRegistry+Assembly.swift` 的 `sharedAssemblyPoints` → `replay-trigger-attached`
-    （路径 `QQPlayer/Services/DatabaseManager+Tracks.swift`，标记 `SyncChangeLogReplay.replayAfterTrackSave(`）。
+  - 注册表申报：`TingFi/Sync/SyncEntityRegistry+Assembly.swift` 的 `sharedAssemblyPoints` → `replay-trigger-attached`
+    （路径 `TingFi/Services/DatabaseManager+Tracks.swift`，标记 `SyncChangeLogReplay.replayAfterTrackSave(`）。
   - 第二个触发点（`content_hash` 回填后重放「缺身份键」那一半）由用例 `replayTriggersAttachToTrackIngestion` 一并扫源码钉住
     （`DatabaseManager+ContentHash.swift` 的 `SyncChangeLogReplay.replay(`）。
   - 现状核实：触发点已从 `DatabaseManager.swift:999` 迁到 `DatabaseManager+ContentHash.swift`（旧文档指针作废，已改）。
@@ -88,16 +88,16 @@
 
 ### INV-9　游标越过即不回头 ⇒ **必须**有重置入口（否则身份键修复后，被越过的行永不再同步）
 
-- **现有守护**：**行为用例**：`SyncChangeLogStoreTests.swift:300`（`resetCursors` 同时清零两个方向、不碰其它 peer、可重复调用）；UI 入口 `MacSyncView.swift:918`（按钮）+ `:100`（二次确认）；编排 `MacSyncDataViewModel.resetCursorsForPeer` `QQPlayer/Mac/MacSyncDataViewModel.swift:189`。
+- **现有守护**：**行为用例**：`SyncChangeLogStoreTests.swift:300`（`resetCursors` 同时清零两个方向、不碰其它 peer、可重复调用）；UI 入口 `MacSyncView.swift:918`（按钮）+ `:100`（二次确认）；编排 `MacSyncDataViewModel.resetCursorsForPeer` `TingFi/Mac/MacSyncDataViewModel.swift:189`。
 - **现状：✅ 已收（2026-11-09，`ios-data-sync-reset-reachable`，形态 = 显式不支持）**
-  - 事实：`grep -rn resetCursors QQPlayer/` → 只有 Mac 侧调用点（`MacSyncView.swift:235` → `MacSyncDataViewModel.resetCursorsForPeer`）
+  - 事实：`grep -rn resetCursors TingFi/` → 只有 Mac 侧调用点（`MacSyncView.swift:235` → `MacSyncDataViewModel.resetCursorsForPeer`）
     + store 定义（`SyncChangeLogStore.swift:193`）；iOS 侧**零调用点**。
   - 决策（本次）：**iOS 不提供「重新对账」入口（显式不支持）** —— 生产装配里 iOS 是纯被动端（发起方恒为 Mac），
     重置入口留在 Mac 侧；不新增 UI。
   - 守护（三层，均扫真实源码）：
     1. 注册表申报 `ios-data-sync-reset-reachable`（`sharedAssemblyPoints`，platform = iOS）：钉住
        `IOSPassiveSyncCenter.swift` 的被动定位声明（`同步发起方**恒为 Mac**` / `iOS 只应答`）——改了定位就必须改申报与本节。
-    2. 用例 `iosHasNoCursorResetEntryPoint`：递归扫 `QQPlayer/` 全部 `.swift`，除白名单
+    2. 用例 `iosHasNoCursorResetEntryPoint`：递归扫 `TingFi/` 全部 `.swift`，除白名单
        （Mac 三个入口文件 + `SyncChangeLogStore.swift`）外**出现 `resetCursors` 即红**——将来给 iOS 加入口会立刻失败。
     3. 用例 `iosResetUnsupportedIsDocumented`：钉住本节这句话本身（文档不得与代码互相沉默）。
   - 剩余边界：若将来要给 iOS 加「重新对账」，必须把申报改成入口可达断言 + 改本节 + 改白名单（三处同改，漏一处即红）。
@@ -125,7 +125,7 @@
 ### INV-13　删除不跨端传播：`delete` 变更不上线、收到一律忽略、且**绝不在接收侧挂起**
 
 - **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift:179`（同键本批末行是 delete → 其更早 upsert 也不上线）、`:343`（帧 9 里的 delete 被忽略并计数）；`SyncLWWReconcileTests.swift:142/:177/:224`（applier 层 delete 被忽略、不删本地行）；`SyncPlaybackCarryTests.swift:248`。
-- **单一事实源**：`SyncChangeLogDeletionPolicy`（`QQPlayer/Sync/SyncChangeLogDeletionPolicy.swift`，5 个消费点，刻意不 import GRDB 以进 harness）。
+- **单一事实源**：`SyncChangeLogDeletionPolicy`（`TingFi/Sync/SyncChangeLogDeletionPolicy.swift`，5 个消费点，刻意不 import GRDB 以进 harness）。
 - **建议**：保持。补**静态契约**：断言 `delete` 判定只出现在该文件（`grep "op == \"delete\"\|isDelete"` 命中数上限），防未来多写一处判定而漂移。
   - 现在这条**只活在文件头注释里**（「散落实现必然漂移」），尚未变成断言。
 
@@ -146,9 +146,9 @@
 
 ### INV-16　每个跨端能力必须有**平台装配断言**（协议支持 ≠ 有实现 ≠ 已装配；每包自测全绿也能让接线掉进缝里）
 
-- **现有守护**：**静态契约**：`QQPlayerTests/SyncWiringContractTests.swift`（断言清单**从实体注册表派生** + 合成源码自证，fail-closed）。
+- **现有守护**：**静态契约**：`TingFiTests/SyncWiringContractTests.swift`（断言清单**从实体注册表派生** + 合成源码自证，fail-closed）。
   - **L5 守护（2026-09-15 立，装配层包——断言从「手写清单」改为「注册表派生」）**：
-    唯一声明处 = `QQPlayer/Sync/SyncEntityRegistry.swift` 的 `assemblyPoints[].assertion`（实体维度）
+    唯一声明处 = `TingFi/Sync/SyncEntityRegistry.swift` 的 `assemblyPoints[].assertion`（实体维度）
     与 `sharedAssemblyPoints[].assertion`（通道级 / 共享入口级 / 平台级编排）；`SyncWiringContract.requirements`
     只是这份申报的投影（新增装配点 = 加一条申报 → **自动获得断言**，不再手写第二份清单）。
     - 派生自证：`assertionsComeFromRegistryOnly`（断言条数 / id / 路径 / 标记逐字来自申报）
@@ -158,22 +158,22 @@
     - 申报自洽：`assemblyDeclarationsAreSelfConsistent`（探针必须有平台 / 不得积压 / 断言 id 唯一）+
       `syntheticOrphanProbeIsCaught`
   - **运行时自检（L5 新增：静态断言证明「调用点存在」，它证明「这一次真的装上了」）**：
-    `QQPlayer/Sync/SyncWiringSelfCheck.swift`——声明来自注册表 `assemblyPoints[].probe`，事实由各装配点
+    `TingFi/Sync/SyncWiringSelfCheck.swift`——声明来自注册表 `assemblyPoints[].probe`，事实由各装配点
     在装配发生的那一刻写入 `SyncWiringFactsStore`，判定是纯函数 `SyncWiringSelfCheck.gaps(items:)`；
     缺口 > 0 时两端同步面板各显示一行（缺口 = 0 = 空态），并写进既有日志。
-    用例：`QQPlayerTests/SyncWiringSelfCheckTests.swift` → `noGapsWhenEverythingAttached` /
+    用例：`TingFiTests/SyncWiringSelfCheckTests.swift` → `noGapsWhenEverythingAttached` /
     `singleGapIsReported` / `multipleGapsKeepOrder` / `notApplicableIsNotAGap`（门控关不算缺口，INV-26）/
     `itemsComeFromRegistryDeclarations` / `presenterIsEmptyWhenNoGaps` / `presenterRowCarriesCountAndNames` /
     `factsStorePublishesGaps`（@MainActor）/ `wiringStringsCoverFiveLanguages`（7 条新文案五语齐）。
   - **新落地的装配断言**：`ios-lyrics-receiver-attached`（← 原本就在建议清单里）、`mac-playback-capture-attached`、
     `ios-playback-position-sink-attached`、`mac-lyrics-push-attached`、`ios-file-receiver-attached`、`mac-library-push-attached`。
 - **缺口**：粒度仍是「类型被构造」而不是「每个实体都被处理」（B/C/D 三实体共用 A 的帧 8/9 装配点，登记里写明「同 A」）；
-  且 `QQPlayer/Mac/*` 属 Mac target（iOS 单测 target 看不到，仓库无 macOS 单测 target）→ Mac 侧行为**只能靠编译 + 契约扫源码 + Mac 侧运行时自检**（`MacSyncDataViewModel.swift:29-31` 自述）。
+  且 `TingFi/Mac/*` 属 Mac target（iOS 单测 target 看不到，仓库无 macOS 单测 target）→ Mac 侧行为**只能靠编译 + 契约扫源码 + Mac 侧运行时自检**（`MacSyncDataViewModel.swift:29-31` 自述）。
 - **✅ 原「建议（仍未做）」两条已落地（2026-11-09）**：
   1. `ios-data-sync-reset-reachable` —— 形态 = **显式不支持**（iOS 无重置入口，重置在 Mac；见 INV-9）
   2. `replay-trigger-attached` —— 静态契约 + 双触发点用例（见 INV-8）
 - **L0 守护（2026-09-15 立，实体注册表包——粒度从「帧 8/9 被装配」细化到「每个实体都被表态」）**：
-  - `QQPlayerTests/SyncWiringContractTests.swift` → `registryEntriesAreSelfConsistent`
+  - `TingFiTests/SyncWiringContractTests.swift` → `registryEntriesAreSelfConsistent`
     （走变更日志通道的实体必须在注册表里登记**装配点 + 帧号 8/9**；`notSynced` 实体不得有装配点；
     文件帧通道的实体不得登记 outbox 出站 / 补发语义）
   - 同文件 → `l0IDsMatchContractDoc`（每条登记的 L0 编号必须在 `docs/sync-contract.md` 里真实存在，
@@ -188,18 +188,18 @@
 ### INV-18　缺口必须**计数并上屏**，且**区分实体**
 
 - **现有守护：✅ 已收（2026-09-15，INV-18 剩余项「区分实体」落地）**
-  - 计数：`SyncDataSyncReport`（`QQPlayer/Sync/SyncDataSyncCoordinator.swift`）——L6 起账目 = `SyncOutcomeTally`（`QQPlayer/Sync/SyncOutcomeTally.swift`）。
+  - 计数：`SyncDataSyncReport`（`TingFi/Sync/SyncDataSyncCoordinator.swift`）——L6 起账目 = `SyncOutcomeTally`（`TingFi/Sync/SyncOutcomeTally.swift`）。
   - **二维分桶（2026-09-15）**：账目从「一个结果一个整数」升级为 **(实体, 结果) 二维**，总数 = 派生值（未归属 + 各实体桶之和，不另存一份）；实体维度取自注册表 `SyncEntityRegistry.entityOrder`。
-  - 上屏：Mac `QQPlayer/Mac/MacSyncView.swift`（8 个汇总数 + 按实体明细行）、iOS `IOSPassiveDataSyncPresenter` + `QQPlayer/Views/Utility/SyncSettingsView.swift`（4 缺口行 + 4 计数行 + 按实体明细行）。
-  - 唯一投影：`QQPlayer/Sync/SyncEntityOutcomeDisclosure.swift`（明细行的唯一来源；界面层不得自算/自行枚举实体）。
+  - 上屏：Mac `TingFi/Mac/MacSyncView.swift`（8 个汇总数 + 按实体明细行）、iOS `IOSPassiveDataSyncPresenter` + `TingFi/Views/Utility/SyncSettingsView.swift`（4 缺口行 + 4 计数行 + 按实体明细行）。
+  - 唯一投影：`TingFi/Sync/SyncEntityOutcomeDisclosure.swift`（明细行的唯一来源；界面层不得自算/自行枚举实体）。
   - 用例：`SyncDataSyncCoreTests` → `tallyBucketsAreTwoDimensional`（总数 = 派生值、分桶不串台、覆盖写按桶）、`entityDisclosureRowsComeFromTallyOnly`（只出 >0 行、顺序 = 严重度 × 注册表）、`coordinatorBucketsGapsByEntity`（端到端按实体分桶）、`coordinatorCountsPlaylistApplyFailure`（歌单级失败按实体计数上屏）。
   - 静态契约：`SyncWiringContractTests` → `uiConsumesDisclosureOnly`（界面层自算即红）+ `syntheticUISelfComputationIsCaught`（合成自证）+ `disclosureCoversEveryCaseAndLanguage`（新增类别 / 新增实体漏表态即红，五语文案齐全）。
-  - `△` 仍未做：歌词丢弃计了数没进 `SyncUIReportSummary`（`QQPlayer/Services/SyncUIState.swift` 无该字段）——那是内容面（F）的披露，不在本包的「实体 × 结果」账目里。
+  - `△` 仍未做：歌词丢弃计了数没进 `SyncUIReportSummary`（`TingFi/Services/SyncUIState.swift` 无该字段）——那是内容面（F）的披露，不在本包的「实体 × 结果」账目里。
 - **L6 守护（2026-09-15 立，可执行名字）**：
-  - `QQPlayerTests/SyncDataSyncCoreTests.swift` → `outcomeTallySlotsAreOneToOne`（`SyncRowOutcome.allCases` 每类恰一个槽位、互不串台；类别数变了先红）
-  - `QQPlayerTests/SyncWiringContractTests.swift` → `productionHasSingleOutcomeTally`（静态：结果计数**只准**声明/改写于 `QQPlayer/Sync/SyncOutcomeTally.swift`，别处分类 `+=` / `=` 即红）
-  - `QQPlayerTests/SyncWiringContractTests.swift` → `syntheticSecondLedgerIsCaught`（合成「第二处账目」必须被抓到——契约定自证不空转，fail-closed）
-  - `QQPlayerTests/SyncDataSyncCoreTests.swift` → `presenterPlacementCoversAllOutcomes`（新增类别不给展示归宿就红）+ `passiveDataSyncPresenterRowsArePure`（缺口行只列 >0、顺序 = 严重度、每条都有 hint）
+  - `TingFiTests/SyncDataSyncCoreTests.swift` → `outcomeTallySlotsAreOneToOne`（`SyncRowOutcome.allCases` 每类恰一个槽位、互不串台；类别数变了先红）
+  - `TingFiTests/SyncWiringContractTests.swift` → `productionHasSingleOutcomeTally`（静态：结果计数**只准**声明/改写于 `TingFi/Sync/SyncOutcomeTally.swift`，别处分类 `+=` / `=` 即红）
+  - `TingFiTests/SyncWiringContractTests.swift` → `syntheticSecondLedgerIsCaught`（合成「第二处账目」必须被抓到——契约定自证不空转，fail-closed）
+  - `TingFiTests/SyncDataSyncCoreTests.swift` → `presenterPlacementCoversAllOutcomes`（新增类别不给展示归宿就红）+ `passiveDataSyncPresenterRowsArePure`（缺口行只列 >0、顺序 = 严重度、每条都有 hint）
 - **建议**：**面板披露** + **静态契约**（两条均已落）
   - 面板：✅ 已落（2026-09-15）——账目二维分桶（`SyncOutcomeTally`）→ 明细行走唯一投影 `SyncEntityOutcomeDisclosure.rows(_:)`；两端面板同源。
   - 静态：✅ 已落（`productionHasSingleOutcomeTally` + `uiConsumesDisclosureOnly`）。
@@ -209,8 +209,8 @@
 
 - **现有守护**：**行为用例**：`SyncUIStateTests.swift`（`SyncUIReportSummary.make` 唯一映射）；注释纪律 `SyncUIState.swift:478`「唯一数据源；不在这里补算任何数字」。
 - **L6 守护（2026-09-15 立）**：两端账目**持有同一个** `SyncOutcomeTally`（Mac `SyncDataSyncReport.tally` / iOS `IOSPassiveDataSyncSummary.tally`），面板/纯逻辑读的是它的投影——L6 之前 iOS 那套是**自己声明**的一份计数（同一账目两个结构）。
-  - 行为用例：`QQPlayerTests/SyncDataSyncCoreTests.swift` → `bothLedgersShareOneTally`（同样写入 → 同一份账目；旧读数名 = 槽位口径）+ `tallyAccumulateAndOverwriteSemantics`（累加 / 「最近一批」覆盖写）
-  - 静态：`QQPlayerTests/SyncWiringContractTests.swift` → `productionHasSingleOutcomeTally`（别处不得分类 `+=` / `=`；**只读投影与比较放行**——Mac 面板 / iOS 纯逻辑就是只读）
+  - 行为用例：`TingFiTests/SyncDataSyncCoreTests.swift` → `bothLedgersShareOneTally`（同样写入 → 同一份账目；旧读数名 = 槽位口径）+ `tallyAccumulateAndOverwriteSemantics`（累加 / 「最近一批」覆盖写）
+  - 静态：`TingFiTests/SyncWiringContractTests.swift` → `productionHasSingleOutcomeTally`（别处不得分类 `+=` / `=`；**只读投影与比较放行**——Mac 面板 / iOS 纯逻辑就是只读）
 - **建议**：保持；若要更严，可再补「`MacSync*View` 里 `report.` 之外的算术」白名单（本轮未做）。
 
 ### INV-20　「已应用 N」必须真的是落库行数（静默丢弃不算应用）
@@ -218,7 +218,7 @@
 - **现有守护：✅ 已收（2026-09-15）**
   - `SyncChangeLogApplier.applyPlaybackPosition`：开关关 / 无落点 / 落点未接受（不同曲 / 远端更旧 / 位置差 < 3s）——三条路径一律 `return false`，并触发 `onPlaybackPositionUnsupported` → `SyncChangeLogPeer.onPushUnsupported` → `SyncDataSyncReport.unsupportedEntries` → 面板「未支持」行。
   - 用例：`SyncDataSyncCoreTests`（开关关 → 不计「已应用」+ 计未支持；开但无落点 → 同；落点未接受 → 同）。
-- **L6 守护（2026-09-15 立）**：`.applied` 与 `.unsupported` / `.unresolved` / `.skippedMissingParent` / `.ignoredDelete` 是**互不相干的槽位**（`QQPlayerTests/SyncDataSyncCoreTests.swift` → `outcomeTallySlotsAreOneToOne`）——「没落库的不许算进已应用」在枚举层就是形状，不再靠「每处对账」。
+- **L6 守护（2026-09-15 立）**：`.applied` 与 `.unsupported` / `.unresolved` / `.skippedMissingParent` / `.ignoredDelete` 是**互不相干的槽位**（`TingFiTests/SyncDataSyncCoreTests.swift` → `outcomeTallySlotsAreOneToOne`）——「没落库的不许算进已应用」在枚举层就是形状，不再靠「每处对账」。
 - **建议**：已落；后续任何新增 `apply*` 分支都必须守「没落库就不 return true」。
 
 ---
@@ -234,30 +234,30 @@
 
 - **现有守护：✅ 已收（2026-09-15，H 封面防回归守护包）**
   - 歌词：`AlignedLyricsSyncTests.swift:374`（无对应歌曲 → 丢弃不落库）、`:394`（删除不传播）。
-  - 封面（行为）：`QQPlayerTests/SyncLWWReconcileTests.swift` → `playlistCoverNeverComesFromPeer`
+  - 封面（行为）：`TingFiTests/SyncLWWReconcileTests.swift` → `playlistCoverNeverComesFromPeer`
     （喂一条带对端 `custom_cover_image_path` 的 playlist 载荷：新建 → 本端为 nil；更新 → 保留本端值，
     且**其它字段照常跟随对端**——证明是封面这一项的规则，不是整行不更新）。
-  - 封面（静态）：`QQPlayerTests/SyncWiringContractTests.swift` → `productionHasSingleCoverRule`
+  - 封面（静态）：`TingFiTests/SyncWiringContractTests.swift` → `productionHasSingleCoverRule`
     （`Sync/` 生产码里只有接收侧一条规则；白名单外出现该属性即红；`custom_cover_image_path` 键只准在
     `SyncDataSnapshots.swift` 声明；applier 里每处只准是注释或 `customCoverImagePath: nil`）
     + `syntheticPeerCoverWriteIsCaught`（合成「把对端封面写进本端」必须被抓到，fail-closed）。
-  - 实现：`QQPlayer/Sync/SyncChangeLogApplier.swift` 的 `applyPlaylist`（更新保留本端封面 / 新建置 nil；`ed59f24`）。
+  - 实现：`TingFi/Sync/SyncChangeLogApplier.swift` 的 `applyPlaylist`（更新保留本端封面 / 新建置 nil；`ed59f24`）。
 - **面板披露（2026-09-16 已收）**：封面加载失败**计数 + 上屏**。
-  - 唯一解析入口 `QQPlayer/Services/PlaylistCoverResolver.swift`（`customCoverImagePath` → `.none` /
+  - 唯一解析入口 `TingFi/Services/PlaylistCoverResolver.swift`（`customCoverImagePath` → `.none` /
     `.available(url)` / `.unavailable(reason)`；原因码 = 容器不可达 / 文件缺失 / 不是常规文件 / 解码失败）。
     此前 4 个消费点各写一遍路径逻辑、**失败全静默**（`guard … else { return }`），现全部改走该入口。
-  - 登记处 `QQPlayer/Services/PlaylistCoverLoadFailuresStore.swift`：**按歌单去重**（数的是「多少个歌单的
+  - 登记处 `TingFi/Services/PlaylistCoverLoadFailuresStore.swift`：**按歌单去重**（数的是「多少个歌单的
     封面出问题」，不是失败次数）、读到即清除；投影 `SyncEntityOutcomeDisclosure.coverRows`（五语 key）。
   - 上屏：iOS「设置 → 同步 → 接收同步」区一行（>0 橙）+ **歌单详情页就地提示**（用户看到封面没了的地方）。
-  - 守护：`QQPlayerTests/PlaylistCoverLoadTests.swift`（解析四态 / 登记去重与清除 / 投影只出 >0）。
+  - 守护：`TingFiTests/PlaylistCoverLoadTests.swift`（解析四态 / 登记去重与清除 / 投影只出 >0）。
 
 ### INV-23　歌单自定义封面**不是**可跨端直接引用的值（`custom_cover_image_path` 是设备本地相对路径）
 
 - **现有守护：✅ 已收（2026-09-15，H 封面防回归守护包）**。去向已定为契约 §2 H 的**「不承诺跨端」**：
   封面是歌单内歌曲封面的派生数据，两端各自合成，无可同步之物。
-  - 行为：`QQPlayerTests/SyncLWWReconcileTests.swift` → `playlistCoverNeverComesFromPeer`；
+  - 行为：`TingFiTests/SyncLWWReconcileTests.swift` → `playlistCoverNeverComesFromPeer`；
     实现 = `applyPlaylist`（更新保留本端值 / 新建置 nil）。
-  - 静态契约：`QQPlayerTests/SyncWiringContractTests.swift` → `SyncCoverValueContract`
+  - 静态契约：`TingFiTests/SyncWiringContractTests.swift` → `SyncCoverValueContract`
     （`productionHasSingleCoverRule` / `syntheticPeerCoverWriteIsCaught`）：`Sync/` 生产码里除
     三条白名单（wire 字段声明 `SyncDataSnapshots.swift` / 捕获侧搭车 `SyncChangeLogMapping.swift` /
     接收侧规则本身 `SyncChangeLogApplier.swift`）外，不得读写该属性；applier 里每一处只准是注释或
@@ -345,7 +345,7 @@
   选错一首 = 把对端的收藏 / 播放历史挂到**另一首歌**上（用户看到“收藏跑到别的歌”）——比不落库更坏。
 - **现有守护：✅ 已收（2026-09-15）**
   - 入口：`SyncContentHashResolver.localizeRemoteTrack` 按 `SELECT DISTINCT stable_id FROM track WHERE path = ? LIMIT 2` 计数：
-    1 = resolved、>1 = `.ambiguous`、0 = suspended（`QQPlayer/Sync/SyncChangeLogMapping.swift`）。
+    1 = resolved、>1 = `.ambiguous`、0 = suspended（`TingFi/Sync/SyncChangeLogMapping.swift`）。
   - 账目：`SyncRowOutcome.ambiguousIdentity` → 两端面板「身份歧义」行（>0 才显示）+ 5 语 hint。
   - 解析顺序：`content_hash` 存在时**绝不看相对路径**（保持今天语义逐字不变）。
 - **用例**：`SyncRelativePathIdentityTests.ambiguousRelativePathWritesNothing`（真查表：业务表零新行）、
@@ -369,7 +369,7 @@
 - **风险**：挂起键是「歌到位后能不能重放」的唯一线索。前缀在 pending store / replay / coordinator
   各拼一遍 ⇒ 改前缀漏一处就静默对不上（行永远重放不了）。
 - **现有守护：✅ 已收（2026-09-15）**
-  - 构造/解析只在 `SyncPendingKey`（`QQPlayer/Sync/SyncAlignedLyrics.swift`）；表结构不变
+  - 构造/解析只在 `SyncPendingKey`（`TingFi/Sync/SyncAlignedLyrics.swift`）；表结构不变
     （`row_key` 是 TEXT，历史库里的指纹键原样可读）。
   - 静态契约：`"rel:"` 字面量只准出现在命名空间声明文件。
 - **用例**：`SyncRelativePathIdentityTests.pendingKeyNamespacesDoNotCollide`（含非法键 = nil）、

@@ -305,7 +305,7 @@ macOS TingFi（主机 / 内容源）          iOS TingFi（移动端）
 ## 技术架构 🏗️
 
 ```
-QQPlayerApp.swift（iOS 入口）      QQPlayerMacApp.swift（macOS 入口）
+TingFiApp.swift（iOS 入口）      TingFiMacApp.swift（macOS 入口）
         │                                  │
         └──────────► 共享 Core ◄───────────┘
    （Services / Models / Sync / Helpers：双平台共享，少量 iOS 专属段以 #if os(iOS) 隔离）
@@ -315,8 +315,8 @@ QQPlayerApp.swift（iOS 入口）      QQPlayerMacApp.swift（macOS 入口）
 ```
 
 ### 双入口
-- **QQPlayerApp.swift**：iOS 入口，编排初始化、沙盒存量迁移、Siri / CarPlay / 小组件（iCloud 状态机已退役）
-- **QQPlayerMacApp.swift**：macOS 入口（含 `Settings` scene）
+- **TingFiApp.swift**：iOS 入口，编排初始化、沙盒存量迁移、Siri / CarPlay / 小组件（iCloud 状态机已退役）
+- **TingFiMacApp.swift**：macOS 入口（含 `Settings` scene）
 
 ### 核心组件（服务层单例 + NotificationCenter 事件总线，轻 MVVM）
 - **PlayerEngine**：AVAudioEngine 高级播放内核（后台播放、无缝预加载、ReplayGain、EQ 接入、NowPlaying / 远程控制、播放状态持久化、CarPlay 协同）；macOS 分支遇 Opus / OGG / DSD 委托 SFB 引擎，双引擎统一桥接
@@ -359,7 +359,7 @@ QQPlayerApp.swift（iOS 入口）      QQPlayerMacApp.swift（macOS 入口）
 - macOS target 通过显式文件白名单（membershipExceptions）只编译 Mac/ + 共享 Core，iOS 视图不进入 macOS 构建
 
 ### 测试与 CI
-- QQPlayerTests：覆盖共享 Core 与双平台决策逻辑的 Swift Testing 套件（数据库、歌词、跟唱、EQ、刮削、在线客户端、迷你模式状态机、快捷键决策、格式解析、局域网同步全链等）；含 Fixtures / Mock 辅助文件并全部注册进 target，用例与 suite 数以 CI 最新日志为准
+- TingFiTests：覆盖共享 Core 与双平台决策逻辑的 Swift Testing 套件（数据库、歌词、跟唱、EQ、刮削、在线客户端、迷你模式状态机、快捷键决策、格式解析、局域网同步全链等）；含 Fixtures / Mock 辅助文件并全部注册进 target，用例与 suite 数以 CI 最新日志为准
 - 无模拟器 harness：`scripts/run-local-sync-tests.sh` 用 `swiftc` 直编生产源码（Sync 纯逻辑 + 扫描器）真跑断言，覆盖帧编解码 / 路径解析 / 应答器计划 / 控制器状态机 / 端到端场景
 - CI（GitHub Actions）四个 job：`Swift (swiftlint + swiftformat + xcodebuild test)`、`Local sync harness (swiftc, no simulator)`、`macOS (build QQPlayerMac + 资源产物断言)`、`Siri tests (self-hosted, runtime-gated)`；`Swift`、`macOS`、`Siri tests` 三个 job 均带**编译警告零容忍**检测 step；CI 在推送到 `main` 后运行，是**事后门禁**而非合入前置（见下方「参与贡献」的分支流程）
 - 本地提交钩子（`scripts/git-hooks/pre-commit`）同样拦截增量编译警告，不等 CI
@@ -398,7 +398,7 @@ git clone git@github.com:daxmate/qqplayer-swift.git
 cd qqplayer-swift
 ```
 
-1. 打开 `TingFi.xcodeproj`，选择 **QQPlayer** scheme
+1. 打开 `TingFi.xcodeproj`，选择 **TingFi** scheme
 2. 选择你的开发团队（签名需要：App Group `group.com.daxmate.qqplayer.ios`、CarPlay / Siri entitlements）
 3. 真机运行（iOS 18.5+）
 4. **添加音乐**（二选一）：
@@ -408,9 +408,9 @@ cd qqplayer-swift
 
 > 可选：歌手信息使用 Spotify / Discogs 时配置 API key（见下）。
 
-### 🖥️ macOS（QQPlayerMac）
+### 🖥️ macOS（TingFiMac）
 
-1. 打开 `TingFi.xcodeproj`，选择 **QQPlayerMac** scheme，直接 Run（无需开发者账号；应用非沙盒，直接读取本地文件夹）
+1. 打开 `TingFi.xcodeproj`，选择 **TingFiMac** scheme，直接 Run（无需开发者账号；应用非沙盒，直接读取本地文件夹）
 2. 默认扫描 `~/Music/QQPlayer`（首次启动自动创建），把音乐放进去即自动入曲库；也可以在 **设置 → 音乐库** 添加外部文件夹，或直接把文件**拖入窗口 / 歌单行**导入
 3. 在线下载：工具栏云下载按钮（网易云 / 歌曲海；夸克源首次需扫码登录）；标签刮削：曲库列表右键「编辑标签 / 刮削」
 4. 命令行一键构建 / 安装（免开 Xcode）：`./scripts/build-app.sh` 编译 iOS（generic 模拟器，免签名）+ macOS（不安装、不启动）；`./scripts/build-app.sh ios` / `./scripts/build-app.sh macos` 只编译单端；安装用 `./scripts/build-app.sh --install`（macOS 覆盖安装到 /Applications 并启动 + iOS 真机安装启动）、`./scripts/build-app.sh macos --install`、`./scripts/build-app.sh ios --install`（构建 + 安装 + 启动）。无 iPhone 时 iOS 分支打印「跳过」与排查提示并让整体退出码非零，macOS 分支照常跑完（两端互不阻断）。
@@ -471,9 +471,9 @@ SwiftUI、Combine、AVFoundation / AVFAudio、UIKit（iOS）/ AppKit（macOS）�
 
 ```
 TingFi.xcodeproj            # 工程（TingFi iOS / TingFiMac 双 target 与 scheme）
-QQPlayer/
-├── QQPlayerApp.swift         # iOS 入口
-├── QQPlayerMacApp.swift      # macOS 入口（Settings scene）
+TingFi/
+├── TingFiApp.swift         # iOS 入口
+├── TingFiMacApp.swift      # macOS 入口（Settings scene）
 ├── CarPlaySceneDelegate.swift / CarPlay+Playback.swift / CarPlay+Lyrics.swift
 ├── ContentView.swift
 ├── Mac/                      # macOS UI（三栏、播放页、迷你模式、在线搜索、刮削编辑器、同步中心等）
@@ -489,8 +489,8 @@ QQPlayer/
 PlayerWidget/                 # iOS 主屏幕小组件
 Share/                        # iOS 分享扩展
 SiriIntentsExtension/         # iOS Siri 意图扩展
-QQPlayerTests/                # Swift Testing 单测（含 Fixtures/Mock 辅助文件；用例数口径见「测试与 CI」）
-QQPlayerSiriTests/            # Siri 集成测试（UI test bundle，独立 job，模拟器运行时版本匹配时自动执行）
+TingFiTests/                # Swift Testing 单测（含 Fixtures/Mock 辅助文件；用例数口径见「测试与 CI」）
+TingFiSiriTests/            # Siri 集成测试（UI test bundle，独立 job，模拟器运行时版本匹配时自动执行）
 assets/screenshots/           # README 截图（WebP，取自产品页）
 scripts/                      # 工程工具（build-app.sh 统一入口 → xcbuild.sh / bump-version.sh / preflight.sh /
                               #   add-test-file.py / pbxproj-membership.py / check-structural-budget.sh / gen-zh-hant.py /
@@ -516,7 +516,7 @@ LICENSE / NOTICE.md / PRIVACY.md
 - **提交信息**：conventional commits——`feat(scope): 描述` / `fix(scope): 描述` / `docs` / `refactor` / `test` / `chore`（scope 如 `mac`、`ios`、`lyrics`、`carplay`）
 - **代码风格**：提交前跑 `swiftlint lint` 与 `swiftformat --lint .`（双 target 都须通过）
 - **测试**：共享逻辑与双平台决策逻辑必须配 Swift Testing 单测；新测试文件用 `python3 scripts/add-test-file.py <文件>` 注册进 TingFiTests target；涉及共享 Services 新文件时同步登记 TingFiMac target 文件白名单（pbxproj membershipExceptions）与 iOS 侧（synchronized folder 自动包含）
-- **改动范围**：macOS 新 UI 文件放 `QQPlayer/Mac/`；iOS 专属放 `Views/` 或扩展 target；共享逻辑放 `Services/`；局域网同步协议层放 `Sync/`（双平台共享，注意线上帧类型 10–13 已冻结、新增从 14 起）
+- **改动范围**：macOS 新 UI 文件放 `TingFi/Mac/`；iOS 专属放 `Views/` 或扩展 target；共享逻辑放 `Services/`；局域网同步协议层放 `Sync/`（双平台共享，注意线上帧类型 10–13 已冻结、新增从 14 起）
 - **本地验证**：构建统一走 `scripts/xcbuild.sh`（共享 SPM 缓存 + 隔离 DerivedData）；同步纯逻辑改动可先跑 `scripts/run-local-sync-tests.sh` 无模拟器真跑断言
 - **本地化**：新 UI 文案补全 8 语言 key（zh-Hans / zh-Hant / en / ja / ko / es / fr / ru）
 - 注意：GitHub Actions 的 iOS 单测在模拟器运行；涉及局域网同步 / CarPlay / 真机行为请在真机验证，并在 PR 描述注明（若有 PR）

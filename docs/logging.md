@@ -6,7 +6,7 @@
 
 ## 一、统一出口：`AppLog`
 
-`QQPlayer/Services/AppLog.swift` 是**唯一**的结构化日志出口：
+`TingFi/Services/AppLog.swift` 是**唯一**的结构化日志出口：
 
 - **级别**：`debug` < `info` < `warn` < `error`（低于阈值的记录不落盘）
 - **分类**：`sync` / `transfer` / `migration` / `db` / `scrape` / `ui` / `general`
@@ -29,12 +29,12 @@
 
 | 文件/目录 | category |
 |---|---|
-| `QQPlayer/Sync/**`（变更日志、配对、会话） | `.sync` |
+| `TingFi/Sync/**`（变更日志、配对、会话） | `.sync` |
 | 文件传输实现（`SyncFileReceiver` / `SyncFileSender` / 分块、断点对齐） | `.transfer` |
 | `TrackIdentityMigration` | `.migration` |
 | `DatabaseManager*.swift` | `.db` |
 | 在线抓取类（`HybridMusicAPI` / `QuarkClient` / `SpotifyAPI` / `LyricsSearch` / 在线搜索） | `.scrape` |
-| `QQPlayer/Views/**`、`QQPlayer/Mac/**` 的 UI 层、`AppIntents` 用户交互 | `.ui` |
+| `TingFi/Views/**`、`TingFi/Mac/**` 的 UI 层、`AppIntents` 用户交互 | `.ui` |
 | 其余（播放引擎 `SFBAudioEngine*`/`PlayerEngine*`、音频元数据/封面、索引/扫描/清理、`AppCoordinator`/`StateManager`/`EQManager`、`Models/**`、启动链路） | `.general` |
 
 **级别**（emoji 优先，两者冲突以 emoji 为准）：
@@ -69,7 +69,7 @@ if AppLog.isEnabled(.debug, .transfer) { … }             // 昂贵消息先短
 
 ## 二、落点与体积上限
 
-判定/命名/归档的唯一实现是 `QQPlayer/Services/LogRotation.swift`
+判定/命名/归档的唯一实现是 `TingFi/Services/LogRotation.swift`
 （`rotateIfNeeded` 归档轮转 / `trimTailIfNeeded` 环形截断）。**不要再手写第二套。**
 
 | 文件 | 内容 | 上限 |
@@ -120,7 +120,7 @@ xcrun devicectl device copy from --domain-type appDataContainer \
   （对端无应答 / 前台限制 / 校验不符 / 断点不符 / 磁盘满 / 文件不可读 / IO 失败 /
   设备断开 / 协议不一致 / 未归类），并保留**原始原因串**作为详情
 
-速率的**唯一实现**是 `SyncTransferRate`（`QQPlayer/Services/SyncTransferStatus.swift`）：
+速率的**唯一实现**是 `SyncTransferRate`（`TingFi/Services/SyncTransferStatus.swift`）：
 日志行与 UI 共用同一份换算与格式（有契约测试锁住，禁止日志侧再算一套）。
 
 ## 五、迁移状态与守卫
@@ -141,8 +141,8 @@ xcrun devicectl device copy from --domain-type appDataContainer \
   批 7（服务/协调/网络）→ 批 8（Views）→ 收口批（计数口径/类别对齐/漏删/测试加固）→
   批 9（Mac/Models/root）→ 小组件扩展接入批（`Models/WidgetData.swift` + 扩展纳入日志栈）
 - **进度不要在本文件里手抄数字**：唯一权威是
-  `QQPlayerTests/Fixtures/structural-budget-print-baseline.tsv` 的 `# TOTAL:` 与
-  `QQPlayerTests/AppLogShapeContractTests.swift` 的守卫（两者由 CI 把关）。
+  `TingFiTests/Fixtures/structural-budget-print-baseline.tsv` 的 `# TOTAL:` 与
+  `TingFiTests/AppLogShapeContractTests.swift` 的守卫（两者由 CI 把关）。
 
 ### 政策（用户 2026-09-20 拍板，最终版）
 
@@ -182,7 +182,7 @@ xcrun devicectl device copy from --domain-type appDataContainer \
 
 - **规则口径**（`StructuralBudgetRule.printCalls`，权威）：先剥掉 `//` 之后的**行尾注释**，
   再只把处于**词边界**的 `print(` 计为调用（**标识符内出现的 `print(` 不算**，如 `fileFingerprint(`）；
-  扫描范围 `QQPlayer/**/*.swift`；不计 `NSLog(`。
+  扫描范围 `TingFi/**/*.swift`；不计 `NSLog(`。
   - **2026-09-21 修正**：旧口径是朴素子串匹配，把 `Services/LibraryIndexer.swift`(3) 与
     `Services/LibraryIndexer+Parsing.swift`(1) 的 `fileFingerprint(` 误计为「不可迁的 print」——
     后果是这 4 处永远清不掉、且这两个文件**无法登记进形状守卫**（一登记就红）。
@@ -190,7 +190,7 @@ xcrun devicectl device copy from --domain-type appDataContainer \
 - **裸 `grep -c "print("` 会偏大**：多计「注释文本里提到的 `print(`」「标识符里的 `print(`」等。
   核数一律用规则口径，别用 grep 下结论。
 - 每批收紧基线**只能**用 `scripts/check-structural-budget.sh emit-prints` 重出，禁手工加减数字。
-- **形状守卫**：`QQPlayerTests/AppLogShapeContractTests.swift` 静态断言
+- **形状守卫**：`TingFiTests/AppLogShapeContractTests.swift` 静态断言
   ① 两条链路及其目录里没有 `print()`/`NSLog()`；
   ② `AppLogSink` 的实现只允许在 `AppLog.swift`；
   ③ `rotateIfNeeded`/`trimTailIfNeeded` 只允许定义在 `LogRotation.swift`，调用点白名单制。

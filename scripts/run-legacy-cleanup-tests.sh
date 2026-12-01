@@ -2,7 +2,7 @@
 # run-legacy-cleanup-tests.sh — MacLegacyAppCleanupLogic 的 swiftc 断言（无模拟器、无 DerivedData）
 #
 # 为什么存在：仓库没有 macOS 单测 target（TingFiTests 的 SDKROOT=iphoneos），
-# `QQPlayer/Mac/*` 不编 iOS；而旧版 App 探测 / 同版本去重 / 废纸篓失败分支
+# `TingFi/Mac/*` 不编 iOS；而旧版 App 探测 / 同版本去重 / 废纸篓失败分支
 # 都是纯逻辑 + UserDefaults 行为，编译级验证抓不到。
 # 沿用 `scripts/run-mac-view-menu-tests.sh` 的做法：swiftc **直编生产源码**
 # （不复制实现）+ `scripts/mac-legacy-cleanup-harness` 夹具；CI 由 macOS job 执行。
@@ -21,7 +21,7 @@ mkdir -p "$OUT_DIR"
 VERBOSE="${VERBOSE:-0}"
 
 PROD_SOURCES=(
-  "QQPlayer/Mac/MacLegacyAppCleanup.swift"
+  "TingFi/Mac/MacLegacyAppCleanup.swift"
 )
 
 FIXTURE_SOURCES=(

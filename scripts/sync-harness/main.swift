@@ -1,7 +1,7 @@
 //
 //  main.swift — M3-3b 无模拟器本地 harness（**不参与 App target 编译**）
 //
-//  用 swiftc 直编生产源码 + 本目录夹具，真跑与 QQPlayerTests 同构的断言：
+//  用 swiftc 直编生产源码 + 本目录夹具，真跑与 TingFiTests 同构的断言：
 //  帧 12/13 编解码、请求路径规范化/解析、应答器解析计划、控制器状态机/对账映射、
 //  四条既有端到端场景（拉取一致性 / 远端已删删除 / 私有区保护 / 越界拒绝），
 //  以及 M4-2b（aligned 歌词库 / 随歌同步 / 越界拒读 / 只补不删）。
@@ -861,7 +861,7 @@ do {
 
     // ④ 线协议 op 常量：本 harness 无法编 SyncChangeOp（SyncDataSyncModels.swift 依赖
     //    GRDB 的 Database/Column/Record，而 GRDBShim 只提供两个空协议）→ 退回纯字符串
-    //    断言，不硬塞依赖；与 SyncChangeOp.delete.rawValue 的真实对齐由 QQPlayerTests
+    //    断言，不硬塞依赖；与 SyncChangeOp.delete.rawValue 的真实对齐由 TingFiTests
     //    契约用例（SyncChangeLogFrameTests.deletionPolicyContract）在 CI 兜底。
     checkEqual(SyncChangeLogDeletionPolicy.deleteOperation, "delete", "线协议 delete op 字符串 = \"delete\"")
     check(SyncChangeLogDeletionPolicy.isDelete(op: "delete"), "字符串 \"delete\" 判为删除")

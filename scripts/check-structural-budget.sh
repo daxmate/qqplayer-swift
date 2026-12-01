@@ -8,12 +8,12 @@
 # emit         ：重新生成「超长文件」基线到 stdout（只允许收紧后手工替换）。
 # emit-prints  ：重新生成「裸 print」基线到 stdout。
 #
-# 口径实现在 QQPlayerTests/StructuralBudgetRule.swift（本脚本不复制计数逻辑）；
+# 口径实现在 TingFiTests/StructuralBudgetRule.swift（本脚本不复制计数逻辑）；
 # 仓库根由该文件的 `#filePath` 推出，因此在任意 worktree 里运行都作用于该 worktree。
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RULE="$REPO_ROOT/QQPlayerTests/StructuralBudgetRule.swift"
+RULE="$REPO_ROOT/TingFiTests/StructuralBudgetRule.swift"
 TOOL="$REPO_ROOT/scripts/structural-budget-tool.swift"
 BIN="${TMPDIR:-/tmp}/structural-budget-tool"
 

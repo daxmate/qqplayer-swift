@@ -430,22 +430,22 @@
 		AC5058067B2D43CF8366428C /* SyncCollectionCoordinatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncCollectionCoordinatorTests.swift; sourceTree = "<group>"; };
 		ADB2386BA4DB497A8C3193F9 /* PlayHistoryCleanupTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayHistoryCleanupTests.swift; sourceTree = "<group>"; };
 		B1A000000000000000000001 /* TingFi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TingFi.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B1A000000000000000000010 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = QQPlayer/Resources/en.lproj/Localizable.strings; sourceTree = "<group>"; };
-		B1A000000000000000000011 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "QQPlayer/Resources/zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		B1A000000000000000000012 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "QQPlayer/Resources/zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		B1A000000000000000000013 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = QQPlayer/Resources/fr.lproj/Localizable.strings; sourceTree = "<group>"; };
-		B1A000000000000000000014 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = QQPlayer/Resources/ru.lproj/Localizable.strings; sourceTree = "<group>"; };
-		B1A000000000000000000015 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = QQPlayer/Resources/ja.lproj/Localizable.strings; sourceTree = "<group>"; };
-		B1A00000000000000000001B /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = QQPlayer/Resources/ko.lproj/Localizable.strings; sourceTree = "<group>"; };
-		B1A00000000000000000001C /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = QQPlayer/Resources/es.lproj/Localizable.strings; sourceTree = "<group>"; };
-		B1A0000000000000000000F1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = QQPlayer/Resources/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		B1A0000000000000000000F2 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "QQPlayer/Resources/zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		B1A0000000000000000000F3 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "QQPlayer/Resources/zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		B1A0000000000000000000F4 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr"; path = "QQPlayer/Resources/fr.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		B1A0000000000000000000F5 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru"; path = "QQPlayer/Resources/ru.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		B1A0000000000000000000F6 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ja"; path = "QQPlayer/Resources/ja.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		B1A0000000000000000000F7 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ko"; path = "QQPlayer/Resources/ko.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		B1A0000000000000000000F8 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es"; path = "QQPlayer/Resources/es.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B1A000000000000000000010 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = TingFi/Resources/en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B1A000000000000000000011 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "TingFi/Resources/zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		B1A000000000000000000012 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "TingFi/Resources/zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		B1A000000000000000000013 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = TingFi/Resources/fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B1A000000000000000000014 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = TingFi/Resources/ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B1A000000000000000000015 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = TingFi/Resources/ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B1A00000000000000000001B /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = TingFi/Resources/ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B1A00000000000000000001C /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = TingFi/Resources/es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B1A0000000000000000000F1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = TingFi/Resources/en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B1A0000000000000000000F2 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "TingFi/Resources/zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B1A0000000000000000000F3 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "TingFi/Resources/zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B1A0000000000000000000F4 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fr"; path = "TingFi/Resources/fr.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B1A0000000000000000000F5 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ru"; path = "TingFi/Resources/ru.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B1A0000000000000000000F6 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ja"; path = "TingFi/Resources/ja.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B1A0000000000000000000F7 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ko"; path = "TingFi/Resources/ko.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B1A0000000000000000000F8 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "es"; path = "TingFi/Resources/es.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B2AA1B790B624C0DB6AC599A /* TestAudioFixtures.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestAudioFixtures.swift; sourceTree = "<group>"; };
 		B2AE1DBB52BD462D8FAA704D /* SmartPlaylistUILogicTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SmartPlaylistUILogicTests.swift; sourceTree = "<group>"; };
 		B3D6AB77FF37407094D82C17 /* SyncDeviceListModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncDeviceListModelTests.swift; sourceTree = "<group>"; };
@@ -596,7 +596,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		2312D6502E6090E2007F756D /* Exceptions for "QQPlayer" folder in "TingFi" target */ = {
+		2312D6502E6090E2007F756D /* Exceptions for "TingFi" folder in "TingFi" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -721,7 +721,7 @@
 				Mac/Update/MacUpdateVerifier.swift,
 				Mac/Update/MacUpdateView.swift,
 				Mac/Update/MacUpdateWindowController.swift,
-				QQPlayerMacApp.swift,
+				TingFiMacApp.swift,
 				Mac/MacRecommendationSettingsView.swift,
 				Mac/RecommendationPlannerFactory.swift,
 				"Mac/MacRecommendationModel+Reasons.swift",
@@ -732,7 +732,7 @@
 			);
 			target = 2312D60B2E6090E2007F756D /* TingFi */;
 		};
-		239B24A22EE5F806009F83F1 /* Exceptions for "QQPlayer" folder in "PlayerWidgetExtension" target */ = {
+		239B24A22EE5F806009F83F1 /* Exceptions for "TingFi" folder in "PlayerWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Models/WidgetData.swift,
@@ -763,7 +763,7 @@
 			);
 			target = 239B247A2EE59BEC009F83F1 /* PlayerWidgetExtension */;
 		};
-		5C0DE00000000000000000A1 /* Exceptions for "QQPlayer" folder in "SiriIntentsExtension" target */ = {
+		5C0DE00000000000000000A1 /* Exceptions for "TingFi" folder in "SiriIntentsExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Resources/SimplifiedToTraditional.tsv,
@@ -777,7 +777,7 @@
 			);
 			target = 23C312D92E78015500342F7C /* SiriIntentsExtension */;
 		};
-		B1A00000000000000000000B /* Exceptions for "QQPlayer" folder in "TingFiMac" target */ = {
+		B1A00000000000000000000B /* Exceptions for "TingFi" folder in "TingFiMac" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Assets.xcassets,
@@ -946,7 +946,7 @@
 				"Services/AppCoordinator+Siri.swift",
 				Services/AppLog.swift,
 				Services/AppServices.swift,
-				QQPlayerMacApp.swift,
+				TingFiMacApp.swift,
 				Resources/SimplifiedToTraditional.tsv,
 				Resources/TraditionalToSimplified.tsv,
 				Services/AlignedLyricsStore.swift,
@@ -1258,15 +1258,15 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		2312D60E2E6090E2007F756D /* QQPlayer */ = {
+		2312D60E2E6090E2007F756D /* TingFi */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				2312D6502E6090E2007F756D /* Exceptions for "QQPlayer" folder in "TingFi" target */,
-				B1A00000000000000000000B /* Exceptions for "QQPlayer" folder in "TingFiMac" target */,
-				5C0DE00000000000000000A1 /* Exceptions for "QQPlayer" folder in "SiriIntentsExtension" target */,
-				239B24A22EE5F806009F83F1 /* Exceptions for "QQPlayer" folder in "PlayerWidgetExtension" target */,
+				2312D6502E6090E2007F756D /* Exceptions for "TingFi" folder in "TingFi" target */,
+				B1A00000000000000000000B /* Exceptions for "TingFi" folder in "TingFiMac" target */,
+				5C0DE00000000000000000A1 /* Exceptions for "TingFi" folder in "SiriIntentsExtension" target */,
+				239B24A22EE5F806009F83F1 /* Exceptions for "TingFi" folder in "PlayerWidgetExtension" target */,
 			);
-			path = QQPlayer;
+			path = TingFi;
 			sourceTree = "<group>";
 		};
 		239B24802EE59BEC009F83F1 /* PlayerWidget */ = {
@@ -1293,9 +1293,9 @@
 			path = SiriIntentsExtension;
 			sourceTree = "<group>";
 		};
-		7E57AB1E0000000000000001 /* QQPlayerSiriTests */ = {
+		7E57AB1E0000000000000001 /* TingFiSiriTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = QQPlayerSiriTests;
+			path = TingFiSiriTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -1367,14 +1367,14 @@
 			isa = PBXGroup;
 			children = (
 				239B249A2EE5A20E009F83F1 /* PlayerWidgetExtension.entitlements */,
-				2312D60E2E6090E2007F756D /* QQPlayer */,
+				2312D60E2E6090E2007F756D /* TingFi */,
 				23AF81362E71E15D0005527C /* Share */,
 				23C312DE2E78015500342F7C /* SiriIntentsExtension */,
 				239B24802EE59BEC009F83F1 /* PlayerWidget */,
-				7E57AB1E0000000000000001 /* QQPlayerSiriTests */,
+				7E57AB1E0000000000000001 /* TingFiSiriTests */,
 				23C312DB2E78015500342F7C /* Frameworks */,
 				2312D60D2E6090E2007F756D /* Products */,
-				6340A698F069DD4C6EBF660D /* QQPlayerTests */,
+				6340A698F069DD4C6EBF660D /* TingFiTests */,
 				5F4656413047950900D81EAE /* Recovered References */,
 			);
 			sourceTree = "<group>";
@@ -1427,7 +1427,7 @@
 			name = "Recovered References";
 			sourceTree = "<group>";
 		};
-		6340A698F069DD4C6EBF660D /* QQPlayerTests */ = {
+		6340A698F069DD4C6EBF660D /* TingFiTests */ = {
 			isa = PBXGroup;
 			children = (
 				6793C3A51095FE68378E031D /* StableIdTests.swift */,
@@ -1667,7 +1667,7 @@
 				236A1560AEA74752B7BC348E /* MacUpdateFeedTests.swift */,
 				811007E5BBEB4BB8BAF1398F /* MacUpdatePolicyTests.swift */,
 			);
-			path = QQPlayerTests;
+			path = TingFiTests;
 			sourceTree = "<group>";
 		};
 		6DD1F42DAA4891B4DF29507C /* iOS */ = {
@@ -1698,7 +1698,7 @@
 				239B248F2EE59BED009F83F1 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				2312D60E2E6090E2007F756D /* QQPlayer */,
+				2312D60E2E6090E2007F756D /* TingFi */,
 			);
 			name = TingFi;
 			packageProductDependencies = (
@@ -1786,7 +1786,7 @@
 				7E57AB1E000000000000000B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				7E57AB1E0000000000000001 /* QQPlayerSiriTests */,
+				7E57AB1E0000000000000001 /* TingFiSiriTests */,
 			);
 			name = TingFiSiriTests;
 			productName = TingFiSiriTests;
@@ -1866,7 +1866,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 2312D6072E6090E2007F756D /* Build configuration list for PBXProject "QQPlayer" */;
+			buildConfigurationList = 2312D6072E6090E2007F756D /* Build configuration list for PBXProject "TingFi" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -2323,7 +2323,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 100;
+				CURRENT_PROJECT_VERSION = 101;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = B6FA37AYT5;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -2345,7 +2345,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 2.3.3;
+				MARKETING_VERSION = 2.4.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2391,7 +2391,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 100;
+				CURRENT_PROJECT_VERSION = 101;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = B6FA37AYT5;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -2407,7 +2407,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 2.3.3;
+				MARKETING_VERSION = 2.4.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -2422,12 +2422,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = QQPlayer/QQPlayer.entitlements;
+				CODE_SIGN_ENTITLEMENTS = TingFi/QQPlayer.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = B6FA37AYT5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = QQPlayer/Info.plist;
+				INFOPLIST_FILE = TingFi/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = TingFi;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2435,13 +2435,13 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.daxmate.qqplayer.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PRODUCT_MODULE_NAME = QQPlayer;
+				PRODUCT_MODULE_NAME = TingFi;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "QQPlayer/QQPlayer-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/QQPlayer-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -2452,12 +2452,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = QQPlayer/QQPlayer.entitlements;
+				CODE_SIGN_ENTITLEMENTS = TingFi/QQPlayer.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = B6FA37AYT5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = QQPlayer/Info.plist;
+				INFOPLIST_FILE = TingFi/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = TingFi;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2465,13 +2465,13 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.daxmate.qqplayer.ios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PRODUCT_MODULE_NAME = QQPlayer;
+				PRODUCT_MODULE_NAME = TingFi;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "QQPlayer/QQPlayer-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/QQPlayer-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -2680,10 +2680,10 @@
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGNING_REQUIRED = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 100;
+				CURRENT_PROJECT_VERSION = 101;
 				DEVELOPMENT_TEAM = B6FA37AYT5;
 				ENABLE_HARDENED_RUNTIME = YES;
-				MARKETING_VERSION = 2.3.3;
+				MARKETING_VERSION = 2.4.0;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "QQPlayerMac-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = TingFi;
@@ -2696,11 +2696,11 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.daxmate.qqplayer.macos;
 				PRODUCT_NAME = TingFi;
-				PRODUCT_MODULE_NAME = QQPlayerMac;
+				PRODUCT_MODULE_NAME = TingFiMac;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_OBJC_BRIDGING_HEADER = "QQPlayer/QQPlayer-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/QQPlayer-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -2715,10 +2715,10 @@
 				CODE_SIGNING_ALLOWED = YES;
 				CODE_SIGNING_REQUIRED = YES;
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 100;
+				CURRENT_PROJECT_VERSION = 101;
 				DEVELOPMENT_TEAM = B6FA37AYT5;
 				ENABLE_HARDENED_RUNTIME = YES;
-				MARKETING_VERSION = 2.3.3;
+				MARKETING_VERSION = 2.4.0;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "QQPlayerMac-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = TingFi;
@@ -2731,11 +2731,11 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.daxmate.qqplayer.macos;
 				PRODUCT_NAME = TingFi;
-				PRODUCT_MODULE_NAME = QQPlayerMac;
+				PRODUCT_MODULE_NAME = TingFiMac;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_OBJC_BRIDGING_HEADER = "QQPlayer/QQPlayer-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "TingFi/QQPlayer-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -2800,7 +2800,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2312D6072E6090E2007F756D /* Build configuration list for PBXProject "QQPlayer" */ = {
+		2312D6072E6090E2007F756D /* Build configuration list for PBXProject "TingFi" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2312D6152E6090E3007F756D /* Debug */,

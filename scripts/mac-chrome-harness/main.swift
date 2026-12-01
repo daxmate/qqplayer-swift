@@ -10,7 +10,7 @@
 //  本 harness 用 `swiftc` **直编生产源码**（`MacWindowGlass.swift` + `MacWindowGlassChrome.swift`），
 //  在真实 AppKit 窗口里跑断言；**不复制**任何生产逻辑（复制 = 测副本，抓不到生产回归）。
 //  覆盖不到的两类（刻意留白，见报告）：真机视觉、SwiftUI 层 `sharedBackgroundVisibility` 的数据面
-//  （后者由 `QQPlayerTests/MacWindowChromeShapeContractTests.swift` 的文本契约锁）。
+//  （后者由 `TingFiTests/MacWindowChromeShapeContractTests.swift` 的文本契约锁）。
 //
 //  运行：`scripts/run-mac-window-chrome-tests.sh`（任一断言失败 exit 1）
 //
@@ -294,7 +294,7 @@ check(
 //
 // 为什么单独测几何：增删 `.fullSizeContentView` 只改窗口**高度**、不改 `origin`，
 // 观感就是「上边缘跳了一下」——用户报的「关掉设置窗后主窗向上移动一点」正是这一类。
-// 下面直接用生产实现算（`QQPlayer/Mac/MacWindowFrameAnchor.swift`），不复制公式。
+// 下面直接用生产实现算（`TingFi/Mac/MacWindowFrameAnchor.swift`），不复制公式。
 
 section("几何：anchoredFrame 保住上边缘（高度增 / 减 / 不变）")
 
@@ -659,7 +659,7 @@ do {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
         .deletingLastPathComponent()
-    let glassPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacWindowGlass.swift").path
+    let glassPath = repoRoot.appendingPathComponent("TingFi/Mac/MacWindowGlass.swift").path
     if let rawGlassSource = try? String(contentsOfFile: glassPath, encoding: .utf8) {
         // 只看代码：注释里引用旧实现（说明修复原因）不算「还在用」
         let glassSource = rawGlassSource
@@ -686,7 +686,7 @@ do {
         check(false, "S0 读不到 MacWindowGlass.swift：\(glassPath)")
     }
 
-    let supportPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacGlassBackdropSupport.swift").path
+    let supportPath = repoRoot.appendingPathComponent("TingFi/Mac/MacGlassBackdropSupport.swift").path
     if let supportSource = try? String(contentsOfFile: supportPath, encoding: .utf8) {
         check(
             supportSource.contains("drawsBackground = false"),
@@ -700,7 +700,7 @@ do {
         check(false, "S0 读不到 MacGlassBackdropSupport.swift：\(supportPath)")
     }
 
-    let resizerPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacTrackColumnResizer.swift").path
+    let resizerPath = repoRoot.appendingPathComponent("TingFi/Mac/MacTrackColumnResizer.swift").path
     if let resizerSource = try? String(contentsOfFile: resizerPath, encoding: .utf8) {
         check(
             resizerSource.contains("MacTrackColumnFit.fitted("),
@@ -714,7 +714,7 @@ do {
         check(false, "S0 读不到 MacTrackColumnResizer.swift：\(resizerPath)")
     }
 
-    let listPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacTrackListView.swift").path
+    let listPath = repoRoot.appendingPathComponent("TingFi/Mac/MacTrackListView.swift").path
     if let listSource = try? String(contentsOfFile: listPath, encoding: .utf8) {
         check(
             listSource.contains("MacGlassTableBackdropStripper("),

@@ -1,8 +1,8 @@
 // 结构预算棘轮 · 本地工具（无模拟器、无 Testing）
 //
-// 为什么存在：基线（QQPlayerTests/Fixtures/structural-budget-*.tsv）必须能**重新生成与自检**，
+// 为什么存在：基线（TingFiTests/Fixtures/structural-budget-*.tsv）必须能**重新生成与自检**，
 // 否则只能手抄，而与检测口径漂移是迟早的事。本工具**直接编译口径实现**
-// QQPlayerTests/StructuralBudgetRule.swift（单一事实源，不重写一份计数逻辑），
+// TingFiTests/StructuralBudgetRule.swift（单一事实源，不重写一份计数逻辑），
 // 仓库根由口径文件的 `#filePath` 推出 → 在任意 worktree 里跑都作用于该 worktree。
 //
 // 用法（见 scripts/check-structural-budget.sh）：
@@ -21,7 +21,7 @@ func emitSizeBaseline() throws {
     print("""
     # 超长文件存量清单（单文件 > \(StructuralBudgetRule.fileSizeThreshold) 行）—— 结构预算棘轮基线，只能减不能增
     #
-    # 由 QQPlayerTests/StructuralBudgetContractTests.swift 守护（口径实现 StructuralBudgetRule.swift）：
+    # 由 TingFiTests/StructuralBudgetContractTests.swift 守护（口径实现 StructuralBudgetRule.swift）：
     #   - 出现基线里没有的超长文件（新增未登记） → 红
     #   - 既有文件行数回涨（> 本行数值）         → 红
     #   - 某文件行数下降/已退出超长区间           → 必须同步改/删本行，否则红（名单不腐烂）
@@ -42,7 +42,7 @@ func emitPrintBaseline() throws {
     #
     # 口径：剥掉 `//` 之后的行尾注释，再数**词边界**上的 `print(`（`fileFingerprint(` 这类标识符不算）；
     #       整行注释不计；字符串字面量里的 `print(` 仍会误计，已知且可接受。
-    # 守护：QQPlayerTests/StructuralBudgetContractTests.swift
+    # 守护：TingFiTests/StructuralBudgetContractTests.swift
     #   诊断输出必须走统一出口（`AppLog`）；存量钉基线，只能减不能增；
     #   新文件带裸 print → 红（确需登记则加行并在提交信息说明理由）。
     #
@@ -122,11 +122,11 @@ func runSelfTest() throws {    check("行数：结尾换行不计额外行", Str
 
     let root = URL(fileURLWithPath: NSTemporaryDirectory())
         .appendingPathComponent("StructuralBudgetToolSelfTest-\(UUID().uuidString)")
-    let services = root.appendingPathComponent("QQPlayer/Services")
+    let services = root.appendingPathComponent("TingFi/Services")
     try FileManager.default.createDirectory(at: services, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: root) }
 
-    let bigPath = "QQPlayer/Services/Big.swift"
+    let bigPath = "TingFi/Services/Big.swift"
     try String(repeating: "let a = 1\n", count: 700)
         .write(to: services.appendingPathComponent("Big.swift"), atomically: true, encoding: .utf8)
     try "print(1)\n".write(to: services.appendingPathComponent("Small.swift"), atomically: true, encoding: .utf8)
@@ -140,7 +140,7 @@ func runSelfTest() throws {    check("行数：结尾换行不计额外行", Str
     ).isEmpty)
 
     check("规则(a)：新增未登记超长文件 → 红", StructuralBudgetRule.violations(
-        detected: detected.merging(["QQPlayer/Services/New.swift": 800]) { _, new in new },
+        detected: detected.merging(["TingFi/Services/New.swift": 800]) { _, new in new },
         baseline: baseline, name: "超长文件", unit: " 行", repositoryRoot: root
     ).contains { $0.contains("新增了") })
 
@@ -154,7 +154,7 @@ func runSelfTest() throws {    check("行数：结尾换行不计额外行", Str
 
     check("规则(c2)：基线文件已消失 → 红", StructuralBudgetRule.violations(
         detected: detected,
-        baseline: StructuralBudgetBaseline(total: 700, perFile: ["QQPlayer/Services/Gone.swift": 700]),
+        baseline: StructuralBudgetBaseline(total: 700, perFile: ["TingFi/Services/Gone.swift": 700]),
         name: "超长文件", unit: " 行", repositoryRoot: root
     ).contains { $0.contains("已不存在") })
 

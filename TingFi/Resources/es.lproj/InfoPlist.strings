@@ -1,0 +1,12 @@
+/*
+  InfoPlist.strings (Español)
+  TingFi
+
+  Localiza los diálogos de permisos de Info.plist (TingFi/Info.plist).
+*/
+
+"CFBundleDisplayName" = "TingFi";
+"CFBundleName" = "TingFi";
+
+"NSCameraUsageDescription" = "Escanea un código QR para vincular y sincronizar tus propios dispositivos TingFi (solo para la vinculación que autorices).";
+"NSLocalNetworkUsageDescription" = "Se usa para detectar y conectar dispositivos TingFi (Mac/Windows/NAS) en la misma red local, para vincular y sincronizar tu biblioteca de música.";

@@ -4,7 +4,7 @@
 词级时间轴反推每行的起止时间，结果写进 aligned 歌词库。**不改歌词文本**，
 只换每行的时间戳。
 
-实现全在 `QQPlayer/Services/LyricsAlignment/`：
+实现全在 `TingFi/Services/LyricsAlignment/`：
 
 | 文件 | 职责 |
 | --- | --- |

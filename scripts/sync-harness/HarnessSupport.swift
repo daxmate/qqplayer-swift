@@ -1,8 +1,8 @@
 //
 //  HarnessSupport.swift — 本地 harness 夹具（**不参与 App target 编译**）
 //
-//  与 QQPlayerTests/SyncPeerSessionTestSupport.swift 同构（内存信任表 + 回环通道 +
-//  双 ready 会话），去掉 `@testable import QQPlayer` 以便 swiftc 直编。
+//  与 TingFiTests/SyncPeerSessionTestSupport.swift 同构（内存信任表 + 回环通道 +
+//  双 ready 会话），去掉 `@testable import TingFi` 以便 swiftc 直编。
 //
 
 import Foundation
@@ -250,8 +250,8 @@ struct DeferredSessionFixture {
 ///
 /// 现在：用例 `advance(by:)` 推进虚拟时钟 —— ack 一直在前进 ⇒ 截止时间不断被取消重挂 ⇒
 /// 虚拟时间走多久都不触发；真停滞 ⇒ 越过截止时刻立刻触发。两条用例共用同一套语义，
-/// 与 runner 的线程调度彻底解耦（同 `QQPlayerTests/ManualDeadlineScheduler` 的思路；
-/// 那份在测试 target、harness 直编不到，故此处独立一份 —— 形状契约只扫 `QQPlayer/Sync`，
+/// 与 runner 的线程调度彻底解耦（同 `TingFiTests/ManualDeadlineScheduler` 的思路；
+/// 那份在测试 target、harness 直编不到，故此处独立一份 —— 形状契约只扫 `TingFi/Sync`，
 /// 不受影响）。
 final class VirtualDeadlineScheduler: SyncDeadlineScheduling, @unchecked Sendable {
     private final class Item: @unchecked Sendable {

@@ -2,7 +2,7 @@
 //  HarnessSupport.swift — macOS 窗口 chrome / 工具栏玻璃 harness 夹具（**不参与 App target 编译**）
 //
 //  与 `scripts/sync-harness/HarnessSupport.swift` 同风格：只放夹具与断言助手，
-//  生产逻辑一律来自 `QQPlayer/Mac/MacWindowGlass.swift` / `MacWindowGlassChrome.swift`，
+//  生产逻辑一律来自 `TingFi/Mac/MacWindowGlass.swift` / `MacWindowGlassChrome.swift`，
 //  本目录**绝不复制**生产实现（否则测的是副本，抓不到生产回归）。
 //
 

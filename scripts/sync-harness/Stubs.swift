@@ -1,7 +1,7 @@
 //
 //  Stubs.swift — 本地 harness 专用桩（**不参与 App target 编译**）
 //
-//  目的：用 swiftc 直编生产源码（QQPlayer/Sync/*）跑端到端断言，而不启动模拟器。
+//  目的：用 swiftc 直编生产源码（TingFi/Sync/*）跑端到端断言，而不启动模拟器。
 //  生产代码只依赖少数 GRDB/IO 类型，这里给出最小可用替身；被测逻辑本身全部是
 //  真实源码文件（见 run-local-sync-tests.sh 的编译列表）。
 //
@@ -11,7 +11,7 @@ import Foundation
 // MARK: - Track / DatabaseManager（生产为 GRDB Record）
 
 struct Track {
-    /// 生产 = GRDB `Record` 的自增主键（`QQPlayer/Models/DatabaseModels.swift` 的 `var id: Int64?`）。
+    /// 生产 = GRDB `Record` 的自增主键（`TingFi/Models/DatabaseModels.swift` 的 `var id: Int64?`）。
     /// harness 的行一律无 id（= 「只有路径、查不到行」形态）：`DatabaseManager+ContentHash.swift`
     /// 的兜底回填只在有 id（= 真有行）时触发，故 harness 里回填分支恒不触发——与生产
     /// 「查不到行 → 只现算、不回填」同义。
@@ -159,7 +159,7 @@ struct SyncContentHashResolver: SyncIdentityResolving {
 // T7b（2026-09-11）起 `SyncLibraryPassiveHost` / `SyncLocalLibraryProvider` 的默认歌单
 // 成员表走 `DatabaseSyncCollectionFacts.liveMembersProvider(database:)`（生产实现走
 // GRDB 查歌单）。harness 的 DatabaseManager 是内存桩、没有歌单表，故这里给出等价签名
-// 的空成员表——harness 断言不覆盖 `.playlists` 收口径（该路径由 QQPlayerTests 的
+// 的空成员表——harness 断言不覆盖 `.playlists` 收口径（该路径由 TingFiTests 的
 // `SyncPlaylistMembersTests` 真跑 GRDB 覆盖），行为与 T7b 之前一致（空表）。
 enum DatabaseSyncCollectionFacts {
     // 返回类型与生产逐字同形：生产 `DatabaseSyncCollectionFacts.liveMembersProvider` 返回
@@ -171,7 +171,7 @@ enum DatabaseSyncCollectionFacts {
 
     /// 生产 = 分平台缺省曲库根（macOS `MacLibraryRoot.resolvedRootURL` / iOS 沙盒
     /// `Documents/Music`，见 `Services/DatabaseSyncCollectionFacts.swift`）——那个文件
-    /// 依赖 macOS-only 的 `MacLibraryRoot`（`QQPlayer/Mac/**`，不在候选池）与真 GRDB 的
+    /// 依赖 macOS-only 的 `MacLibraryRoot`（`TingFi/Mac/**`，不在候选池）与真 GRDB 的
     /// `DatabaseManager.getAllPlaylists()`，编不进命令行，故由本同形桩替代
     ///（`static var defaultLibraryRoot: URL`）。harness 不跑启动回填路径，故取值不参与断言。
     static var defaultLibraryRoot: URL {
@@ -196,7 +196,7 @@ enum DatabaseSyncPeerLibraryFacts {
     }
 }
 
-// MARK: - SyncChangeLogReplay（生产在 QQPlayer/Sync/SyncChangeLogPendingStore.swift）
+// MARK: - SyncChangeLogReplay（生产在 TingFi/Sync/SyncChangeLogPendingStore.swift）
 //
 // 生产文件已在黑名单（`Column` + `.fetchAll(db)` 真 GRDB 查询），故其重放入口由本桩替代：
 // 签名与生产逐字同形（`replay(pendingKey:database:libraryRoot:) throws -> Int`）。

@@ -1,7 +1,7 @@
 # macOS / iOS UI 设计令牌 · L0 契约表（QQPlayer-swift）
 
 - 日期：2026-09-15 · 状态：**已拍板（用户 22:48：几何令牌做、B1→B2→B3 全做）**
-- 范围：**macOS `QQPlayer/Mac/**` + iOS `QQPlayer/Views/**`**。Web 端各自成文，见 `qqplayer/docs/ui-design-tokens.md`。
+- 范围：**macOS `TingFi/Mac/**` + iOS `TingFi/Views/**`**。Web 端各自成文，见 `qqplayer/docs/ui-design-tokens.md`。
 - 起源：同步子系统「反屎山」（同一语义多处手工维护 → 唯一入口 + 形状测试）推广到 UI 层。
 
 ## 0. 前提（用户已拍板）
@@ -43,15 +43,15 @@
 - 可见条件：用户系统强调色与 App 强调色不同时才看得见。
 - 复发机制：**干净上下文分包 = 结构性失忆机**——新包不知道已有唯一入口（UI 层复现同步那次的形状）。
 - 收口：3 处改 `@Environment(\.appAccentColor)`。
-- **实施记录（实测比清单多 3 处同类点）**：`MacSyncCenterView.swift:182/192/211`（2026-09-12 `3e88c19` 新增设备区时同样复发）一并改掉 → `QQPlayer/Mac/**` 代码内 `.accentColor` 归零。
-- 测试：静态扫描禁 `QQPlayer/Mac/**` 出现 `Color.accentColor`，白名单只留 `MacAppearance.swift`（环境值 `defaultValue`）与 `QQPlayerMacApp.swift`（注入点）。
-  - ⚠️ **实施偏差**：环境值定义连同 `defaultValue` 一起移到了共享文件 `Models/AppearanceTheme.swift`（iOS 也要用同一环境值名，不能定义在 Mac 专属文件里）；`QQPlayerMacApp.swift` 代码里只有注释出现该字样 → 若把它列入白名单会因「白名单必须命中真实源码」的用例转红。故白名单实为 1 条：`Models/AppearanceTheme.swift` 的 `static let defaultValue: Color = .accentColor`（该文件已纳入扫描范围）。
+- **实施记录（实测比清单多 3 处同类点）**：`MacSyncCenterView.swift:182/192/211`（2026-09-12 `3e88c19` 新增设备区时同样复发）一并改掉 → `TingFi/Mac/**` 代码内 `.accentColor` 归零。
+- 测试：静态扫描禁 `TingFi/Mac/**` 出现 `Color.accentColor`，白名单只留 `MacAppearance.swift`（环境值 `defaultValue`）与 `TingFiMacApp.swift`（注入点）。
+  - ⚠️ **实施偏差**：环境值定义连同 `defaultValue` 一起移到了共享文件 `Models/AppearanceTheme.swift`（iOS 也要用同一环境值名，不能定义在 Mac 专属文件里）；`TingFiMacApp.swift` 代码里只有注释出现该字样 → 若把它列入白名单会因「白名单必须命中真实源码」的用例转红。故白名单实为 1 条：`Models/AppearanceTheme.swift` 的 `static let defaultValue: Color = .accentColor`（该文件已纳入扫描范围）。
 
 ### M2 · 桌面歌词 / 迷你窗走第二条注入路径（B1）✅ 已收口（2026-09-15）
 - 证据：`MacDesktopWindowsManager.swift:79/145/200` 自读 `DeleteSettings.load().accentColorName` → `MacAppearance.accentColor(forKey:)` 再注入，与主窗环境值并行，刷新点也是两处。
 - 历史复发：曾出现「迷你窗不跟随强调色」（memory 2026-09-05）。
 - 收口：把「当前强调色」收成**一处读取 + 一处刷新通知**，两个窗口注入都从它取（不改视觉）。
-- **实施记录（未动窗口生命周期/通知机制，在范围内）**：`MacAppearance` 新增唯一读取入口 `currentAccentKey` / `currentAccentColor`；`DesktopWindowsManager`（3 处自读）与 `MacVisualizerView`（2 处自读，清单外同类点）全部改从该入口取；刷新点仍唯一（`.qqplayerSettingsDidChange` → `reconcile()` → `refreshPanelRootViews()`）。`QQPlayerMacApp` 主窗/设置窗注入也改从同一入口取。桌面歌词窗不消费强调色（只用白色文字），无需注入（实测）。
+- **实施记录（未动窗口生命周期/通知机制，在范围内）**：`MacAppearance` 新增唯一读取入口 `currentAccentKey` / `currentAccentColor`；`DesktopWindowsManager`（3 处自读）与 `MacVisualizerView`（2 处自读，清单外同类点）全部改从该入口取；刷新点仍唯一（`.qqplayerSettingsDidChange` → `reconcile()` → `refreshPanelRootViews()`）。`TingFiMacApp` 主窗/设置窗注入也改从同一入口取。桌面歌词窗不消费强调色（只用白色文字），无需注入（实测）。
 - 测试：形状断言「桌面窗注入点唯一」。
 
 ### M3 · 两套 hex 解析（B1）✅ 已收口（2026-09-15）
@@ -61,7 +61,7 @@
 - 证据：直读 `settings.backgroundColorChoice.color` ≈148 处（`Views/Player/LyricsView.swift` 一个文件 46 处、`Views/Utility/BackgroundTextureView.swift` 14 处、`Views/Library/SearchResultsViews.swift` 11 处…）+ `accentColor: Color` prop 透传 18 处（`CollapsiblePlayerControls`、`TrackBulkSelection`、`PlayerView`、`AlbumViews`、`ArtistDetailScreen`…）。全仓唯一的 `EnvironmentKey` 是 macOS 那个。
 - 用户可见后果：同一屏可能出现两种强调色；改一处忘一处；每层重读 settings，刷新时机不一致。
 - 收口：iOS 侧也引入 `appAccentColor` 环境值（在 iOS App 根注入），视图统一读环境值；`accentColor:` prop 与 148 处直读迁移过去（**不新增第二实现**）。
-- 测试：静态扫描禁 `QQPlayer/Views/**` 出现 `backgroundColorChoice.color`（白名单注入点）。
+- 测试：静态扫描禁 `TingFi/Views/**` 出现 `backgroundColorChoice.color`（白名单注入点）。
 - **实施记录**：实测直读 142 处（清单写 148，含 `deleteSettings.` 变体与注释）/ 22 个文件 → 全部改读 `@Environment(\.appAccentColor)`；注入点 = `ContentView`（App 根，唯一）；`accentColor:` prop 9 处声明 → 8 处删除改读环境值，仅 `HintCardView` 保留（表现层参数 + 预览注入 `.blue` 的 seam，调用方全部传环境值）。`PlaylistsScreen.swift:168` 原有 1 处 `Color.accentColor`（iOS 侧的第三条路径）一并改读环境值。预览改用 `.environment(\.appAccentColor, …)` 显式注入。
 
 ### A1 · 配色设置字段层收口（2026-09-17）✅ 已实现
@@ -96,13 +96,13 @@
 
 ### M4 / I3 · 几何与排版无令牌（**B2**）
 
-- C10/C11/C12。`DesignTokens`（放 `QQPlayer/Models/AppearanceTheme.swift`，两端共用）承载 radius / space / font 刻度。
+- C10/C11/C12。`DesignTokens`（放 `TingFi/Models/AppearanceTheme.swift`，两端共用）承载 radius / space / font 刻度。
 - 做法三步：**B2a 零视觉变化**（每个现有取值映射为同值令牌，替换裸值，取值集合收成一处可列）→ **B2b 归一**（把 5/7/9/11/14 这类零散值归一，并档口径 + 映射表见 `#### B2b 实施记录`）→ **B2c 间距**（先清单后迁移）。
 - 测试：静态扫描禁裸 `cornerRadius:` / `.system(size:` 字面量（B2a 已落地，白名单为空，见第 5 节）。
 
 #### B2a 实施记录（2026-09-15，同值令牌化，零视觉变化）✅
 
-- **令牌表**：`QQPlayer/Models/AppearanceTheme.swift` 末尾新增 `enum DesignTokens`（本轮禁新增 Swift 文件，故写进 B1 已建立的共享基础设施文件）。按值命名、小数点写 `_`：`radius12_5 = 12.5`。
+- **令牌表**：`TingFi/Models/AppearanceTheme.swift` 末尾新增 `enum DesignTokens`（本轮禁新增 Swift 文件，故写进 B1 已建立的共享基础设施文件）。按值命名、小数点写 `_`：`radius12_5 = 12.5`。
 - **实测取值分布（先 grep 全量，别信本文档旧记录）**——旧记录「圆角 135 处 / 12 种、字号 116 处 / 25 种」**是漏项版**：
   - 圆角：**152 处 / 15 种** —— 12×43 / 8×32 / 6×19 / 28×14 / 10×11 / 16×10 / 4×8 / 5×3 / 14×3 / 2×2 / 7×2 / 25×2 / 20×1 / 0×1 / **0.5×1**。漏项成因：旧记录只统计了 `cornerRadius: <数>` 带冒号写法，**漏了 `.cornerRadius(<数>)` 旧修饰符写法**（17 处，含 `20` / `25` 两档），也没记 `0.5`。
   - 字号：**115 处 / 26 种** —— 40×21 / 16×11 / 14×9 / 20×7 / 36×7 / 26×6 / 13×5 / 18×5 / 22×5 / 15×4 / 17×4 / 50×4 / 60×4 / 12×3 / 30×3 / 44×3 / 11×2 / **12.5×2** / 24×2 / 52×2 / 8×1 / 9×1 / 19×1 / 32×1 / 64×1 / 70×1。漏的是 `.5` 小数档。
@@ -110,7 +110,7 @@
 - **未迁移项（刻意不动，非漏做）**：① 圆角非字面量——`cornerRadius: cornerRadius`（6 处，`MacArtworkThumbnail` 参数透传）、`var cornerRadius: CGFloat = 8`（4 处默认值）、`cornerRadius: barWidth / 2`（1 处）、`cornerRadius: index < 4 && … ? 6 : 12` 一类三元（4 处）；② 字号表达式 19 处——`size: fontSize` / `size: 17 * fontScale` / `size * fontScale` / `min(80, …)` / `max(size * 0.3, …)` / `size != nil ? size! / 4 : 40` / `isActive ? 22 : 19`。**后两类里藏在表达式中的字号字面量（`? 22 : 19`、`: 40`）是 B2b 要一起处理的对象**；守卫正则要求「数字后紧跟 `,`/`)`」，故不覆盖它们（避免把表达式误判成裸值）。
   - ✅ **B2b 已处理**：三元 `? 6 : 12`（4 处）与 `? 22 : 19`（1 处）、`: 40`（1 处）——同值令牌化，零视觉变化。
   - ❌ **B2b 仍未动（已登记为例外）**：夹取边界（`min(80, …)` 的 80、`max(size * 0.3, 10)` 的 10）与参数默认值 / 透传；理由见 `#### B2b 实施记录`。
-- **守卫**：`QQPlayerTests/UIAccentContractTests.swift` 追加 `UIGeometryContract` + `UIGeometryContractTests`（3 条用例：合成源码正反例 / 真实源码零裸值 / 令牌名值自洽 + 定义↔引用一一对应）。**白名单为空**——令牌定义行 `static let radius12: CGFloat = 12` 不匹配调用点模式（`cornerRadius:` / `.cornerRadius(`），实测命中 0 次，故不需要条目（不是漏配）。
+- **守卫**：`TingFiTests/UIAccentContractTests.swift` 追加 `UIGeometryContract` + `UIGeometryContractTests`（3 条用例：合成源码正反例 / 真实源码零裸值 / 令牌名值自洽 + 定义↔引用一一对应）。**白名单为空**——令牌定义行 `static let radius12: CGFloat = 12` 不匹配调用点模式（`cornerRadius:` / `.cornerRadius(`），实测命中 0 次，故不需要条目（不是漏配）。
 - **fail-closed 反证**：临时把一处圆角改回裸值 → `UIGeometryContractTests` 转红并打印精确 `路径:行号` → 撤销 → 复跑转绿。
 - **已知边界**：扫描是 line-based（与 B1 同款），`cornerRadius:` 与数字**分行**的写法抓不到（当前代码 0 处，已实测）。
 
@@ -191,13 +191,13 @@
   - `Spacer(minLength:)`：**19 处 / 6 种**（旧记录 21 处，含 2 处三元表达式）
   - 合并去重后 **829 处 / 33 种取值**：0×69、1×11、1.5×1、2×63、3×11、4×65、5×12、6×44、7×2、8×154、9×3、10×64、12×103、14×28、16×92、18×2、20×42、22×1、24×18、25×1、26×3、28×1、30×2、32×10、40×8、44×3、50×1、56×1、60×3、64×1、100×7、110×1、120×2
   - **机械证据（零视觉变化）**：迁移后 `DesignTokens.space*` 引用 **829 条**，**值分布与迁移前逐项相同**（逐值计数比对，非抽样；度量与替换用同一套正则——B2a 那次就是栽在这上面：基线口径漏了第二种写法会假报不一致）。
-- **令牌**：`enum DesignTokens` 末尾追加 `space*` 33 条（仍写 `QQPlayer/Models/AppearanceTheme.swift`，**不新增 Swift 文件**）；按值命名、小数点写 `_`（`space1_5 = 1.5`）。每行注释带「改前 N 处」，B2c-b 直接读数、不必再 grep。
+- **令牌**：`enum DesignTokens` 末尾追加 `space*` 33 条（仍写 `TingFi/Models/AppearanceTheme.swift`，**不新增 Swift 文件**）；按值命名、小数点写 `_`（`space1_5 = 1.5`）。每行注释带「改前 N 处」，B2c-b 直接读数、不必再 grep。
 - **未迁移项（刻意不动，非漏做；合计 61 处）**：
   - **无值可令牌化 41 处**：`.padding()` 空参 20 处（= 系统默认 16）、`.padding(.<边>)` 仅边参数 21 处；
   - **表达式 13 处（其中的字面量是 B2c-b 的输入）**：`.padding(compact ? 20 : 44)`、`.padding(.top, disc.discNumber > 1 ? 16 : 0)`、`.padding(.vertical, karaoke.isKaraokeOn ? 18 : (isActive ? 24 : 16))`、`.padding(.horizontal, max(16, min(20, …*0.05)))`、`spacing: compact ? 14 : 32`、`spacing: UIScreen.main.scale < … ? 12 : 16`（2 处）、`spacing: … ? 20 : 25`、`spacing: … ? 16 : 20`、`Spacer(minLength: … ? 16 : 20)`（2 处）；
   - **变量 / 声明 7 处**：`.padding(.vertical, LyricLineEmphasis.linePadding(…))`、`.padding(.horizontal, Self.horizontalPadding)`、`spacing: Self.spacing`（3 处）、`let spacing: CGFloat = 2`（`MacVisualizerView`）、`static let spacing: CGFloat = 12`（`SmartPlaylistStore`）、`spacing: CGFloat = spacing`（形参默认值）。
-- **守卫**：`QQPlayerTests/UIAccentContractTests.swift` 追加 `UISpacingContract`（5 条规则）+ `UISpacingContractTests`（3 条用例：合成源码正反例 / 真实源码零裸值 / 令牌名值自洽 + 有引用）。规则 5「实参开头的字面量参与运算」（`padding(8 * scale)`）实测当前 0 处，属**预防性**（与 B2a 圆角同形规则对称）。**白名单为空**——令牌定义行 `static let space8: CGFloat = 8` 不匹配调用点模式，实测命中 0 次（不是漏配）。
-- **fail-closed 反证**：把 `Mac/MacTagEditorView.swift:179` 的 `.padding(DesignTokens.space16)` 还原成 `.padding(7)` → `UISpacingContractTests` 转红并打印 `QQPlayer/Mac/MacTagEditorView.swift:179`（`EXIT=65`）→ 撤销（md5 与备份逐字节一致）→ 复跑 `EXIT=0`。
+- **守卫**：`TingFiTests/UIAccentContractTests.swift` 追加 `UISpacingContract`（5 条规则）+ `UISpacingContractTests`（3 条用例：合成源码正反例 / 真实源码零裸值 / 令牌名值自洽 + 有引用）。规则 5「实参开头的字面量参与运算」（`padding(8 * scale)`）实测当前 0 处，属**预防性**（与 B2a 圆角同形规则对称）。**白名单为空**——令牌定义行 `static let space8: CGFloat = 8` 不匹配调用点模式，实测命中 0 次（不是漏配）。
+- **fail-closed 反证**：把 `Mac/MacTagEditorView.swift:179` 的 `.padding(DesignTokens.space16)` 还原成 `.padding(7)` → `UISpacingContractTests` 转红并打印 `TingFi/Mac/MacTagEditorView.swift:179`（`EXIT=65`）→ 撤销（md5 与备份逐字节一致）→ 复跑 `EXIT=0`。
 - **已知边界**：扫描是 line-based（与 B1/B2a 同款），`spacing:` 与数字**分行**的写法抓不到（当前代码 0 处，已实测）。
 
 #### 间距归一对照表（B2c-b 拍板用，**只出表、不改值**）
@@ -248,7 +248,7 @@
 #### B2c-b 实施记录（第 1 笔 2026-09-17：微调档并档 + 表达式内字面量令牌化）✅
 
 - **拍板依据**：上表（本页）＝用户拍板输入；「A 或 B」一律取**表内首项**（= 就近取整、等距取较小，与 B2b 圆角先例一致）。
-- **口径**：全仓 `DesignTokens.space*` 引用（`QQPlayer/**`，注释行不计）改前/改后各跑一次同一套扫描脚本逐值计数——**不用「grep 名字存在」判定已改**（B2a 踩过的坑）。
+- **口径**：全仓 `DesignTokens.space*` 引用（`TingFi/**`，注释行不计）改前/改后各跑一次同一套扫描脚本逐值计数——**不用「grep 名字存在」判定已改**（B2a 踩过的坑）。
 - **逐值映射（本笔 16 档 → 58 处引用 / 24 个文件）**：
 
 | 旧令牌 | 新令牌 | 处数 | 位移 | 旧令牌 | 新令牌 | 处数 | 位移 |
@@ -270,7 +270,7 @@
   - **设备差异整组（`UIScreen.main.scale < UIScreen.main.nativeScale`）→ 不动**（5 处）：`? 12 : 16`（`CollapsiblePlayerControls` / `PlayerProgressViews`）、`? 16 : 20`（`PlayerView` 的 `HStack(spacing:)` + 两处 `Spacer(minLength:)`）——两个分支值都已在目标刻度内，判据本身是刻意的设备差异，**整组同进同退 ⇒ 整组不动**。
   - **同判据但分支越档（1 处）**：`PlayerView` 的 `spacing: … ? 20 : 25` —— `25` 不在目标刻度内（拍板表 `25 → 24`），故按表并档为 `? 20 : 24`；判据与三元结构保持不动。
   - **自适应夹取 → 保留为例外**（1 处）：`PlayerView` 的 `.padding(.horizontal, max(16, min(20, UIScreen.main.bounds.width * 0.05)))` 随屏宽变化，不是「哪个档位」的选择；**已在源码处加注释写明理由**（刻意例外，不是漏做）。
-- **实际枚数**：生产代码（`QQPlayer/**`）表达式实参调用点实测 **11 处**（不是任务书估的 13 处；`nativeScale` 判据族共 **6** 处，另 11 处同判据用法是 `.font(…)` 属 C12 字号、不在本阶段范围）。
+- **实际枚数**：生产代码（`TingFi/**`）表达式实参调用点实测 **11 处**（不是任务书估的 13 处；`nativeScale` 判据族共 **6** 处，另 11 处同判据用法是 `.font(…)` 属 C12 字号、不在本阶段范围）。
 - **守卫/断言**：新增用例「归一后间距刻度集合 == 预期集合」（`expectedSpaceNames`，本笔 18 档含待并的 `space14`），另两条（令牌名↔值自洽 / 每条都被引用）保持；`>= 33` 改为 `>= 18`。
 - **待第 2 笔**：`space14 → space12`（29 处引用 / 17 个文件，中等视觉影响）——做完后 18 档 → 17 档、`space14` 删定义、上文 C11 行与本节断言同步收尾。
 
@@ -307,8 +307,8 @@
 
 | 断言 | 白名单 |
 |---|---|
-| 禁 `QQPlayer/Mac/**` 出现 `Color.accentColor`（含裸 `.accentColor` 字面量；正则排除 `self.accentColor` / `Localized.accentColor` / `.accentColorName` / `.accentColor(forKey:)`） | `Models/AppearanceTheme.swift` 的 `defaultValue`（环境值定义随 M3 移到共享文件） |
-| 禁 `QQPlayer/Views/**` 直读 `accentColorName`（A1：字段名随收口改为两端共用的那个） | iOS 设置页读写两行（`Views/Utility/SettingsView.swift`）；非空转佐证 = 注入点 `ContentView.swift` 仍命中 |
+| 禁 `TingFi/Mac/**` 出现 `Color.accentColor`（含裸 `.accentColor` 字面量；正则排除 `self.accentColor` / `Localized.accentColor` / `.accentColorName` / `.accentColor(forKey:)`） | `Models/AppearanceTheme.swift` 的 `defaultValue`（环境值定义随 M3 移到共享文件） |
+| 禁 `TingFi/Views/**` 直读 `accentColorName`（A1：字段名随收口改为两端共用的那个） | iOS 设置页读写两行（`Views/Utility/SettingsView.swift`）；非空转佐证 = 注入点 `ContentView.swift` 仍命中 |
 | 配色字段唯一：`var accentColorName` 声明恰好 1 处 + 写点恰好 2 处（iOS / macOS 设置页） | 无（写点即白名单本身） |
 | 禁旧配色字段 `backgroundColorChoice` 复活（A1 退役） | `Models/SettingsModels.swift` 的 `LegacyCodingKeys` 声明行 + 迁移读取行 |
 | 禁 `.backgroundColorChanged` 事件复活（A1 退役：与 `.qqplayerSettingsDidChange` 冗余） | 无——由 `AppNotificationContractTests.retiredValues` 兜（常量清单里也不得有它） |
@@ -322,7 +322,7 @@
 | 间距令牌名 ↔ 值自洽 + 每条都有引用（B2c-a 已落地） | 令牌表 `Models/AppearanceTheme.swift` |
 | **归一后间距刻度集合 == 预期集合**（17 档；B2c-b 2026-09-17 落地） | 令牌表 `Models/AppearanceTheme.swift`；改动刻度必须同步改断言 |
 
-> B1 形状测试实现在 `QQPlayerTests/UIAccentContractTests.swift`（9 个用例；含合成源码自证与白名单腐烂检测；已反证：临时把一处改回 `Color.accentColor` → 套件转红并打印精确行号）。
+> B1 形状测试实现在 `TingFiTests/UIAccentContractTests.swift`（9 个用例；含合成源码自证与白名单腐烂检测；已反证：临时把一处改回 `Color.accentColor` → 套件转红并打印精确行号）。
 > B2a 同文件追加 `UIGeometryContract` + `UIGeometryContractTests`；B2c-a 再追加 `UISpacingContract` + `UISpacingContractTests`（3 条用例）——**三章共用同一套扫描纯函数，不另起测试文件**。B2c-a 已反证：`MacTagEditorView.swift:179` 的 `.padding(DesignTokens.space16)` 还原成 `.padding(7)` → 套件转红并打印精确路径:行号 → 撤销复跑转绿。
 > 先例：`SyncIdentityContract` / `SyncOutcomeContract` / `SyncEntityRegistry`（同步）、`DisplayScriptContractTests`（UI 显示层）、`AppearanceThemeTests`（主题迁移）。
 > A1（2026-09-17 配色设置字段层收口）在 `UIAccentContractTests` 追加 2 条（字段唯一 + 旧字段禁复活），并改了 iOS 直读规则盯的字段名。

@@ -6,8 +6,8 @@ included:
   - Share
   - SiriIntentsExtension
   - PlayerWidgetExtension
-  - QQPlayerTests
-  - QQPlayerSiriTests
+  - TingFiTests
+  - TingFiSiriTests
 
 excluded:
   - build

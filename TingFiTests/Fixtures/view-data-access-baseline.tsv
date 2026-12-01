@@ -1,0 +1,25 @@
+# 视图层 DatabaseManager 直连存量清单（棘轮基线，只能减不能增）
+#
+# 由 TingFiTests/ViewDataAccessContractTests.swift 守护：
+#   - 新增视图文件直连 / 既有文件引用数回涨 → CI 红
+#   - 某文件整改到 0 或文件消失 → 必须删掉本行，否则 CI 红（名单不腐烂）
+#
+# 整改去向（2026-09-17 P0）：
+#   查询 → TingFi/Services/LibraryReads.swift
+#   删除曲目 → TingFi/Services/TrackDeletionService.swift
+#   播放列表写操作 → AppCoordinator 既有 playlist API（用户 2026-09-17 拍板 A：统一，
+#     语义是「本地镜像 JSON 一并清理 + 幂等」，**不含**跨端删除传播——那条由
+#     INV-13 / SyncChangeLogDeletionPolicy 在 changelog 层管）
+#
+# 进度：108 → 101（批1 删除收口）→ 50（批2 iOS 查询）→ 14（批3 Mac 查询）
+#   → 0（批4 写操作收口，2026-09-17 清空）
+#
+# 2026-09-20 口径补齐（扫描范围 `TingFi/Views/**` + `TingFi/Mac/**` 视图
+#   → 全 `TingFi/**` 中声明 SwiftUI View 的文件 ⊕ `TingFi/Views/**` 全部）：
+#   **本次因口径补齐基线上调，属历史债显形，非新增直连。**
+#   补齐前 `TingFi/ContentView.swift`（仓库根目录视图）不在扫描范围内，
+#   其 `DatabaseManager.shared.getAllTracks()` 一处都看不见；补齐后登记为存量 1 处。
+#   该处整改去向 = LibraryReads（查询）；清掉后必须删掉对应行。
+# 现状：口径内视图层直连 = 1 文件 / 1 处（全部为口径补齐后显形的历史债）。
+# 格式：路径<TAB>引用数
+TingFi/ContentView.swift	1

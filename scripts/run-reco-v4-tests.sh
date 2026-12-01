@@ -3,7 +3,7 @@
 #
 # 为什么存在：iOS 单测要 xcodebuild + 模拟器（CI 兜底），而纪律禁止本地起模拟器。
 # 本脚本用 swiftc 直编**生产源码**（Matcher / SeedSampler / SelectionV4 / ProfileV3 /
-# RankerV3 / Retention + 依赖类型）跑与 QQPlayerTests/RecommendationV4Tests.swift
+# RankerV3 / Retention + 依赖类型）跑与 TingFiTests/RecommendationV4Tests.swift
 # 同构的断言；`scripts/reco-v4-harness/shims.swift` 只补网络客户端类型，不进 App。
 #
 # 覆盖不到的（由 CI 的 xcodebuild test 兜底）：Swift Testing 套件本体、iOS/Mac 目标编译。
@@ -24,7 +24,7 @@ for arg in "$@"; do
   esac
 done
 
-SERVICES="QQPlayer/Services"
+SERVICES="TingFi/Services"
 SOURCES=(
   "$SERVICES/RecommendationTypes.swift"
   "$SERVICES/RecommendationProfile.swift"

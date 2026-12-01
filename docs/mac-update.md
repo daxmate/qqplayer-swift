@@ -11,7 +11,7 @@
 - iOS / CarPlay 无此功能；相关文件只在 TingFiMac target 编译。
 - 网络真实可达性、Gatekeeper 弹窗、DMG 安装流程属于**真机验证项**；单测只覆盖纯逻辑与解析。
 
-## 二、代码地图（`QQPlayer/Mac/Update/`）
+## 二、代码地图（`TingFi/Mac/Update/`）
 
 | 文件 | 职责 |
 | --- | --- |

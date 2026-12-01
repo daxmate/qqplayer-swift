@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 gen-traditional-to-simplified.py — 由 OpenCC TSCharacters.txt 生成
-QQPlayer/Services/TraditionalToSimplifiedMap.swift（**繁→简**单字映射）。
+TingFi/Services/TraditionalToSimplifiedMap.swift（**繁→简**单字映射）。
 
 为什么需要它（2026-09-16 事故）：
   显示层的繁→简方向原先由「简→繁表（SimplifiedTraditionalMap.swift）运行时反转」得到。
@@ -18,7 +18,7 @@ QQPlayer/Services/TraditionalToSimplifiedMap.swift（**繁→简**单字映射�
   python3 scripts/gen-traditional-to-simplified.py --input TSCharacters.txt          # 写文件
   python3 scripts/gen-traditional-to-simplified.py --input TSCharacters.txt --check  # 只校验是否最新
 
-过滤规则（对应 QQPlayerTests 里的不变量断言）：
+过滤规则（对应 TingFiTests 里的不变量断言）：
   1. 每行取 OpenCC 的**首选值**（行内第一个字形）；
   2. 首选值为**非 BMP**（U+FFFF 以上）的行整行跳过 —— 显示层输出必须是基本平面内的
      可渲染字形，否则字体无字形、屏幕上是豆腐块（本次事故的观感）；
@@ -32,7 +32,7 @@ import pathlib
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-OUT = REPO / "QQPlayer" / "Services" / "TraditionalToSimplifiedMap.swift"
+OUT = REPO / "TingFi" / "Services" / "TraditionalToSimplifiedMap.swift"
 
 HEADER = """//
 //  TraditionalToSimplifiedMap.swift

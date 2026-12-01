@@ -13,7 +13,7 @@ check-target-membership.py — Xcode 工程「文件 → target 成员」一致�
 三道检查：
   A. 名单完整性：两份名单里的路径必须真实存在于磁盘（改名/删除后的陈旧条目即红）；
      名单内不得重复。
-  B. Mac 自有文件：`QQPlayer/Mac/**/*.swift` 必须全在 Mac 白名单。
+  B. Mac 自有文件：`TingFi/Mac/**/*.swift` 必须全在 Mac 白名单。
   C. 归属决策门（只看**新增**文件）：若文件所在**顶层目录是混合目录**（该目录里
      既有 Mac 成员、又有非成员 = 归属靠人决定的目录），新文件必须三选一表态：
        ① 在 Mac 白名单（两端都编） ② 在 iOS 例外表（Mac 专属）
@@ -42,7 +42,7 @@ PBXPROJ = ROOT / "TingFi.xcodeproj" / "project.pbxproj"
 TARGET_IOS = "2312D60B2E6090E2007F756D"      # iOS 例外表（列出的不编 iOS）
 TARGET_MAC = "B1A000000000000000000007"      # TingFiMac 白名单（列出的才编 Mac）
 IOS_ONLY_MARKER = "// target: ios-only"
-MAC_BASELINE_DIR = "QQPlayer/Mac"            # Mac 自有目录（必须全在 Mac 白名单）
+MAC_BASELINE_DIR = "TingFi/Mac"            # Mac 自有目录（必须全在 Mac 白名单）
 
 
 def fail_env(msg):
@@ -89,12 +89,12 @@ def read_membership(target_id):
 
 def all_source_files():
     """仓库相对路径的 .swift 列表（用于报错信息，人读友好）。"""
-    return [str(p.relative_to(ROOT)) for p in (ROOT / "QQPlayer").rglob("*.swift")]
+    return [str(p.relative_to(ROOT)) for p in (ROOT / "TingFi").rglob("*.swift")]
 
 
 def pbx_path(repo_relative):
-    """仓库相对路径 → 名单条目形态（相对 QQPlayer/）。⚠️ 两边基准不同最容易写错。"""
-    return repo_relative[len("QQPlayer/"):] if repo_relative.startswith("QQPlayer/") else repo_relative
+    """仓库相对路径 → 名单条目形态（相对 TingFi/）。⚠️ 两边基准不同最容易写错。"""
+    return repo_relative[len("TingFi/"):] if repo_relative.startswith("TingFi/") else repo_relative
 
 
 def added_files(base, staged, explicit):
@@ -157,7 +157,7 @@ def main():
         if dupes:
             violations.append(f"{name}有重复条目：{sorted(dupes)}")
         for item in entries:
-            if not (ROOT / "QQPlayer" / item).exists():
+            if not (ROOT / "TingFi" / item).exists():
                 violations.append(f"{name}里的 `{item}` 在磁盘上不存在（改名/删除后的陈旧条目）")
 
     # ---- B. Mac 自有目录必须在白名单 ----
@@ -170,7 +170,7 @@ def main():
     # ---- C. 新增文件的归属决策门 ----
     mixed = mixed_top_dirs(mac, ios)
     new_files = [f for f in added_files(args.base, args.staged, args.files)
-                 if f.startswith("QQPlayer/") and f.endswith(".swift")]
+                 if f.startswith("TingFi/") and f.endswith(".swift")]
     for path in new_files:
         top = top_dir_of(path)
         if top not in mixed:

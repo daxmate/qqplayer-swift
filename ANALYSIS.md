@@ -12,11 +12,11 @@
 | 项 | 值 |
 |---|---|
 | Swift 版本 | 主 App **Swift 6.0**（严格并发），Widget/Share/Siri 扩展 Swift 5.0；工程级默认 5.0 |
-| iOS 最低部署 | **18.5**（全部 target）；QQPlayerSiriTests 测试 target 为 **27.0**（用 iOS 27 的 AppIntentsTesting/MediaIntents） |
+| iOS 最低部署 | **18.5**（全部 target）；TingFiSiriTests 测试 target 为 **27.0**（用 iOS 27 的 AppIntentsTesting/MediaIntents） |
 | 构建方式 | **xcodeproj 直接构建**，无 project.yml/Package.swift；Xcode 16 的 folder-synchronized groups（文件自动纳入 target） |
 | SPM 依赖 | ① **GRDB.swift**（upToNextMajorVersion，SQLite ORM）② **SFBAudioEngine 0.13.0**（exactVersion，sbooth，FLAC/Opus/Vorbis/DSD 解码 + 元数据读写） |
 | 系统框架 | AVFoundation/AVFAudio、SwiftUI、UIKit、Intents/AppIntents、CarPlay（CPTemplate）、WidgetKit、UniformTypeIdentifiers、CryptoKit、ImageIO |
-| Target 清单 | QQPlayer（主 App）、PlayerWidgetExtension、Share（SLComposeServiceViewController）、SiriIntentsExtension（legacy SiriKit）、QQPlayerSiriTests（XCUITest bundle） |
+| Target 清单 | QQPlayer（主 App）、PlayerWidgetExtension、Share（SLComposeServiceViewController）、SiriIntentsExtension（legacy SiriKit）、TingFiSiriTests（XCUITest bundle） |
 | Bundle ID | com.daxmate.qqplayer.ios |
 | 密钥 | .env 模板（Spotify client id/secret、Discogs consumer key/secret），EnvironmentLoader 注入 |
 
@@ -146,7 +146,7 @@
 
 ## 9. 测试
 
-- **只有 1 个测试 target：QQPlayerSiriTests**（XCUITest bundle，deployment iOS 27，用 `AppIntentsTesting` 框架跨 IPC 驱动真实 App 的 App Intents）。
+- **只有 1 个测试 target：TingFiSiriTests**（XCUITest bundle，deployment iOS 27，用 `AppIntentsTesting` 框架跨 IPC 驱动真实 App 的 App Intents）。
 - **13 个用例**：
   - `EntityQueryTests`（5）：Song/Album/Artist/Playlist 字符串查询、Spotlight 标识符回环；
   - `IntentExecutionTests`（7）：ResumePlayback、FavoriteCurrentSong、PlaySong、PlaySong+插队、Like/Unset 往返、AddToPlaylist、GenerateMix（空库/无播放列表自动 XCTSkip）；

@@ -7,7 +7,7 @@
 #   ③ 胶囊/白圆底在冷启动后残留（sharedBackgroundVisibility 只改数据，不重排 item viewer）。
 # 本脚本把这些变成自动断言，用户不必再当人肉回归测试机。
 #
-# 做法：用 swiftc **直编生产源码**（QQPlayer/Mac/MacWindowGlass.swift 与
+# 做法：用 swiftc **直编生产源码**（TingFi/Mac/MacWindowGlass.swift 与
 # MacWindowGlassChrome.swift，**不复制**实现） + scripts/mac-chrome-harness 的夹具，
 # 在真实 AppKit 窗口里真跑断言（侧栏可见 glass 数 / 侧栏内容 frame / split item behavior /
 # toolbar platter 数 / toggle isBordered / 4 按钮贴右 / 标题不被挤掉 / 10 轮翻转 / 冷启动）。
@@ -15,7 +15,7 @@
 # 覆盖不到的（刻意留白）：
 #   - 真机视觉（颜色 / 材质 / 圆角）——harness 只做视图树与几何断言；
 #   - SwiftUI `.sharedBackgroundVisibility` 的数据面 → 由
-#     QQPlayerTests/MacWindowChromeShapeContractTests.swift 的文本契约锁（源码目录名未改）；
+#     TingFiTests/MacWindowChromeShapeContractTests.swift 的文本契约锁（源码目录名未改）；
 #   - macOS 26 以下的 Liquid Glass 摘除 → 自动 SKIP 并打印，legacy 材质 / chrome / 工具栏用例照跑。
 #
 # 「约束数为何不断言」（2026-11-24 复核后如实标注）：
@@ -47,10 +47,10 @@ OUT_DIR="${TMPDIR:-/tmp}/qqp-mac-chrome-harness"
 mkdir -p "$OUT_DIR" || { echo "❌ 无法创建构建目录 $OUT_DIR"; exit 1; }
 
 PROD_SOURCES=(
-  "QQPlayer/Mac/MacWindowGlass.swift"
-  "QQPlayer/Mac/MacGlassBackdropSupport.swift"
-  "QQPlayer/Mac/MacWindowGlassChrome.swift"
-  "QQPlayer/Mac/MacWindowFrameAnchor.swift"
+  "TingFi/Mac/MacWindowGlass.swift"
+  "TingFi/Mac/MacGlassBackdropSupport.swift"
+  "TingFi/Mac/MacWindowGlassChrome.swift"
+  "TingFi/Mac/MacWindowFrameAnchor.swift"
 )
 FIXTURE_SOURCES=(
   "scripts/mac-chrome-harness/Stubs.swift"

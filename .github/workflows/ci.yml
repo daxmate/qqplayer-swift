@@ -159,7 +159,7 @@ jobs:
             -only-testing:TingFiTests \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-ios.log
 
-      # 编译警告零容忍（2026-09-08 用户立规矩）：源码警告（路径含 /QQPlayer/ 或 /QQPlayerTests/）
+      # 编译警告零容忍（2026-09-08 用户立规矩）：源码警告（路径含 /TingFi/ 或 /TingFiTests/）
       # + 工程级警告（行尾含 "(in target ...)"，如缺 LSApplicationCategory）一律拦截，当场清零。
       # 排除 appintentsmetadataprocessor 的 "Metadata extraction skipped"（无 AppIntents 依赖的
       # 正常工具提示，非编译警告）。三方 SPM 包（路径在 SourcePackages/checkouts）不拦——改不到。
@@ -176,7 +176,7 @@ jobs:
           fi
           WARN="$(grep -E 'warning:' /tmp/xcodebuild-ios.log \
             | grep -v 'Metadata extraction skipped' \
-            | grep -E '/(QQPlayer|QQPlayerTests)/|\(in target' \
+            | grep -E '/(TingFi|TingFiTests)/|\(in target' \
             | sort -u || true)"
           if [ -n "$WARN" ]; then
             echo "❌ 检测到编译警告（零容忍纪律，须当场清零）："
@@ -189,7 +189,7 @@ jobs:
   # 本地同步 harness（无模拟器 · swiftc 直编）
   #
   # 为什么进 CI：scripts/run-local-sync-tests.sh 是「本地禁起模拟器」下的真跑通道，
-  # 但它的编译集曾是**手工白名单**（只收 QQPlayer/Sync/ 的 42/68，源码目录名未改），引用了清单外类型
+  # 但它的编译集曾是**手工白名单**（只收 TingFi/Sync/ 的 42/68，源码目录名未改），引用了清单外类型
   # ⇒ 在基线上就编不过；而它当时不在 CI 里，红了没人知道 ⇒ 逐批腐烂。
   # 现在编译集是「自动发现 + 依赖闭包 + 显式黑名单」（scripts/sync-harness/closure_resolver.py），
   # 本 job 让同类腐烂**当批暴露**。
@@ -286,7 +286,7 @@ jobs:
             -derivedDataPath build/DerivedDataMac \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-macos.log
 
-      # 编译警告零容忍（同 swift job）：macOS target 源码同在 QQPlayer/ 目录，覆盖 QQPlayer/Mac/*
+      # 编译警告零容忍（同 swift job）：macOS target 源码同在 TingFi/ 目录，覆盖 TingFi/Mac/*
       # if: always()：同上（swift job）——构建失败时也把警告一并报出来，不被单一红灯掩盖。
       - name: Check zero warnings (source + target-level)
         if: always()
@@ -298,7 +298,7 @@ jobs:
           fi
           WARN="$(grep -E 'warning:' /tmp/xcodebuild-macos.log \
             | grep -v 'Metadata extraction skipped' \
-            | grep -E '/(QQPlayer|QQPlayerTests)/|\(in target' \
+            | grep -E '/(TingFi|TingFiTests)/|\(in target' \
             | sort -u || true)"
           if [ -n "$WARN" ]; then
             echo "❌ 检测到编译警告（零容忍纪律，须当场清零）："
@@ -315,7 +315,7 @@ jobs:
           test -f "$APP/Contents/Resources/Assets.car" || { echo "❌ Assets.car 缺失——Assets.xcassets 未进 TingFiMac target 资源阶段"; exit 1; }
           echo "✅ AppIcon.icns + Assets.car 均在产物中"
 
-  # Siri/AppIntents 集成测试（QQPlayerSiriTests）· 独立 job · 运行时门控
+  # Siri/AppIntents 集成测试（TingFiSiriTests）· 独立 job · 运行时门控
   #
   # 为什么拆出来：Xcode 27.2 的 AppIntentsTesting.framework 依赖模拟器运行时提供的
   # AppIntentsTypeSupport 符号（PropertyContainerElementV15valueExpression）。运行时版本
@@ -402,7 +402,7 @@ jobs:
           rt_info = next((v for v in runtimes.values() if v.get("runtimeIdentifier") == runtime_id), None) or {}
           label = "iOS %s (%s)" % (rt_info.get("version", "?"), rt_info.get("build", "?"))
 
-          # 2026-11-13 实测（Xcode 27.2 + iOS 27.2 运行时）：QQPlayerSiriTests 真跑全绿（13 用例 / 9 skip / 0 失败）。
+          # 2026-11-13 实测（Xcode 27.2 + iOS 27.2 运行时）：TingFiSiriTests 真跑全绿（13 用例 / 9 skip / 0 失败）。
           # 「扫 dyld 缓存找 PropertyContainerElementV15valueExpression」判据不可靠（该符号不在缓存字符串表里，27.2 下却完全可跑），
           # 改为按运行时版本放行：Xcode 有 AppIntentsTesting + 运行时 >= 27.2 即可用；真跑失败由测试本身报红。
           try:
@@ -496,7 +496,7 @@ jobs:
           fi
           WARN="$(grep -E 'warning:' /tmp/xcodebuild-siri.log \
             | grep -v 'Metadata extraction skipped' \
-            | grep -E '/(QQPlayer|QQPlayerSiriTests)/|\(in target' \
+            | grep -E '/(TingFi|TingFiSiriTests)/|\(in target' \
             | sort -u || true)"
           if [ -n "$WARN" ]; then
             echo "❌ 检测到编译警告（零容忍纪律，须当场清零）："

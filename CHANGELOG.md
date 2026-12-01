@@ -2,15 +2,16 @@
 
 本文件记录 QQPlayer 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [2.3.3] - 2026-12-01
+## [2.4.0] - 2026-12-01
 
 ### ✨ 改进
 
-- **应用更名 TingFi**：工程、构建目标与安装包统一改用 TingFi 命名（界面显示名此前已是 TingFi）；Bundle Identifier 与源码目录保持不变，旧版可直接覆盖升级。
+- **应用更名 TingFi**：工程、构建目标与安装包统一改用 TingFi 命名（界面显示名此前已是 TingFi）；Bundle Identifier 保持不变，旧版可直接覆盖升级。
+- **代码结构更名**：源码目录与 Swift 模块统一改为 TingFi（`TingFi/`、`TingFiTests/`、`TingFiSiriTests/`，模块 `TingFi`/`TingFiMac`）；Bundle ID、数据目录与 URL scheme 保持不变，升级无感。
 - **旧版清理提示**：检测到同机残留旧版 QQPlayer.app 时提示清理，同一版本只提示一次。
 - **下载资产改名**：更新源优先匹配 `TingFi-<版本>-<架构>.dmg`，同时继续兼容旧名 `QQPlayer-<版本>-<架构>.dmg`，已发布版本不受影响。
 
-[2.3.3]: https://github.com/daxmate/qqplayer-swift/compare/v2.3.2...v2.3.3
+[2.4.0]: https://github.com/daxmate/qqplayer-swift/compare/v2.3.2...v2.4.0
 
 ## [2.3.2] - 2026-12-01
 

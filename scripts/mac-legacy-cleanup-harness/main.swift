@@ -2,7 +2,7 @@
 //  main.swift — MacLegacyAppCleanupLogic 的 swiftc 断言
 //
 //  为什么在这里而不是 TingFiTests：仓库没有 macOS 单测 target（TingFiTests 的
-//  SDKROOT=iphoneos），`QQPlayer/Mac/*` 不编 iOS。与 `scripts/mac-view-menu-harness`
+//  SDKROOT=iphoneos），`TingFi/Mac/*` 不编 iOS。与 `scripts/mac-view-menu-harness`
 //  同策略：swiftc 直编**生产源码**（不复制实现），在 macOS 上真跑断言；
 //  CI 由 `scripts/run-legacy-cleanup-tests.sh` 在 macOS job 执行（不起模拟器）。
 //

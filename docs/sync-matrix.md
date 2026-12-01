@@ -22,7 +22,7 @@
 | G 曲库音频文件 | 曲库根文件系统 | ❌ 不在枚举（走**文件帧**） |
 | H 歌单自定义封面 | `custom_cover_image_path`（搭 C 的 payload） | ❌ 不在枚举（**没有独立通道**） |
 
-`SyncChangeEntity.v1Synced`（`QQPlayer/Sync/SyncDataSyncModels.swift:38`）=
+`SyncChangeEntity.v1Synced`（`TingFi/Sync/SyncDataSyncModels.swift:38`）=
 `[.favorite, .playHistory, .playlist, .playlistItem]` —— **E 不在其中**。
 
 ---
@@ -47,7 +47,7 @@
 > 本表 2026-09-16 逐格与代码复核过一次，凡标 ✓ 的格子都能在「§2 逐格证据」里指到实现与用例。
 
 **⑧ 列说明**：全仓唯一的「装配可达性」静态守护是
-`QQPlayerTests/SyncWiringContractTests.swift`（5 条断言：`ios-data-sync-peer-attached` /
+`TingFiTests/SyncWiringContractTests.swift`（5 条断言：`ios-data-sync-peer-attached` /
 `mac-data-sync-entry-attached` / `mac-playback-carry-attached` /
 `frame-8-9-handler-present` / `frame-8-9-numbers-frozen`）。
 它断言的是**帧 8/9 处理器在两端都被装配**——对 A–E 五行共享（都在帧 8/9 上），
@@ -62,19 +62,19 @@
 
 | 列 | 结论 | 证据 |
 | --- | --- | --- |
-| ① | 有 | `DatabaseManager.addToFavorites(trackStableId:)` `QQPlayer/Services/DatabaseManager+Tracks.swift:393`（record `:399`）；`addToFavorites(trackStableIds:)` `:413`（`:419`）；`removeFromFavorites` `:431`（delete `:437`）；`deleteTrack(byStableId:)` `:466`（级联 delete `:516`） |
-| ② | 有 | `SyncChangeLogMapper.wireEntriesDetailed` `QQPlayer/Sync/SyncChangeLogMapping.swift`（行内引用 `SyncTrackReference.trackStableId`；**两把身份键**：指纹可用只填 `contentHash`，指纹缺失则填 `relativePath`（曲库相对路径，第二身份））；入口 `SyncIdentityResolving.remoteTrackIdentity(forTrackStableId:)` |
-| ③ | 有 | `SyncChangeLogApplier.applyFavorite(rowKey:)` `QQPlayer/Sync/SyncChangeLogApplier.swift:114-123`；本地化改写 `SyncChangeLogMapper.rewrite` `SyncChangeLogMapping.swift:355-357` |
-| ④ | 有 | `SyncChangeLogPendingStore.suspend` `QQPlayer/Sync/SyncChangeLogPendingStore.swift:73`；`SyncChangeLogReplay.replay` `:142`（触发点 `QQPlayer/Services/DatabaseManager+Tracks.swift:87`、`QQPlayer/Services/DatabaseManager.swift:999`） |
+| ① | 有 | `DatabaseManager.addToFavorites(trackStableId:)` `TingFi/Services/DatabaseManager+Tracks.swift:393`（record `:399`）；`addToFavorites(trackStableIds:)` `:413`（`:419`）；`removeFromFavorites` `:431`（delete `:437`）；`deleteTrack(byStableId:)` `:466`（级联 delete `:516`） |
+| ② | 有 | `SyncChangeLogMapper.wireEntriesDetailed` `TingFi/Sync/SyncChangeLogMapping.swift`（行内引用 `SyncTrackReference.trackStableId`；**两把身份键**：指纹可用只填 `contentHash`，指纹缺失则填 `relativePath`（曲库相对路径，第二身份））；入口 `SyncIdentityResolving.remoteTrackIdentity(forTrackStableId:)` |
+| ③ | 有 | `SyncChangeLogApplier.applyFavorite(rowKey:)` `TingFi/Sync/SyncChangeLogApplier.swift:114-123`；本地化改写 `SyncChangeLogMapper.rewrite` `SyncChangeLogMapping.swift:355-357` |
+| ④ | 有 | `SyncChangeLogPendingStore.suspend` `TingFi/Sync/SyncChangeLogPendingStore.swift:73`；`SyncChangeLogReplay.replay` `:142`（触发点 `TingFi/Services/DatabaseManager+Tracks.swift:87`、`TingFi/Services/DatabaseManager.swift:999`） |
 | ⑤ | 有 | `SyncChangeLogDanglingRepair.reconcileLocalTruth` `SyncChangeLogMapping.swift:588`，favorite 分支 `:626-637`；`reconcilableEntities` `:571` 含 `.favorite` |
 | ⑥ | 部分 | 见 §3「披露细则」——只有**总数**，不分实体 |
-| ⑦ | 有 | `QQPlayerTests/SyncChangeLogStoreTests.swift:73`「收藏 upsert/delete → outbox」、`:101`「批量收藏恢复」、`:113`；`QQPlayerTests/SyncLWWReconcileTests.swift:142`「Applier favorite」、`:276`「Applier 身份兜底」；`QQPlayerTests/SyncChangeLogContentMapTests.swift:446`「跨端 roundtrip」、`:793`「T15b-2 补发」 |
+| ⑦ | 有 | `TingFiTests/SyncChangeLogStoreTests.swift:73`「收藏 upsert/delete → outbox」、`:101`「批量收藏恢复」、`:113`；`TingFiTests/SyncLWWReconcileTests.swift:142`「Applier favorite」、`:276`「Applier 身份兜底」；`TingFiTests/SyncChangeLogContentMapTests.swift:446`「跨端 roundtrip」、`:793`「T15b-2 补发」 |
 
 ### B. playHistory
 
 | 列 | 结论 | 证据 |
 | --- | --- | --- |
-| ① | 有 | `PlayHistoryRecorder.playbackBegan` `QQPlayer/Services/PlayHistoryRecorder.swift:62`（record `:96`，初始态时长 0）；`settleSession(endingAt:)` `:166`（record `:183`，最终态含累计时长）；`deleteTrack` 级联 delete `QQPlayer/Services/DatabaseManager+Tracks.swift:466`（`:539`） |
+| ① | 有 | `PlayHistoryRecorder.playbackBegan` `TingFi/Services/PlayHistoryRecorder.swift:62`（record `:96`，初始态时长 0）；`settleSession(endingAt:)` `:166`（record `:183`，最终态含累计时长）；`deleteTrack` 级联 delete `TingFi/Services/DatabaseManager+Tracks.swift:466`（`:539`） |
 | ② | 有 | `SyncChangeLogMapping.swift`（row_key = `stableId\|playedAt`，复合键解析失败回落 payload 快照）；身份键同 A②（指纹优先 → 相对路径兜底），入口 `localizeRemoteTrack(_:)` |
 | ③ | 有 | `SyncChangeLogApplier.applyPlayHistory(payloadJSON:)` `SyncChangeLogApplier.swift:129-152`（按 `(track_stable_id, played_at)` 匹配，存在更新时长 / 不存在插入） |
 | ④ | 有 | 同 A ④ |
@@ -91,7 +91,7 @@
 | ③ | 有 | `SyncChangeLogApplier.applyPlaylist(payloadJSON:)` `SyncChangeLogApplier.swift:158-184`（按 slug 存在则更新字段、不存在则 INSERT） |
 | ④ | 不适用 | 无缺歌概念（passThrough 直达），不需要挂起 |
 | ⑤ | **✅ 有（2026-09-16 复核）** | 补发通道已在：注册表 C 条目 `writesOutbox: true` + `reconcilesLocalTruth: true`（`SyncEntityRegistry.swift` 的 `.playlist` 登记，localTruth 表 = `playlist`、行键 = slug）；补发行键分支 `rowKey(entity:stableId:payloadJSON:)` 的 `.playlist` → `SyncPlaylistSnapshot.rowKey`（`SyncChangeLogMapping.swift`）。⚠️ 旧格子引的「`:706` 对 `.playlist` 显式 nil」是**另一处**（`SyncTrackReference.trackStableId`：playlist 不引用歌曲 → nil，语义正确），别再当缺口读。**旧文（保留）**：`reconcilableEntities` `SyncChangeLogMapping.swift:571` = `[.favorite, .playHistory, .playlistItem]`，**不含 `.playlist`**；`repairableEntities` `:464` 同样不含；`rowKey(entity:stableId:payloadJSON:)` `:706` 对 `.playlist` **显式 `return nil`**。⇒ **在 outbox 机制建立之前创建的歌单**，其 upsert 行从来不存在，而**没有任何重建入口**（T15b 只覆盖 favorite/playHistory/playlistItem）。**缺什么**：`reconcileLocalTruth` 缺一条 `SELECT slug, title, ... FROM playlist` → `emit(entity: .playlist, ...)` 分支 |
-| ⑥ | **△ 部分（2026-09-16 复核）** | **计数有了、上屏还是没有**：「歌单结构补进 outbox」计入 `SyncChangeLogDanglingRepair.Report.emitted`（`SyncChangeLogMapping.swift:628`），但消费点只有 `print`（`MacSyncDataViewModel.swift:208` / `IOSPassiveSyncCenter.swift:707`）——**面板没有这一行**。「歌单行应用失败/缺依赖」那一半已按实体上屏（见 §4 第 6 行）。**旧文（保留）**：「歌单结构没进 outbox」这件事**没有任何计数**：`SyncChangeLogDanglingRepair.Report`（`SyncChangeLogMapping.swift:437-460`）只有 repaired/cleaned/skipped/emitted/emittedWithoutIdentity/skippedLocalDangling，**没有 playlist 维度**；两个调用点（`QQPlayer/Mac/MacSyncDataViewModel.swift:156`、`QQPlayer/Services/IOSPassiveSyncCenter.swift:537`）也只打印这些字段 |
+| ⑥ | **△ 部分（2026-09-16 复核）** | **计数有了、上屏还是没有**：「歌单结构补进 outbox」计入 `SyncChangeLogDanglingRepair.Report.emitted`（`SyncChangeLogMapping.swift:628`），但消费点只有 `print`（`MacSyncDataViewModel.swift:208` / `IOSPassiveSyncCenter.swift:707`）——**面板没有这一行**。「歌单行应用失败/缺依赖」那一半已按实体上屏（见 §4 第 6 行）。**旧文（保留）**：「歌单结构没进 outbox」这件事**没有任何计数**：`SyncChangeLogDanglingRepair.Report`（`SyncChangeLogMapping.swift:437-460`）只有 repaired/cleaned/skipped/emitted/emittedWithoutIdentity/skippedLocalDangling，**没有 playlist 维度**；两个调用点（`TingFi/Mac/MacSyncDataViewModel.swift:156`、`TingFi/Services/IOSPassiveSyncCenter.swift:537`）也只打印这些字段 |
 | ⑦ | **✅ 有（2026-09-16 复核）** | 写入点：`SyncChangeLogStoreTests.swift:167`「createPlaylist/rename/delete → playlist upsert/delete」；applier：`SyncLWWReconcileTests.swift:224`「Applier playlist」；**补发**：`SyncChangeLogContentMapTests.swift:864`「T15b-2 补发」用例里 `playlist|pl` 就是被补发的行之一（`report.emitted == 4`）。**旧文（保留）**：写入点：`SyncChangeLogStoreTests.swift:167`「createPlaylist/rename/delete → playlist upsert/delete」；applier：`SyncLWWReconcileTests.swift:224`「Applier playlist」。**缺什么**：**没有补发用例**（该通道不存在，无法测） |
 | ⑧ | ✓(帧8/9) | `SyncWiringContractTests.swift:50-101` 的 5 条断言共享（不区分实体） |
 
@@ -123,9 +123,9 @@
 
 | 列 | 结论 | 证据 |
 | --- | --- | --- |
-| ① | 不适用 | 不走 outbox，走**文件帧**：`SyncCollectionSyncCoordinator+Execution.swift:60` `descriptor.lyricsEntries()`；命名空间 `SyncLyricsNamespace` `QQPlayer/Sync/SyncAlignedLyrics.swift:35-79`。**方向决策（2026-09-15 用户拍板）**：对齐歌词**单向（桌面 → 移动）**——AI 对齐只在桌面端做，移动端不生成；功能本身尚未实现，所以「移动端没有补发通道」**不是待补空格，而是设计边界**（实现时按单向接，不做双向补发） |
+| ① | 不适用 | 不走 outbox，走**文件帧**：`SyncCollectionSyncCoordinator+Execution.swift:60` `descriptor.lyricsEntries()`；命名空间 `SyncLyricsNamespace` `TingFi/Sync/SyncAlignedLyrics.swift:35-79`。**方向决策（2026-09-15 用户拍板）**：对齐歌词**单向（桌面 → 移动）**——AI 对齐只在桌面端做，移动端不生成；功能本身尚未实现，所以「移动端没有补发通道」**不是待补空格，而是设计边界**（实现时按单向接，不做双向补发） |
 | ② | 有 | `SyncLyricsNamespace.wirePath(songContentHash:)` `SyncAlignedLyrics.swift:48`（`@lyrics/{歌曲 content_hash}.json`）；生产映射 `SyncLyricsContentMapping.live(database:)` `SyncChangeLogMapping.swift:134`（复用 M4-2a resolver，不新写 SQL） |
-| ③ | 有 | `SyncLyricsReceiver`（install / pending / discarded / failed 四态）；测试 `QQPlayerTests/AlignedLyricsSyncTests.swift:348` |
+| ③ | 有 | `SyncLyricsReceiver`（install / pending / discarded / failed 四态）；测试 `TingFiTests/AlignedLyricsSyncTests.swift:348` |
 | ④ | **✅ 有（2026-09-16）** | **会话内暂存**（同轮歌后到 → 收尾重试，`SyncLyricsReceiver.flushPending`）+ **丢弃记账**（`discardedLyrics` / `orphanLyricsSkipped`）+ **下一轮自动补发**：补发轮每轮重新对账「对端缺什么」（`SyncLyricsResendPlanner`），未送达的进 `pendingResend` 并上屏 → 歌一到位，下一次连接就补上 |
 | ⑤ | ~~✗ 空格~~ **✅ 有（2026-09-16）** | 补发通道：`SyncLyricsResendController`（连接就绪自动一轮 `@lyrics/*` 对账 → 帧 10/11 → 14 → 4/5/6，**不新增帧 / 不加字段**）+ `MacLyricsResendAutoRunner`（一次连接一次，前置门 = 索引终态）；触发点 `SyncHostCenter.handleSessionPhase(.ready)`。**只推不拉**（方向 = F① 的单向） |
 | ⑥ | ~~部分~~ **✅ 有（2026-09-16）** | 计数 → 上屏（唯一投影 `SyncEntityOutcomeDisclosure.lyricsRows`，五语文案）：iOS「设置 → 同步 → 接收同步」区（`discardedLyrics` / `keptLocalLyrics`）+ Mac 同步面板（E 结果区 `SyncUIReportSummary.lyricsDiscarded` / `.lyricsKeptLocal`；补发区 `pendingResend` / `keptLocal`） |
@@ -139,8 +139,8 @@
 | 列 | 结论 | 证据 |
 | --- | --- | --- |
 | ① | 不适用 | 不走 outbox |
-| ② | 有 | content_hash 为跨端身份（`docs/lan-sync-design.md` §6.1）；`SyncManifestGenerator` / `SyncTransferIdentity`；`QQPlayerTests/SyncTransferIdentityTests.swift` |
-| ③ | 有 | `QQPlayer/Sync/SyncManifestReconciler.swift`、`SyncFileReceiver.swift`；`SyncManifestReconcileTests.swift:34-96` |
+| ② | 有 | content_hash 为跨端身份（`docs/lan-sync-design.md` §6.1）；`SyncManifestGenerator` / `SyncTransferIdentity`；`TingFiTests/SyncTransferIdentityTests.swift` |
+| ③ | 有 | `TingFi/Sync/SyncManifestReconciler.swift`、`SyncFileReceiver.swift`；`SyncManifestReconcileTests.swift:34-96` |
 | ④ | 有 | 断点续传 `.part`：`SyncFileTransferTests.swift:158`「断点续传」、`:235`「resume 不匹配」 |
 | ⑤ | 部分 | 无「本地真值补发」概念，靠**每次重算选择集 manifest**（`SyncCollectionSyncCoordinator+Execution.swift:60`）。已选歌但 manifest 缺条目时**无专门告警** |
 | ⑥ | 有 | `SyncUIReportSummary`（`SyncUIState.swift:449`）经 `MacSyncRunViewModel.swift:304` 上屏（含失败清单 `failedItems`） |
@@ -154,8 +154,8 @@
 | 列 | 结论 | 证据 |
 | --- | --- | --- |
 | ① | 不适用 | 随 playlist upsert payload 走：`DatabaseManager+Playlists.swift:591` `updatePlaylistCustomCover`（record `:605`） |
-| ② | **— 不适用（2026-09-16 改判）** | 契约 §2 H 已定：歌单封面由**歌单内歌曲封面自动合成** = 派生数据 → **不承诺跨端**、两端各自合成，**无可同步之物**（所以这不是「等着补的空格」）。**旧文（保留，供对照）**：载荷携带的是**发送端本地相对路径**（`SyncDataSnapshots.swift:69` `customCoverImagePath`，键 `:79` `custom_cover_image_path`）——**不是跨端身份键，也没有文件传输通道**（`grep -rn "cover" QQPlayer/Sync/` 无任何传输点）。**缺什么**：封面文件本身的跨端通道（可仿歌词做 `@cover/{content_hash}`）或明确「封面不同步」并把对端来源的路径在落库时清空 |
-| ③ | **✓ 已收（2026-09-16 复核）** | INV-23（2026-09-15）：落库**不采用对端路径**——`SyncChangeLogApplier.swift:230` `customCoverImagePath: nil`；守护用例 `playlistCoverNeverComesFromPeer`（`SyncLWWReconcileTests.swift`）+ `SyncCoverValueContract`（`SyncWiringContractTests.swift`）。**旧文（保留，行为已改）**：`SyncChangeLogApplier.applyPlaylist` `SyncChangeLogApplier.swift:166`（更新）/ `:179`（插入）**原样写入** ⇒ 接收端歌单行里的路径指向对端设备的文件；消费点 `QQPlayer/Views/Playlists/PlaylistCardView.swift:189-196`（拼 App Group 容器路径 `try? Data(contentsOf:)`），读不到就静默 return |
+| ② | **— 不适用（2026-09-16 改判）** | 契约 §2 H 已定：歌单封面由**歌单内歌曲封面自动合成** = 派生数据 → **不承诺跨端**、两端各自合成，**无可同步之物**（所以这不是「等着补的空格」）。**旧文（保留，供对照）**：载荷携带的是**发送端本地相对路径**（`SyncDataSnapshots.swift:69` `customCoverImagePath`，键 `:79` `custom_cover_image_path`）——**不是跨端身份键，也没有文件传输通道**（`grep -rn "cover" TingFi/Sync/` 无任何传输点）。**缺什么**：封面文件本身的跨端通道（可仿歌词做 `@cover/{content_hash}`）或明确「封面不同步」并把对端来源的路径在落库时清空 |
+| ③ | **✓ 已收（2026-09-16 复核）** | INV-23（2026-09-15）：落库**不采用对端路径**——`SyncChangeLogApplier.swift:230` `customCoverImagePath: nil`；守护用例 `playlistCoverNeverComesFromPeer`（`SyncLWWReconcileTests.swift`）+ `SyncCoverValueContract`（`SyncWiringContractTests.swift`）。**旧文（保留，行为已改）**：`SyncChangeLogApplier.applyPlaylist` `SyncChangeLogApplier.swift:166`（更新）/ `:179`（插入）**原样写入** ⇒ 接收端歌单行里的路径指向对端设备的文件；消费点 `TingFi/Views/Playlists/PlaylistCardView.swift:189-196`（拼 App Group 容器路径 `try? Data(contentsOf:)`），读不到就静默 return |
 | ④ | — 不适用（封面没有独立挂起概念；且不跨端同步） | 无 |
 | ⑤ | — 不适用（不跨端同步 ⇒ 没有补发通道这回事） | 无 |
 | ⑥ | **✅ 有（2026-09-16）** | 封面加载失败**计数 + 上屏**：唯一解析入口 `PlaylistCoverResolver`（4 个消费点全改走它：歌单卡片 / 歌单详情 / 详情移除 / CarPlay）+ 登记处 `PlaylistCoverLoadFailuresStore`（按歌单去重、读到清除）+ 投影 `SyncEntityOutcomeDisclosure.coverRows`（五语）→ iOS「设置 → 同步 → 接收同步」区一行 + **歌单详情页就地提示**。守护 `PlaylistCoverLoadTests.swift` |
@@ -166,10 +166,10 @@
 ## 3. 披露细则（⑥ 列为什么大多是「部分」）
 
 **Mac 端**（唯一有 UI 披露的面板）：
-`QQPlayer/Mac/MacSyncView.swift:983-1026` 显示 6 个数字
+`TingFi/Mac/MacSyncView.swift:983-1026` 显示 6 个数字
 （`pushedEntries` / `appliedEntries` / `suspendedEntries` / `unresolvedEntries` /
 `pushedMissingIdentityEntries` / `ignoredDeletes`），
-字段来源 `SyncDataSyncReport`（`QQPlayer/Sync/SyncDataSyncCoordinator.swift:64-83`）。
+字段来源 `SyncDataSyncReport`（`TingFi/Sync/SyncDataSyncCoordinator.swift:64-83`）。
 
 ⇒ **全部是总数，没有任何实体维度**。用户看到「未定位 110」不可能知道是收藏、歌单项、
 还是播放历史出的问题；也无法据此判断该修哪条通道。
@@ -186,9 +186,9 @@
 
 i18n 键确认三个缺口口径：`sync_run_data_result_unresolved` = 未定位、
 `sync_run_data_result_missing_identity` = 缺指纹、`sync_run_data_ambiguous_identity` = 身份歧义
-（`QQPlayer/Resources/zh-Hans.lproj/Localizable.strings`）。
+（`TingFi/Resources/zh-Hans.lproj/Localizable.strings`）。
 
-**iOS 端**：**没有面板**。全部披露是 `print`（`QQPlayer/Services/IOSPassiveSyncCenter.swift:549-578`）：
+**iOS 端**：**没有面板**。全部披露是 `print`（`TingFi/Services/IOSPassiveSyncCenter.swift:549-578`）：
 `onPushUnresolved` → `print("⚠️ ... 跳过未定位的远端行")`、`onIncrementMissingIdentity` /
 `onPullMissingIdentity` → `print("⚠️ ... 缺身份键")`。
 ⇒ 被动端**结构性暴露**（谁被静默跳过）在设备上**用户完全看不到**。
@@ -237,20 +237,20 @@ i18n 键确认三个缺口口径：`sync_run_data_result_unresolved` = 未定位
 
 ```bash
 # ① outbox 写点总表
-grep -rn "SyncChangeLogStore.record" --include="*.swift" QQPlayer/ | grep -v SyncChangeLogStore.swift
+grep -rn "SyncChangeLogStore.record" --include="*.swift" TingFi/ | grep -v SyncChangeLogStore.swift
 
 # ② 身份键填充（发送侧）：两把键（指纹优先 → 相对路径兜底）
-grep -n "remoteTrackIdentity\|relativePath" QQPlayer/Sync/SyncChangeLogMapping.swift
+grep -n "remoteTrackIdentity\|relativePath" TingFi/Sync/SyncChangeLogMapping.swift
 
 # ⑤ 补发覆盖的实体（关键空格证据）
-grep -n "reconcilableEntities\|repairableEntities" QQPlayer/Sync/SyncChangeLogMapping.swift
+grep -n "reconcilableEntities\|repairableEntities" TingFi/Sync/SyncChangeLogMapping.swift
 
 # E① playback_position 有无生产写点（应为空）
-grep -rn "entity: \.playbackPosition" --include="*.swift" QQPlayer/ || echo "NONE"
+grep -rn "entity: \.playbackPosition" --include="*.swift" TingFi/ || echo "NONE"
 
 # ⑥ 披露面
-grep -rn "unresolvedEntries\|pushedMissingIdentityEntries" --include="*.swift" QQPlayer/
+grep -rn "unresolvedEntries\|pushedMissingIdentityEntries" --include="*.swift" TingFi/
 
 # ⑧ 装配静态守护
-grep -n "id: \"" QQPlayerTests/SyncWiringContractTests.swift
+grep -n "id: \"" TingFiTests/SyncWiringContractTests.swift
 ```

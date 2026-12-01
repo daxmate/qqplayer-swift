@@ -1,7 +1,7 @@
 # 推荐 v4（第一阶段：生成质量 + 已下载标记）
 
 > 状态：2026-11-25 第一批（A 生成质量 / B 已下载标记）+ 第二批（C 移除输入框与「按艺人推荐」）。
-> 代码入口：`QQPlayer/Services/RecommendationV3Engine.swift`（v3 引擎沿用，选择/抽样/画像换成 v4 算法）。
+> 代码入口：`TingFi/Services/RecommendationV3Engine.swift`（v3 引擎沿用，选择/抽样/画像换成 v4 算法）。
 
 ## 1. 为什么改
 
@@ -129,7 +129,7 @@ maxSimilarity  = max(同艺人 1.0, 同专辑 0.6, 同簇 genre 0.3, 年份差 �
 
 ## 4. 验收标准
 
-本批交付的机器可验证标准（`scripts/run-reco-v4-tests.sh` + `QQPlayerTests/RecommendationV4Tests.swift`）：
+本批交付的机器可验证标准（`scripts/run-reco-v4-tests.sh` + `TingFiTests/RecommendationV4Tests.swift`）：
 
 1. SeedSampler：同 seed 同结果、无重复、只取前 20 名、K 边界（0 / 超窗口）；
 2. ProfileV3：半衰数值、完成率分档、跳过降权、归一化、空数据退化；

@@ -9,9 +9,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BIN="${TMPDIR:-/tmp}/dsq-shared-selftest"
 
 swiftc -O -o "$BIN" \
-    "$ROOT/QQPlayer/Services/UserHomeDirectory.swift" \
-    "$ROOT/QQPlayer/Services/DSQSharedPaths.swift" \
-    "$ROOT/QQPlayer/Services/DSQSharedMigrator.swift" \
+    "$ROOT/TingFi/Services/UserHomeDirectory.swift" \
+    "$ROOT/TingFi/Services/DSQSharedPaths.swift" \
+    "$ROOT/TingFi/Services/DSQSharedMigrator.swift" \
     "$ROOT/scripts/dsq-shared/selftest/main.swift"
 
 exec "$BIN"

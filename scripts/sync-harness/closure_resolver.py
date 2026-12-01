@@ -7,7 +7,7 @@
 不过，而它又不在 CI 里，红了没人知道）。
 
 本脚本把编译集改成**自动发现 + 自动补闭包**：
-  1. 起点：`QQPlayer/Sync/*.swift` 全收（减去黑名单）+ `scripts/sync-harness/` 三个夹具
+  1. 起点：`TingFi/Sync/*.swift` 全收（减去黑名单）+ `scripts/sync-harness/` 三个夹具
   2. 迭代：`swiftc -typecheck` 报错 → 在候选池里定位提供者文件 → 全部候选一起加入
      （同名歧义不猜）→ 重编 → 直到编译通过。支持两类缺口：
        • `cannot find '<X>' in scope`            → 找 X 的**顶层声明**文件
@@ -38,14 +38,14 @@ import subprocess
 import sys
 
 # ── 编译集口径 ────────────────────────────────────────────────────────────────
-START_GLOBS = ("QQPlayer/Sync/*.swift",)
+START_GLOBS = ("TingFi/Sync/*.swift",)
 POOL_GLOBS = (
-    "QQPlayer/Sync/*.swift",
-    "QQPlayer/Services/*.swift",
-    "QQPlayer/Models/*.swift",
-    "QQPlayer/Helpers/*.swift",
+    "TingFi/Sync/*.swift",
+    "TingFi/Services/*.swift",
+    "TingFi/Models/*.swift",
+    "TingFi/Helpers/*.swift",
 )
-PRODUCTION_GLOBS = ("QQPlayer/**/*.swift",)
+PRODUCTION_GLOBS = ("TingFi/**/*.swift",)
 FIXTURES = (
     "scripts/sync-harness/Stubs.swift",
     "scripts/sync-harness/HarnessSupport.swift",
@@ -101,7 +101,7 @@ def drop_orphan_companions(start: list[str], blacklist_set: set[str]) -> tuple[l
     """起点文件里的伴生扩展（`X+Foo.swift`）若基文件 `X.swift` 已在黑名单 → 不当起点收编。
 
     为什么：Swift 的 `extension X` 自身**没有顶层声明**，基类型被黑名单排除后它编不进命令行
-    （会报「找不到提供者」）；它之所以被自动发现，只是因为落在 `QQPlayer/Sync/*.swift`
+    （会报「找不到提供者」）；它之所以被自动发现，只是因为落在 `TingFi/Sync/*.swift`
     这类起点 glob 里。基文件已判定「harness 用不了」（真依赖 / 需桩），伴生扩展同理。
     （T1 把 `SyncDataSyncCoordinator` 拆出 `+Ledger.swift` 后 CI 因此变红。）
 
@@ -403,7 +403,7 @@ def main() -> int:
         die(
             f"❌ 闭包解析失败：第 {round_no} 轮仍有无法定位的缺口，且没有新文件可加。\n"
             "   未解析缺口：\n" + "\n".join(lines) + "\n"
-            "   → 若缺口来自「起点文件」（QQPlayer/Sync/*.swift）而该文件本身编不进命令行：\n"
+            "   → 若缺口来自「起点文件」（TingFi/Sync/*.swift）而该文件本身编不进命令行：\n"
             f"     把它显式写进 {DEFAULT_BLACKLIST}（不许靠静默剔除），并在 Stubs.swift 补同形替身；\n"
             "   → 若该缺口应由桩提供：把它加进 scripts/sync-harness/Stubs.swift；\n"
             "   → 若提供者在候选池内：确认它没被黑名单拦掉、且与夹具桩不同名。"

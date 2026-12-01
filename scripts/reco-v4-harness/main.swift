@@ -2,7 +2,7 @@
 //  main.swift — 推荐 v4 纯逻辑本地 harness（无模拟器、无网络、无 DB）
 //
 //  跑的是**生产源码**（scripts/run-reco-v4-tests.sh 里列出的文件），断言与
-//  QQPlayerTests/RecommendationV4Tests.swift 同构。CI 侧仍以 xcodebuild test 为准，
+//  TingFiTests/RecommendationV4Tests.swift 同构。CI 侧仍以 xcodebuild test 为准，
 //  这里解决「不许开模拟器」纪律下的本地真跑问题。
 //
 
@@ -10,7 +10,7 @@ import Foundation
 
 // 繁简折叠：harness 没有 App bundle 资源（CharacterMapResourceLoader fail-closed），
 // 注入一张最小映射；生产默认实现是 RecommendationNormalization.toSimplified，
-// 「默认实现委托唯一数据源」由 QQPlayerTests/RecommendationV4Tests 断言（那里有资源）。
+// 「默认实现委托唯一数据源」由 TingFiTests/RecommendationV4Tests 断言（那里有资源）。
 let harnessScriptMap: [Character: Character] = ["倫": "伦", "傑": "杰", "愛": "爱", "體": "体", "張": "张"]
 RecommendationScriptFolding.setInjection { text in
     var out = String()

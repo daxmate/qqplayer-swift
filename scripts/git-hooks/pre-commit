@@ -51,7 +51,7 @@ if [ -n "$swift_files" ]; then
 
   # ---- 编译警告检测（增量）----
   # 与 CI .github/workflows/ci.yml 的 Check zero warnings 同一过滤逻辑：
-  # 源码警告（路径含 /QQPlayer/ 或 /QQPlayerTests/）+ 工程级警告（"(in target ...)"）
+  # 源码警告（路径含 /TingFi/ 或 /TingFiTests/）+ 工程级警告（"(in target ...)"）
   # 命中即拦；排除 appintents "Metadata extraction skipped" 无害工具提示。
   # 增量编译只重编变更文件 → 扫到的警告 = 本次提交引入的警告（存量已清零）。
   if [ "${SKIP_WARNING_CHECK:-0}" = "1" ]; then
@@ -75,7 +75,7 @@ if [ -n "$swift_files" ]; then
       local warn
       warn="$(grep -E 'warning:' "$log" \
         | grep -v 'Metadata extraction skipped' \
-        | grep -E '/(QQPlayer|QQPlayerTests)/|\(in target' \
+        | grep -E '/(TingFi|TingFiTests)/|\(in target' \
         | sort -u || true)"
       if [ -n "$warn" ]; then
         echo "❌ $scheme 检出编译警告（零容忍，须当场清零）："
@@ -86,15 +86,15 @@ if [ -n "$swift_files" ]; then
       return 0
     }
 
-    # scheme 选择：QQPlayer/Mac/* 与 QQPlayerMacApp.swift 只进 Mac target（源码目录名未改）；
-    # QQPlayer/Services/* 双 target 共享（保险起见两都编，Mac 空增量仅 ~6s）；
-    # 其余 QQPlayer/* 与 QQPlayerTests/* 归 iOS（TingFi scheme，~52s）
+    # scheme 选择：TingFi/Mac/* 与 TingFiMacApp.swift 只进 Mac target（源码目录名未改）；
+    # TingFi/Services/* 双 target 共享（保险起见两都编，Mac 空增量仅 ~6s）；
+    # 其余 TingFi/* 与 TingFiTests/* 归 iOS（TingFi scheme，~52s）
     need_ios=0
     need_mac=0
     for f in $swift_files; do
       case "$f" in
-        QQPlayer/Mac/* | QQPlayer/QQPlayerMacApp.swift) need_mac=1 ;;
-        QQPlayer/Services/*) need_ios=1; need_mac=1 ;;
+        TingFi/Mac/* | TingFi/TingFiMacApp.swift) need_mac=1 ;;
+        TingFi/Services/*) need_ios=1; need_mac=1 ;;
         *) need_ios=1 ;;
       esac
     done

@@ -1,0 +1,12 @@
+/*
+  InfoPlist.strings (Русский)
+  TingFi
+
+  Локализация запросов разрешений из Info.plist (TingFi/Info.plist).
+*/
+
+"CFBundleDisplayName" = "TingFi";
+"CFBundleName" = "TingFi";
+
+"NSCameraUsageDescription" = "Отсканируйте QR-код, чтобы сопрячь и синхронизировать свои устройства TingFi (только для сопряжений, которые вы разрешите).";
+"NSLocalNetworkUsageDescription" = "Используется для поиска и подключения устройств TingFi (Mac/Windows/NAS) в той же локальной сети: сопряжение и синхронизация музыкальной библиотеки.";

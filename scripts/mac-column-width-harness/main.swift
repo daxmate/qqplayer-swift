@@ -1,8 +1,8 @@
 //
 //  main.swift — 曲目列表列宽持久化（MacTrackColumnWidthStore）的 swiftc 断言
 //
-//  为什么在这里而不是 QQPlayerTests：仓库**没有 macOS 单测 target**（QQPlayerTests
-//  的 SDKROOT=iphoneos，见 docs/sync-invariants.md:171），`QQPlayer/Mac/*` 不编 iOS。
+//  为什么在这里而不是 TingFiTests：仓库**没有 macOS 单测 target**（TingFiTests
+//  的 SDKROOT=iphoneos，见 docs/sync-invariants.md:171），`TingFi/Mac/*` 不编 iOS。
 //  与 `scripts/mac-chrome-harness` 同策略：swiftc 直编**生产源码**（不复制实现），
 //  在 macOS 上真跑断言；CI 由 `scripts/run-mac-column-width-tests.sh` 在 macOS 通道执行。
 //
@@ -275,7 +275,7 @@ do {
         .deletingLastPathComponent()  // mac-column-width-harness
         .deletingLastPathComponent()  // scripts
         .deletingLastPathComponent()  // 仓库根
-    let viewPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacTrackListView.swift").path
+    let viewPath = repoRoot.appendingPathComponent("TingFi/Mac/MacTrackListView.swift").path
     if let viewSource = try? String(contentsOfFile: viewPath, encoding: .utf8) {
         expect(
             viewSource.contains(".macTrackColumnWidthDrag(widths: $columnWidths)"),
@@ -297,7 +297,7 @@ do {
         expect(false, "读不到 MacTrackListView.swift：\(viewPath)")
     }
 
-    let resizerPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacTrackColumnResizer.swift").path
+    let resizerPath = repoRoot.appendingPathComponent("TingFi/Mac/MacTrackColumnResizer.swift").path
     if let resizerSource = try? String(contentsOfFile: resizerPath, encoding: .utf8) {
         expect(
             resizerSource.contains("func macTrackColumnWidthDrag("),
@@ -327,8 +327,8 @@ do {
         .deletingLastPathComponent()  // mac-column-width-harness
         .deletingLastPathComponent()  // scripts
         .deletingLastPathComponent()  // 仓库根
-    let groupedPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacTrackGroupedView.swift").path
-    let supportPath = repoRoot.appendingPathComponent("QQPlayer/Mac/MacGlassBackdropSupport.swift").path
+    let groupedPath = repoRoot.appendingPathComponent("TingFi/Mac/MacTrackGroupedView.swift").path
+    let supportPath = repoRoot.appendingPathComponent("TingFi/Mac/MacGlassBackdropSupport.swift").path
     if let groupedSource = try? String(contentsOfFile: groupedPath, encoding: .utf8) {
         // 缩进 12 空格 = ScrollView 收尾处的修饰符层级（LazyVStack 是 16 空格）：
         // 断言同时锁住「挂了」和「挂在 ScrollView 上」两件事。

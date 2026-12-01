@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # run-mac-column-width-tests.sh — 曲目列表列宽持久化的 swiftc 断言（无模拟器、无 DerivedData）
 #
-# 为什么存在：仓库没有 macOS 单测 target（QQPlayerTests 的 SDKROOT=iphoneos，
-# 见 docs/sync-invariants.md:171），`QQPlayer/Mac/*` 不编 iOS；列宽持久化又是
+# 为什么存在：仓库没有 macOS 单测 target（TingFiTests 的 SDKROOT=iphoneos，
+# 见 docs/sync-invariants.md:171），`TingFi/Mac/*` 不编 iOS；列宽持久化又是
 # 「重启才看得出来」的行为，编译级验证抓不到。本脚本沿用 `run-mac-window-chrome-tests.sh`
 # 的做法：swiftc **直编生产源码**（不复制实现）+ scripts/mac-column-width-harness 夹具，
 # 用独立 UserDefaults suite 真跑 round-trip / 夹紧 / 脏值回落断言。
@@ -27,9 +27,9 @@ OUT_DIR="${TMPDIR:-/tmp}/qqp-mac-column-width-harness"
 mkdir -p "$OUT_DIR" || { echo "❌ 无法创建构建目录 $OUT_DIR"; exit 1; }
 
 PROD_SOURCES=(
-  "QQPlayer/Mac/MacTrackColumnFit.swift"
-  "QQPlayer/Mac/MacTrackColumnResizer.swift"
-  "QQPlayer/Mac/MacTrackColumnWidthStore.swift"
+  "TingFi/Mac/MacTrackColumnFit.swift"
+  "TingFi/Mac/MacTrackColumnResizer.swift"
+  "TingFi/Mac/MacTrackColumnWidthStore.swift"
 )
 
 FIXTURE_SOURCES=(

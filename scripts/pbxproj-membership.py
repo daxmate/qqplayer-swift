@@ -32,11 +32,11 @@ import sys
 from pathlib import Path
 
 TARGET_BY_KEY = {
-    "ios-exceptions": "2312D60B2E6090E2007F756D",   # Exceptions for QQPlayer folder in QQPlayer target
-    "mac-whitelist": "B1A000000000000000000007",    # Exceptions for QQPlayer folder in QQPlayerMac target
-    "siri-extension": "23C312D92E78015500342F7C",   # Exceptions for QQPlayer folder in SiriIntentsExtension target
+    "ios-exceptions": "2312D60B2E6090E2007F756D",   # Exceptions for TingFi folder in TingFi target
+    "mac-whitelist": "B1A000000000000000000007",    # Exceptions for TingFi folder in TingFiMac target
+    "siri-extension": "23C312D92E78015500342F7C",   # Exceptions for TingFi folder in SiriIntentsExtension target
     #   （共享 Services/ 文件被 Siri 扩展用到时也要登记这里：扩展只编这张名单里的共享文件）
-    "widget-extension": "239B247A2EE59BEC009F83F1",  # Exceptions for QQPlayer folder in PlayerWidgetExtension target
+    "widget-extension": "239B247A2EE59BEC009F83F1",  # Exceptions for TingFi folder in PlayerWidgetExtension target
     #   （共享 Services/ 文件被小组件扩展用到时也要登记这里：`Models/WidgetData.swift` 即在其中，
     #     2026-09-21 AppLog 接进扩展时同款登记 `Services/AppLog.swift` + `Services/LogRotation.swift`）
 }
@@ -49,7 +49,7 @@ def find_block(lines, target_id, folder="QQPlayer"):
       membershipExceptions = ( ... );  target = <id> /* ... */;  };
     返回 (list_start, list_end) 行号。
 
-    ⚠️ 同一个 target 可能有**多份** exception set（每个 folder 一份：共享的 QQPlayer 目录一份、
+    ⚠️ 同一个 target 可能有**多份** exception set（每个 folder 一份：共享的 TingFi 目录一份、
     扩展自有目录一份，两者 target 相同）。只按 target 匹配会插错那一份
     （2026-09-16 实测：给 Siri 扩展登记共享 Services 文件，插进了它自有目录的 Info.plist 名单，
     编译照旧报 `cannot find 'X' in scope`）。故必须同时匹配块头注释里的 folder 名；
@@ -98,7 +98,7 @@ def main():
     ap.add_argument("--target", required=True, choices=sorted(TARGET_BY_KEY))
     ap.add_argument("files", nargs="+")
     ap.add_argument("--pbxproj", default=None)
-    ap.add_argument("--folder", default="QQPlayer", help="exception set 所属 folder（默认 QQPlayer；同 target 多份名单时靠它定位）")
+    ap.add_argument("--folder", default="TingFi", help="exception set 所属 folder（默认 TingFi；同 target 多份名单时靠它定位）")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 

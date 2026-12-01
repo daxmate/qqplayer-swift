@@ -2,11 +2,11 @@
 """
 gen-zh-hant.py — 从 zh-Hans.lproj/Localizable.strings 生成台湾繁体 zh-Hant.lproj/Localizable.strings。
 
-转换依据：QQPlayer/Resources/SimplifiedToTraditional.tsv 的简→繁单字映射
+转换依据：TingFi/Resources/SimplifiedToTraditional.tsv 的简→繁单字映射
 （OpenCC STCharacters.txt 数据，Apache-2.0）。
 2026-09-17 P2-① 起该表已从 Swift 字面量（旧 SimplifiedTraditionalMap.swift）下沉为资源文件，
-运行时唯一入口是 QQPlayer/Services/CharacterMapResourceLoader.swift；两者共用同一份 TSV，
-基线夹具 QQPlayerTests/Fixtures/simplified-to-traditional.baseline.tsv 与资源字节一致。
+运行时唯一入口是 TingFi/Services/CharacterMapResourceLoader.swift；两者共用同一份 TSV，
+基线夹具 TingFiTests/Fixtures/simplified-to-traditional.baseline.tsv 与资源字节一致。
 解析规则与 CharacterMapResourceLoader.parse 对齐（每行 `<简>\t<繁>`，键/值各一个 Unicode
 标量；空行容忍，列数/标量/重复键判错）。
 单字表无法处理词组级差异
@@ -23,9 +23,9 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-MAP_TSV = REPO / "QQPlayer" / "Resources" / "SimplifiedToTraditional.tsv"
-HANS_STRINGS = REPO / "QQPlayer" / "Resources" / "zh-Hans.lproj" / "Localizable.strings"
-HANT_STRINGS = REPO / "QQPlayer" / "Resources" / "zh-Hant.lproj" / "Localizable.strings"
+MAP_TSV = REPO / "TingFi" / "Resources" / "SimplifiedToTraditional.tsv"
+HANS_STRINGS = REPO / "TingFi" / "Resources" / "zh-Hans.lproj" / "Localizable.strings"
+HANT_STRINGS = REPO / "TingFi" / "Resources" / "zh-Hant.lproj" / "Localizable.strings"
 
 # --- fail-closed 下限（本次缺陷的核心：静默错比崩溃危险）---
 # 真表 3881 条（2026-09-22 实测）；低于此数说明解析到的是残表/错表，宁可报错也不写文件。

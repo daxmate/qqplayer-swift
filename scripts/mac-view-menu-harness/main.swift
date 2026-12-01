@@ -1,8 +1,8 @@
 //
 //  main.swift — MacViewMenuState（「显示」菜单 / 版式模式）的 swiftc 断言
 //
-//  为什么在这里而不是 QQPlayerTests：仓库**没有 macOS 单测 target**（QQPlayerTests
-//  的 SDKROOT=iphoneos），\`QQPlayer/Mac/*\` 不编 iOS。与 \`scripts/mac-column-width-harness\`
+//  为什么在这里而不是 TingFiTests：仓库**没有 macOS 单测 target**（TingFiTests
+//  的 SDKROOT=iphoneos），\`TingFi/Mac/*\` 不编 iOS。与 \`scripts/mac-column-width-harness\`
 //  同策略：swiftc 直编**生产源码**（不复制实现），在 macOS 上真跑断言；
 //  CI 由 \`scripts/run-mac-view-menu-tests.sh\` 在 macOS 通道执行。
 //

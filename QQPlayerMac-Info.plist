@@ -13,10 +13,10 @@
   （Xcode 13+：GENERATE_INFOPLIST_FILE=YES 且设置 INFOPLIST_FILE 时，生成的键
   会合并进该文件；文件内同名键优先）。
 
-  值必须与 iOS 侧 QQPlayer/Info.plist 的 NSBonjourServices 保持一致，
+  值必须与 iOS 侧 TingFi/Info.plist 的 NSBonjourServices 保持一致，
   且与 SyncListener.serviceType / SyncBrowser.serviceType 相同：
-    QQPlayer/Sync/SyncListener.swift:128  static let serviceType = "_qqplayer-sync._tcp"
-    QQPlayer/Sync/SyncBrowser.swift:28    static let serviceType = "_qqplayer-sync._tcp"
+    TingFi/Sync/SyncListener.swift:128  static let serviceType = "_qqplayer-sync._tcp"
+    TingFi/Sync/SyncBrowser.swift:28    static let serviceType = "_qqplayer-sync._tcp"
   改了服务类型请同步改这三处。
 -->
 <plist version="1.0">

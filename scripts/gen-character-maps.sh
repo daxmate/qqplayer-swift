@@ -8,7 +8,7 @@
 #   而「逐字不变」不能靠人誊抄——本脚本编译**原始字面量源文件**，把两张表 dump 成
 #   按码点排序的 `键\t值` TSV，一次运行同时产出：
 #     - 资源文件（进 app bundle，运行时加载）
-#     - 基线夹具（进 QQPlayerTests/Fixtures，测试用它断言「加载后的表 == 基线」）
+#     - 基线夹具（进 TingFiTests/Fixtures，测试用它断言「加载后的表 == 基线」）
 #   两者由同一次 dump 写出 → 字节必然一致（测试再断言一次，防手改）。
 #
 # 用法：
@@ -27,8 +27,8 @@ set -euo pipefail
 
 REF="HEAD"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RESOURCES_DIR="$REPO_ROOT/QQPlayer/Resources"
-FIXTURES_DIR="$REPO_ROOT/QQPlayerTests/Fixtures"
+RESOURCES_DIR="$REPO_ROOT/TingFi/Resources"
+FIXTURES_DIR="$REPO_ROOT/TingFiTests/Fixtures"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -42,8 +42,8 @@ done
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-git -C "$REPO_ROOT" show "$REF:QQPlayer/Services/SimplifiedTraditionalMap.swift" > "$TMP/SimplifiedTraditionalMap.swift"
-git -C "$REPO_ROOT" show "$REF:QQPlayer/Services/TraditionalToSimplifiedMap.swift" > "$TMP/TraditionalToSimplifiedMap.swift"
+git -C "$REPO_ROOT" show "$REF:TingFi/Services/SimplifiedTraditionalMap.swift" > "$TMP/SimplifiedTraditionalMap.swift"
+git -C "$REPO_ROOT" show "$REF:TingFi/Services/TraditionalToSimplifiedMap.swift" > "$TMP/TraditionalToSimplifiedMap.swift"
 
 cat > "$TMP/main.swift" <<'SWIFT'
 import Foundation
@@ -103,8 +103,8 @@ cp "$TMP/out/TraditionalToSimplified.tsv" "$FIXTURES_DIR/traditional-to-simplifi
   echo "# 简繁映射表基线哈希（由 scripts/gen-character-maps.sh --ref $REF 生成）"
   echo "# 格式：<sha256>  <文件名>（文件名相对仓库根）"
   (cd "$REPO_ROOT" && shasum -a 256 \
-      "QQPlayerTests/Fixtures/simplified-to-traditional.baseline.tsv" \
-      "QQPlayerTests/Fixtures/traditional-to-simplified.baseline.tsv")
+      "TingFiTests/Fixtures/simplified-to-traditional.baseline.tsv" \
+      "TingFiTests/Fixtures/traditional-to-simplified.baseline.tsv")
 } > "$FIXTURES_DIR/character-maps.baseline.sha256"
 
 echo "▶︎ 资源：$RESOURCES_DIR/{SimplifiedToTraditional,TraditionalToSimplified}.tsv"

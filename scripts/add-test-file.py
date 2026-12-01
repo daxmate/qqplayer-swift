@@ -2,11 +2,11 @@
 """
 add-test-file.py — 把新测试文件注册进 TingFiTests target 的 pbxproj。
 
-背景：QQPlayer 主 target 是 Xcode 16 的 PBXFileSystemSynchronizedRootGroup（新文件自动包含），
-但 QQPlayerTests 是传统 PBXGroup，新增 .swift 测试文件必须手动改 pbxproj 4 处：
+背景：TingFi 主 target 是 Xcode 16 的 PBXFileSystemSynchronizedRootGroup（新文件自动包含），
+但 TingFiTests 是传统 PBXGroup，新增 .swift 测试文件必须手动改 pbxproj 4 处：
   1. PBXBuildFile 条目（Sources 编译）
   2. PBXFileReference 条目（文件引用）
-  3. QQPlayerTests group 的 children（目录树显示）
+  3. TingFiTests group 的 children（目录树显示）
   4. TingFiTests target 的 Sources build phase（编译进测试包）
 本脚本自动完成这 4 处插入，生成唯一 24 位 hex ID，写回前用 plutil -lint 校验。
 
@@ -31,7 +31,7 @@ from pathlib import Path
 # 定位锚点
 END_BUILDFILE = "/* End PBXBuildFile section */"
 END_FILEREF = "/* End PBXFileReference section */"
-TEST_GROUP_MARK = '/* QQPlayerTests */ = {'
+TEST_GROUP_MARK = '/* TingFiTests */ = {'
 TEST_PHASE_ANCHOR = "StableIdTests.swift in Sources */,"  # 测试 target Sources phase 特征行
 
 INDENT_2 = "\t\t"
@@ -65,8 +65,8 @@ def find_line_index(lines: list[str], needle: str, start: int = 0) -> int:
 
 def find_test_group_children_end(lines: list[str]) -> int:
     """
-    定位 QQPlayerTests PBXGroup 的 children 列表结束行（`\t\t\t);`）。
-    规则：找到 `/* QQPlayerTests */ = {` 且后续有 `isa = PBXGroup;` 的块，
+    定位 TingFiTests PBXGroup 的 children 列表结束行（`\t\t\t);`）。
+    规则：找到 `/* TingFiTests */ = {` 且后续有 `isa = PBXGroup;` 的块，
     取其 children = ( ... ); 的结束行。
     """
     i = 0
@@ -126,7 +126,7 @@ def main() -> int:
 
     name = args.filename
     if not name.endswith(".swift") or "/" in name:
-        print(f"❌ 文件名必须是 QQPlayerTests/ 下的 .swift 文件名（如 FooTests.swift），收到: {name}", file=sys.stderr)
+        print(f"❌ 文件名必须是 TingFiTests/ 下的 .swift 文件名（如 FooTests.swift），收到: {name}", file=sys.stderr)
         return 1
 
     pbxproj = Path(args.pbxproj)
@@ -136,7 +136,7 @@ def main() -> int:
 
     # 源文件存在检查（防手误）
     if not args.force:
-        src = pbxproj.parent.parent / "QQPlayerTests" / name
+        src = pbxproj.parent.parent / "TingFiTests" / name
         if not src.exists():
             print(f"❌ 源文件不存在: {src}（如确要注册请加 --force）", file=sys.stderr)
             return 1
@@ -160,9 +160,9 @@ def main() -> int:
     if idx_fileref == -1:
         missing.append(END_FILEREF)
     if idx_group == -1:
-        missing.append("QQPlayerTests PBXGroup children 列表")
+        missing.append("TingFiTests PBXGroup children 列表")
     if idx_phase == -1:
-        missing.append("QQPlayerTests Sources build phase files 列表")
+        missing.append("TingFiTests Sources build phase files 列表")
     if missing:
         print(f"❌ 定位锚点失败（{', '.join(missing)}），拒绝写文件。pbxproj 可能不是预期结构。", file=sys.stderr)
         return 1
@@ -180,8 +180,8 @@ def main() -> int:
     print(f"将向 {pbxproj} 注册 {name}：")
     print(f"  ① PBXBuildFile:     {build_file_id}（插在 {END_BUILDFILE} 前）")
     print(f"  ② PBXFileReference: {file_ref_id}（插在 {END_FILEREF} 前）")
-    print(f"  ③ QQPlayerTests group children（第 {idx_group + 1} 行前）")
-    print(f"  ④ QQPlayerTests Sources phase files（第 {idx_phase + 1} 行前）")
+    print(f"  ③ TingFiTests group children（第 {idx_group + 1} 行前）")
+    print(f"  ④ TingFiTests Sources phase files（第 {idx_phase + 1} 行前）")
 
     if args.dry_run:
         print("\n[dry-run] 将插入：")

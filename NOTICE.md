@@ -37,8 +37,8 @@
 
 | 文件 | 数据源 | 用途 |
 |---|---|---|
-| `QQPlayer/Services/SimplifiedTraditionalMap.swift` | `STCharacters.txt` | 简→繁（显示层繁体方向） |
-| `QQPlayer/Services/TraditionalToSimplifiedMap.swift` | `TSCharacters.txt` | 繁→简（显示层简体方向；生成脚本 `scripts/gen-traditional-to-simplified.py`） |
+| `TingFi/Services/SimplifiedTraditionalMap.swift` | `STCharacters.txt` | 简→繁（显示层繁体方向） |
+| `TingFi/Services/TraditionalToSimplifiedMap.swift` | `TSCharacters.txt` | 繁→简（显示层简体方向；生成脚本 `scripts/gen-traditional-to-simplified.py`） |
 
 两份表都只用于**显示层**字形归一，不改写数据库里的原始 tag。
 

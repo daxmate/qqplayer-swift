@@ -2,7 +2,7 @@
 # run-local-sync-tests.sh — M3-3b 无模拟器本地 harness
 #
 # 为什么存在：iOS 单测走 xcodebuild + 模拟器（CI 兜底），而"不许启模拟器"的纪律下
-# 本地无法真跑 QQPlayerTests。本脚本用 swiftc 直编**生产源码**（QQPlayer/Sync/* 纯
+# 本地无法真跑 TingFiTests。本脚本用 swiftc 直编**生产源码**（TingFi/Sync/* 纯
 # 逻辑 + 自动补入的 Services/Models 依赖 + aligned 歌词库）+ scripts/sync-harness 的
 # 夹具，真跑与测试套件同构的断言（帧编解码/路径解析/应答器计划/控制器状态机与对账/
 # 四条端到端场景：拉取一致、远端已删不传播、越界拒绝 + M4-2b 歌词库与随歌同步）。
@@ -16,8 +16,8 @@
 # ★ 编译集是「自动发现 + 自动补闭包」，不再手工枚举（2026-09-26）：
 #   手工清单必然逐批腐烂（2026-09-21 E 拆分批后只收 Sync/ 的 42/68 个文件 ⇒ harness
 #   在基线上就编不过，而它又不在 CI 里，红了没人知道）。现在：
-#     起点 = QQPlayer/Sync/*.swift 全收（减黑名单）+ 三个夹具
-#     迭代 = swiftc 报 cannot find '<X>' in scope → 在 QQPlayer/{Sync,Services,Models}
+#     起点 = TingFi/Sync/*.swift 全收（减黑名单）+ 三个夹具
+#     迭代 = swiftc 报 cannot find '<X>' in scope → 在 TingFi/{Sync,Services,Models}
 #            定位 X 的声明文件 → 全部候选一起加入（同名不猜）→ 重编 → 直到编译通过
 #     终点 = 无解即 exit 1 点名（绝不静默降级 / 绝不悄悄漏文件）
 #   实现在 scripts/sync-harness/closure_resolver.py（按内容哈希缓存，--refresh 重算）；
@@ -59,11 +59,11 @@ extract_smart_playlist_kind() {
   awk '/^enum SmartPlaylistKind: /{ found = 1; print; next }
        found && /^    case /{ print; exit }' "$1"
 }
-prod_kind="$(extract_smart_playlist_kind QQPlayer/Services/SmartPlaylistStore.swift)"
+prod_kind="$(extract_smart_playlist_kind TingFi/Services/SmartPlaylistStore.swift)"
 stub_kind="$(extract_smart_playlist_kind scripts/sync-harness/Stubs.swift)"
 if [ -z "$prod_kind" ] || [ -z "$stub_kind" ]; then
   echo "❌ 漂移守卫无法定位 SmartPlaylistKind 声明（生产或桩被改写了？）"
-  echo "   生产：QQPlayer/Services/SmartPlaylistStore.swift → '$prod_kind'"
+  echo "   生产：TingFi/Services/SmartPlaylistStore.swift → '$prod_kind'"
   echo "   桩  ：scripts/sync-harness/Stubs.swift → '$stub_kind'"
   exit 1
 fi
@@ -87,7 +87,7 @@ if [ "$shim_status" -ne 0 ]; then
 fi
 
 # ── 编译集：自动发现 + 依赖闭包（不再手工枚举）───────────────────────────────
-echo "▶︎ 解析编译闭包（自动发现 QQPlayer/Sync/*.swift + 依赖闭包 − 黑名单）"
+echo "▶︎ 解析编译闭包（自动发现 TingFi/Sync/*.swift + 依赖闭包 − 黑名单）"
 CLOSURE_ARGS=(--root . --build-dir "$OUT_DIR" --blacklist scripts/sync-harness/blacklist.txt)
 [ "$VERBOSE" -eq 1 ] && CLOSURE_ARGS+=(--verbose)
 [ "$REFRESH" -eq 1 ] && CLOSURE_ARGS+=(--refresh)
