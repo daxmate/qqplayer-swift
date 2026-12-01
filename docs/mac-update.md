@@ -36,7 +36,7 @@
 
 | 源 | 地址 | 超时 | 备注 |
 | --- | --- | --- | --- |
-| GitHub | `https://api.github.com/repos/daxmate/qqplayer-swift/releases/latest` | 3s | `Accept: application/vnd.github+json`、`User-Agent: TingFi-Mac` |
+| GitHub | `https://api.github.com/repos/daxmate/tingfi/releases/latest` | 3s | `Accept: application/vnd.github+json`、`User-Agent: TingFi-Mac` |
 | 站点 | `https://www.daxmate.cn/downloads/latest.json` | 5s | 官网生成的兜底清单 |
 
 两路请求都强制 `reloadIgnoringLocalCacheData`——检查更新吃 URLCache 旧响应会一直报「已是最新」。
@@ -47,7 +47,7 @@
 {
   "version": "2.3.0",
   "notesMarkdown": "…",
-  "releasePageURL": "https://github.com/daxmate/qqplayer-swift/releases/tag/v2.3.0",
+  "releasePageURL": "https://github.com/daxmate/tingfi/releases/tag/v2.3.0",
   "publishedAt": "2026-11-30T00:00:00Z",
   "assets": {
     "arm64":  { "url": "…/QQPlayer-2.3.0-arm64.dmg",  "sha256": "…", "size": 12345678 },

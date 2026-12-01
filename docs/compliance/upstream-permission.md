@@ -8,7 +8,7 @@
 |---|---|
 | 授权人（版权人） | **Raphael Boullay Le Fur** — GitHub [`clquwu`](https://github.com/clquwu) · 邮箱 `raphaelboullaylefur@proton.me` |
 | 上游项目 | [Cosmos Music Player](https://github.com/clquwu/Cosmos-Music-Player)（GPL-3.0，上游版权人；83 次提交中 82 次为其本人） |
-| 被授权项目 | **TingFi**（本仓库 `daxmate/qqplayer-swift`）及其衍生作品 |
+| 被授权项目 | **TingFi**（本仓库 `daxmate/tingfi`）及其衍生作品 |
 | 授权内容 | GPLv3 **§7 additional permission**：允许通过 **Apple App Store** 分发，不受与 GPL-3.0 冲突的平台条款（DRM 包装、设备数限制、Apple 单方下架权等）限制 |
 | 授权形式 | 电子邮件回复（回复我们 2026-09-14 发出的书面请求） |
 | 授权时间 | **2026-09-14 19:49（Asia/Shanghai）** |

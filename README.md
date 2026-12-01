@@ -76,7 +76,7 @@ Requirements: Xcode 16 or newer (26+ recommended) and Git; Swift packages are pi
 | 🖥️ macOS | TingFi 原生应用（仓库内 target，自行构建） | macOS 14.0+ |
 
 - **iOS 与 macOS 共享同一套 Core 逻辑**（数据库、播放引擎、歌词 / 跟唱、均衡器、元数据解析、本地化），两平台行为一致、同步演进。
-- 仓库：<https://github.com/daxmate/qqplayer-swift>（原 qqplayer-ios，2026-08-30 更名）
+- 仓库：<https://github.com/daxmate/tingfi>（原 qqplayer-ios，2026-08-30 更名）
 - 版号口径：仓库版号随仓库迭代（见 [CHANGELOG.md](CHANGELOG.md) 与 git tag），iOS 与 macOS 同源共用；App Store 上架版本按商店节奏单独发布。
 
 ---
@@ -394,7 +394,7 @@ TingFiApp.swift（iOS 入口）      TingFiMacApp.swift（macOS 入口）
 ### 📱 iOS（App Store 版同源）
 
 ```bash
-git clone git@github.com:daxmate/qqplayer-swift.git
+git clone git@github.com:daxmate/tingfi.git
 cd qqplayer-swift
 ```
 
@@ -569,7 +569,7 @@ LICENSE / NOTICE.md / PRIVACY.md
 ## 作者与联系 👥
 
 - **维护者：daxmate**（<https://github.com/daxmate>）
-- 问题、需求与建议：请在仓库提交 **issue**（<https://github.com/daxmate/qqplayer-swift/issues>）
+- 问题、需求与建议：请在仓库提交 **issue**（<https://github.com/daxmate/tingfi/issues>）
 - 上游作者联系方式见 [NOTICE.md](NOTICE.md)（仅供上游项目相关事宜）
 
 ---

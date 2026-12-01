@@ -25,7 +25,7 @@ struct MacUpdateFeedTests {
           "version": "\(version)",
           "publishedAt": "2026-11-30T05:02:34Z",
           "notesMarkdown": "\(notes)",
-          "releasePageURL": "https://github.com/daxmate/qqplayer-swift/releases/tag/v\(version)",
+          "releasePageURL": "https://github.com/daxmate/tingfi/releases/tag/v\(version)",
           "assets": {
             "arm64": \(arm),
             "x86_64": {"url":"https://www.daxmate.cn/downloads/QQPlayer-\(version)-x86_64.dmg","sha256":"\(shaIntel)","size":13150363}
@@ -45,15 +45,15 @@ struct MacUpdateFeedTests {
         if includeArm {
             let names = armAssetNames.isEmpty ? ["TingFi-\(version)-arm64.dmg"] : armAssetNames
             for name in names {
-                assets.append("{\"name\":\"\(name)\",\"browser_download_url\":\"https://github.com/daxmate/qqplayer-swift/releases/download/v\(version)/\(name)\",\"size\":4567}")
-                assets.append("{\"name\":\"\(name).sha256\",\"browser_download_url\":\"https://github.com/daxmate/qqplayer-swift/releases/download/v\(version)/\(name).sha256\"}")
+                assets.append("{\"name\":\"\(name)\",\"browser_download_url\":\"https://github.com/daxmate/tingfi/releases/download/v\(version)/\(name)\",\"size\":4567}")
+                assets.append("{\"name\":\"\(name).sha256\",\"browser_download_url\":\"https://github.com/daxmate/tingfi/releases/download/v\(version)/\(name).sha256\"}")
             }
         }
         let json = """
         {
           "tag_name": "v\(version)",
           "body": "\(body)",
-          "html_url": "https://github.com/daxmate/qqplayer-swift/releases/tag/v\(version)",
+          "html_url": "https://github.com/daxmate/tingfi/releases/tag/v\(version)",
           "assets": [\(assets.joined(separator: ","))]
         }
         """

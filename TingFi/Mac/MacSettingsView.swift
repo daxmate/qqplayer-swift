@@ -452,7 +452,7 @@ private struct MacAboutSettingsView: View {
                 .settingsAnchor(MacSettingsCatalog.aboutAppName)
 
                 Button {
-                    if let url = URL(string: "https://github.com/daxmate/qqplayer-swift") {
+                    if let url = URL(string: "https://github.com/daxmate/tingfi") {
                         NSWorkspace.shared.open(url)
                     }
                 } label: {

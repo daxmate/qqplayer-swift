@@ -207,7 +207,7 @@ struct LyricsSearchProvider: Sendable {
 
         var request = URLRequest(url: url)
         request.setValue(
-            "TingFi/1.0 (https://github.com/daxmate/qqplayer-ios)",
+            "TingFi/1.0 (https://github.com/daxmate/tingfi)",
             forHTTPHeaderField: "User-Agent"
         )
         request.timeoutInterval = 10

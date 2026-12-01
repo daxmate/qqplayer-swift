@@ -28,7 +28,7 @@ struct SettingsAboutView: View {
                 }
 
                 Button(action: {
-                    if let url = URL(string: "https://github.com/daxmate/qqplayer-ios") {
+                    if let url = URL(string: "https://github.com/daxmate/tingfi") {
                         AppLog.info(.ui, "🔗 Opening URL: \(url)")
                         UIApplication.shared.open(url)
                     } else {

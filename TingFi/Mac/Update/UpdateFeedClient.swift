@@ -17,7 +17,7 @@ struct UpdateFeedClient: Sendable {
 
         static let live = Endpoints(
             site: URL(string: "https://www.daxmate.cn/downloads/latest.json")!,
-            github: URL(string: "https://api.github.com/repos/daxmate/qqplayer-swift/releases/latest")!,
+            github: URL(string: "https://api.github.com/repos/daxmate/tingfi/releases/latest")!,
             siteTimeout: 5,
             githubTimeout: 3
         )

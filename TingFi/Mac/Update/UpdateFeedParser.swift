@@ -5,7 +5,7 @@
 //  两条更新源的 JSON 解析与结果合并（纯函数：只吃 Data / 返回模型，不联网）。
 //  契约见任务包 3 节：
 //    · 站点 GET https://www.daxmate.cn/downloads/latest.json
-//    · GitHub GET /repos/daxmate/qqplayer-swift/releases/latest
+//    · GitHub GET /repos/daxmate/tingfi/releases/latest
 //  资产名为 TingFi-（旧版 TingFi-）版本-架构.dmg，两类都认；sha256 旁文件同名加 .sha256 后缀。
 //
 
