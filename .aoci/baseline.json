@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T12:04:24Z",
+  "updated_at": "2026-12-01T12:36:08Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -6542,15 +6542,15 @@
     },
     "TingFi/Mac/MacPlayerView+PlayerSection.swift": {
       "role": "index",
-      "sha256": "41e92adfb62cb5be4b95528bdf757270d03f8850e9d95c645ea4cdeaa0125037",
-      "size": 15078,
-      "normalized_sha256": "41e92adfb62cb5be4b95528bdf757270d03f8850e9d95c645ea4cdeaa0125037"
+      "sha256": "d74d1281e6ddbb5bf919e044b8c003ec5371b57e9330d9bd7657a99ac3347c3b",
+      "size": 15096,
+      "normalized_sha256": "d74d1281e6ddbb5bf919e044b8c003ec5371b57e9330d9bd7657a99ac3347c3b"
     },
     "TingFi/Mac/MacPlayerView.swift": {
       "role": "index",
-      "sha256": "acae140d47827c92087462e0e8a19fb3c88945b8ac46d5c134978aa7a52d3f9e",
-      "size": 26856,
-      "normalized_sha256": "acae140d47827c92087462e0e8a19fb3c88945b8ac46d5c134978aa7a52d3f9e"
+      "sha256": "7796c1850ad81c8475ca139b666cbeba407f1de6c3a81e19faea31fd310ec194",
+      "size": 26870,
+      "normalized_sha256": "7796c1850ad81c8475ca139b666cbeba407f1de6c3a81e19faea31fd310ec194"
     },
     "TingFi/Mac/MacPlaylistDetailSheet.swift": {
       "role": "index",
