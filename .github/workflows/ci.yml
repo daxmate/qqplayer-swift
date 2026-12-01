@@ -270,6 +270,11 @@ jobs:
       - name: Run macOS view menu state harness
         run: bash scripts/run-mac-view-menu-tests.sh
 
+      # 旧版 QQPlayer.app 清理提示（2026-12-01 改名 TingFi）：候选路径 / 存在性 /
+      # 同版本去重 / 废纸篓失败分支。Mac 专属代码不编 iOS，沿用 swiftc 直编夹具。
+      - name: Run macOS legacy cleanup harness (path + prompt-once assertions)
+        run: bash scripts/run-legacy-cleanup-tests.sh
+
       - name: Build TingFiMac
         run: |
           set -o pipefail
