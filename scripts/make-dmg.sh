@@ -32,8 +32,8 @@ usage() {
   --version     版本号，例如 2.4.1（必需，卷名用 "TingFi <版本>"）
   --arch        arm64 或 x86_64（必需，仅用于产物命名）
   --out         输出目录（必需，不存在会自动创建）
-  --background  自定义背景图（660×540 PNG）；默认 assets/dmg/background.png。
-                同名 @2x（<name>@2x.png）存在则直接用，否则用 sips 放大到 1320×1080。
+  --background  自定义背景图（1x 660×540 / 2x 1320×1080，默认优先引用 2x）；默认 assets/dmg/background.png。
+                同名 @2x（<name>@2x.png）存在则一并拷入，但自定义背景仍按 1x 引用。
   -h, --help    显示本帮助
 
 只产出未签名 DMG；签名 / 公证 / staple 由 release 脚本负责。
@@ -85,19 +85,28 @@ esac
 [[ -f "$APP/Contents/Info.plist" ]] || die "不是有效的 .app（缺 Contents/Info.plist）：$APP"
 
 # 背景图：默认仓库 assets/dmg/，--background 可覆盖（为将来多语言留口）
+# BG_REF_NAME = .DS_Store 实际引用的文件名：默认优先 2x（Finder 会把背景拉伸铺满窗口，
+# 引用 1x 在 Retina 上会放大 2 倍导致文字发虚）；自定义背景一律回退 1x（见 below）。
 BG_1X=""
 BG_2X=""
+BG_REF_NAME="background.png"
 if [[ -n "$BG_SRC" ]]; then
   [[ -f "$BG_SRC" ]] || die "找不到背景图：$BG_SRC"
   BG_1X="$BG_SRC"
   if [[ "$BG_SRC" == *.png && -f "${BG_SRC%.png}@2x.png" ]]; then
     BG_2X="${BG_SRC%.png}@2x.png"
   fi
+  log "自定义背景按 1x 引用：$BG_REF_NAME"
 else
   BG_1X="$REPO_ROOT/assets/dmg/background.png"
   BG_2X="$REPO_ROOT/assets/dmg/background@2x.png"
   [[ -f "$BG_1X" ]] || die "找不到默认背景图：$BG_1X"
-  [[ -f "$BG_2X" ]] || die "找不到默认背景图：$BG_2X"
+  if [[ -f "$BG_2X" ]]; then
+    BG_REF_NAME="background@2x.png"
+  else
+    echo "WARN: 缺少 $BG_2X，回退引用 1x 背景（Retina 下可能发虚）" >&2
+    BG_2X=""
+  fi
 fi
 
 VOLNAME="TingFi $VER"
@@ -174,7 +183,7 @@ with timeout of 60 seconds
       set viewOptions to the icon view options of container window
       set arrangement of viewOptions to not arranged
       set icon size of viewOptions to 128
-      set background picture of viewOptions to file ".background:background.png"
+      set background picture of viewOptions to file ".background:$BG_REF_NAME"
       set shows icon preview of viewOptions to true
       set position of item "TingFi.app" of container window to {160, 240}
       set position of item "Applications" of container window to {500, 240}
@@ -200,19 +209,21 @@ fi
 if ! grep -a -q "bwsp" "$MOUNT_POINT/.DS_Store"; then
   die ".DS_Store 缺窗口设置（bwsp），拒绝产出布局不可复现的包"
 fi
-if ! grep -a -q "background.png" "$MOUNT_POINT/.DS_Store"; then
+if ! grep -a -q "$BG_REF_NAME" "$MOUNT_POINT/.DS_Store"; then
   die ".DS_Store 未记录背景图，拒绝产出白底包"
 fi
 
-# 布局完成后校验背景图高度 == 窗口内容区高度，防止再次出现底部标签被裁
+# 布局完成后校验**被引用**背景图的高度：2x 期望 WINDOW_H*2，1x 期望 WINDOW_H，
+# 防止再次出现底部标签被裁（Finder 会把背景拉伸铺满窗口内容区）
 check_bg_height() {
   local file="$1" expect="$2" actual
   actual="$(sips -g pixelHeight "$file" 2>/dev/null | awk '/pixelHeight/ {print $2}')"
   [[ "$actual" == "$expect" ]] || die "背景图高度 ${actual:-读取失败} ≠ 窗口内容高度 $expect：$file"
 }
-check_bg_height "$MOUNT_POINT/.background/background.png" "$WINDOW_H"
-if [[ -f "$MOUNT_POINT/.background/background@2x.png" ]]; then
-  check_bg_height "$MOUNT_POINT/.background/background@2x.png" "$((WINDOW_H * 2))"
+if [[ "$BG_REF_NAME" == *@2x.png ]]; then
+  check_bg_height "$MOUNT_POINT/.background/$BG_REF_NAME" "$((WINDOW_H * 2))"
+else
+  check_bg_height "$MOUNT_POINT/.background/$BG_REF_NAME" "$WINDOW_H"
 fi
 
 # 5) 卸载（重试 3 次，最后 force）
