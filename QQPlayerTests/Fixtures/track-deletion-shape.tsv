@@ -13,3 +13,5 @@
 #
 # 格式：路径<TAB>模式（trashItem | track-file-deletion），多个模式用逗号分隔
 QQPlayer/Services/TrackDeletionService.swift	trashItem,track-file-deletion
+# 旧版 App 清理（不是曲目删除）：把 /Applications/QQPlayer.app 移到废纸篓，与曲目库无关
+QQPlayer/Mac/MacLegacyAppCleanup.swift	trashItem

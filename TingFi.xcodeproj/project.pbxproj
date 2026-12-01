@@ -301,14 +301,14 @@
 			containerPortal = 2312D6042E6090E2007F756D /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 2312D60B2E6090E2007F756D;
-			remoteInfo = QQPlayer;
+			remoteInfo = TingFi;
 		};
 		BA18890A696F326C8CA4F998 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2312D6042E6090E2007F756D /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 2312D60B2E6090E2007F756D;
-			remoteInfo = QQPlayer;
+			remoteInfo = TingFi;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -2276,7 +2276,7 @@
 		};
 		70929B396E4287988D89DDD4 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = QQPlayer;
+			name = TingFi;
 			target = 2312D60B2E6090E2007F756D /* TingFi */;
 			targetProxy = BA18890A696F326C8CA4F998 /* PBXContainerItemProxy */;
 		};
@@ -2648,7 +2648,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = QQPlayer;
+				TEST_TARGET_NAME = TingFi;
 			};
 			name = Debug;
 		};
@@ -2667,7 +2667,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = QQPlayer;
+				TEST_TARGET_NAME = TingFi;
 			};
 			name = Release;
 		};
