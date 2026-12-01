@@ -294,6 +294,20 @@ struct MacPlayerView: View {
             karaoke.setLyrics(isIdlePlaceholder ? [] : (lyrics?.syncedLyrics ?? []))
             lyricsLoading = false
         }
+        // 占位态点播放：stableId 不变 → 上面的 task(id:) 不会重跑，跟唱行要在这里补注入；
+        // 占位出现时清空注入（静态歌词不得被 karaoke tick 驱动）。正常切歌仍由 task 负责。
+        .onChange(of: isIdlePlaceholder) { _, isPlaceholder in
+            if isPlaceholder {
+                karaoke.setLyrics([])
+            } else {
+                karaoke.setLyrics(lyrics?.syncedLyrics ?? [])
+            }
+        }
+        // 首次解析可能早于曲库就绪（DB/索引），收到刷新通知再解析一次；
+        // refreshIdleDisplay 内部「有 currentTrack 即清占位」，重复调用安全。
+        .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in
+            Task { await refreshIdleDisplay() }
+        }
         // 当前曲目标签被刮削保存（封面 forceRefreshArtwork 重写）后重拉封面（stableId 不变 task(id:) 不重载；2026-09-06 播放页封面不刷新修复）
         .onReceive(NotificationCenter.default.publisher(
             for: .tingfiArtworkRefreshed
