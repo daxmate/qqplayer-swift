@@ -73,6 +73,11 @@ struct MacPlayerView: View {
     /// 播放区可用宽度（窄面板降档用；由 `playerSection` 背景几何量一次，2026-11-17）。
     /// 分片：跨文件可见
     @State var playerSectionWidth: CGFloat = 0
+    /// 空闲态「上次播放」展示曲目（2026-12-01）：player.currentTrack == nil 时兜底显示，
+    /// 由 `refreshIdleDisplay()` 从 TingFiState / 播放历史解析；只读、不写状态、不加载音频。
+    @State private var idleDisplay: MacIdleLastPlayed.Display?
+    /// 占位解析是否已跑过（避免启动瞬间闪一下「从左侧选一首歌」引导文案）
+    @State var idleResolved = false
     /// 分隔条拖动坐标系：固定在播放页容器上，避免分隔条自身位移污染 translation（拖动抖动）
     private static let lyricsResizeCoordinateSpace = "macPlayerLyricsResize"
     /// 分隔条视觉细条高度（pt）
@@ -102,6 +107,56 @@ struct MacPlayerView: View {
         )
     }
 
+    // MARK: - 空闲态「上次播放」（2026-12-01）
+
+    /// 展示曲目：真实播放曲目优先；空闲时回退「上次播放」。
+    /// 只用来看 UI，不代表引擎里真的在放（进度/播放态仍读 player）。
+    var displayTrack: Track? {
+        track ?? idleDisplay?.track
+    }
+
+    /// 当前展示的是不是「上次播放」占位（不是真实正在播放的曲目）。
+    var isIdlePlaceholder: Bool {
+        track == nil && idleDisplay != nil
+    }
+
+    /// 展示用歌手名：占位曲目用解析结果，真实曲目用宿主传入值。
+    var displayArtistName: String? {
+        isIdlePlaceholder ? idleDisplay?.artistName : artistName
+    }
+
+    /// 解析占位曲目。只在没有真实播放曲目时做；有曲目立即清空占位。
+    /// 失败/无历史 → nil，保持原有空态（不吞错误：打日志便于现场排障）。
+    @MainActor
+    private func refreshIdleDisplay() async {
+        guard track == nil else {
+            idleDisplay = nil
+            idleResolved = true
+            return
+        }
+        defer { idleResolved = true }
+        if let display = MacIdleLastPlayed.loadDisplay() {
+            idleDisplay = display
+            AppLog.info(.ui, "🕘 Idle placeholder: \(display.track.title) (source=\(display.source.rawValue))")
+        } else {
+            idleDisplay = nil
+            AppLog.info(.ui, "🕘 Idle placeholder: none (no saved state / no play history)")
+        }
+    }
+
+    /// 播放键：占位态点击 = 播放「上次播放」这首。
+    /// 队列已恢复且包含它 → 沿用原队列；否则单曲播放（不伪造状态、不预加载）。
+    func handlePlayPause() {
+        guard isIdlePlaceholder, let display = idleDisplay else {
+            onPlayPause()
+            return
+        }
+        let queue = player.playbackQueue
+        let preserved = queue.contains { $0.stableId == display.track.stableId } ? queue : []
+        AppLog.info(.ui, "▶️ Resume last played from idle placeholder: \(display.track.title) queue=\(preserved.count)")
+        Task { await player.playTrack(display.track, queue: preserved) }
+    }
+
     var body: some View {
         GeometryReader { geo in
             // 竖向布局走自定义 Layout（不是 VStack）：面板是固定高度、播放区是弹性高度，
@@ -123,6 +178,7 @@ struct MacPlayerView: View {
                 MacLyricsView(
                     lyrics: lyrics,
                     currentTime: playbackTime,
+                    isStaticDisplay: isIdlePlaceholder,
                     isLoading: lyricsLoading,
                     isFullscreen: isLyricsFullscreen,
                     onToggleExpand: handleLyricsDoubleTap,
@@ -208,6 +264,12 @@ struct MacPlayerView: View {
             updateSpectrumTap()
         }
         .task(id: track?.stableId) {
+            await refreshIdleDisplay()
+        }
+        // 展示曲目（真实播放曲目 / 空闲“上次播放”）决定封面与歌词：
+        // 占位解析完成会改 displayTrack 的 id，从而重新触发本任务加载封面/歌词。
+        .task(id: displayTrack?.stableId) {
+            let track = displayTrack
             guard let track else {
                 artwork = nil
                 artworkTrackId = nil
@@ -228,7 +290,8 @@ struct MacPlayerView: View {
             lyricsLoading = true
             lyrics = await services.lyricsManager.getLyrics(for: track)
             // 跟唱：歌词行注入（句末自动停/单句循环/AB/上一句下一句依赖；对齐 iOS PlayerView:829）
-            karaoke.setLyrics(lyrics?.syncedLyrics ?? [])
+            // 空闲占位不注入：静态歌词不得被 karaoke tick 驱动（无高亮、不滚动）。
+            karaoke.setLyrics(isIdlePlaceholder ? [] : (lyrics?.syncedLyrics ?? []))
             lyricsLoading = false
         }
         // 当前曲目标签被刮削保存（封面 forceRefreshArtwork 重写）后重拉封面（stableId 不变 task(id:) 不重载；2026-09-06 播放页封面不刷新修复）

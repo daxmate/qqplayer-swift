@@ -21,6 +21,8 @@ struct MacLyricsView: View {
     @Environment(\.macWindowGlassActive) var windowGlassActive
     let lyrics: Lyrics?
     let currentTime: TimeInterval
+    /// 静态展示（空闲态「上次播放」）：只铺歌词，不做逐行高亮 / 自动滚动 / karaoke 驱动。
+    var isStaticDisplay = false
     let isLoading: Bool
     /// 是否大画面（跟唱或双击放大）：控制跟唱 mic 入口显示（普通态 mic 在播放区控制行）
     let isFullscreen: Bool

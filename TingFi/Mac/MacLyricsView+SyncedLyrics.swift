@@ -16,7 +16,10 @@ extension MacLyricsView {
     /// 分片：跨文件可见（原 private）
     func syncedView(_ lines: [LyricsLine]) -> some View {
         // 歌词轴时间（音频时间 - offset，web lyricTime 语义）：高亮行与跟唱 tick 同轴
-        let activeIndex = LyricTiming.activeLineIndex(time: currentTime - lyricOffset, in: lines)
+        // 空闲占位（isStaticDisplay）恒为 nil：不高亮、不自动滚动（用户拍板「显示但静态」）。
+        let activeIndex: Int? = isStaticDisplay
+            ? nil
+            : LyricTiming.activeLineIndex(time: currentTime - lyricOffset, in: lines)
         // 档位公式只做**首次测量前的 fallback**：测量到位后一律用高亮行实测高度
         let fallbackHalfHeight = LyricsCenterMetrics.rowHalfHeight(
             emphasis: 1.0,

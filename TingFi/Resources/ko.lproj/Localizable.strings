@@ -567,6 +567,8 @@
 "artist_load_failed" = "이 아티스트를 열지 못했습니다: %@";
 "playlist_create_failed" = "재생목록을 만들지 못했습니다: %@";
 "not_playing" = "재생 안 함";
+"last_played_badge" = "마지막 재생";
+"idle_empty_hint" = "왼쪽에서 곡을 선택해 재생을 시작하세요";
 "karaoke_mode_help" = "노래방 모드(속도 / 한 줄 반복 / AB 반복)";
 "lyrics" = "가사";
 "lyrics_loading" = "가사를 불러오는 중…";

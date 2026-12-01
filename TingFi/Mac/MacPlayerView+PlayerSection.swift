@@ -41,26 +41,42 @@ extension MacPlayerView {
             }
             .frame(width: 240, height: 240)
 
-            // Track info
+            // Track info（displayTrack：真实播放曲目优先；空闲时是「上次播放」占位）
             VStack(spacing: DesignTokens.space4) {
-                Text(track?.displayTitle ?? "not_playing".localized)
+                Text(displayTrack?.displayTitle ?? "not_playing".localized)
                     .font(.title3)
                     .fontWeight(.semibold)
                     .lineLimit(1)
-                Text(artistName ?? "")
+                Text(displayArtistName ?? "")
                     .font(.body)
                     .foregroundColor(.secondary)
                     .lineLimit(1)
+                if isIdlePlaceholder {
+                    // 只做标注，不改播放态：进度条仍停在 0:00，播放键点了才真正加载音频
+                    Text("last_played_badge".localized)
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                        .padding(.horizontal, DesignTokens.space8)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Color.secondary.opacity(0.15)))
+                } else if displayTrack == nil, idleResolved {
+                    Text("idle_empty_hint".localized)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: 320)
+                }
             }
 
             // Progress bar
             VStack(spacing: DesignTokens.space4) {
                 Slider(
                     value: Binding(
-                        get: { isDragging ? (dragTime ?? playbackTime) : playbackTime },
+                        get: { isDragging ? (dragTime ?? playbackTime) : (isIdlePlaceholder ? 0 : playbackTime) },
                         set: { dragTime = $0 }
                     ),
-                    in: 0 ... max(duration, 0.01),
+                    // 占位态进度条停在 0:00：不把上次进度当本次进度，也不允许 seek（未加载音频）
+                    in: 0 ... max(isIdlePlaceholder ? 0.01 : duration, 0.01),
                     onEditingChanged: { editing in
                         isDragging = editing
                         if !editing, let dragTime {
@@ -69,12 +85,12 @@ extension MacPlayerView {
                         }
                     }
                 )
-                .disabled(track == nil || duration <= 0)
+                .disabled(displayTrack == nil || isIdlePlaceholder || duration <= 0)
 
                 HStack {
-                    Text(MacTimeFormat.format(isDragging ? (dragTime ?? playbackTime) : playbackTime))
+                    Text(MacTimeFormat.format(isDragging ? (dragTime ?? playbackTime) : (isIdlePlaceholder ? 0 : playbackTime)))
                     Spacer()
-                    Text(MacTimeFormat.format(duration))
+                    Text(MacTimeFormat.format(isIdlePlaceholder ? 0 : duration))
                 }
                 .font(.caption)
                 .foregroundColor(.secondary)
@@ -89,21 +105,23 @@ extension MacPlayerView {
                         .font(.system(size: DesignTokens.font22))
                 }
                 .buttonStyle(.plain)
-                .disabled(track == nil)
+                // 占位态：队列没恢复时没有上一首可切（有队列则照常）
+                .disabled(displayTrack == nil || (isIdlePlaceholder && player.playbackQueue.isEmpty))
 
-                Button(action: onPlayPause) {
+                Button(action: handlePlayPause) {
                     Image(systemName: isPlaying ? "pause.circle.fill" : "play.circle.fill")
                         .font(.system(size: DesignTokens.font44))
                 }
                 .buttonStyle(.plain)
-                .disabled(track == nil)
+                // 占位态可点：点了才真正加载音频并续播这首「上次播放」
+                .disabled(displayTrack == nil)
 
                 Button(action: onNext) {
                     Image(systemName: "forward.fill")
                         .font(.system(size: DesignTokens.font22))
                 }
                 .buttonStyle(.plain)
-                .disabled(track == nil)
+                .disabled(displayTrack == nil || (isIdlePlaceholder && player.playbackQueue.isEmpty))
 
                 Divider().frame(height: 24)
 
@@ -126,7 +144,7 @@ extension MacPlayerView {
 
                 // 当前曲目收藏（红心）
                 Button {
-                    guard let track else { return }
+                    guard let track = displayTrack else { return }
                     try? appCoordinator.toggleFavorite(trackStableId: track.stableId)
                 } label: {
                     Image(systemName: currentTrackIsFavorite ? "heart.fill" : "heart")
@@ -134,7 +152,7 @@ extension MacPlayerView {
                 }
                 .buttonStyle(.plain)
                 .foregroundColor(currentTrackIsFavorite ? .pink : .secondary)
-                .disabled(track == nil)
+                .disabled(displayTrack == nil)
                 .help(currentTrackIsFavorite ? "remove_from_liked_songs".localized : "add_to_liked_songs".localized)
 
                 // 睡眠定时器：15/30/45/60 分钟，激活后可取消（切歌不清除）
@@ -172,7 +190,7 @@ extension MacPlayerView {
                 }
                 .buttonStyle(.plain)
                 .foregroundColor(.secondary)
-                .disabled(track == nil || player.playbackQueue.isEmpty)
+                .disabled(displayTrack == nil || player.playbackQueue.isEmpty)
                 .help("playing_queue".localized)
 
                 // 跟唱模式开关（双击歌词行的 iOS 语义在 Mac 上没有，给显式按钮）
@@ -184,7 +202,7 @@ extension MacPlayerView {
                 }
                 .buttonStyle(.plain)
                 .foregroundColor(karaoke.isKaraokeOn ? appAccentColor : .secondary)
-                .disabled(track == nil)
+                .disabled(displayTrack == nil)
                 .help("karaoke_mode_help".localized)
 
             }
@@ -215,8 +233,8 @@ extension MacPlayerView {
         .onChange(of: player.isPlaying) { _, _ in
             updateSpectrumTap()
         }
-        .onChange(of: track?.stableId) { _, _ in
-            // 切歌：新曲目无数据 → 清空，避免挂上一首的旧频谱
+        .onChange(of: displayTrack?.stableId) { _, _ in
+            // 切歌（含空闲占位解析完成）：新曲目无数据 → 清空，避免挂上一首的旧频谱
             updateSpectrumTap(preservingFrozenFrame: false)
         }
         // 视图离场/回场收尾（2026-09-12 审计 L4）：修复前 tap 只由 isPlaying/切歌/
@@ -254,7 +272,7 @@ extension MacPlayerView {
     // MARK: - Favorite
 
     private var currentTrackIsFavorite: Bool {
-        guard let track else { return false }
+        guard let track = displayTrack else { return false }
         return favoriteIds.contains(track.stableId)
     }
 

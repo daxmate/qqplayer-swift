@@ -567,6 +567,8 @@
 "artist_load_failed" = "No se pudo abrir este artista: %@";
 "playlist_create_failed" = "No se pudo crear la lista: %@";
 "not_playing" = "Sin reproducción";
+"last_played_badge" = "Última reproducción";
+"idle_empty_hint" = "Elige una canción a la izquierda para empezar a reproducir";
 "karaoke_mode_help" = "Modo karaoke (velocidad / bucle de una línea / bucle AB)";
 "lyrics" = "Letras";
 "lyrics_loading" = "Cargando letras…";

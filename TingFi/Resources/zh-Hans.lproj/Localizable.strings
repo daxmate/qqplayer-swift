@@ -601,6 +601,8 @@
 "artist_load_failed" = "打开歌手失败：%@";
 "playlist_create_failed" = "新建歌单失败：%@";
 "not_playing" = "未在播放";
+"last_played_badge" = "上次播放";
+"idle_empty_hint" = "从左侧选一首歌开始播放";
 "karaoke_mode_help" = "跟唱模式（倍速 / 单句循环 / AB 循环）";
 "lyrics" = "歌词";
 "lyrics_loading" = "歌词加载中…";

@@ -545,6 +545,8 @@
 "artist_load_failed" = "Impossible d'ouvrir cet artiste : %@";
 "playlist_create_failed" = "Impossible de créer la playlist : %@";
 "not_playing" = "Rien en lecture";
+"last_played_badge" = "Dernière lecture";
+"idle_empty_hint" = "Choisissez un morceau à gauche pour commencer la lecture";
 "karaoke_mode_help" = "Mode karaoké (vitesse / boucle de ligne / boucle AB)";
 "lyrics" = "Paroles";
 "lyrics_loading" = "Chargement des paroles…";

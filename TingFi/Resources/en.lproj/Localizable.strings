@@ -567,6 +567,8 @@
 "artist_load_failed" = "Couldn't open this artist: %@";
 "playlist_create_failed" = "Couldn't create the playlist: %@";
 "not_playing" = "Not Playing";
+"last_played_badge" = "Last played";
+"idle_empty_hint" = "Pick a song on the left to start playing";
 "karaoke_mode_help" = "Karaoke mode (speed / single-line loop / AB loop)";
 "lyrics" = "Lyrics";
 "lyrics_loading" = "Loading lyrics…";

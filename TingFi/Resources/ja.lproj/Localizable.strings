@@ -567,6 +567,8 @@
 "artist_load_failed" = "このアーティストを開けませんでした：%@";
 "playlist_create_failed" = "プレイリストを作成できませんでした：%@";
 "not_playing" = "停止中";
+"last_played_badge" = "前回再生";
+"idle_empty_hint" = "左の曲を選んで再生を開始";
 "karaoke_mode_help" = "カラオケモード（速度／1行リピート／ABリピート）";
 "lyrics" = "歌詞";
 "lyrics_loading" = "歌詞を読み込み中…";
