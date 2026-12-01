@@ -971,7 +971,7 @@ shared-singleton-budget-plan.md[TQ5L]: F:视图层单例收口下降预算账本
 simplified-to-traditional.baseline.tsv[TQ5L]: F:简→繁映射表逐键基线（码点升序，键与值 TSV），下沉改造前 dump | R:code:QQPlayerTests/CharacterMapResourceTests.swift | A:- | S:字节不可改；运行期表与 bundle 资源都须与此基线一致
 structural-budget-print-baseline.tsv[TQ4T]: F:裸 print( 存量棘轮基线 | R:code:QQPlayerTests/StructuralBudgetContractTests.swift | A:- | S:只减不增；口径见 StructuralBudgetRule.swift
 structural-budget-size-baseline.tsv[TQ4T]: F:超长文件（>600 行）存量棘轮基线 | R:code:QQPlayerTests/StructuralBudgetContractTests.swift | A:- | S:只减不增；新增未登记的超长文件即红
-track-deletion-shape.tsv[TQ4T]: F:曲目删除语义文件动作调用点白名单（trashItem / track-file-deletion） | R:code:QQPlayerTests/TrackDeletionShapeContractTests.swift | A:- | S:白名单外 trashItem 或 removeItem+deleteTrack( 同现即红
+track-deletion-shape.tsv[TQ4T]: F:曲目删除语义文件动作调用点白名单（trashItem / track-file-deletion），含旧版 App 清理的独立登记 | R:code:QQPlayerTests/TrackDeletionShapeContractTests.swift | A:- | S:白名单外 trashItem 或 removeItem+deleteTrack( 同现即红；MacLegacyAppCleanup 的 trashItem 只删旧 App 包，与曲目库无关，注释里注明后才可登记
 traditional-to-simplified.baseline.tsv[TQ5L]: F:繁→简映射表逐键基线（码点升序，键与值 TSV），下沉改造前 dump | R:code:QQPlayerTests/CharacterMapResourceTests.swift | A:- | S:字节不可改；运行期表与 bundle 资源都须与此基线一致
 view-data-access-baseline.tsv[TQ4T]: F:视图层 DatabaseManager 直连存量棘轮基线 | R:code:QQPlayerTests/ViewDataAccessContractTests.swift | A:- | S:只减不增；整改到 0 或文件消失必须删本行
 
@@ -1127,7 +1127,7 @@ UpdateVersion.swift[KG7T]: F:版本号解析与比较（纯逻辑）：容忍 v 
 main.swift[TQ6S]: F:MacViewMenuState 的 swiftc 断言主程序：默认三栏、两模式侧栏档位解释、切模式归一、播放条持久化（写盘/新实例读回） | R:code:QQPlayer/Mac/MacViewMenuState.swift | A:checks,expectTrue,expectEqual | S:仓库无 macOS 单测 target→沿用 swiftc 直编生产源码；断言用独立 UserDefaults suite，不污染真实域；档位断言要覆盖两套模式
 
 ===/<repository>/TingFi.xcodeproj/===
-project.pbxproj[FV8L]: F:Xcode 工程定义：target TingFi/TingFiMac/Share/SiriIntentsExtension/PlayerWidgetExtension/TingFiTests/TingFiSiriTests 与共享 scheme、构建配置、SwiftPM 依赖 | R:code:TingFi.xcodeproj/xcshareddata/xcschemes/TingFiMac.xcscheme | A:targets TingFi,TingFiMac | S:target 与工程名已改 TingFi，但 Bundle Identifier 全为 com.daxmate.qqplayer.* 未改（升级连续性），源码目录仍是 QQPlayer/；PRODUCT_MODULE_NAME 保持 QQPlayer/QQPlayerMac，别按 target 名改 import
+project.pbxproj[FV8L]: F:Xcode 工程定义：target TingFi/TingFiMac/Share/SiriIntentsExtension/PlayerWidgetExtension/TingFiTests/TingFiSiriTests 与共享 scheme、构建配置、SwiftPM 依赖 | R:code:TingFi.xcodeproj/xcshareddata/xcschemes/TingFiMac.xcscheme | A:targets TingFi,TingFiMac | S:target 与工程名已改 TingFi，但 Bundle Identifier 全为 com.daxmate.qqplayer.*（升级连续性），源码目录仍是 QQPlayer/；PRODUCT_MODULE_NAME 保持 QQPlayer/QQPlayerMac；Siri UI 测试的 TEST_TARGET_NAME 必须指 TingFi，漏改会报 UITargetAppPath missing
 
 ===/<repository>/TingFi.xcodeproj/project.xcworkspace/===
 contents.xcworkspacedata[FV5T]: F:工作区声明：仅自引用 TingFi.xcodeproj | R:- | A:- | S:-
