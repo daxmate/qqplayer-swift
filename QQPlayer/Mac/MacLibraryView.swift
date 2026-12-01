@@ -232,8 +232,16 @@ struct MacLibraryView: View {
                 // 交替行底色也要关：Table 默认按系统风格铺条纹灰底，压在整窗玻璃上就是
                 // 「歌曲列表没做进玻璃」的那一块（关闭时 .automatic = 改前外观）。
                 .alternatingRowBackgrounds(isWindowGlassActive ? .disabled : .automatic)
-                .navigationSplitViewColumnWidth(min: 320, ideal: 420, max: 600)
+                // 两栏版式下内容列是**唯一**弹性列（三栏时多余宽度由 detail 吸收）：
+                // 必须不给上限，否则整组被卡在 侧栏(≤280)+内容(≤600) ≈ 880 并居中，
+                // 窗口更宽时两侧露出的是窗口背景而不是分栏 —— 玻璃背景跟着分栏尺寸走，
+                // 于是两侧直接透明（2026-12-01 真机回归）。
+                .navigationSplitViewColumnWidth(min: 320, ideal: 700)
         }
+        // 显式铺满窗口：分栏内容宽可能小于窗口宽（用户拉宽窗口时），不铺满则整组居中；
+        // 玻璃层是 background 贴在 NavigationSplitView 上、尺寸跟随它，必须让它等于
+        // 窗口内容尺寸，才能保证任何宽度下都没有空白/透明边。
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         // 底部播放条：挂整窗 safeAreaInset（不是某一栏），列表/网格自动给它让出高度。
         // 玻璃判定沿用 MacLibraryView 的唯一实现 isWindowGlassActive，条子只按结果选材质。
         .safeAreaInset(edge: .bottom, spacing: 0) {
