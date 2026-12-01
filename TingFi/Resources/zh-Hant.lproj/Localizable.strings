@@ -1456,6 +1456,29 @@
 "reclaim_deselect_all" = "取消全選";
 "reclaim_not_restorable" = "無法恢復";
 
+/* ── 重複歌曲（2026-12-01 B4） ── */
+"duplicates_title" = "重複歌曲";
+"duplicates_entry" = "尋找重複歌曲…";
+"duplicates_description" = "找出完全相同或疑似重複的曲目（標題與歌手相同、時長接近）。macOS 可將副本移到垃圾桶，iOS 僅支援檢視。";
+"duplicates_scanning" = "正在掃描媒體庫…";
+"duplicates_empty" = "沒有發現重複歌曲。";
+"duplicates_empty_library" = "媒體庫還是空的。";
+"duplicates_summary" = "%d 組 · %d 首重複";
+"duplicates_group_summary" = "%d 首 · 可回收 %@";
+"duplicates_kind_exact" = "完全相同檔案";
+"duplicates_kind_likely" = "疑似重複";
+"duplicates_keep" = "保留";
+"duplicates_keep_hint" = "預設保留這一份（體積最大 / 音質最高）。";
+"duplicates_select_hint" = "勾選表示將刪除這一份。";
+"duplicates_selection_summary" = "已選擇 %d 首";
+"duplicates_delete_selected" = "移到垃圾桶（%d）";
+"duplicates_confirm_title" = "將重複歌曲移到垃圾桶？";
+"duplicates_confirm_message" = "將把 %d 個檔案（%@）移到垃圾桶，之後可從垃圾桶中恢復。";
+"duplicates_confirm_action" = "移到垃圾桶";
+"duplicates_delete_failed" = "%d 個檔案未能刪除，已保留在媒體庫中。";
+"duplicates_reveal_in_finder" = "在 Finder 中顯示";
+"duplicates_read_only_note" = "刪除重複歌曲僅在 macOS 上可用，目前裝置僅支援檢視。";
+
 /* MAS 批 2B（2026-10-29）：曲库根授权 + 旧库导入 */
 "library_access_section" = "文件夾訪問權限";
 "library_access_section_footer" = "macOS 只允許本 App 讀取你親自選擇的音樂文件夾；更換位置後需要重新授權。";

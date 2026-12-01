@@ -1131,6 +1131,29 @@
 "reclaim_deselect_all" = "전체 선택 해제";
 "reclaim_not_restorable" = "복원할 수 없음";
 
+/* ── 중복된 곡 (2026-12-01 B4) ── */
+"duplicates_title" = "중복된 곡";
+"duplicates_entry" = "중복된 곡 찾기…";
+"duplicates_description" = "동일하거나 중복일 가능성이 높은 트랙(제목과 아티스트가 같고 길이가 비슷함)을 찾습니다. macOS에서는 사본을 휴지통으로 이동할 수 있으며, iOS에서는 보기만 가능합니다.";
+"duplicates_scanning" = "라이브러리 검사 중…";
+"duplicates_empty" = "중복된 곡이 없습니다.";
+"duplicates_empty_library" = "라이브러리가 비어 있습니다.";
+"duplicates_summary" = "그룹 %d개 · 중복 파일 %d개";
+"duplicates_group_summary" = "%d곡 · %@ 확보 가능";
+"duplicates_kind_exact" = "완전히 동일한 파일";
+"duplicates_kind_likely" = "중복 가능성 있음";
+"duplicates_keep" = "유지";
+"duplicates_keep_hint" = "이 사본은 기본으로 유지됩니다(용량 최대 / 최고 음질).";
+"duplicates_select_hint" = "이 사본을 삭제 대상으로 표시합니다.";
+"duplicates_selection_summary" = "%d개 선택됨";
+"duplicates_delete_selected" = "휴지통으로 이동(%d)";
+"duplicates_confirm_title" = "중복된 곡을 휴지통으로 이동할까요?";
+"duplicates_confirm_message" = "%d개 파일(%@)이 휴지통으로 이동되며, 휴지통에서 복원할 수 있습니다.";
+"duplicates_confirm_action" = "휴지통으로 이동";
+"duplicates_delete_failed" = "%d개 파일을 삭제하지 못해 라이브러리에 유지했습니다.";
+"duplicates_reveal_in_finder" = "Finder에서 보기";
+"duplicates_read_only_note" = "중복 삭제는 macOS에서만 사용할 수 있습니다. 이 기기에서는 보기만 가능합니다.";
+
 /* MAS 批 2B（2026-10-29）：曲库根授权 + 旧库导入 */
 "library_access_section" = "폴더 접근";
 "library_access_section_footer" = "macOS에서는 이 앱이 선택한 음악 폴더만 읽을 수 있습니다. 라이브러리를 옮긴 뒤 다시 접근을 허용하세요.";

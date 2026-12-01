@@ -1131,6 +1131,29 @@
 "reclaim_deselect_all" = "Deseleccionar todo";
 "reclaim_not_restorable" = "No se puede restaurar";
 
+/* ── Canciones duplicadas (2026-12-01 B4) ── */
+"duplicates_title" = "Canciones duplicadas";
+"duplicates_entry" = "Buscar canciones duplicadas…";
+"duplicates_description" = "Busca pistas idénticas o que probablemente sean duplicadas (mismo título y artista, duración similar). En macOS puedes mover las copias a la Papelera; en iOS esta vista es solo de lectura.";
+"duplicates_scanning" = "Analizando la biblioteca…";
+"duplicates_empty" = "No se han encontrado canciones duplicadas.";
+"duplicates_empty_library" = "La biblioteca está vacía.";
+"duplicates_summary" = "%d grupo(s) · %d archivo(s) duplicado(s)";
+"duplicates_group_summary" = "%d canciones · %@ recuperables";
+"duplicates_kind_exact" = "Archivo idéntico";
+"duplicates_kind_likely" = "Probable duplicado";
+"duplicates_keep" = "Conservar";
+"duplicates_keep_hint" = "Esta copia se conserva de forma predeterminada (la de mayor tamaño / mejor calidad).";
+"duplicates_select_hint" = "Marca esta copia para eliminarla.";
+"duplicates_selection_summary" = "%d seleccionadas";
+"duplicates_delete_selected" = "Mover a la Papelera (%d)";
+"duplicates_confirm_title" = "¿Mover las canciones duplicadas a la Papelera?";
+"duplicates_confirm_message" = "Se moverán %d archivo(s) (%@) a la Papelera y podrás restaurarlos desde la Papelera.";
+"duplicates_confirm_action" = "Mover a la Papelera";
+"duplicates_delete_failed" = "No se han podido eliminar %d archivo(s); se han conservado en la biblioteca.";
+"duplicates_reveal_in_finder" = "Mostrar en Finder";
+"duplicates_read_only_note" = "La eliminación de duplicados está disponible en macOS. Este dispositivo solo permite revisarlos.";
+
 /* MAS 批 2B（2026-10-29）：曲库根授权 + 旧库导入 */
 "library_access_section" = "Acceso a carpetas";
 "library_access_section_footer" = "macOS solo permite a esta app leer la carpeta de música que elijas. Concede acceso de nuevo después de mover la biblioteca.";

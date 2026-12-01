@@ -1131,6 +1131,29 @@
 "reclaim_deselect_all" = "すべて選択解除";
 "reclaim_not_restorable" = "復元できません";
 
+/* ── 重複した曲（2026-12-01 B4） ── */
+"duplicates_title" = "重複した曲";
+"duplicates_entry" = "重複した曲を検索…";
+"duplicates_description" = "同一、または重複の可能性が高い曲（タイトルとアーティストが同じで長さが近いもの）を検索します。macOS ではコピーをゴミ箱に移動できます。iOS では閲覧のみです。";
+"duplicates_scanning" = "ライブラリをスキャン中…";
+"duplicates_empty" = "重複した曲は見つかりませんでした。";
+"duplicates_empty_library" = "ライブラリは空です。";
+"duplicates_summary" = "%d グループ · 重複ファイル %d 個";
+"duplicates_group_summary" = "%d 曲 · %@ 回収可能";
+"duplicates_kind_exact" = "完全に同一のファイル";
+"duplicates_kind_likely" = "重複の可能性あり";
+"duplicates_keep" = "保持";
+"duplicates_keep_hint" = "このコピーは既定で保持されます（サイズ最大 / 最高音質）。";
+"duplicates_select_hint" = "このコピーを削除対象にします。";
+"duplicates_selection_summary" = "%d 件選択中";
+"duplicates_delete_selected" = "ゴミ箱に移動（%d）";
+"duplicates_confirm_title" = "重複した曲をゴミ箱に移動しますか？";
+"duplicates_confirm_message" = "%d 個のファイル（%@）をゴミ箱に移動します。ゴミ箱から復元できます。";
+"duplicates_confirm_action" = "ゴミ箱に移動";
+"duplicates_delete_failed" = "%d 個のファイルを削除できなかったため、ライブラリに保持しました。";
+"duplicates_reveal_in_finder" = "Finder で表示";
+"duplicates_read_only_note" = "重複の削除は macOS でのみ利用できます。このデバイスでは閲覧のみ可能です。";
+
 /* MAS 批 2B（2026-10-29）：曲库根授权 + 旧库导入 */
 "library_access_section" = "フォルダアクセス";
 "library_access_section_footer" = "macOSでは、このアプリは選択した音楽フォルダのみ読み取れます。ライブラリを移動した後は再度アクセスを許可してください。";

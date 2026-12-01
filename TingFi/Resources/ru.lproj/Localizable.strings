@@ -1126,6 +1126,29 @@
 "reclaim_deselect_all" = "Снять выделение";
 "reclaim_not_restorable" = "Не восстановить";
 
+/* ── Дубликаты песен (2026-12-01 B4) ── */
+"duplicates_title" = "Дубликаты песен";
+"duplicates_entry" = "Найти дубликаты песен…";
+"duplicates_description" = "Находит треки, которые полностью совпадают или, вероятно, являются дубликатами (одинаковые название и исполнитель, похожая длительность). В macOS копии можно переместить в Корзину; в iOS этот экран доступен только для просмотра.";
+"duplicates_scanning" = "Сканирование медиатеки…";
+"duplicates_empty" = "Дубликаты песен не найдены.";
+"duplicates_empty_library" = "Медиатека пуста.";
+"duplicates_summary" = "Групп: %d · файлов-дубликатов: %d";
+"duplicates_group_summary" = "Песен: %d · можно освободить %@";
+"duplicates_kind_exact" = "Идентичный файл";
+"duplicates_kind_likely" = "Вероятный дубликат";
+"duplicates_keep" = "Оставить";
+"duplicates_keep_hint" = "Эта копия сохраняется по умолчанию (самая большая / с лучшим качеством).";
+"duplicates_select_hint" = "Отметить эту копию для удаления.";
+"duplicates_selection_summary" = "Выбрано: %d";
+"duplicates_delete_selected" = "Переместить в Корзину (%d)";
+"duplicates_confirm_title" = "Переместить дубликаты песен в Корзину?";
+"duplicates_confirm_message" = "В Корзину будет перемещено файлов: %d (%@). Восстановить их можно из Корзины.";
+"duplicates_confirm_action" = "Переместить в Корзину";
+"duplicates_delete_failed" = "Не удалось удалить файлов: %d — они остались в медиатеке.";
+"duplicates_reveal_in_finder" = "Показать в Finder";
+"duplicates_read_only_note" = "Удаление дубликатов доступно в macOS. На этом устройстве доступен только просмотр.";
+
 /* MAS 批 2B（2026-10-29）：曲库根授权 + 旧库导入 */
 "library_access_section" = "Доступ к папке";
 "library_access_section_footer" = "macOS разрешает этому приложению читать только выбранную вами музыкальную папку. После переноса папки разрешите доступ заново.";

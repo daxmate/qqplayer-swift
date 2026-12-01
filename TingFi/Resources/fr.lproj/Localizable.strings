@@ -1129,6 +1129,29 @@
 "reclaim_deselect_all" = "Tout désélectionner";
 "reclaim_not_restorable" = "Non restaurable";
 
+/* ── Morceaux en double (2026-12-01 B4) ── */
+"duplicates_title" = "Morceaux en double";
+"duplicates_entry" = "Rechercher les morceaux en double…";
+"duplicates_description" = "Recherche les pistes identiques ou probablement en double (même titre et artiste, durée similaire). Sur macOS, vous pouvez déplacer les copies dans la corbeille ; sur iOS, cette vue est en lecture seule.";
+"duplicates_scanning" = "Analyse de la bibliothèque…";
+"duplicates_empty" = "Aucun morceau en double trouvé.";
+"duplicates_empty_library" = "La bibliothèque est vide.";
+"duplicates_summary" = "%d groupe(s) · %d fichier(s) en double";
+"duplicates_group_summary" = "%d morceaux · %@ récupérables";
+"duplicates_kind_exact" = "Fichier identique";
+"duplicates_kind_likely" = "Doublon probable";
+"duplicates_keep" = "Conserver";
+"duplicates_keep_hint" = "Cette copie est conservée par défaut (la plus volumineuse / la meilleure qualité).";
+"duplicates_select_hint" = "Marquer cette copie pour suppression.";
+"duplicates_selection_summary" = "%d sélectionné(s)";
+"duplicates_delete_selected" = "Déplacer dans la corbeille (%d)";
+"duplicates_confirm_title" = "Déplacer les morceaux en double dans la corbeille ?";
+"duplicates_confirm_message" = "%d fichier(s) (%@) seront déplacés dans la corbeille et vous pourrez les restaurer depuis la corbeille.";
+"duplicates_confirm_action" = "Déplacer dans la corbeille";
+"duplicates_delete_failed" = "%d fichier(s) n'ont pas pu être supprimés et ont été conservés dans la bibliothèque.";
+"duplicates_reveal_in_finder" = "Afficher dans le Finder";
+"duplicates_read_only_note" = "La suppression des doublons est disponible sur macOS. Cet appareil permet seulement de les consulter.";
+
 /* MAS 批 2B（2026-10-29）：曲库根授权 + 旧库导入 */
 "library_access_section" = "Accès au dossier";
 "library_access_section_footer" = "macOS autorise cette app à lire uniquement le dossier musical que vous choisissez. Autorisez à nouveau après un déplacement.";
