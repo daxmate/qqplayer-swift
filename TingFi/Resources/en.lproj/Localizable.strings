@@ -1380,3 +1380,12 @@
 "update.error.checksum" = "The downloaded file didn't match the expected checksum. It was deleted; please try again.";
 "update.error.signature" = "The downloaded file didn't pass the security check. You can still open it from its folder.";
 "update.error.missing_asset" = "This version doesn't have a download for your Mac.";
+
+"library_backup_entry" = "Export Library Backup…";
+"library_backup_description" = "Saves library metadata, favorites, playlists, and safe playback settings to a single JSON file for archiving or migration. Audio files are not included, and this version does not restore backups automatically.";
+"library_backup_exporting" = "Exporting Library Backup…";
+"library_backup_done_title" = "Backup Exported";
+"library_backup_done_message" = "Saved %1$d tracks and %2$d playlists to a %3$@ file.";
+"library_backup_share_action" = "Share…";
+"library_backup_failed_title" = "Backup Export Failed";
+"library_backup_failed_message" = "The backup could not be created. %@";

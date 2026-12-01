@@ -277,6 +277,7 @@
 		C42D9172DA464D96BC41BF47 /* MacWindowGlassArtworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */; };
 		43483F7B96E74A8186B05B63 /* M3UPlaylistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */; };
 		7A7952D948824D1F83E50598 /* DuplicateDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */; };
+		AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -603,6 +604,7 @@
 		968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacWindowGlassArtworkTests.swift; sourceTree = "<group>"; };
 		EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = M3UPlaylistTests.swift; sourceTree = "<group>"; };
 		A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DuplicateDetectorTests.swift; sourceTree = "<group>"; };
+		1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryBackupTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -633,6 +635,7 @@
 				Mac/MacLegacyAppCleanup.swift,
 				Mac/MacLegacyLibraryImporter.swift,
 				Mac/MacLibraryAccessGate.swift,
+				Mac/MacLibraryBackupActions.swift,
 				Mac/MacLibraryRoot.swift,
 				Mac/MacLibraryRootAccess.swift,
 				Mac/MacLibrarySettingsView.swift,
@@ -819,8 +822,12 @@
 				Mac/MacKaraokeControlBar.swift,
 				Mac/MacKeyboardShortcuts.swift,
 				Mac/MacLegacyAppCleanup.swift,
+				Mac/MacLibraryBackupActions.swift,
 				Mac/MacM3UActions.swift,
 				"Services/AppCoordinator+M3U.swift",
+				Services/LibraryBackupBuilder.swift,
+				Services/LibraryBackupExportService.swift,
+				Services/LibraryBackupModels.swift,
 				Services/M3UCodec.swift,
 				Services/M3UPlaylistMatching.swift,
 				Services/MacIdleLastPlayed.swift,
@@ -1695,6 +1702,7 @@
 				968DBE075840481FAACFAA3E /* MacWindowGlassArtworkTests.swift */,
 				EE42F451A938409785F15F91 /* M3UPlaylistTests.swift */,
 				A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */,
+				1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2273,6 +2281,7 @@
 				C42D9172DA464D96BC41BF47 /* MacWindowGlassArtworkTests.swift in Sources */,
 				43483F7B96E74A8186B05B63 /* M3UPlaylistTests.swift in Sources */,
 				7A7952D948824D1F83E50598 /* DuplicateDetectorTests.swift in Sources */,
+				AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

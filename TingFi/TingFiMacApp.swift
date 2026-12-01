@@ -113,6 +113,8 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 struct TingFiMacApp: App {
     @NSApplicationDelegateAdaptor(MacAppDelegate.self) private var appDelegate
     @State private var deleteSettings = DeleteSettings.load()
+    /// 文件菜单「导出曲库备份…」的进行中状态（菜单项据 isExporting 禁用并换文案）。
+    @State private var libraryBackupController = MacLibraryBackupController()
     /// 语言选择（设置 → 外观 → 语言）：变化时主窗内容重建、菜单文案随 body 重算
     @AppStorage(AppLanguage.storageKey) private var appLanguageRaw = ""
     /// 语言切换用的视图标识（空字符串 = 跟随系统）
@@ -357,6 +359,18 @@ struct TingFiMacApp: App {
                 } label: {
                     Text("refresh_library".localized)
                 }
+
+                Divider()
+                Button {
+                    libraryBackupController.exportBackup()
+                } label: {
+                    Text(
+                        libraryBackupController.isExporting
+                            ? "library_backup_exporting".localized
+                            : "library_backup_entry".localized
+                    )
+                }
+                .disabled(libraryBackupController.isExporting)
             }
             // 编辑菜单保留系统默认（撤销/剪切/复制/粘贴/全选/自动填充）。
             // 只补「查找…」：把当前窗口搜索框交成第一焦点。

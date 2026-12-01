@@ -62,6 +62,9 @@ struct SettingsLibraryView: View {
             }
             .glassClearRowBackground()
 
+            // 导出曲库备份（2026-12-01 B10）：入口 + 进行中/成功/失败态，导出逻辑在 Services。
+            LibraryBackupSettingsSection()
+
             Section {
                 ForEach($deleteSettings.homeSections) { $section in
                     HStack {

@@ -1384,3 +1384,12 @@
 "update.error.checksum" = "下载的文件与预期校验值不符，已删除，请重试。";
 "update.error.signature" = "下载的文件未通过安全检查。你仍可以从所在文件夹手动打开。";
 "update.error.missing_asset" = "这个版本没有适用于你 Mac 的下载。";
+
+"library_backup_entry" = "导出曲库备份…";
+"library_backup_description" = "把曲库元数据、收藏、歌单与安全播放设置保存为一个 JSON 文件，便于存档或迁移。不包含音频文件，本版本也不支持自动恢复。";
+"library_backup_exporting" = "正在导出曲库备份…";
+"library_backup_done_title" = "备份已导出";
+"library_backup_done_message" = "已保存 %1$d 首歌曲、%2$d 个歌单，文件大小 %3$@。";
+"library_backup_share_action" = "分享…";
+"library_backup_failed_title" = "备份导出失败";
+"library_backup_failed_message" = "无法创建备份文件。%@";
