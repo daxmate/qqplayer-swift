@@ -1,0 +1,146 @@
+//
+//  MacIdleLastPlayedTests.swift
+//  TingFiTests
+//
+//  空闲态「上次播放」兜底（2026-12-01）：选择优先级纯逻辑 + 无副作用契约。
+//  只覆盖纯函数 / 源码契约；UI 呈现（标注、进度条 0:00、静态歌词）由真机验收。
+//
+
+import Foundation
+import Testing
+
+@testable import TingFi
+
+struct MacIdleLastPlayedTests {
+    private func makeTrack(_ stableId: String, title: String = "花海") -> Track {
+        Track(stableId: stableId, title: title, path: "/tmp/\(stableId).flac")
+    }
+
+    @Test("currentTrack 有值时优先用 currentTrack（不查状态/历史）")
+    func prefersCurrentTrack() {
+        let current = makeTrack("current", title: "正在播放")
+        let selection = MacIdleLastPlayed.select(
+            currentTrack: current,
+            savedStableId: "saved",
+            lookupSavedTrack: { _ in
+                Issue.record("currentTrack 已命中时不应再查 TingFiState")
+                return nil
+            },
+            history: [makeTrack("history")]
+        )
+        #expect(selection?.track.stableId == "current")
+        #expect(selection?.source == .current)
+    }
+
+    @Test("TingFiState 的 stableId 能查到曲目时用它")
+    func usesSavedState() {
+        let saved = makeTrack("saved", title: "上次的歌")
+        let selection = MacIdleLastPlayed.select(
+            currentTrack: nil,
+            savedStableId: "saved",
+            lookupSavedTrack: { $0 == "saved" ? saved : nil },
+            history: [makeTrack("history")]
+        )
+        #expect(selection?.track.stableId == "saved")
+        #expect(selection?.source == .savedState)
+    }
+
+    @Test("TingFiState 指向已删除曲目 → 跳过，降到播放历史")
+    func skipsDeletedSavedTrack() {
+        let selection = MacIdleLastPlayed.select(
+            currentTrack: nil,
+            savedStableId: "deleted",
+            lookupSavedTrack: { _ in nil },
+            history: [makeTrack("history-1"), makeTrack("history-2")]
+        )
+        #expect(selection?.track.stableId == "history-1")
+        #expect(selection?.source == .history)
+    }
+
+    @Test("没有状态时用播放历史最近一条")
+    func fallsBackToHistory() {
+        let selection = MacIdleLastPlayed.select(
+            currentTrack: nil,
+            savedStableId: nil,
+            lookupSavedTrack: { _ in nil },
+            history: [makeTrack("recent")]
+        )
+        #expect(selection?.track.stableId == "recent")
+        #expect(selection?.source == .history)
+    }
+
+    @Test("状态/历史都没有 → nil（调用方保持空态）")
+    func returnsNilWhenNothingAvailable() {
+        let selection = MacIdleLastPlayed.select(
+            currentTrack: nil,
+            savedStableId: nil,
+            lookupSavedTrack: { _ in nil },
+            history: []
+        )
+        #expect(selection == nil)
+    }
+
+    @Test("选择过程不写 TingFiState（无副作用）")
+    func doesNotMutateSavedState() {
+        let defaults = UserDefaults.standard
+        let before = defaults.dictionary(forKey: MacIdleLastPlayed.stateDefaultsKey)
+        _ = MacIdleLastPlayed.select(
+            currentTrack: nil,
+            savedStableId: "x",
+            lookupSavedTrack: { _ in nil },
+            history: []
+        )
+        let after = defaults.dictionary(forKey: MacIdleLastPlayed.stateDefaultsKey)
+        // 逐字段比较（值含 Date / 数组，AnyHashable 转换不可靠）
+        #expect(String(describing: before) == String(describing: after))
+    }
+
+    // MARK: - 源码契约：兜底模块不得触达播放引擎 / 音频会话 / 落盘
+
+    /// 兜底展示必须纯只读：一旦这里出现 savePlayerState / loadTrack / AVAudioSession，
+    /// 就会出现「打开 App 就覆盖上次状态 / 偷偷加载音频」的回归。
+    @Test("兜底模块不调用播放引擎 / 音频会话 / 状态落盘")
+    func idleModuleHasNoPlaybackSideEffects() throws {
+        let source = try Self.codeOnly(Self.read(relativePath: "TingFi/Services/MacIdleLastPlayed.swift"))
+        for forbidden in ["savePlayerState", "loadTrack", "AVAudioSession", "PlayerEngine", "setActive"] {
+            #expect(!source.contains(forbidden), "MacIdleLastPlayed 不应出现 \(forbidden)")
+        }
+    }
+
+    // MARK: - 文件读取
+
+    private static var repositoryRoot: URL {
+        URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+    }
+
+    private static func read(relativePath: String) throws -> String {
+        let url = repositoryRoot.appendingPathComponent(relativePath)
+        return try String(contentsOf: url, encoding: .utf8)
+    }
+
+    /// 去掉注释（// 与 /* */），只看真实代码：注释里提到这些名字是允许的。
+    private static func codeOnly(_ text: String) -> String {
+        var result = ""
+        var isBlockComment = false
+        for rawLine in text.split(separator: "\n", omittingEmptySubsequences: false) {
+            let line = String(rawLine)
+            if isBlockComment {
+                if let end = line.range(of: "*/") {
+                    isBlockComment = false
+                    result += line[end.upperBound...] + "\n"
+                }
+                continue
+            }
+            if let start = line.range(of: "/*") {
+                isBlockComment = true
+                result += line[..<start.lowerBound] + "\n"
+                continue
+            }
+            let code = line.split(separator: "//", maxSplits: 1, omittingEmptySubsequences: false).first ?? ""
+            result += code + "\n"
+        }
+        return result
+    }
+}

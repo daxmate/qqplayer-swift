@@ -413,13 +413,18 @@ class PlayerEngine: NSObject {
     }
 
     func restoreUIStateOnly() async {
-        guard let playerStateDict = UserDefaults.standard.dictionary(forKey: "TingFiState") else {
+        // 入口先落一条日志（2026-12-01）：现场要能区分「根本没被调用」与
+        // 「调用了但在下面某个 guard 早退」——此前两者都看不到任何痕迹。
+        let rawState = UserDefaults.standard.dictionary(forKey: "TingFiState")
+        AppLog.info(.general, "🔄 restoreUIStateOnly begin (hasState=\(rawState != nil))")
+
+        guard let playerStateDict = rawState else {
             AppLog.info(.general, "📭 No saved player state found in UserDefaults")
             return
         }
 
         guard let lastSavedAt = playerStateDict["lastSavedAt"] as? Date else {
-            AppLog.warn(.general, "🚫 Invalid saved state format")
+            AppLog.warn(.general, "🚫 Invalid saved state format (keys=\(playerStateDict.keys.sorted()))")
             return
         }
 
@@ -434,7 +439,7 @@ class PlayerEngine: NSObject {
 
         // Find the current track by stable ID
         guard let currentTrackStableId = playerStateDict["currentTrackStableId"] as? String else {
-            AppLog.warn(.general, "🚫 No current track in saved state")
+            AppLog.warn(.general, "🚫 No current track in saved state (savedAt=\(lastSavedAt))")
             return
         }
 
