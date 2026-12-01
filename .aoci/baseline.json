@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-01T00:54:22Z",
+  "updated_at": "2026-12-01T00:58:34Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -740,9 +740,9 @@
     },
     "QQPlayer/Mac/MacLibraryView.swift": {
       "role": "index",
-      "sha256": "4b4a750d89e039bfb113c5e52bf4c20a1f6f46ac214ec549c61bd283bfdda858",
-      "size": 30885,
-      "normalized_sha256": "4b4a750d89e039bfb113c5e52bf4c20a1f6f46ac214ec549c61bd283bfdda858"
+      "sha256": "ff0011b002e31eb6ca93f0870e422e7d7065161299d4cd9f12ee2f757bda1aab",
+      "size": 30903,
+      "normalized_sha256": "ff0011b002e31eb6ca93f0870e422e7d7065161299d4cd9f12ee2f757bda1aab"
     },
     "QQPlayer/Mac/MacLyricsOverlay.swift": {
       "role": "index",
@@ -5894,9 +5894,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "547dca82c36c595bdf7636421a3834a3a81b630999919c6cc0cb305ad9d178c4",
-      "size": 472854,
-      "normalized_sha256": "547dca82c36c595bdf7636421a3834a3a81b630999919c6cc0cb305ad9d178c4"
+      "sha256": "f456c1499402ae502fc2b0ba4ee5a6a0c36b9b4c292d031a40c6ed851a00f322",
+      "size": 472873,
+      "normalized_sha256": "f456c1499402ae502fc2b0ba4ee5a6a0c36b9b4c292d031a40c6ed851a00f322"
     },
     "aoci.meta.txt": {
       "role": "index",
