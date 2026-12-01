@@ -32,8 +32,8 @@ usage() {
   --version     版本号，例如 2.4.1（必需，卷名用 "TingFi <版本>"）
   --arch        arm64 或 x86_64（必需，仅用于产物命名）
   --out         输出目录（必需，不存在会自动创建）
-  --background  自定义背景图（660×420 PNG）；默认 assets/dmg/background.png。
-                同名 @2x（<name>@2x.png）存在则直接用，否则用 sips 放大到 1320×840。
+  --background  自定义背景图（660×540 PNG）；默认 assets/dmg/background.png。
+                同名 @2x（<name>@2x.png）存在则直接用，否则用 sips 放大到 1320×1080。
   -h, --help    显示本帮助
 
 只产出未签名 DMG；签名 / 公证 / staple 由 release 脚本负责。
@@ -107,6 +107,11 @@ MOUNT_POINT="/Volumes/$VOLNAME"
 
 mkdir -p "$OUT_DIR"
 
+# 窗口内容区尺寸（px @1x）：必须与背景图一致，否则 Finder 会裁掉底部标签。
+# bounds 640 是整窗高度，Finder 扣掉标题栏/状态栏后内容区约 540。
+WINDOW_W=660
+WINDOW_H=540
+
 TMP_BASE="$(mktemp -d "/tmp/tingfi-dmg.${ARCH}.XXXXXX")"
 STAGE="$TMP_BASE/stage"
 TMP_DMG="$TMP_BASE/$NAME-rw.dmg"
@@ -131,7 +136,7 @@ cp "$BG_1X" "$STAGE/.background/background.png"
 if [[ -n "$BG_2X" ]]; then
   cp "$BG_2X" "$STAGE/.background/background@2x.png"
 else
-  sips -z 840 1320 "$BG_1X" --out "$STAGE/.background/background@2x.png" >/dev/null
+  sips -z "$((WINDOW_H * 2))" "$((WINDOW_W * 2))" "$BG_1X" --out "$STAGE/.background/background@2x.png" >/dev/null
 fi
 
 # 2) 临时可写镜像
@@ -165,14 +170,14 @@ with timeout of 60 seconds
       set current view of container window to icon view
       set toolbar visible of container window to false
       set statusbar visible of container window to false
-      set the bounds of container window to {100, 100, 760, 520}
+      set the bounds of container window to {100, 100, 760, 640}
       set viewOptions to the icon view options of container window
       set arrangement of viewOptions to not arranged
       set icon size of viewOptions to 128
       set background picture of viewOptions to file ".background:background.png"
       set shows icon preview of viewOptions to true
-      set position of item "TingFi.app" of container window to {160, 250}
-      set position of item "Applications" of container window to {500, 250}
+      set position of item "TingFi.app" of container window to {160, 240}
+      set position of item "Applications" of container window to {500, 240}
       update without registering applications
       delay 1
       close container window
@@ -197,6 +202,17 @@ if ! grep -a -q "bwsp" "$MOUNT_POINT/.DS_Store"; then
 fi
 if ! grep -a -q "background.png" "$MOUNT_POINT/.DS_Store"; then
   die ".DS_Store 未记录背景图，拒绝产出白底包"
+fi
+
+# 布局完成后校验背景图高度 == 窗口内容区高度，防止再次出现底部标签被裁
+check_bg_height() {
+  local file="$1" expect="$2" actual
+  actual="$(sips -g pixelHeight "$file" 2>/dev/null | awk '/pixelHeight/ {print $2}')"
+  [[ "$actual" == "$expect" ]] || die "背景图高度 ${actual:-读取失败} ≠ 窗口内容高度 $expect：$file"
+}
+check_bg_height "$MOUNT_POINT/.background/background.png" "$WINDOW_H"
+if [[ -f "$MOUNT_POINT/.background/background@2x.png" ]]; then
+  check_bg_height "$MOUNT_POINT/.background/background@2x.png" "$((WINDOW_H * 2))"
 fi
 
 # 5) 卸载（重试 3 次，最后 force）
