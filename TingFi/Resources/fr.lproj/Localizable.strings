@@ -1378,3 +1378,12 @@
 "update.error.checksum" = "Le fichier téléchargé ne correspond pas à la somme de contrôle attendue. Il a été supprimé ; veuillez réessayer.";
 "update.error.signature" = "Le fichier téléchargé n'a pas passé le contrôle de sécurité. Vous pouvez toujours l'ouvrir depuis son dossier.";
 "update.error.missing_asset" = "Cette version ne propose pas de téléchargement pour votre Mac.";
+
+"library_backup_entry" = "Exporter une sauvegarde de la bibliothèque…";
+"library_backup_description" = "Enregistre les métadonnées de la bibliothèque, les favoris, les listes de lecture et les réglages de lecture sûrs dans un seul fichier JSON pour l'archivage ou la migration. Les fichiers audio ne sont pas inclus, et cette version ne restaure pas les sauvegardes automatiquement.";
+"library_backup_exporting" = "Exportation de la sauvegarde de la bibliothèque…";
+"library_backup_done_title" = "Sauvegarde exportée";
+"library_backup_done_message" = "%1$d morceaux et %2$d listes de lecture enregistrés (%3$@).";
+"library_backup_share_action" = "Partager…";
+"library_backup_failed_title" = "Échec de l'exportation de la sauvegarde";
+"library_backup_failed_message" = "Impossible de créer la sauvegarde. %@";

@@ -1380,3 +1380,12 @@
 "update.error.checksum" = "El archivo descargado no coincide con la suma de comprobación esperada. Se ha eliminado; inténtalo de nuevo.";
 "update.error.signature" = "El archivo descargado no superó la comprobación de seguridad. Aún puedes abrirlo desde su carpeta.";
 "update.error.missing_asset" = "Esta versión no tiene una descarga para tu Mac.";
+
+"library_backup_entry" = "Exportar copia de seguridad de la biblioteca…";
+"library_backup_description" = "Guarda los metadatos de la biblioteca, los favoritos, las listas de reproducción y los ajustes de reproducción seguros en un solo archivo JSON para archivarlos o migrarlos. No incluye los archivos de audio, y esta versión no restaura las copias de seguridad automáticamente.";
+"library_backup_exporting" = "Exportando copia de seguridad de la biblioteca…";
+"library_backup_done_title" = "Copia de seguridad exportada";
+"library_backup_done_message" = "Se guardaron %1$d pistas y %2$d listas de reproducción (%3$@).";
+"library_backup_share_action" = "Compartir…";
+"library_backup_failed_title" = "Error al exportar la copia de seguridad";
+"library_backup_failed_message" = "No se pudo crear la copia de seguridad. %@";

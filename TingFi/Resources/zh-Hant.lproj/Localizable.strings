@@ -1705,3 +1705,12 @@
 "update.error.checksum" = "下載的檔案與預期校驗值不符，已刪除，請再試一次。";
 "update.error.signature" = "下載的檔案未通過安全檢查。你仍可從所在資料夾手動開啟。";
 "update.error.missing_asset" = "這個版本沒有適用於你 Mac 的下載。";
+
+"library_backup_entry" = "匯出媒體庫備份…";
+"library_backup_description" = "將媒體庫的中繼資料、收藏、播放列表與安全的播放設定儲存為單一 JSON 檔案，方便封存或移轉。不包含音訊檔案，本版本也不支援自動還原備份。";
+"library_backup_exporting" = "正在匯出媒體庫備份…";
+"library_backup_done_title" = "備份已匯出";
+"library_backup_done_message" = "已儲存 %1$d 首歌曲、%2$d 個播放列表（%3$@）。";
+"library_backup_share_action" = "分享…";
+"library_backup_failed_title" = "備份匯出失敗";
+"library_backup_failed_message" = "無法建立備份檔案。%@";

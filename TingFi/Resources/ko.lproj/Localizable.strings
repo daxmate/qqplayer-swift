@@ -1380,3 +1380,12 @@
 "update.error.checksum" = "내려받은 파일이 예상 체크섬과 일치하지 않습니다. 파일을 삭제했습니다. 다시 시도하세요.";
 "update.error.signature" = "내려받은 파일이 보안 검사를 통과하지 못했습니다. 폴더에서 직접 열 수는 있습니다.";
 "update.error.missing_asset" = "이 버전에는 현재 Mac용 다운로드가 없습니다.";
+
+"library_backup_entry" = "라이브러리 백업 내보내기…";
+"library_backup_description" = "라이브러리 메타데이터, 즐겨찾기, 재생목록, 안전한 재생 설정을 하나의 JSON 파일로 저장하여 보관하거나 이전할 수 있습니다. 오디오 파일은 포함되지 않으며, 이 버전은 백업을 자동으로 복원하지 않습니다.";
+"library_backup_exporting" = "라이브러리 백업 내보내는 중…";
+"library_backup_done_title" = "백업을 내보냈습니다";
+"library_backup_done_message" = "곡 %1$d개와 재생목록 %2$d개를 저장했습니다(%3$@).";
+"library_backup_share_action" = "공유…";
+"library_backup_failed_title" = "백업 내보내기 실패";
+"library_backup_failed_message" = "백업을 만들 수 없습니다. %@";

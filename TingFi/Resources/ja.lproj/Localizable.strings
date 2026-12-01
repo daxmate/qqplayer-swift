@@ -1380,3 +1380,12 @@
 "update.error.checksum" = "ダウンロードしたファイルが期待されるチェックサムと一致しません。ファイルは削除されました。もう一度お試しください。";
 "update.error.signature" = "ダウンロードしたファイルがセキュリティチェックに合格しませんでした。フォルダから開くことはできます。";
 "update.error.missing_asset" = "このバージョンにはお使いの Mac 用のダウンロードがありません。";
+
+"library_backup_entry" = "ライブラリのバックアップを書き出す…";
+"library_backup_description" = "ライブラリのメタデータ、お気に入り、プレイリスト、安全な再生設定を 1 つの JSON ファイルに保存し、保管や移行に使えます。音声ファイルは含まれず、このバージョンではバックアップの自動復元には対応していません。";
+"library_backup_exporting" = "ライブラリのバックアップを書き出し中…";
+"library_backup_done_title" = "バックアップを書き出しました";
+"library_backup_done_message" = "%1$d 曲と %2$d 個のプレイリストを保存しました（%3$@）。";
+"library_backup_share_action" = "共有…";
+"library_backup_failed_title" = "バックアップの書き出しに失敗しました";
+"library_backup_failed_message" = "バックアップを作成できませんでした。%@";
