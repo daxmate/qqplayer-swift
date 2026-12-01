@@ -32,14 +32,10 @@ extension DatabaseManager {
         // 的曲目连收藏一起删掉（2026-12-01 事故）。文件 IO 在写事务外完成。
         var libraryRelocationPlan: [DatabaseManager.PlannedTrackRelocation] = []
         #if os(macOS)
-            let homeDirectory = UserHomeDirectory.realHomeURL
-            let legacyLibraryRoot = MusicFolderResolver.macLegacyFolderURL(homeDirectory: homeDirectory)
-            let currentLibraryRoot = MusicFolderResolver.macDefaultFolderURL(homeDirectory: homeDirectory)
-            if !FileManager.default.fileExists(atPath: legacyLibraryRoot.path),
-               FileManager.default.fileExists(atPath: currentLibraryRoot.path) {
+            if let relocationRoots = MacLibraryRoot.relocationRoots {
                 libraryRelocationPlan = (try? self.planLibraryRootRelocation(
-                    from: legacyLibraryRoot,
-                    to: currentLibraryRoot
+                    from: relocationRoots.legacy,
+                    to: relocationRoots.current
                 )) ?? []
             }
         #endif

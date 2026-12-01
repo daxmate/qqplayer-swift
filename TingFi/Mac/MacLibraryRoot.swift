@@ -28,6 +28,17 @@ enum MacLibraryRoot {
         MusicFolderResolver.macDefaultFolderURL(homeDirectory: UserHomeDirectory.realHomeURL)
     }
 
+    /// 目录更名搬迁（`~/Music/QQPlayer` → `~/Music/TingFi`）后修 DB 用的两个根：
+    /// (旧默认根, 新默认根)。只给地址，不判存在性——存在性判断留给调用方，
+    /// 「根在哪」仍然只有本文件与 `MusicFolderResolver` 两处定义。
+    static var relocationRoots: (legacy: URL, current: URL)? {
+        let home = UserHomeDirectory.realHomeURL
+        let legacy = MusicFolderResolver.macLegacyFolderURL(homeDirectory: home)
+        let current = MusicFolderResolver.macDefaultFolderURL(homeDirectory: home)
+        guard legacy.path != current.path else { return nil }
+        return (legacy, current)
+    }
+
     /// 设置里指定位置的**展开后绝对路径**（`~` 按当前用户 home 展开；空串 = nil）。
     /// 只做展开，不判存在性——存在性判定收敛在 `resolvedRootURL`。
     static func expandedSpecifiedPath(_ specifiedPath: String) -> String? {
