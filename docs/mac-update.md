@@ -130,6 +130,10 @@ GitHub 清单：`tag_name` / `body` / `html_url` / `assets[]`。DMG 资产名优
 发版后顺序建议：上传双架构 DMG 与 `.sha256` → 打 tag 并建 GitHub Release（body 即更新说明）→
 跑脚本生成并部署 `latest.json` → 用旧版本 App 手动「检查更新」走一遍。
 
+- DMG 安装窗口（背景图 / 图标位置 / 固定视图）由仓库内 `scripts/make-dmg.sh` 生成，
+  release 脚本只负责签名 → 公证 → staple；脚本要求 Finder 布局真实生效（失败即退出），
+  拒绝静默产出白底包。
+
 ## 八、测试与已知边界
 
 - 单测（3 个文件，不联网、全 fixture）：
