@@ -278,6 +278,9 @@ struct QQPlayerMacApp: App {
             .onReceive(NotificationCenter.default.publisher(for: .qqplayerSettingsDidChange)) { _ in
                 deleteSettings = DeleteSettings.load()
             }
+            // 改名 TingFi 后的一次性迁移辅助：主窗出现后异步检查旧版 QQPlayer.app，
+            // 同版本只提示一次（见 MacLegacyAppCleanup.swift），不阻塞启动关键路径。
+            .modifier(MacLegacyAppCleanupPrompt())
         }
         .windowStyle(.titleBar)
         .windowToolbarStyle(.unified)
