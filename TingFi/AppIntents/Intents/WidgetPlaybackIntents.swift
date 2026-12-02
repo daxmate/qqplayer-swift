@@ -12,9 +12,12 @@
 //     widget target lists it in the existing PBXFileSystemSynchronized
 //     membership exception set for the TingFi folder (widget membership is a
 //     whitelist there; nothing else in TingFi/ is compiled into the widget).
-//   · `openAppWhenRun` makes the system perform the intent in the app process.
-//     The app installs `WidgetPlaybackCommandCenter.handler` in TingFiApp.init
-//     (deployment floor iOS 18.5) and forwards to IntentPlaybackService.
+//   · The intents conform to `AudioPlaybackIntent` (iOS 17+), which makes the
+//     system perform them in the app process in the background: no UI, no
+//     foreground switch, and the app is launched in the background if needed.
+//     `openAppWhenRun` stays at its default `false`. The app installs
+//     `WidgetPlaybackCommandCenter.handler` in TingFiApp.init (deployment
+//     floor iOS 18.5) and forwards to IntentPlaybackService.
 //
 
 import AppIntents
@@ -33,9 +36,10 @@ enum WidgetPlaybackAction: String, CaseIterable, Sendable {
 
 /// Target-agnostic seam between the widget intents and the app.
 ///
-/// Intents are compiled into both targets, but `perform()` only runs in the app
-/// process (`openAppWhenRun == true`). Until the app installs a handler —
-/// in the widget process, or in tests — sending an action is a no-op.
+/// Intents are compiled into both targets, but `AudioPlaybackIntent` makes the
+/// system run `perform()` in the app process (background launch when the app is
+/// not running). Until the app installs a handler, or when the app process has
+/// no loaded track — in tests included — sending an action is a no-op.
 @MainActor
 final class WidgetPlaybackCommandCenter {
     static let shared = WidgetPlaybackCommandCenter()
@@ -54,10 +58,9 @@ final class WidgetPlaybackCommandCenter {
 // MARK: - Intents
 
 /// Skips to the previous track/restart logic handled by PlayerEngine.
-struct WidgetPreviousTrackIntent: AppIntent {
+struct WidgetPreviousTrackIntent: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Previous Track"
     static let identifier = "com.daxmate.tingfi.widget.previousTrack"
-    static let openAppWhenRun = true
     static let action = WidgetPlaybackAction.previousTrack
 
     @MainActor
@@ -68,10 +71,9 @@ struct WidgetPreviousTrackIntent: AppIntent {
 }
 
 /// Toggles between play and pause.
-struct WidgetPlayPauseIntent: AppIntent {
+struct WidgetPlayPauseIntent: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Play or Pause"
     static let identifier = "com.daxmate.tingfi.widget.togglePlayPause"
-    static let openAppWhenRun = true
     static let action = WidgetPlaybackAction.togglePlayPause
 
     @MainActor
@@ -82,10 +84,9 @@ struct WidgetPlayPauseIntent: AppIntent {
 }
 
 /// Skips to the next track.
-struct WidgetNextTrackIntent: AppIntent {
+struct WidgetNextTrackIntent: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Next Track"
     static let identifier = "com.daxmate.tingfi.widget.nextTrack"
-    static let openAppWhenRun = true
     static let action = WidgetPlaybackAction.nextTrack
 
     @MainActor
@@ -93,4 +94,23 @@ struct WidgetNextTrackIntent: AppIntent {
         await WidgetPlaybackCommandCenter.shared.send(Self.action)
         return .result()
     }
+}
+
+// MARK: - iOS 27 execution target
+
+// iOS 27 起系统按 allowedExecutionTargets 决定执行进程；显式固定为主 App 进程，
+// 与 AudioPlaybackIntent 的既有语义一致（后台执行、不切前台）。
+@available(iOS 27.0, *)
+extension WidgetPreviousTrackIntent {
+    static var allowedExecutionTargets: IntentExecutionTargets { .main }
+}
+
+@available(iOS 27.0, *)
+extension WidgetPlayPauseIntent {
+    static var allowedExecutionTargets: IntentExecutionTargets { .main }
+}
+
+@available(iOS 27.0, *)
+extension WidgetNextTrackIntent {
+    static var allowedExecutionTargets: IntentExecutionTargets { .main }
 }

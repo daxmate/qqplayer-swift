@@ -37,6 +37,7 @@
 //  `Track(stableId:title:path:)` 成员初始化器一致。
 //
 
+import AppIntents
 import Foundation
 import Testing
 
@@ -101,7 +102,7 @@ struct IntentPlaybackServiceTests {
 // MARK: - 小组件播控按钮（WidgetPlaybackIntents）
 
 /// 契约测试：小组件「正在播放」的三个按钮各自指向正确的播放动作，且 Intent
-/// 一定在 App 进程执行（openAppWhenRun）——播放本身需要真机 + 音频会话，
+/// 由 AudioPlaybackIntent 保证在 App 进程后台执行（不拉前台）——播放本身需要真机 + 音频会话，
 /// 这里只锁「Intent 存在、映射正确、没有 handler 时安全降级」。
 /// 说明：视图层「无当前曲目时禁用」由 PlayerWidgetExtension 内的 hasTrack 决定，
 /// 测试 target 无法 import 扩展，故那条走真机验收。
@@ -113,7 +114,7 @@ struct WidgetPlaybackIntentsTests {
         var actions: [WidgetPlaybackAction] = []
     }
 
-    @Test("三个 Intent 的 identifier / action / openAppWhenRun 与小组件按钮一一对应")
+    @Test("三个 Intent 的 identifier / action / 后台执行协议 与小组件按钮一一对应")
     func intentsExposeStableContract() {
         #expect(WidgetPreviousTrackIntent.action == .previousTrack)
         #expect(WidgetPlayPauseIntent.action == .togglePlayPause)
@@ -123,9 +124,23 @@ struct WidgetPlaybackIntentsTests {
         #expect(WidgetPlayPauseIntent.identifier == "com.daxmate.tingfi.widget.togglePlayPause")
         #expect(WidgetNextTrackIntent.identifier == "com.daxmate.tingfi.widget.nextTrack")
 
-        #expect(WidgetPreviousTrackIntent.openAppWhenRun)
-        #expect(WidgetPlayPauseIntent.openAppWhenRun)
-        #expect(WidgetNextTrackIntent.openAppWhenRun)
+        // 编译期锁定 AudioPlaybackIntent：系统在 App 进程后台执行，不切前台。
+        func requireAudioPlaybackIntent<T: AudioPlaybackIntent>(_: T.Type) {}
+        requireAudioPlaybackIntent(WidgetPreviousTrackIntent.self)
+        requireAudioPlaybackIntent(WidgetPlayPauseIntent.self)
+        requireAudioPlaybackIntent(WidgetNextTrackIntent.self)
+
+        // 显式确认没有沿用 openAppWhenRun = true（那会把 App 拉到前台）。
+        #expect(!WidgetPreviousTrackIntent.openAppWhenRun)
+        #expect(!WidgetPlayPauseIntent.openAppWhenRun)
+        #expect(!WidgetNextTrackIntent.openAppWhenRun)
+
+        // iOS 27 起显式锁主 App 进程（widget 扩展不执行播放逻辑）。
+        if #available(iOS 27.0, *) {
+            #expect(WidgetPreviousTrackIntent.allowedExecutionTargets == .main)
+            #expect(WidgetPlayPauseIntent.allowedExecutionTargets == .main)
+            #expect(WidgetNextTrackIntent.allowedExecutionTargets == .main)
+        }
 
         #expect(WidgetPlaybackAction.allCases.count == 3)
     }
