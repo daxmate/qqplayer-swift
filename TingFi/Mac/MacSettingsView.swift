@@ -294,8 +294,8 @@ private struct MacLyricsSettingsView: View {
 private struct MacAppearanceSettingsView: View {
     /// App 强调色（macOS 上 Color.accentColor 跟随系统而非 App tint，统一读环境值）
     @Environment(\.appAccentColor) private var appAccentColor
-    /// 动作条按钮外观（App 级注入，见 `TingFiMacApp`）
-    @Environment(ActionButtonStyleStore.self) private var actionButtonStyle
+    /// 动作条按钮外观的持久值（String；与 MacActionButton 同一个键 → 改完即时生效）
+    @AppStorage(ActionButtonStyle.storageKey) private var actionButtonStyleRaw = ActionButtonStyle.defaultStyle.rawValue
     @State private var deleteSettings = DeleteSettings.load()
     /// 语言选择（App 内热切换；跟随系统 = 空字符串）
     @AppStorage(AppLanguage.storageKey) private var appLanguageRaw = ""
@@ -382,11 +382,11 @@ private struct MacAppearanceSettingsView: View {
         )
     }
 
-    /// 动作条按钮外观绑定：写 store 即持久化（store 是 App 级 @Observable 环境对象）。
+    /// 动作条按钮外观绑定：@AppStorage 存 String，Picker 读写枚举。
     private var actionButtonStyleBinding: Binding<ActionButtonStyle> {
         Binding(
-            get: { actionButtonStyle.style },
-            set: { actionButtonStyle.style = $0 }
+            get: { ActionButtonStyle.resolved(from: actionButtonStyleRaw) },
+            set: { actionButtonStyleRaw = $0.rawValue }
         )
     }
 

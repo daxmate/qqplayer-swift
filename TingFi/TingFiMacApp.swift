@@ -113,9 +113,6 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 struct TingFiMacApp: App {
     @NSApplicationDelegateAdaptor(MacAppDelegate.self) private var appDelegate
     @State private var deleteSettings = DeleteSettings.load()
-    /// 动作条按钮外观（图标 / 文字 / 图标+文字）。主窗与设置窗两个场景根各注入一次，
-    /// 设置页 Picker 改它 → 已打开的主窗立即重绘（同一实例、@Observable 追踪）。
-    @State private var actionButtonStyle = ActionButtonStyleStore()
     /// 文件菜单「导出曲库备份…」的进行中状态（菜单项据 isExporting 禁用并换文案）。
     @State private var libraryBackupController = MacLibraryBackupController()
     /// 侧栏当前选中的自建歌单镜像（「文件 → 导出当前歌单为 M3U…」据此置灰）。
@@ -286,8 +283,6 @@ struct TingFiMacApp: App {
             .environment(MacUpdateController.shared)
             // MAS 批 2B：曲库根授权状态（门视图 + 设置页读同一份）。
             .environment(MacLibraryRootAccess.shared)
-            // 动作条按钮外观（App 级）：主窗动作条按钮读同一份。
-            .environment(actionButtonStyle)
             .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
                 deleteSettings = DeleteSettings.load()
             }
@@ -333,8 +328,6 @@ struct TingFiMacApp: App {
             .environment(SyncWiringFactsStore.shared)
             .environment(MacLyricsResendFactsStore.shared)
             .environment(MacUpdateController.shared)
-            // 动作条按钮外观：Settings 是独立场景，同样需要显式注入（设置页 Picker 写它）。
-            .environment(actionButtonStyle)
         }
         // search anything（C 组②）：⌘K 唤起全屏搜索层（web SearchAnything 快捷键同键）
         .commands {

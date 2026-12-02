@@ -8,7 +8,8 @@
 //
 //  设计口径（2026-12-02 用户拍板）：
 //    · 默认「图标」；图标档必须保留 `.help` 与 `.accessibilityLabel`，否则只剩图形没有语义。
-//    · 外观从环境里的 `ActionButtonStyleStore` 读（不要 .shared：视图直连单例是棘轮禁止项）。
+//    · 外观从 `@AppStorage(ActionButtonStyle.storageKey)` 读：视图各自读同一个键自动同步，
+//      不引入 .shared（视图直连单例是棘轮禁止项），也不走环境注入（组合根契约要登记）。
 //    · 统一 `.fixedSize()`：图标档不被 actionBar 的 HStack 拉伸变形。
 //
 
@@ -16,7 +17,8 @@ import SwiftUI
 
 /// 动作条按钮（图标 / 文字 / 图标+文字随外观设置切换）。
 struct MacActionButton: View {
-    @Environment(ActionButtonStyleStore.self) private var styleStore
+    /// 外观持久值（String；与设置页 Picker 同一个键，改完所有动作条即时刷新）。
+    @AppStorage(ActionButtonStyle.storageKey) private var styleRaw = ActionButtonStyle.defaultStyle.rawValue
 
     let title: String
     let systemImage: String
@@ -46,7 +48,7 @@ struct MacActionButton: View {
 
     @ViewBuilder
     private var label: some View {
-        switch styleStore.style {
+        switch ActionButtonStyle.resolved(from: styleRaw) {
         case .icon:
             Image(systemName: systemImage)
         case .text:
