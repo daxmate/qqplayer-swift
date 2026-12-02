@@ -41,8 +41,9 @@
             let scheduledGeneration = scheduleGeneration.current
             let scheduledTrackId = track?.stableId
             let scheduledIndex = trackIndex
+            let scheduledDeck = crossfadeActiveDeck
 
-            playerNode.scheduleSegment(
+            crossfadeActivePlayerNode.scheduleSegment(
                 file,
                 startingFrame: startFrame,
                 frameCount: AVAudioFrameCount(remaining),
@@ -52,9 +53,8 @@
                 guard let self else { return }
                 Task { @MainActor [weak self] in
                     await self?.handleScheduledSegmentFinished(
-                        generation: scheduledGeneration,
-                        trackStableId: scheduledTrackId,
-                        trackIndex: scheduledIndex
+                        generation: scheduledGeneration, trackStableId: scheduledTrackId,
+                        trackIndex: scheduledIndex, deck: scheduledDeck
                     )
                 }
             }
@@ -76,7 +76,7 @@
             )
         }
 
-        private func canGaplesslySchedule(_ currentFile: AVAudioFile, with nextFile: AVAudioFile) -> Bool {
+        func canGaplesslySchedule(_ currentFile: AVAudioFile, with nextFile: AVAudioFile) -> Bool {
             // 判定上收纯函数（GaplessFormatCompatibility，有单测）：这里只做
             // AVAudioFormat → 取值结构的映射，不再自己比格式。
             GaplessFormatCompatibility.canSchedule(
@@ -106,6 +106,8 @@
             let candidate = playbackQueue[nextIndex]
 
             if nextTrack?.stableId == candidate.stableId {
+                // 交叉淡化优先于 gapless 预排：可淡化时不把下一首排进当前节点。
+                guard !armCrossfadeIfPossible() else { return }
                 scheduleGaplessNextIfPossible()
                 return
             }
@@ -146,6 +148,7 @@
                     self.nextTrack = candidate
                     self.nextTrackIndex = nextIndex
                     self.isPreloadingNext = false
+                    guard !self.armCrossfadeIfPossible() else { return }
                     self.scheduleGaplessNextIfPossible()
                 } catch is CancellationError {
                     self.isPreloadingNext = false
@@ -230,6 +233,7 @@
         /// 无缝衔接，换取顺序正确 —— 顺序是语义，无缝是优化）。
         /// 测试 seam：internal（TingFiTests 构造陈旧预载状态验回归）。
         func promoteGaplessNextIfAvailable() -> Bool {
+            guard crossfadePhase == .idle else { return false }
             guard gaplessScheduled,
                   let next = nextTrack,
                   let nextIndex = nextTrackIndex,
@@ -274,10 +278,11 @@
             // the node is detached or the engine is torn down mid-query (App Store
             // crash group spanning 1.0.6-1.2.2), so check attachment and engine
             // state before asking.
-            guard audioEngine.attachedNodes.contains(playerNode),
+            let activeNode = crossfadeActivePlayerNode
+            guard audioEngine.attachedNodes.contains(activeNode),
                   audioEngine.isRunning,
-                  let nodeTime = playerNode.lastRenderTime,
-                  let playerTime = playerNode.playerTime(forNodeTime: nodeTime) else {
+                  let nodeTime = activeNode.lastRenderTime,
+                  let playerTime = activeNode.playerTime(forNodeTime: nodeTime) else {
                 return nil
             }
             return playerTime.sampleTime
@@ -308,7 +313,11 @@
             return clamped
         }
 
-        private func handleScheduledSegmentFinished(generation: UInt64, trackStableId: String?, trackIndex: Int?) async {
+        func handleScheduledSegmentFinished(generation: UInt64, trackStableId: String?, trackIndex: Int?, deck: CrossfadeDeck) async {
+            // 淡化中/已提交：出曲段的完成回调一律忽略；入曲段走 crossfade 专用收尾。
+            guard crossfadePhase == .idle, deck == crossfadeActiveDeck else {
+                return
+            }
             guard scheduleGeneration.isCurrent(generation),
                   isPlaying,
                   !usingSFBEngine else {
@@ -375,10 +384,13 @@
             // Skip native player checks when using SFBAudioEngine
             guard !usingSFBEngine else { return }
 
+            checkCrossfadeTrigger()
+            guard crossfadePhase == .idle else { return }
+
             // Check if player node has stopped naturally (reached end).
             // A stopped *engine* (config change, interruption) also makes the node
             // report not-playing - only treat it as track end while the engine runs.
-            if audioEngine.isRunning && !playerNode.isPlaying && audioFile != nil {
+            if audioEngine.isRunning && !crossfadeActivePlayerNode.isPlaying && audioFile != nil {
                 // Track has ended
                 if promoteGaplessNextIfAvailable() {
                     return
@@ -402,6 +414,7 @@
 
         func handleTrackEnd() async {
             guard !isLoadingTrack else { return }
+            guard crossfadePhase == .idle else { return }
 
             if sleepTimerTrackEndInterceptor?() == true {
                 finishPlaybackAtSleepTimerTrackEnd()

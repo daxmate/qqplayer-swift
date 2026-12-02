@@ -43,16 +43,23 @@
         private func cleanupAudioEngineForReset() async {
             AppLog.info(.general, "🧹 Cleaning up audio engine for reset")
 
-            // Stop all audio activity
+            // Stop all audio activity（双 deck 都要停）
+            cancelCrossfade(restoreGain: false)
             playerNode.stop()
+            deckBNode.stop()
             audioEngine.stop()
 
             // Remove all connections
             audioEngine.detach(playerNode)
+            audioEngine.detach(deckBNode)
+            audioEngine.detach(deckAGainNode)
+            audioEngine.detach(deckBGainNode)
+            audioEngine.detach(crossfadeMixerNode)
             audioEngine.detach(timePitchNode)
 
             // Clear any scheduled buffers
             playerNode.reset()
+            deckBNode.reset()
 
             AppLog.info(.general, "✅ Audio engine cleanup complete")
         }
@@ -64,6 +71,11 @@
             // hasSetupAudioEngine made the next load attach the same node twice.
             audioEngine = AVAudioEngine()
             playerNode = AVAudioPlayerNode()
+            deckBNode = AVAudioPlayerNode()
+            deckAGainNode = PlayerEngine.makeCrossfadeDeckGainNode()
+            deckBGainNode = PlayerEngine.makeCrossfadeDeckGainNode()
+            crossfadeMixerNode = AVAudioMixerNode()
+            crossfadeActiveDeck = .a
             timePitchNode = AVAudioUnitTimePitch()
             // 新 timePitch 实例 rate 默认 1.0：恢复当前倍速（异常恢复路径不丢变速）
             timePitchNode.rate = Float(currentPlaybackRate)

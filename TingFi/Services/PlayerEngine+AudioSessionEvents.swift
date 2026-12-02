@@ -105,6 +105,8 @@
             switch type {
             case .began:
                 AppLog.warn(.general, "🚫 Audio session interruption began - pausing playback")
+                // 中断直接取消淡化（状态机口径），先把出/入曲增益还原再停引擎。
+                cancelCrossfade(restoreGain: false)
                 isAudioSessionInterrupted = true
                 // Scope the route flag to this interruption. On an unplug the
                 // .oldDeviceUnavailable route change arrives after this .began and
@@ -321,6 +323,9 @@
             // Interruptions have their own began/ended recovery path.
             guard isPlaying, !isAudioSessionInterrupted else { return }
 
+            // 引擎重配（路由/硬件格式变化）：先取消淡化，避免双 deck 残留。
+            cancelCrossfade(restoreGain: false)
+
             // CarPlay can emit several configuration notifications while its
             // route settles. Coalesce them so we never stop/start/schedule the
             // same player node concurrently.
@@ -374,6 +379,7 @@
             if !isPlaying && !isLoadingTrack {
                 audioEngine.stop()
                 playerNode.stop()
+                deckBNode.stop()
                 AppLog.warn(.general, "🛑 Stopped audio engine due to memory pressure")
             }
 

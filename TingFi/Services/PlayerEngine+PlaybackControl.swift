@@ -71,6 +71,8 @@
             // 切歌：清 AB 行号（保留跟唱模式/速度/单句循环）
             KaraokeController.shared.resetForNewTrack()
 
+            // 换曲前先收掉交叉淡化（出曲尾音不再保留）。
+            cancelCrossfade(restoreGain: false)
             // Play history: settle the outgoing session before the engine is torn
             // down, while the live position is still readable.
             PlayHistoryRecorder.shared.playbackEnded(track: currentTrack, at: nowPlayingElapsedTime())
@@ -364,6 +366,8 @@
         }
 
         func clearPreloadedNext() {
+            // 已武装但尚未开淡的候选作废；fading/committed 由各自调用方处理。
+            cancelArmedCrossfade()
             preloadNextTask?.cancel()
             preloadNextTask = nil
             nextAudioFile = nil
@@ -397,8 +401,8 @@
                 AppLog.info(.general, "🛑 Stopping SFBAudioEngine")
                 sfbAudioManager.stop()
             } else {
-                // Stop player node
-                playerNode.stop()
+                // Stop both crossfade decks
+                stopAllCrossfadeDecks()
             }
 
             // NEVER deactivate session during cleanup - this causes 30-second suspension on iOS 18

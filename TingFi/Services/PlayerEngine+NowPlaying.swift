@@ -254,10 +254,13 @@
                 return
             }
 
+            // 前台 0.25s tick 也是淡化触发点（后台由 checkIfTrackEnded 的 0.5s 兜底）。
+            checkCrossfadeTrigger()
+            let activeNode = crossfadeActivePlayerNode
             guard audioFile != nil,
-                  audioEngine.attachedNodes.contains(playerNode),
+                  audioEngine.attachedNodes.contains(activeNode),
                   audioEngine.isRunning,
-                  playerNode.lastRenderTime != nil else {
+                  activeNode.lastRenderTime != nil else {
                 return
             }
             let calculatedTime = currentTimeForCurrentNativeFile()

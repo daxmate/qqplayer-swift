@@ -87,9 +87,13 @@
                 AppLog.info(.general, "✅ AVAudioEngine stopped")
             }
 
-            // Reset player node
+            // Reset player nodes（双 deck）
+            cancelCrossfade(restoreGain: false)
             if playerNode.isPlaying {
                 playerNode.stop()
+            }
+            if deckBNode.isPlaying {
+                deckBNode.stop()
             }
 
             // Replace the complete graph with detached instances. This transition
@@ -99,6 +103,11 @@
             eqManager.setAudioEngine(nil)
             audioEngine = AVAudioEngine()
             playerNode = AVAudioPlayerNode()
+            deckBNode = AVAudioPlayerNode()
+            deckAGainNode = PlayerEngine.makeCrossfadeDeckGainNode()
+            deckBGainNode = PlayerEngine.makeCrossfadeDeckGainNode()
+            crossfadeMixerNode = AVAudioMixerNode()
+            crossfadeActiveDeck = .a
 
             // Reset setup flag to force proper reconnection
             hasSetupAudioEngine = false

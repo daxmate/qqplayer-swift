@@ -133,7 +133,7 @@
                 // When resuming from pause, we need to re-schedule audio from the correct position
                 // instead of just continuing the engine, because the timing may have drifted
                 cancelPendingCompletions()
-                playerNode.stop()
+                stopAllCrossfadeDecks()
 
                 // Re-schedule from the stored pause position
                 // Note: audioFile is already unwrapped from the guard statement above
@@ -158,7 +158,7 @@
 
                 scheduleSegment(from: framePosition, file: audioFile, track: currentTrack, trackIndex: currentIndex)
 
-                playerNode.play()
+                crossfadeActivePlayerNode.play()
                 isPlaying = true
                 playbackState = .playing
                 startPlaybackTimer()
@@ -179,7 +179,7 @@
             }
 
             cancelPendingCompletions()
-            playerNode.stop()
+            stopAllCrossfadeDecks()
 
             AppLog.info(.general, "🔊 Audio format - Sample Rate: \(audioFile.processingFormat.sampleRate), Channels: \(audioFile.processingFormat.channelCount)")
             AppLog.info(.general, "🔊 Audio file length: \(audioFile.length) frames")
@@ -248,7 +248,7 @@
             // Set up remote commands only when needed
             ensureRemoteCommandsSetup()
 
-            playerNode.play()
+            crossfadeActivePlayerNode.play()
             isPlaying = true
             playbackState = .playing
             startPlaybackTimer()
@@ -300,6 +300,9 @@
                 seekTimeOffset = currentPosition
             }
 
+            // 淡化中暂停：按状态机回 armed 并恢复 A 增益；已提交则立即收尾出曲 deck。
+            handlePauseDuringCrossfade()
+
             // Use AVAudioEngine.pause() instead of playerNode.pause()
             audioEngine.pause()
 
@@ -343,7 +346,7 @@
             cancelEngineConfigurationRecovery()
             cancelPendingCompletions()
             clearPreloadedNext()
-            playerNode.stop()
+            stopAllCrossfadeDecks()
             isPlaying = false
             playbackState = .stopped
             playbackTime = 0

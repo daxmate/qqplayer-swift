@@ -114,6 +114,13 @@ extension PlayerEngine {
         externalTrackSelectionObserver?()
         let shouldAutoplay = autoplay ?? isPlaying
 
+        // 手动 next：能淡化就走固定 0.4s 短淡化；任何条件不满足都回退原路径。
+        #if os(iOS)
+            if shouldAutoplay, await attemptManualCrossfade(targetIndex: (currentIndex + 1) % playbackQueue.count) {
+                return
+            }
+        #endif
+
         currentIndex = (currentIndex + 1) % playbackQueue.count
         let next = playbackQueue[currentIndex]
         let loaded = await loadTrack(next, preservePlaybackTime: false)
@@ -130,7 +137,11 @@ extension PlayerEngine {
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
                 self.cancelPendingCompletions()
-                self.playerNode.stop()
+                #if os(iOS)
+                    self.stopAllCrossfadeDecks()
+                #else
+                    self.playerNode.stop()
+                #endif
                 self.isPlaying = false
                 self.playbackState = .paused
                 self.seekTimeOffset = 0
@@ -163,7 +174,13 @@ extension PlayerEngine {
 
         // 回到上一首 = 用户换曲：取消「播完当前曲停」（>3s 回开头不算换曲，见上面的提前返回）。
         externalTrackSelectionObserver?()
-        currentIndex = currentIndex > 0 ? currentIndex - 1 : playbackQueue.count - 1
+        let targetIndex = currentIndex > 0 ? currentIndex - 1 : playbackQueue.count - 1
+        #if os(iOS)
+            if wasPlaying, await attemptManualCrossfade(targetIndex: targetIndex) {
+                return
+            }
+        #endif
+        currentIndex = targetIndex
         let prev = playbackQueue[currentIndex]
         let loaded = await loadTrack(prev, preservePlaybackTime: false)
         guard loaded else { return }
@@ -180,7 +197,11 @@ extension PlayerEngine {
         } else {
             await MainActor.run {
                 cancelPendingCompletions()
-                playerNode.stop()
+                #if os(iOS)
+                    stopAllCrossfadeDecks()
+                #else
+                    playerNode.stop()
+                #endif
                 isPlaying = false
                 playbackState = .paused
                 seekTimeOffset = 0

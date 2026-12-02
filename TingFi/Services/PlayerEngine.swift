@@ -113,6 +113,44 @@ class PlayerEngine: NSObject {
     @ObservationIgnored var audioFile: AVAudioFile?
     @ObservationIgnored var playbackTimer: Timer?
 
+    #if os(iOS)
+        // MARK: - 交叉淡化双 deck（批 2）
+
+        /// deck B 播放节点。deck A 沿用既有 `playerNode`，二者由 `crossfadeActiveDeck` 决定谁在出声。
+        @ObservationIgnored lazy var deckBNode = AVAudioPlayerNode()
+        /// deck A 的淡化增益（EQ 单 band 全 bypass，只借 globalGain，支持 >0dB）。
+        @ObservationIgnored lazy var deckAGainNode: AVAudioUnitEQ = PlayerEngine.makeCrossfadeDeckGainNode()
+        /// deck B 的淡化增益（同上）。
+        @ObservationIgnored lazy var deckBGainNode: AVAudioUnitEQ = PlayerEngine.makeCrossfadeDeckGainNode()
+        /// 双 deck 汇合点；之后接既有 timePitch → 用户 EQ → mainMixer。
+        @ObservationIgnored lazy var crossfadeMixerNode = AVAudioMixerNode()
+
+        @ObservationIgnored var crossfadeState = CrossfadeStateMachine()
+        @ObservationIgnored var crossfadeActiveDeck: CrossfadeDeck = .a
+        @ObservationIgnored var crossfadePlan: CrossfadePlan?
+        @ObservationIgnored var crossfadePendingTrack: Track?
+        @ObservationIgnored var crossfadePendingIndex: Int?
+        @ObservationIgnored var crossfadePendingFile: AVAudioFile?
+        @ObservationIgnored var crossfadePendingStartSeconds: Double = 0
+        @ObservationIgnored var crossfadeOutgoingDeck: CrossfadeDeck = .a
+        @ObservationIgnored var crossfadeIncomingDeck: CrossfadeDeck = .b
+        @ObservationIgnored var crossfadeOutgoingReplayGainDB: Double = 0
+        @ObservationIgnored var crossfadeIncomingReplayGainDB: Double = 0
+        @ObservationIgnored var crossfadeFadeStartedAt: Date?
+        @ObservationIgnored var crossfadeDidCommit = false
+        @ObservationIgnored var crossfadeTickTimer: Timer?
+        @ObservationIgnored var crossfadeMonitorTimer: Timer?
+        /// 睡眠定时「播完当前曲停」是否已武装（只读探针；set 在 AppCoordinator）。
+        @ObservationIgnored var sleepTimerEndOfTrackArmedObserver: (@MainActor () -> Bool)?
+
+        static func makeCrossfadeDeckGainNode() -> AVAudioUnitEQ {
+            let eq = AVAudioUnitEQ(numberOfBands: 1)
+            eq.bands.first?.bypass = true
+            eq.globalGain = 0
+            return eq
+        }
+    #endif
+
     // Gapless playback support
     @ObservationIgnored var nextAudioFile: AVAudioFile?
     @ObservationIgnored var nextTrack: Track?

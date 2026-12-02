@@ -46,6 +46,11 @@ class AppCoordinator {
         player.sleepTimerTrackEndInterceptor = { [weak timer] in
             timer?.shouldInterceptTrackEnd() ?? false
         }
+        #if os(iOS)
+            player.sleepTimerEndOfTrackArmedObserver = { [weak timer] in
+                timer?.mode == .endOfTrack
+            }
+        #endif
         player.externalTrackSelectionObserver = { [weak timer] in
             timer?.handleExternalTrackChange()
         }

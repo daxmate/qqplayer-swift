@@ -42,7 +42,11 @@ extension PlayerEngine {
         if usingSFBEngine {
             sfbAudioManager.stop()
         } else {
-            playerNode.stop()
+            #if os(iOS)
+                stopAllCrossfadeDecks()
+            #else
+                playerNode.stop()
+            #endif
         }
         pause()
         AppLog.info(.general, "🌙 睡眠定时：停在曲尾（不续播）")

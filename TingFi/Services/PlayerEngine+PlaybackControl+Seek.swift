@@ -10,6 +10,8 @@
     extension PlayerEngine {
         func seek(to time: TimeInterval) async {
             AppLog.info(.general, "⏪ seek(to: \(time)) called - usingSFBEngine: \(usingSFBEngine)")
+            // seek 直接取消淡化（状态机口径），随后按新位置重排当前曲。
+            cancelCrossfade(restoreGain: true)
             clearPreloadedNext()
 
             // Delegate to SFBAudioEngine if it's handling this track
@@ -77,7 +79,7 @@
             }
 
             cancelPendingCompletions()
-            playerNode.stop()
+            stopAllCrossfadeDecks()
 
             // Update seek offset and playback time
             seekTimeOffset = time
@@ -86,7 +88,7 @@
             scheduleSegment(from: framePosition, file: audioFile, track: currentTrack, trackIndex: currentIndex)
 
             if wasPlaying {
-                playerNode.play()
+                crossfadeActivePlayerNode.play()
                 isPlaying = true
                 playbackState = .playing
                 startPlaybackTimer()

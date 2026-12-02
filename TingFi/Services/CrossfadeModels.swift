@@ -208,6 +208,13 @@ struct CrossfadePlan: Equatable, Sendable {
 
 // MARK: - 状态机
 
+/// 双 deck 标识：A 沿用既有 `playerNode`，B 为批 2 新增的第二个 `AVAudioPlayerNode`。
+/// commit 后 `activeDeck` 变为 B；下一次淡化时 A 作为入曲 deck，二者交替。
+enum CrossfadeDeck: String, Equatable, Sendable {
+    case a
+    case b
+}
+
 /// 交叉淡化阶段：idle → preloading → armed → fading → committed → idle。
 enum CrossfadePhase: String, Equatable, Sendable {
     case idle

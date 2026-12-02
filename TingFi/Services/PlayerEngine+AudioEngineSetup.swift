@@ -64,6 +64,10 @@
 
         private func setupAudioEngine(with format: AVAudioFormat? = nil) {
             audioEngine.attach(playerNode)
+            audioEngine.attach(deckBNode)
+            audioEngine.attach(deckAGainNode)
+            audioEngine.attach(deckBGainNode)
+            audioEngine.attach(crossfadeMixerNode)
             audioEngine.attach(timePitchNode)
             // Set up EQ manager with the audio engine
             eqManager.setAudioEngine(audioEngine)
@@ -86,7 +90,16 @@
             guard let eqNode = eqManager.currentEQNode else { return }
             audioEngine.disconnectNodeInput(audioEngine.mainMixerNode)
             audioEngine.disconnectNodeInput(eqNode)
-            audioEngine.connect(playerNode, to: timePitchNode, format: format)
+            audioEngine.disconnectNodeInput(timePitchNode)
+            audioEngine.disconnectNodeInput(crossfadeMixerNode)
+            audioEngine.disconnectNodeInput(deckAGainNode)
+            audioEngine.disconnectNodeInput(deckBGainNode)
+            // 双 deck：A(playerNode)/B(deckBNode) → 各自淡化增益 → fadeMixer → timePitch → EQ → mainMixer
+            audioEngine.connect(playerNode, to: deckAGainNode, format: format)
+            audioEngine.connect(deckBNode, to: deckBGainNode, format: format)
+            audioEngine.connect(deckAGainNode, to: crossfadeMixerNode, format: format)
+            audioEngine.connect(deckBGainNode, to: crossfadeMixerNode, format: format)
+            audioEngine.connect(crossfadeMixerNode, to: timePitchNode, format: format)
             audioEngine.connect(timePitchNode, to: eqNode, format: format)
             audioEngine.connect(eqNode, to: audioEngine.mainMixerNode, format: format)
         }
