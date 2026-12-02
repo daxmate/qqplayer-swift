@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T08:50:27Z",
+  "updated_at": "2026-12-02T09:27:28Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -171,11 +171,23 @@
       "size": 248,
       "normalized_sha256": "6b60a5185150fb1a4ca8fe90a436d0817b554d899e4809014c24096d600c900b"
     },
+    "PlayerWidget/zh-Hans.lproj/InfoPlist.strings": {
+      "role": "index",
+      "sha256": "a78a8f84b76cec25681f3f00bfb42949afc007acc63de708a910236383398a0e",
+      "size": 331,
+      "normalized_sha256": "a78a8f84b76cec25681f3f00bfb42949afc007acc63de708a910236383398a0e"
+    },
     "PlayerWidget/zh-Hans.lproj/Localizable.strings": {
       "role": "index",
       "sha256": "d0039543a07cd11688dc83e8da4960222ef6432a235434da3375706d57a9a854",
       "size": 214,
       "normalized_sha256": "d0039543a07cd11688dc83e8da4960222ef6432a235434da3375706d57a9a854"
+    },
+    "PlayerWidget/zh-Hant.lproj/InfoPlist.strings": {
+      "role": "index",
+      "sha256": "d5548907b79fdfc883b853d24e92d9b9e78f5a587b868bf664a041ff314e53cd",
+      "size": 346,
+      "normalized_sha256": "d5548907b79fdfc883b853d24e92d9b9e78f5a587b868bf664a041ff314e53cd"
     },
     "PlayerWidget/zh-Hant.lproj/Localizable.strings": {
       "role": "index",
@@ -11744,9 +11756,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "42c54aecc4a4f6ba2ac5e99e8a9af992790bb9c965ee7a559b5ef3c85347163d",
-      "size": 506563,
-      "normalized_sha256": "42c54aecc4a4f6ba2ac5e99e8a9af992790bb9c965ee7a559b5ef3c85347163d"
+      "sha256": "b2d82d249336062b2b3ae595abaa465b54df71a96313b02208b75c69ddfef805",
+      "size": 507161,
+      "normalized_sha256": "b2d82d249336062b2b3ae595abaa465b54df71a96313b02208b75c69ddfef805"
     },
     "aoci.meta.txt": {
       "role": "index",

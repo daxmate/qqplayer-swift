@@ -1221,8 +1221,10 @@ Localizable.strings[FL6T]: F:PlayerWidget 扩展韩文界面文案表：5 键（
 Localizable.strings[FL6T]: F:PlayerWidget 扩展俄文界面文案表：5 键（正在播放/已暂停/暂无歌单/歌曲数单复数） | R:- | A:- | S:与主 App 资源分离，Widget target 只同步 PlayerWidget/ 目录；no_playlists_yet 复用主 App 同名键
 
 ===/<repository>/PlayerWidget/zh-Hans.lproj/===
+InfoPlist.strings[FL3T]: F:简体中文小组件显示名：CFBundleDisplayName/CFBundleName=婷听（小组件库/桌面小组件） | R:code:TingFi/Resources/zh-Hans.lproj/InfoPlist.strings,code:PlayerWidget/Info.plist | A:- | S:key 必须与扩展 Info.plist 一致；中文名靠本文件覆盖
 Localizable.strings[FL6T]: F:PlayerWidget 扩展简体中文界面文案表：5 键（正在播放/已暂停/暂无歌单/歌曲数单复数） | R:- | A:- | S:与主 App 资源分离，Widget target 只同步 PlayerWidget/ 目录；no_playlists_yet 复用主 App 同名键
 
 ===/<repository>/PlayerWidget/zh-Hant.lproj/===
+InfoPlist.strings[FL3T]: F:繁体中文小组件显示名：CFBundleDisplayName/CFBundleName=婷聽（小組件庫/桌面小工具） | R:code:TingFi/Resources/zh-Hant.lproj/InfoPlist.strings,code:PlayerWidget/Info.plist | A:- | S:key 必须与扩展 Info.plist 一致；繁體名靠本文件覆蓋
 Localizable.strings[FL6T]: F:PlayerWidget 扩展繁体中文界面文案表：5 键（正在播放/已暂停/暂无歌单/歌曲数单复数） | R:- | A:- | S:与主 App 资源分离，Widget target 只同步 PlayerWidget/ 目录；no_playlists_yet 复用主 App 同名键
 
