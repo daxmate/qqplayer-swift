@@ -10,20 +10,22 @@ struct TrackListView: View {
     let isLikedSongsScreen: Bool
 
     @Environment(AppCoordinator.self) private var appCoordinator
+    /// 播放次数数据源（跨文件分片可见；默认注入进程内共享聚合器）
+    @Environment(\.playCountsProvider) var playCountsProvider
 
     // Local State
     /// 排序规则（共享模型；默认按添加时间从新到旧，兼容旧 dateNewest）。
     @State private var sortSpec: TrackSortSpec = .init(field: .dateAdded, direction: .descending)
     /// 单选筛选（nil = 无筛选；共享模型，先筛后排）。
-    @State private var filter: TrackFilter?
+    @State var filter: TrackFilter?
     /// 播放次数筛选上下文（只在需要时加载，见 TrackPlayCountsProvider）。
-    @State private var playCountsByStableId: [String: Int] = [:]
+    @State var playCountsByStableId: [String: Int] = [:]
     @State private var recentlyActedTracks: Set<String> = []
     /// 按歌手排序时的歌手名缓存（.task 按需加载，替代 sortedTracks 每次求值全表查询）
     @State private var artistSortCache: [Int64: String] = [:]
     /// 专辑名 / 年份排序缓存（album / year 字段激活时一次批量加载）
     @State private var albumSortCache: [Int64: String] = [:]
-    @State private var albumYearSortCache: [Int64: Int] = [:]
+    @State var albumYearSortCache: [Int64: Int] = [:]
 
     // Bulk selection state
     @State private var isBulkMode = false
@@ -56,13 +58,6 @@ struct TrackListView: View {
         filter != nil && !tracks.isEmpty && sortedTracks.isEmpty
     }
 
-    private var filterContext: TrackFilterContext {
-        TrackFilterContext(
-            albumYearsById: albumYearSortCache,
-            playCountsByStableId: playCountsByStableId
-        )
-    }
-
     private var sortContext: TrackSortContext {
         TrackSortContext(
             artistNamesById: artistSortCache,
@@ -77,7 +72,7 @@ struct TrackListView: View {
     }
 
     /// 按当前字段准备排序上下文（歌手 / 专辑名 / 专辑年份均一次批量加载）。
-    private func prepareSortContext(for field: TrackSortField) {
+    func prepareSortContext(for field: TrackSortField) {
         switch field {
         case .artist:
             artistSortCache = buildArtistCache(for: tracks)
@@ -165,30 +160,6 @@ struct TrackListView: View {
     private func saveSortPreference() {
         guard let identifier = listIdentifier else { return }
         TrackSortPreference.save(sortSpec, key: "sortPreference_\(identifier)")
-    }
-
-    /// 筛选偏好（曲库按 identifier 持久化；歌单由 PlaylistDetailScreen 内存态处理）。
-    private func loadFilterPreference() {
-        guard let identifier = listIdentifier else { return }
-        filter = TrackFilterPreference.loadOptional(key: "filterPreference_\(identifier)")
-    }
-
-    private func saveFilterPreference() {
-        guard let identifier = listIdentifier else { return }
-        TrackFilterPreference.save(filter, key: "filterPreference_\(identifier)")
-    }
-
-    /// 菜单展开时按需准备筛选上下文（专辑年份 + 播放次数）。
-    private func prepareFilterOptions() {
-        prepareSortContext(for: .year)
-        loadPlayCounts()
-    }
-
-    private func loadPlayCounts() {
-        Task {
-            let counts = await TrackPlayCountsProvider.shared.playCounts()
-            playCountsByStableId = counts
-        }
     }
 
     var body: some View {

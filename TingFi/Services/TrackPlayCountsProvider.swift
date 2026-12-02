@@ -12,7 +12,7 @@ import Foundation
 //  列表刷新不重复拉全表。读取在后台线程，失败返回空字典，不崩、不阻塞主线程。
 //
 
-actor TrackPlayCountsProvider {
+actor TrackPlayCountsProvider: TrackPlayCountsProviding {
     static let shared = TrackPlayCountsProvider()
 
     /// 缓存有效期：播放行为会改变计数，过期后允许下一次按需刷新。

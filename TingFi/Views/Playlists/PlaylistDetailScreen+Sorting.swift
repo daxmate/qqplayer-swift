@@ -50,7 +50,7 @@ extension PlaylistDetailScreen {
 
     func loadPlayCounts() {
         Task {
-            let counts = await TrackPlayCountsProvider.shared.playCounts()
+            let counts = await playCountsProvider.playCounts()
             playCountsByStableId = counts
         }
     }

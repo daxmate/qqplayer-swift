@@ -22,6 +22,8 @@ struct PlaylistDetailScreen: View {
     @Environment(AppCoordinator.self) var appCoordinator
     /// 曲目行滑动操作的即时反馈（轻震 + 顶部提示条；唯一入口见 Views/Shared/ActionFeedback.swift）
     @Environment(ActionFeedbackCenter.self) private var actionFeedback
+    /// 播放次数数据源（跨文件分片可见；默认注入进程内共享聚合器）
+    @Environment(\.playCountsProvider) var playCountsProvider
     /// 分片：跨文件可见（原 private）
     @State var tracks: [Track] = []
     @State private var isEditMode: Bool = false

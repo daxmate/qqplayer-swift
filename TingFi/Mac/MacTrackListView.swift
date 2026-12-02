@@ -69,7 +69,9 @@ struct MacTrackListView: View {
     var onShowAlbum: ((Track) -> Void)?
 
     /// 曲库卡片事实缓存（审计 M2：body 里的同步全量 DB 查询→缓存/异步）
-    @Environment(MacLibraryFactsStore.self) private var facts
+    @Environment(MacLibraryFactsStore.self) var facts
+    /// 播放次数数据源（跨文件分片可见；默认注入进程内共享聚合器）
+    @Environment(\.playCountsProvider) var playCountsProvider
     // 行尾 ♥ 收藏切换唯一入口；行内容 hosting 不继承环境 → 本视图取到后显式传参
     @Environment(AppCoordinator.self) private var appCoordinator
     @State private var selectedRows = Set<String>()
@@ -83,15 +85,15 @@ struct MacTrackListView: View {
     @State private var columnWidths = MacTrackColumnWidthStore().load()  // 唯一真相源；启动取回上次宽度（MacTrackColumnWidthStore.swift）
     /// Table 排序状态（表头已隐藏；显示与播放队列都按 sortOrder 跟随）。
     /// macOS 26 SDK 的 Table sortOrder 使用 SortDescriptor。
-    @State private var sortOrder: [SortDescriptor<MacTrackTableRow>] = []
+    @State var sortOrder: [SortDescriptor<MacTrackTableRow>] = []
     /// 当前排序规则（nil = 默认顺序；与 sortOrder 一起持久化/恢复）
     @State private var sortSpec: TrackSortSpec?
     /// 单选筛选（nil = 无筛选；持久化 macFilterPreference；先筛后排）
-    @State private var filter: TrackFilter?
+    @State var filter: TrackFilter?
     /// 播放次数筛选上下文（只在需要时加载）
-    @State private var playCountsByStableId: [String: Int] = [:]
+    @State var playCountsByStableId: [String: Int] = [:]
     /// 当前显示的排序后行（播放队列跟随，与 Table 显示一致）
-    @State private var displayedRows: [MacTrackTableRow] = []
+    @State var displayedRows: [MacTrackTableRow] = []
     /// 呈现模式（列表 / 专辑网格）：只影响呈现层，重启保持上次选择
     @AppStorage("macTrackListViewMode") private var viewMode: MacTrackListMode = .list
     /// 分组维度（专辑 / 艺人 / A–Z）：仅 grouped 模式使用，重启保持上次选择
@@ -99,7 +101,7 @@ struct MacTrackListView: View {
     /// 专辑网格分组缓存（tracks 变化 / 进入网格时重建，body 只读缓存）
     @State private var albumGroups: [MacAlbumGroup] = []
     /// 从网格点进某张专辑后的筛选键（nil = 不筛选；面包屑可清除）
-    @State private var albumFilter: MacAlbumFilterKey?
+    @State var albumFilter: MacAlbumFilterKey?
 
     var body: some View {
         if tracks.isEmpty {
@@ -365,21 +367,7 @@ struct MacTrackListView: View {
             .keyboardShortcut("i", modifiers: .command)
             .hidden()
         )
-        .overlay {
-            if filter != nil, !tracks.isEmpty, displayedRows.isEmpty {
-                VStack(spacing: DesignTokens.space12) {
-                    Image(systemName: "line.3.horizontal.decrease.circle")
-                        .font(.system(size: DesignTokens.font32))
-                        .foregroundColor(.secondary)
-                    Text("filter_empty_title".localized)
-                        .foregroundColor(.secondary)
-                    Button("filter_empty_action".localized) {
-                        filter = nil
-                        filterDidChange()
-                    }
-                }
-            }
-        }
+        .overlay { filterEmptyOverlay }
         .onChange(of: locateRequestID) { _, _ in
             // 定位当前播放：选中当前行（滚动由上面的 MacTableLocateScroller 随后触发）
             if let activeTrackId {
@@ -458,39 +446,6 @@ struct MacTrackListView: View {
         onSelect(track)
     }
 
-    /// 让显示行与排序状态同步（Table 内部按 sortOrder 重排，此处镜像供播放队列用）。
-    /// 重要：从 onChange 事件调用时必须把「新值」作为参数传入（freshTracks/freshSort）。
-    /// onChange 闭包捕获的是变化前的旧 self，直接读 self.tracks/self.sortOrder 会拿到
-    /// 旧数据，导致刚删除的行被旧数组重建复活（2026-09-03 现场探针定位的幽灵行根因）。
-    private func syncDisplayedRows(
-        tracks freshTracks: [Track]? = nil,
-        sort freshSort: [SortDescriptor<MacTrackTableRow>]? = nil,
-        album albumKey: MacAlbumFilterKey?
-    ) {
-        let candidates = freshTracks ?? tracks
-        let sourceTracks: [Track]
-        if let albumKey {
-            sourceTracks = candidates.filter { albumFilterKey(for: $0) == albumKey }
-        } else {
-            sourceTracks = candidates
-        }
-        // 先筛选，再排序；专辑网格不经过这里（保持全库总览）。
-        let visibleTracks = TrackFiltering.filtered(sourceTracks, filter: filter, context: filterContext)
-        let sourceSort = freshSort ?? sortOrder
-        let sorted = visibleTracks
-            .map {
-                MacTrackTableRow(
-                    id: $0.stableId,
-                    track: $0,
-                    artistName: artistNameResolver($0) ?? "",
-                    albumName: albumTitle(for: $0),
-                    albumYear: facts.albumYear(forTrack: $0)
-                )
-            }
-            .sorted(using: sourceSort)
-        displayedRows = sorted
-    }
-
     // MARK: - Data helpers
 
     /// 恢复上次排序（macSortPreference）；无偏好 = 默认顺序（清空 sortOrder）。
@@ -504,47 +459,7 @@ struct MacTrackListView: View {
         sortOrder = MacTrackSortDescriptors.descriptors(for: saved)
     }
 
-    // MARK: - 筛选（单选；先筛后排）
-
-    private var filterContext: TrackFilterContext {
-        var years: [Int64: Int] = [:]
-        for track in tracks {
-            guard let albumId = track.albumId, years[albumId] == nil else { continue }
-            if let year = facts.albumYear(forTrack: track) {
-                years[albumId] = year
-            }
-        }
-        return TrackFilterContext(albumYearsById: years, playCountsByStableId: playCountsByStableId)
-    }
-
-    /// 恢复上次筛选（macFilterPreference）。
-    private func restoreFilterPreference() {
-        filter = TrackFilterPreference.loadOptional(key: TrackFilterPreference.macKey)
-    }
-
-    private func prepareFilterOptions() {
-        loadPlayCounts()
-    }
-
-    private func loadPlayCounts() {
-        Task {
-            playCountsByStableId = await TrackPlayCountsProvider.shared.playCounts()
-            if filter?.field == .playCount {
-                syncDisplayedRows(album: albumFilter)
-            }
-        }
-    }
-
-    private func filterDidChange() {
-        TrackFilterPreference.save(filter, key: TrackFilterPreference.macKey)
-        if filter?.field == .playCount {
-            loadPlayCounts()
-        } else {
-            syncDisplayedRows(album: albumFilter)
-        }
-    }
-
-    private func albumTitle(for track: Track) -> String {
+    func albumTitle(for track: Track) -> String {
         // 审计 M2：以前每个可见行每帧一次 `Album.fetchOne` → 读缓存（预取已就位）
         // 专辑列是显示文本 → 按 UI 语言归一字形（facts 内部仍是原始值，排序/匹配不受影响）
         DisplayScriptNormalizer.display(facts.albumTitle(forTrack: track))
@@ -621,12 +536,12 @@ struct MacTrackListView: View {
     }
 
     /// 行内艺人显示口径（artist 列 / 专辑归组 / 筛选共用）
-    private func artistName(for track: Track) -> String {
+    func artistName(for track: Track) -> String {
         artistNameResolver(track) ?? ""
     }
 
     /// 专辑筛选键：与专辑列同一口径（facts 标题 + 字形归一 + 艺人解析）
-    private func albumFilterKey(for track: Track) -> MacAlbumFilterKey {
+    func albumFilterKey(for track: Track) -> MacAlbumFilterKey {
         MacAlbumFilterKey(albumTitle: albumTitle(for: track), artistName: artistName(for: track))
     }
 
