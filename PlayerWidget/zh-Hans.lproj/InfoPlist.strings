@@ -1,0 +1,11 @@
+/*
+  InfoPlist.strings (简体中文)
+  婷听
+
+  小组件扩展显示名本地化（PlayerWidgetExtension）；
+  覆盖构建设置 INFOPLIST_KEY_CFBundleDisplayName，使中文系统的小组件库显示「婷听」。
+  key 必须与 Info.plist 完全一致。
+*/
+
+"CFBundleDisplayName" = "婷听";
+"CFBundleName" = "婷听";

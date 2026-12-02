@@ -1,0 +1,11 @@
+/*
+  InfoPlist.strings (繁體中文)
+  婷聽
+
+  小工具擴充顯示名稱在地化（PlayerWidgetExtension）；
+  覆寫建置設定 INFOPLIST_KEY_CFBundleDisplayName，讓中文（繁體）系統的小工具庫顯示「婷聽」。
+  key 必須與 Info.plist 完全一致。
+*/
+
+"CFBundleDisplayName" = "婷聽";
+"CFBundleName" = "婷聽";
