@@ -48,14 +48,15 @@ final class MacTrackTableRow: NSObject, Identifiable {
     init(id: String, track: Track, artistName: String, albumName: String, albumYear: Int?) {
         self.id = id
         self.track = track
-        self.title = track.title
+        let displayTitle = DisplayScriptNormalizer.display(track.title)
+        self.title = displayTitle
         self.artistName = artistName
         self.albumName = albumName
         let milliseconds = track.durationMs ?? -1
         self.durationMs = milliseconds
         self.durationText = milliseconds > 0 ? MacTimeFormat.format(Double(milliseconds) / 1000) : ""
 
-        let normalizedTitle = TrackSorting.normalizedText(track.title)
+        let normalizedTitle = TrackSorting.normalizedText(displayTitle)
         self.sortTitle = normalizedTitle
         self.titleIsKnown = normalizedTitle.isEmpty ? 0 : 1
         let normalizedArtist = TrackSorting.normalizedText(artistName)
