@@ -217,6 +217,9 @@ struct AVAssetSilencePCMDecoder: SilencePCMDecoding {
 /// 选择 actor 而不是 @MainActor：解码是 CPU / IO 密集的同步工作，放在主线程会卡 UI；
 /// actor 串行化缓存读写，同时解码循环里的 await 会让出执行权，不阻塞调用方。
 actor SilenceProfileScanner {
+    /// 进程内共享实例（切曲接线 / 后台预热共用同一份缓存）。
+    static let shared = SilenceProfileScanner()
+
     /// 扫描参数 / 判定口径的版本号。参数或 SilenceScan 语义变化时必须提升，
     /// 否则旧缓存会继续命中。
     static let parameterVersion = "v1"
@@ -312,6 +315,22 @@ actor SilenceProfileScanner {
             .resourceValues(forKeys: [.contentModificationDateKey])
             .contentModificationDate
         return try await profile(for: url, trackId: trackId, modificationDate: modificationDate)
+    }
+
+    /// 只查已有缓存（绝不触发扫描）。未命中返回 nil。
+    ///
+    /// 切曲起播路径用：命中就调整起播点；未命中由调用方后台预热，
+    /// 不让整曲解码阻塞起播。
+    func cachedProfile(for url: URL, trackId: String) async -> [ClosedRange<TimeInterval>]? {
+        let modificationDate = try? url
+            .resourceValues(forKeys: [.contentModificationDateKey])
+            .contentModificationDate
+        let key = SilenceProfileCacheKey(
+            trackId: trackId,
+            modificationDate: modificationDate,
+            parameterVersion: Self.parameterVersion
+        )
+        return await cache.value(for: key)
     }
 
     /// 当前缓存条目数（诊断 / 测试用）。

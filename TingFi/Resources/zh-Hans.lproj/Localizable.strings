@@ -227,6 +227,8 @@
 "playback_equalizer" = "均衡器…";
 "show_sleep_timer_button" = "显示睡眠定时按钮";
 "show_sleep_timer_button_description" = "用睡眠定时按钮替换播放器中的歌词按钮。";
+"skip_silence_enabled" = "切歌时跳过开头静音";
+"skip_silence_enabled_description" = "开头是静音的曲目会自动跳到有声处；仅切歌生效，不改变手动拖动进度。首次播放会在后台分析，可能下次播放才生效。";
 
 /* Liked Songs Actions */
 "add_to_liked_songs" = "标为红心 (喜欢)";

@@ -286,6 +286,7 @@
 		E80084D495044C09B90D18FA /* SilenceScanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D5DB913C924CE5931524EE /* SilenceScanTests.swift */; };
 		B8D5C0C4B54141DAA6341009 /* SilenceScanStreamTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */; };
 		AD247D3A1EF843D58D0FC407 /* SilenceProfileScannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */; };
+		339774271ADB4EF491E777D4 /* SkipSilenceStartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85D89897D0C84DDEBBE9E44D /* SkipSilenceStartTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -621,6 +622,7 @@
 		25D5DB913C924CE5931524EE /* SilenceScanTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SilenceScanTests.swift; sourceTree = "<group>"; };
 		4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SilenceScanStreamTests.swift; sourceTree = "<group>"; };
 		6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SilenceProfileScannerTests.swift; sourceTree = "<group>"; };
+		85D89897D0C84DDEBBE9E44D /* SkipSilenceStartTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SkipSilenceStartTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -820,6 +822,7 @@
 				Helpers/AppLanguage.swift,
 				Helpers/EnvironmentLoader.swift,
 				Helpers/LocalizationHelper.swift,
+				"Helpers/Localized+SkipSilence.swift",
 				Helpers/ObjCExceptionCatcher.m,
 				Mac/AccentInjector.swift,
 				Mac/MacActionButton.swift,
@@ -989,6 +992,7 @@
 				Services/LyricsAlignment/LyricAlignmentFeature.swift,
 				Services/MacAutoScrapeService.swift,
 				Services/MacMainWindowSelection.swift,
+				"Services/PlayerEngine+SkipSilence.swift",
 				Services/RecallSession.swift,
 				Services/RecommendationDownloadedIndex.swift,
 				Services/RecommendationDownloadedRetention.swift,
@@ -1001,6 +1005,7 @@
 				"Services/AppCoordinator+Siri.swift",
 				Services/AppLog.swift,
 				Services/AppServices.swift,
+				Services/SilenceSkipPolicy.swift,
 				Services/TrackPlayCountsEnvironment.swift,
 				Services/TrackPlayCountsProvider.swift,
 				Services/UserDefaultsKeyMigrator.swift,
@@ -1749,6 +1754,7 @@
 				25D5DB913C924CE5931524EE /* SilenceScanTests.swift */,
 				4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */,
 				6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */,
+				85D89897D0C84DDEBBE9E44D /* SkipSilenceStartTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2336,6 +2342,7 @@
 				E80084D495044C09B90D18FA /* SilenceScanTests.swift in Sources */,
 				B8D5C0C4B54141DAA6341009 /* SilenceScanStreamTests.swift in Sources */,
 				AD247D3A1EF843D58D0FC407 /* SilenceProfileScannerTests.swift in Sources */,
+				339774271ADB4EF491E777D4 /* SkipSilenceStartTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

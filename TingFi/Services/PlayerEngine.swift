@@ -152,6 +152,8 @@ class PlayerEngine: NSObject {
     @ObservationIgnored private var playbackErrorClearTask: Task<Void, Never>?
     /// 载入代（切歌载入递增；语义见 `PlaybackGeneration`）。
     @ObservationIgnored var loadGeneration = PlaybackGeneration()
+    /// 切曲跳静音：后台预热扫描任务（按 trackId 去重，最多同时 2 个）。
+    @ObservationIgnored var skipSilencePrewarmTasks: [String: Task<Void, Never>] = [:]
     @ObservationIgnored var hasRestoredState = false
     @ObservationIgnored var hasSetupAudioEngine = false
     @ObservationIgnored var hasSetupAudioSession = false

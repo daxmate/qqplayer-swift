@@ -73,6 +73,15 @@ struct SettingsAudioView: View {
                 Text(Localized.showSleepTimerButtonDescription)
                     .font(.caption)
                     .foregroundColor(.secondary)
+
+                Toggle(Localized.skipSilenceEnabled, isOn: $deleteSettings.skipSilenceEnabled)
+                    .onChange(of: deleteSettings.skipSilenceEnabled) { _, _ in
+                        deleteSettings.save()
+                    }
+
+                Text(Localized.skipSilenceEnabledDescription)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
             }
             .glassClearRowBackground()
         }

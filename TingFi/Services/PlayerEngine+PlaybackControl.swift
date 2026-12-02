@@ -275,6 +275,11 @@
                 // 先发无图信息再补图 = 一路空白。超时则用兜底图先发，真图到位后走补发。
                 await awaitFirstArtworkForCurrentTrack()
                 guard isCurrentLoad(generation) else { return false }
+                // 切曲跳静音（默认关）：只调本曲起播位置；SFB 引擎在 loadAndPlay 内已起播，跳过。
+                if !preservePlaybackTime, !usingSFBEngine {
+                    await applySkipSilenceStartIfNeeded(track: track, url: url)
+                    guard isCurrentLoad(generation) else { return false }
+                }
                 lastControlCenterUpdate = 0
                 updateNowPlayingInfoEnhanced()
 

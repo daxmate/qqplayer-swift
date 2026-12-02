@@ -251,6 +251,14 @@ struct DeleteSettings: Codable {
     /// 播放页频谱（web 版 visualizerEnabled 对齐，默认开；仅 native 引擎曲目有数据）
     var visualizerEnabled: Bool = true
 
+    // MARK: - 切曲跳过开头静音（默认关；只影响切曲起播，不碰 seek / gapless）
+
+    /// 切曲起播若落在开头静音区间内，把起播点挪到该区间终点。
+    ///
+    /// 默认 false：老用户升级后行为完全不变；阈值固定 `SilenceScanParameters.default`，
+    /// UI 只有这一个总开关。旧设置文件无该 key 时必须解码为 false（见 init(from:)）。
+    var skipSilenceEnabled: Bool = false
+
     // MARK: - E3 桌面浮窗 v2（迷你模式：主窗 ⇄ 迷你窗+桌面歌词，用户 2026-09-06 拍板）
 
     /// 主界面显示「进入迷你模式」按钮（v2；默认开。仅控制主窗工具栏入口可见性，
@@ -375,6 +383,8 @@ struct DeleteSettings: Codable {
         // 旧设置文件没有按路由的偏移表 → 空表（解码绝不解码失败）
         lyricOffsetsByRoute = try container.decodeIfPresent([String: Double].self, forKey: .lyricOffsetsByRoute) ?? [:]
         visualizerEnabled = try container.decodeIfPresent(Bool.self, forKey: .visualizerEnabled) ?? true
+        // 切曲跳静音：旧设置文件无 key → 关（禁止整份解码失败）。
+        skipSilenceEnabled = try container.decodeIfPresent(Bool.self, forKey: .skipSilenceEnabled) ?? false
         showMiniWindowButton = try container.decodeIfPresent(Bool.self, forKey: .showMiniWindowButton) ?? true
         miniLyricsEnabled = try container.decodeIfPresent(Bool.self, forKey: .miniLyricsEnabled) ?? true
         desktopLyricFontSize = try container.decodeIfPresent(Double.self, forKey: .desktopLyricFontSize) ?? 26

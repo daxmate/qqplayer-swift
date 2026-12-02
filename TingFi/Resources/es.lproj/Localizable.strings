@@ -227,6 +227,8 @@
 "playback_equalizer" = "Ecualizador…";
 "show_sleep_timer_button" = "Mostrar botón de temporizador";
 "show_sleep_timer_button_description" = "Sustituye el botón de letras del reproductor por un botón de temporizador.";
+"skip_silence_enabled" = "Saltar silencio al iniciar la pista";
+"skip_silence_enabled_description" = "Salta al primer sonido cuando una pista empieza en silencio. Solo se aplica al cambiar de pista; en la primera reproducción puede aplicarse en la siguiente mientras se analiza.";
 
 /* Liked Songs Actions */
 "add_to_liked_songs" = "Añadir a favoritos";

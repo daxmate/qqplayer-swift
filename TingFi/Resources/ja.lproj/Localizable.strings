@@ -227,6 +227,8 @@
 "playback_equalizer" = "イコライザー…";
 "show_sleep_timer_button" = "スリープタイマーボタンを表示";
 "show_sleep_timer_button_description" = "プレイヤーの歌詞ボタンをスリープタイマーボタンに置き換えます。";
+"skip_silence_enabled" = "曲の冒頭の無音をスキップ";
+"skip_silence_enabled_description" = "無音で始まる曲は音が始まる位置までスキップします。曲の切り替え時のみ有効で、手動シークには影響しません。初回再生時はバックグラウンドで解析するため、次回の再生から反映されます。";
 
 /* Liked Songs Actions */
 "add_to_liked_songs" = "お気に入りに追加";

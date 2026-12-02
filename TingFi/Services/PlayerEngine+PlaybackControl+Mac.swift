@@ -132,6 +132,11 @@
             do {
                 let file = try AVAudioFile(forReading: url)
                 guard isCurrentLoad(generation) else { return false }
+                // 切曲跳静音（默认关）：只调本曲起播位置；紧随其后的 play() 按它定起点。
+                if !preservePlaybackTime {
+                    await applySkipSilenceStartIfNeeded(track: track, url: url)
+                    guard isCurrentLoad(generation) else { return false }
+                }
                 audioFile = file
                 duration = Double(file.length) / file.processingFormat.sampleRate
                 currentTrack = track

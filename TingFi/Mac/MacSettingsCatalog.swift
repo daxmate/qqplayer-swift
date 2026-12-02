@@ -135,6 +135,13 @@ enum MacSettingsCatalog {
         aliases: ["睡眠", "睡眠定时", "定时", "定时器", "sleep", "timer"]
     )
 
+    static let playbackSkipSilence = Item(
+        id: "settings.playback.skipSilence",
+        category: .playback,
+        titleKey: "skip_silence_enabled",
+        aliases: ["静音", "跳过静音", "开头静音", "silence", "skip", "gap"]
+    )
+
     static let playbackVisualizer = Item(
         id: "settings.playback.visualizer",
         category: .playback,
@@ -388,6 +395,7 @@ enum MacSettingsCatalog {
         playbackEqualizer,
         playbackSleepTimerButton,
         playbackVisualizer,
+        playbackSkipSilence,
         lyricsFontSize,
         lyricsShowTranslation,
         lyricsShowRoman,

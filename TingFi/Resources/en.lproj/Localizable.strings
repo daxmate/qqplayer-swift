@@ -227,6 +227,8 @@
 "playback_equalizer" = "Equalizer…";
 "show_sleep_timer_button" = "Show Sleep Timer Button";
 "show_sleep_timer_button_description" = "Replace the lyrics button in the player with a sleep timer button.";
+"skip_silence_enabled" = "Skip Silence at Track Start";
+"skip_silence_enabled_description" = "Jumps to the first sound when a track starts in silence. Only applies when switching tracks; the first play may take effect on the next play while scanning.";
 
 /* Liked Songs Actions */
 "add_to_liked_songs" = "Add to Liked Songs";

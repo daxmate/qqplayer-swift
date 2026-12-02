@@ -320,6 +320,8 @@
 "show_sleep_timer_button" = "顯示睡眠定時按鈕";
 
 "show_sleep_timer_button_description" = "用睡眠定時按鈕替換播放器中的歌詞按鈕。";
+"skip_silence_enabled" = "切歌時跳過開頭靜音";
+"skip_silence_enabled_description" = "開頭是靜音的曲目會自動跳到有聲處；僅切歌生效，不改變手動拖動進度。首次播放會在背景分析，可能下次播放才生效。";
 
 /* Liked Songs Actions */
 "add_to_liked_songs" = "標為紅心 (喜歡)";

@@ -192,6 +192,8 @@
 "playback_equalizer" = "Égaliseur…";
 "show_sleep_timer_button" = "Afficher la minuterie de sommeil";
 "show_sleep_timer_button_description" = "Remplace le bouton des paroles dans le lecteur par une minuterie de sommeil.";
+"skip_silence_enabled" = "Ignorer le silence en début de piste";
+"skip_silence_enabled_description" = "Saute au premier son lorsqu'une piste commence dans le silence. S'applique uniquement au changement de piste ; lors de la première lecture, cela peut prendre effet à la lecture suivante pendant l'analyse.";
 
 /* Liked Songs Actions */
 "add_to_liked_songs" = "Ajouter aux favoris";

@@ -206,6 +206,14 @@ private struct MacPlaybackSettingsView: View {
                         deleteSettings.save()
                     }
                     .settingsAnchor(MacSettingsCatalog.playbackVisualizer)
+                Toggle(Localized.skipSilenceEnabled, isOn: $deleteSettings.skipSilenceEnabled)
+                    .onChange(of: deleteSettings.skipSilenceEnabled) { _, _ in
+                        deleteSettings.save()
+                    }
+                    .settingsAnchor(MacSettingsCatalog.playbackSkipSilence)
+                Text(Localized.skipSilenceEnabledDescription)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
             }
         }
         .formStyle(.grouped)
