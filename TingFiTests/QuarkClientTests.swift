@@ -1155,7 +1155,7 @@ struct QuarkClientTests {
             Issue.record("应抛 loginRequired，但成功返回")
         } catch let error as QuarkClientError {
             #expect(error == .loginRequired)
-            #expect(error.errorDescription == "quark login required")
+            #expect(error.errorDescription == "quark_error_login_required".localized)
         } catch {
             Issue.record("期望 QuarkClientError，实际 \(error)")
         }
