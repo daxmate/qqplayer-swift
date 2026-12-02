@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T06:05:51Z",
+  "updated_at": "2026-12-02T06:19:15Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -17,9 +17,9 @@
     },
     ".github/workflows/ci.yml": {
       "role": "index",
-      "sha256": "034be384a7321652ef19eb5ec1be289bfe82883804a709b5bc0d5685af6583bd",
-      "size": 31312,
-      "normalized_sha256": "034be384a7321652ef19eb5ec1be289bfe82883804a709b5bc0d5685af6583bd"
+      "sha256": "969bbc7f57344e72b40140215973e6556bb03442b823aa9ef673d2a673ea31ff",
+      "size": 32750,
+      "normalized_sha256": "969bbc7f57344e72b40140215973e6556bb03442b823aa9ef673d2a673ea31ff"
     },
     ".gitignore": {
       "role": "index",
@@ -11696,9 +11696,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "f793b16f554df325aebda310b67d50b45b635ec5ee532182ecad8c5bd00cbf3a",
-      "size": 502431,
-      "normalized_sha256": "f793b16f554df325aebda310b67d50b45b635ec5ee532182ecad8c5bd00cbf3a"
+      "sha256": "67ed55c819ac8ff05ace119530f78c98d6ea4b097cfeca34aecdbcc37a6c65ea",
+      "size": 502798,
+      "normalized_sha256": "67ed55c819ac8ff05ace119530f78c98d6ea4b097cfeca34aecdbcc37a6c65ea"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -11832,6 +11832,12 @@
       "size": 3701,
       "normalized_sha256": "c2b2167346e09af8afe0a185206d531f94385cc909a9d2007a2050cc1904e39c"
     },
+    "scripts/check-aoci-aligned.sh": {
+      "role": "index",
+      "sha256": "edf4637e93950ce7a9f85e603b164da7d42da830dc385076df208e0bd63ec1f9",
+      "size": 3486,
+      "normalized_sha256": "edf4637e93950ce7a9f85e603b164da7d42da830dc385076df208e0bd63ec1f9"
+    },
     "scripts/check-structural-budget.sh": {
       "role": "index",
       "sha256": "3f0fa8c7eb93e4ff9c86a5bef6f1fcce9cc2ef97b2d16217a3d2dfbd06667880",
@@ -11906,9 +11912,9 @@
     },
     "scripts/git-hooks/pre-push": {
       "role": "index",
-      "sha256": "a3f74b9c3822a2392812437e6d96ddd060873294620a88a5b899c78dce856f4d",
-      "size": 6438,
-      "normalized_sha256": "a3f74b9c3822a2392812437e6d96ddd060873294620a88a5b899c78dce856f4d"
+      "sha256": "def9192cde08b0c12abd718817c15eaf5449eb193480b19fe02497d98cbbc94c",
+      "size": 6866,
+      "normalized_sha256": "def9192cde08b0c12abd718817c15eaf5449eb193480b19fe02497d98cbbc94c"
     },
     "scripts/git-hooks/pre-push-branch-guard-test.sh": {
       "role": "observe",

@@ -17,7 +17,7 @@ TingFiMac-Info.plist[FN5T]: F:macOS target 的 Info.plist 补充片段：用显�
 TingFiMac.entitlements[FS8T]: F:macOS 授权：App Group B6FA37AYT5.dsqcommon（共享资源根）＋ network.client；未声明 App Sandbox（非沙盒，便于共享根与旧路径 symlink） | R:code:TingFi/Services/DSQSharedPaths.swift, code:TingFi/TingFi.entitlements | A:com.apple.security.application-groups | S:App Group 必须与 DSQSharedPaths 的共享根一致
 
 ===/<repository>/.github/workflows/===
-ci.yml[OQ7L]: F:GitHub Actions CI 五 job：AOCI 索引守卫、Swift（lint/格式/成员/iOS 单测/零警告）、local-harness、macOS（构建+资源断言+四种 swiftc harness）、Siri；checkout 前清残留 git 锁并对 git 128 重试一次 | R:code:scripts/xcbuild.sh, code:scripts/check-aoci-abs-paths.sh, code:scripts/run-local-sync-tests.sh, code:scripts/run-dsq-shared-tests.sh, code:scripts/run-mac-column-width-tests.sh, code:scripts/run-mac-view-menu-tests.sh, code:scripts/run-legacy-cleanup-tests.sh | A:jobs aoci-index-hygiene,Swift,local-harness,macOS,Siri | S:push main 走自托管 runner、PR 回落 macos-latest；iOS 测试按 UDID 选设备；不得再加 actions/cache；警告零容忍；工程 TingFi.xcodeproj、Mac scheme TingFiMac、产物 TingFi.app；checkout 两次都失败才算红
+ci.yml[OQ7L]: F:GitHub Actions CI 六 job：AOCI 结构守卫、AOCI 覆盖度门禁（push main 限定自托管）、Swift 单测/lint/零警告、local-harness、macOS 构建+资源断言+swiftc harness、Siri；checkout 前清残留 git 锁并对 128 重试 | R:code:scripts/xcbuild.sh,code:scripts/check-aoci-abs-paths.sh,code:scripts/check-aoci-aligned.sh,code:scripts/run-local-sync-tests.sh,code:scripts/run-dsq-shared-tests.sh | A:jobs aoci-index-hygiene,aoci-coverage,Swift,local-harness,macOS,Siri | S:push main 走自托管 qqplayer-macos、PR 回落 macos-latest；aoci-coverage 仅 push main 跑（aoci 仅 macOS 二进制），覆盖度不齐即红
 
 ===/<repository>/PlayerWidget/===
 Info.plist[FV4T]: F:Widget 扩展 Info.plist，声明 NSExtensionPointIdentifier 为 com.apple.widgetkit-extension | R:- | A:- | S:-
@@ -1053,6 +1053,7 @@ mac-update.md[SV7S]: F:macOS 应用内更新设计：检查/下载/校验/打开
 
 ===/<repository>/scripts/===
 add-test-file.py[XV5M]: F:把新测试文件注册进 TingFiTests target 的 pbxproj（4 处插入） | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:任何定位锚点找不到即报错退出绝不写坏文件；写回前必须 plutil -lint 否则回滚；target 名已改 TingFiTests，脚本按新名定位
+check-aoci-aligned.sh[ZZ9T]: F:AOCI 覆盖度门禁：读 aoci verify --json 的 governance_aligned，未对齐打印 stale/missing/orphan 并退出 1；索引对齐是合入 main 的硬条件 | R:code:scripts/check-aoci-abs-paths.sh,code:.github/workflows/ci.yml | A:aoci-coverage | S:AOCI_VERIFY_JSON_FILE 注入可离线测红绿；AOCI_BIN 指定二进制；AOCI_GATE_SKIP=1 仅确知对齐时跳过
 check-structural-budget.sh[XQ5T]: F:结构预算棘轮本地校验/生成入口（check/selftest/emit/emit-prints） | R:code:scripts/structural-budget-tool.swift,code:TingFiTests/StructuralBudgetRule.swift | A:- | S:不复制计数逻辑，口径在 StructuralBudgetRule.swift，仓库根由其 #filePath 推出
 check-target-membership.py[XQ6S]: F:Xcode 工程文件到 target 成员一致性守卫（名单完整性/Mac 自有文件/归属决策门） | R:- | A:- | S:混合目录新文件必须三选一表态否则红；可在文件头 40 行内加 // target: ios-only；target 已改名 TingFi/TingFiMac/TingFiTests
 detect-device-test.py[TH4S]: F:detect-device.py 选择判据的自测（纯 stdlib 无需真机） | R:code:scripts/detect-device.py | A:- | S:fixture 取 2026-09-20 真机实测形状；含模拟器拒绝/字段缺失放行用例
@@ -1080,7 +1081,7 @@ make-dmg.sh[OV7M]: F:生成带 Finder 安装窗口布局的未签名 DMG：660×
 
 ===/<repository>/scripts/git-hooks/===
 pre-commit[XQ6S]: F:提交前钩子：swiftformat/swiftlint 加编译警告零容忍加 target 成员检查 | R:code:scripts/git-hooks/pre-push | A:- | S:构建一律走 scripts/xcbuild.sh 禁裸 xcodebuild；环境问题可 SKIP_WARNING_CHECK=1 绕过 CI 兜底
-pre-push[XQ6S]: F:推送前门禁：main 禁 merge 提交加 swiftformat/swiftlint 加 target 成员归属加非 main 分支拦截加 tag 分型放行 | R:code:scripts/git-hooks/pre-commit | A:- | S:只允许直推 main，候选分支不可绕过（ALLOW_BRANCH_PUSH 例外已拆）；refs/tags/v* 发版 tag 直接放行，其他 tag 一律拒绝（tag 无分支语义，不参与线性历史与文件范围检查）；本地 sha 全零的删除分支/删 tag 不拦；不跑编译测试
+pre-push[XQ6S]: F:推送前门禁：main 禁 merge 提交、swiftformat/swiftlint、target 成员归属、非 main 分支拦截、tag 分型放行、AOCI 索引覆盖度（未对齐即拦） | R:code:scripts/git-hooks/pre-commit,code:scripts/check-aoci-aligned.sh | A:- | S:只允许直推 main，候选分支不可绕过（ALLOW_BRANCH_PUSH 例外已拆）；refs/tags/v* 发版 tag 直接放行，其他 tag 一律拒绝（tag 无分支语义，不参与线性历史与文件范围检查）；本地 sha 全零的删除分支/删 tag 不拦；不跑编译测试；AOCI 校验只要 aoci 缺失就 fail-closed
 
 ===/<repository>/scripts/sync-harness/===
 GRDBShim.swift[TN4T]: F:harness 专用最小 GRDB 模块桩（两个 Record 协议）不参与 App target | R:- | A:- | S:只给出同名空协议即可编译未改动的生产源码；单独编为 module GRDB 后 link

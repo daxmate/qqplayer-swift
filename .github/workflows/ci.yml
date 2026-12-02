@@ -41,6 +41,34 @@ jobs:
         uses: actions/checkout@v7
       - run: bash scripts/check-aoci-abs-paths.sh
 
+  aoci-coverage:
+    name: AOCI coverage (index aligned with code)
+    # 覆盖度门禁（2026-12-02 用户拍板）：上面的 hygiene 查「结构位」（段根 / 引用格式），
+    # 本 job 查「索引条目是否还对齐当前代码」（stale / missing / orphan）。
+    # aoci maintain 本身是增量的，但之前提交时没人被要求跑，漂移一路攒
+    # （2026-12-02 一次补了 49 条）。这里把它变成合入 main 的硬条件。
+    #
+    # 只在 push 到 main 跑：aoci 是 macOS arm64 二进制，装在自托管 xmini 的
+    # ~/.local/bin；GitHub 托管 runner 上没有，pull_request 也就不跑本 job
+    # （PR 也不允许直推 main，见 scripts/git-hooks/pre-push 的分支守卫）。
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: qqplayer-macos
+    timeout-minutes: 10
+    steps:
+      - name: Clear stale git locks
+        shell: bash
+        run: |
+          ws="${GITHUB_WORKSPACE:-$PWD}"
+          rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      - id: checkout
+        uses: actions/checkout@v7
+        continue-on-error: true
+      - name: Retry checkout (transient git lock / network)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
+      - name: Verify AOCI index alignment
+        run: bash scripts/check-aoci-aligned.sh
+
   swift:
     name: Swift (swiftlint + swiftformat + xcodebuild test)
     # 单元测试（Swift Testing，TingFiTests target）+ lint/format 检查。

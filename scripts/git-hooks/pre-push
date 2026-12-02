@@ -122,11 +122,18 @@ else
   echo "（本次推送无 .swift 改动，跳过格式/lint）"
 fi
 
+# ---- ⑤ AOCI 覆盖度（2026-12-02 用户拍板）：索引条目要跟着代码走 ----
+# 码改了没重绑条目 = stale/missing，漂移会一路攒（2026-12-02 一次补 49 条）。
+# 修法：aoci verify 看清单 → MCP aoci_maintain 领增量候选 → aoci_update_entry 提交。
+if [ -f aoci.txt ] && [ -f scripts/check-aoci-aligned.sh ]; then
+  bash scripts/check-aoci-aligned.sh || fail=1
+fi
+
 if [ "$fail" -ne 0 ]; then
   echo ""
   echo "❌ pre-push 门禁未通过——已阻止推送。确属环境问题可用 SKIP_PREPUSH=1 绕过（CI 仍兜底）。"
   exit 1
 fi
 
-echo "✅ pre-push 门禁通过（线性历史 ✓ 成员归属 ✓ 格式/lint ✓）"
+echo "✅ pre-push 门禁通过（线性历史 ✓ 成员归属 ✓ 格式/lint ✓ AOCI 对齐 ✓）"
 exit 0
