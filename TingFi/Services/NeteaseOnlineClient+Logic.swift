@@ -113,9 +113,9 @@ enum NeteaseOnlineError: Error, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .httpError(let code): return "HTTP \(code)"
-        case .invalidResponse: return "invalid response"
-        case .noPlayURL: return "no play URL"
+        case .httpError(let code): return "http_error_status".localized(with: code)
+        case .invalidResponse: return "invalid_response_error".localized
+        case .noPlayURL: return "netease_error_no_play_url".localized
         case .downloadFailed(let reason): return reason
         }
     }

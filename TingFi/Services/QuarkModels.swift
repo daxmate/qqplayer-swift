@@ -81,13 +81,13 @@ enum QuarkClientError: Error, LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .invalidShareURL(let url):
-            return "无效的夸克分享链接: \(url)"
+            return "quark_error_invalid_share_link".localized(with: url)
         case .loginRequired:
-            return "quark login required"
+            return "quark_error_login_required".localized
         case .httpStatus(let code):
-            return "HTTP \(code)"
+            return "http_error_status".localized(with: code)
         case .invalidResponse:
-            return "invalid response"
+            return "invalid_response_error".localized
         case .serverMessage(let message):
             return message
         }

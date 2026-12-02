@@ -55,9 +55,9 @@ enum ScrapeBatchError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .disabled:
-            return "批量刮削未开启"
+            return "scrape_batch_disabled".localized
         case .emptyTarget:
-            return "批量刮削目标为空"
+            return "scrape_batch_empty_targets".localized
         }
     }
 }

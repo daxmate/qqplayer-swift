@@ -405,18 +405,18 @@ enum SpotifyAPIError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "Invalid URL"
+            return "invalid_url_error".localized
         case .httpError(let code):
-            return "HTTP Error: \(code)"
+            return "http_error_with_code".localized(with: code)
         case .forbidden(let message):
             if let message, !message.isEmpty {
-                return "Spotify access forbidden: \(message)"
+                return "spotify_error_forbidden_detail".localized(with: message)
             }
-            return "Spotify access forbidden. Check that Web API access is enabled for this Spotify app and that the client credentials are from the correct app."
+            return "spotify_error_forbidden_help".localized
         case .authenticationError:
-            return "Authentication Error"
+            return "spotify_error_auth".localized
         case .noAccessToken:
-            return "No valid access token"
+            return "spotify_error_no_token".localized
         }
     }
 }

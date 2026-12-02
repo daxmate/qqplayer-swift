@@ -59,13 +59,13 @@ enum Aria2ClientError: Error, LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .unreachable:
-            return "aria2 RPC 连接失败（daemon 未启动或地址不对）"
+            return "aria2_error_connect_failed".localized
         case .unauthorized:
-            return "aria2 RPC secret 错误（Unauthorized）"
+            return "aria2_error_secret".localized
         case .rpcError(let message):
-            return "aria2 RPC 错误：\(message)"
+            return "aria2_error_rpc".localized(with: message)
         case .invalidResponse:
-            return "aria2 RPC 响应非法"
+            return "aria2_error_invalid_response".localized
         }
     }
 }

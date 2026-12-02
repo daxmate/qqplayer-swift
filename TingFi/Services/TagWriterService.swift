@@ -41,11 +41,11 @@ enum TagWriterError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unsupportedFormat(let ext):
-            return "该格式不支持写标签: \(ext)"
+            return "tag_write_unsupported_format".localized(with: ext)
         case .fileNotReadable:
-            return "文件不可读"
+            return "tag_write_file_unreadable".localized
         case .writeFailed(let reason):
-            return "写标签失败: \(reason)"
+            return "tag_write_failed".localized(with: reason)
         }
     }
 }

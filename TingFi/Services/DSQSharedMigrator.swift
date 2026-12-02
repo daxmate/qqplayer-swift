@@ -99,9 +99,11 @@ struct DSQSharedMigrator {
         var errorDescription: String? {
             switch self {
             case let .verificationMismatch(expected, actual):
-                return "迁移后校验失败：期望 \(expected.files) 文件 / \(expected.bytes) 字节，实际 \(actual.files) 文件 / \(actual.bytes) 字节"
+                return "dsq_migrate_verify_failed".localized(
+                    with: expected.files, expected.bytes, actual.files, actual.bytes
+                )
             case let .unreadable(url):
-                return "无法枚举目录：\(url.path)"
+                return "dsq_migrate_enumerate_failed".localized(with: url.path)
             }
         }
     }

@@ -91,9 +91,9 @@ enum GequhaiClientError: Error, LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .httpStatus(let code):
-            return "HTTP \(code)"
+            return "http_error_status".localized(with: code)
         case .invalidResponse:
-            return "invalid response"
+            return "invalid_response_error".localized
         }
     }
 }
@@ -115,13 +115,13 @@ enum GequhaiDownloadError: Error, LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .noShareURL:
-            return "该歌曲没有夸克网盘分享链接"
+            return "gequhai_error_no_share_link".localized
         case .shareEmptyOrExpired:
-            return "夸克分享链接为空或已失效"
+            return "gequhai_error_share_invalid".localized
         case .noAudioFile:
-            return "分享中没有可下载的音频文件"
+            return "gequhai_error_no_audio".localized
         case .quarkLoginRequired:
-            return "需要登录夸克网盘"
+            return "gequhai_error_login_required".localized
         case .quarkFailed(let reason):
             return reason
         }

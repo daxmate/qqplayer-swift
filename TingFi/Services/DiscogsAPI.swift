@@ -388,9 +388,9 @@ enum DiscogsAPIError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "Invalid URL"
+            return "invalid_url_error".localized
         case .httpError(let code):
-            return "HTTP Error: \(code)"
+            return "http_error_with_code".localized(with: code)
         }
     }
 }
