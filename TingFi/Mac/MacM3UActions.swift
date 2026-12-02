@@ -88,9 +88,9 @@ enum MacM3UActions {
 
     // MARK: - 导出当前歌单为 M3U…
 
-    /// 「文件 → 导出当前歌单为 M3U…」：目标 = 侧栏当前选中的用户自建歌单。
-    static func exportCurrentPlaylist() {
-        guard let id = MacLibrarySelectionStore.shared.selectedUserPlaylistId else { return }
+    /// 「文件 → 导出当前歌单为 M3U…」：目标 = 菜单调用点传入的侧栏当前选中用户自建歌单 id。
+    static func exportCurrentPlaylist(selectedPlaylistId id: Int64?) {
+        guard let id else { return }
         guard let playlist = (try? LibraryReads.playlists())?.first(where: { $0.id == id }) else {
             showAlert(
                 style: .warning,

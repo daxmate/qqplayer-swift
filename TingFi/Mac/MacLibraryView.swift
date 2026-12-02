@@ -38,6 +38,7 @@ struct MacLibraryView: View {
     @Environment(DesktopWindowsManager.self) private var desktopWindows
     /// 整窗玻璃判定结果的上送通道（窗口内容根据此切工具栏背景可见性）
     @Environment(MacWindowGlassChromeState.self) private var glassChromeState
+    @Environment(MacLibrarySelectionStore.self) private var librarySelection
 
     /// 侧栏选中项（分区 / 自动歌单 / 用户歌单）；语义与回退口径见 `MacLibrarySelection`
     /// 分片：跨文件可见（原 private）
@@ -268,7 +269,7 @@ struct MacLibraryView: View {
         .frame(minWidth: MacMainWindowMetrics.minWidth, minHeight: MacMainWindowMetrics.minHeight)
         // 「文件 → 导出当前歌单为 M3U…」要跟随侧栏选中项（菜单拿不到 @State，故镜像到共享 store）
         .onChange(of: selection, initial: true) { _, newSelection in
-            MacLibrarySelectionStore.shared.update(newSelection)
+            librarySelection.update(newSelection)
         }
         .toolbar {
             toolbarContent

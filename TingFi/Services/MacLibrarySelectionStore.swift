@@ -19,13 +19,10 @@ import Observation
 @MainActor
 @Observable
 final class MacLibrarySelectionStore {
-    /// 菜单共享单例（TingFiMacApp 读取，MacLibraryView 写入）。
-    static let shared = MacLibrarySelectionStore()
-
     /// 当前选中的用户自建歌单 id；选中一级分区 / 自动歌单 / 推荐页时为 nil。
     private(set) var selectedUserPlaylistId: Int64?
 
-    /// 保留 internal 以便单测新建实例（不碰共享单例）。
+    /// 保留 internal：由组合根（TingFiMacApp）与单测各自新建实例。
     init() {}
 
     /// 把侧栏当前选中项镜像进来。
