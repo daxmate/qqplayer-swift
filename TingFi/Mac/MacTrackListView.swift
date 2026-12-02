@@ -86,6 +86,10 @@ struct MacTrackListView: View {
     @State private var sortOrder: [SortDescriptor<MacTrackTableRow>] = []
     /// 当前排序规则（nil = 默认顺序；与 sortOrder 一起持久化/恢复）
     @State private var sortSpec: TrackSortSpec?
+    /// 单选筛选（nil = 无筛选；持久化 macFilterPreference；先筛后排）
+    @State private var filter: TrackFilter?
+    /// 播放次数筛选上下文（只在需要时加载）
+    @State private var playCountsByStableId: [String: Int] = [:]
     /// 当前显示的排序后行（播放队列跟随，与 Table 显示一致）
     @State private var displayedRows: [MacTrackTableRow] = []
     /// 呈现模式（列表 / 专辑网格）：只影响呈现层，重启保持上次选择
@@ -135,6 +139,10 @@ struct MacTrackListView: View {
             }
             .onAppear {
                 restoreSortPreference()
+                restoreFilterPreference()
+                if filter?.field == .playCount {
+                    loadPlayCounts()
+                }
                 syncDisplayedRows(album: albumFilter)
                 rebuildAlbumGroups()
             }
@@ -204,8 +212,15 @@ struct MacTrackListView: View {
             if viewMode == .grouped {
                 MacTrackGroupDimensionPicker(dimension: $groupDimension)
             }
-            // 列表 / 分组都以 displayedRows 的顺序呈现（专辑网格是全库总览，排序无意义）
+            // 列表 / 分组都以 displayedRows 的顺序呈现（专辑网格是全库总览，筛选/排序无意义）
             if viewMode != .albums {
+                MacTrackFilterMenu(
+                    filter: $filter,
+                    tracks: tracks,
+                    context: filterContext,
+                    onChange: filterDidChange,
+                    onPrepare: prepareFilterOptions
+                )
                 MacTrackSortMenu(sortOrder: $sortOrder, spec: $sortSpec)
             }
             viewModePicker
@@ -350,6 +365,21 @@ struct MacTrackListView: View {
             .keyboardShortcut("i", modifiers: .command)
             .hidden()
         )
+        .overlay {
+            if filter != nil, !tracks.isEmpty, displayedRows.isEmpty {
+                VStack(spacing: DesignTokens.space12) {
+                    Image(systemName: "line.3.horizontal.decrease.circle")
+                        .font(.system(size: DesignTokens.font32))
+                        .foregroundColor(.secondary)
+                    Text("filter_empty_title".localized)
+                        .foregroundColor(.secondary)
+                    Button("filter_empty_action".localized) {
+                        filter = nil
+                        filterDidChange()
+                    }
+                }
+            }
+        }
         .onChange(of: locateRequestID) { _, _ in
             // 定位当前播放：选中当前行（滚动由上面的 MacTableLocateScroller 随后触发）
             if let activeTrackId {
@@ -435,17 +465,19 @@ struct MacTrackListView: View {
     private func syncDisplayedRows(
         tracks freshTracks: [Track]? = nil,
         sort freshSort: [SortDescriptor<MacTrackTableRow>]? = nil,
-        album filter: MacAlbumFilterKey?
+        album albumKey: MacAlbumFilterKey?
     ) {
         let candidates = freshTracks ?? tracks
         let sourceTracks: [Track]
-        if let filter {
-            sourceTracks = candidates.filter { albumFilterKey(for: $0) == filter }
+        if let albumKey {
+            sourceTracks = candidates.filter { albumFilterKey(for: $0) == albumKey }
         } else {
             sourceTracks = candidates
         }
+        // 先筛选，再排序；专辑网格不经过这里（保持全库总览）。
+        let visibleTracks = TrackFiltering.filtered(sourceTracks, filter: filter, context: filterContext)
         let sourceSort = freshSort ?? sortOrder
-        let sorted = sourceTracks
+        let sorted = visibleTracks
             .map {
                 MacTrackTableRow(
                     id: $0.stableId,
@@ -470,6 +502,46 @@ struct MacTrackListView: View {
         }
         sortSpec = saved
         sortOrder = MacTrackSortDescriptors.descriptors(for: saved)
+    }
+
+    // MARK: - 筛选（单选；先筛后排）
+
+    private var filterContext: TrackFilterContext {
+        var years: [Int64: Int] = [:]
+        for track in tracks {
+            guard let albumId = track.albumId, years[albumId] == nil else { continue }
+            if let year = facts.albumYear(forTrack: track) {
+                years[albumId] = year
+            }
+        }
+        return TrackFilterContext(albumYearsById: years, playCountsByStableId: playCountsByStableId)
+    }
+
+    /// 恢复上次筛选（macFilterPreference）。
+    private func restoreFilterPreference() {
+        filter = TrackFilterPreference.loadOptional(key: TrackFilterPreference.macKey)
+    }
+
+    private func prepareFilterOptions() {
+        loadPlayCounts()
+    }
+
+    private func loadPlayCounts() {
+        Task {
+            playCountsByStableId = await TrackPlayCountsProvider.shared.playCounts()
+            if filter?.field == .playCount {
+                syncDisplayedRows(album: albumFilter)
+            }
+        }
+    }
+
+    private func filterDidChange() {
+        TrackFilterPreference.save(filter, key: TrackFilterPreference.macKey)
+        if filter?.field == .playCount {
+            loadPlayCounts()
+        } else {
+            syncDisplayedRows(album: albumFilter)
+        }
     }
 
     private func albumTitle(for track: Track) -> String {

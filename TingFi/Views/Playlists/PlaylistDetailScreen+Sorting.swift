@@ -20,9 +20,11 @@ import SwiftUI
 
 extension PlaylistDetailScreen {
     /// 分片：跨文件可见（原 private）
+    /// 先筛选，再排序（manualOrder 保持筛选后的原始顺序）。
     var sortedTracks: [Track] {
         // CarPlay 连接时剔除不兼容格式（名单与判据的唯一入口 = CarPlayTrackFilter）
-        TrackSorting.sorted(CarPlayTrackFilter.filtered(tracks), by: sortSpec, context: sortContext)
+        let visible = TrackFiltering.filtered(CarPlayTrackFilter.filtered(tracks), filter: filter, context: filterContext)
+        return TrackSorting.sorted(visible, by: sortSpec, context: sortContext)
     }
 
     var sortContext: TrackSortContext {
@@ -31,6 +33,26 @@ extension PlaylistDetailScreen {
             albumNamesById: albumSortCache,
             albumYearsById: albumYearSortCache
         )
+    }
+
+    var filterContext: TrackFilterContext {
+        TrackFilterContext(
+            albumYearsById: albumYearSortCache,
+            playCountsByStableId: playCountsByStableId
+        )
+    }
+
+    /// 菜单展开时按需准备筛选上下文（专辑年份 + 播放次数）。
+    func prepareFilterOptions() {
+        prepareSortContext(for: .year)
+        loadPlayCounts()
+    }
+
+    func loadPlayCounts() {
+        Task {
+            let counts = await TrackPlayCountsProvider.shared.playCounts()
+            playCountsByStableId = counts
+        }
     }
 
     /// 按当前字段准备排序上下文（歌手 / 专辑名 / 专辑年份均一次批量加载）。

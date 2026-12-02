@@ -396,6 +396,19 @@
 "sort_size_largest" = "Size (Largest)";
 "sort_size_smallest" = "Size (Smallest)";
 
+/* Track Filter */
+"filter" = "Filter";
+"filter_clear" = "Clear Filter";
+"filter_format" = "Format";
+"filter_sample_rate" = "Sample Rate";
+"filter_year" = "Year";
+"filter_play_count" = "Play Count";
+"filter_unknown" = "Unknown";
+"filter_play_count_never" = "Never played";
+"filter_play_count_at_least" = "%d+ plays";
+"filter_empty_title" = "No matching songs";
+"filter_empty_action" = "Clear Filter";
+
 /* Queue Actions */
 "play_next" = "Play Next";
 "add_to_queue" = "Add to Queue";

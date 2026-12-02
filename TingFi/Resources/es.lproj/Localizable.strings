@@ -396,6 +396,19 @@
 "sort_size_largest" = "Tamaño (mayor)";
 "sort_size_smallest" = "Tamaño (menor)";
 
+/* Track Filter */
+"filter" = "Filtro";
+"filter_clear" = "Borrar filtro";
+"filter_format" = "Formato";
+"filter_sample_rate" = "Frecuencia de muestreo";
+"filter_year" = "Año";
+"filter_play_count" = "Reproducciones";
+"filter_unknown" = "Desconocido";
+"filter_play_count_never" = "Nunca reproducida";
+"filter_play_count_at_least" = "%d+ reproducciones";
+"filter_empty_title" = "No hay canciones que coincidan";
+"filter_empty_action" = "Borrar filtro";
+
 /* Queue Actions */
 "play_next" = "Reproducir a continuación";
 "add_to_queue" = "Añadir a la cola";

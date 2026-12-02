@@ -396,6 +396,19 @@
 "sort_size_largest" = "크기(큰 순)";
 "sort_size_smallest" = "크기(작은 순)";
 
+/* Track Filter */
+"filter" = "필터";
+"filter_clear" = "필터 지우기";
+"filter_format" = "포맷";
+"filter_sample_rate" = "샘플 레이트";
+"filter_year" = "연도";
+"filter_play_count" = "재생 횟수";
+"filter_unknown" = "알 수 없음";
+"filter_play_count_never" = "재생 안 함";
+"filter_play_count_at_least" = "%d회 이상 재생";
+"filter_empty_title" = "일치하는 곡이 없습니다";
+"filter_empty_action" = "필터 지우기";
+
 /* Queue Actions */
 "play_next" = "다음에 재생";
 "add_to_queue" = "대기열에 추가";

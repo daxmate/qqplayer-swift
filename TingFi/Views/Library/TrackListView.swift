@@ -14,6 +14,10 @@ struct TrackListView: View {
     // Local State
     /// 排序规则（共享模型；默认按添加时间从新到旧，兼容旧 dateNewest）。
     @State private var sortSpec: TrackSortSpec = .init(field: .dateAdded, direction: .descending)
+    /// 单选筛选（nil = 无筛选；共享模型，先筛后排）。
+    @State private var filter: TrackFilter?
+    /// 播放次数筛选上下文（只在需要时加载，见 TrackPlayCountsProvider）。
+    @State private var playCountsByStableId: [String: Int] = [:]
     @State private var recentlyActedTracks: Set<String> = []
     /// 按歌手排序时的歌手名缓存（.task 按需加载，替代 sortedTracks 每次求值全表查询）
     @State private var artistSortCache: [Int64: String] = [:]
@@ -40,10 +44,23 @@ struct TrackListView: View {
         self.locateTrackId = locateTrackId
     }
 
-    // Sorting logic stays here（唯一求值入口 = TrackSorting）
+    // Filtering + sorting（唯一求值入口 = TrackFiltering / TrackSorting；先筛后排）
     private var sortedTracks: [Track] {
         // CarPlay 连接时剔除不兼容格式（名单与判据的唯一入口 = CarPlayTrackFilter）
-        TrackSorting.sorted(CarPlayTrackFilter.filtered(tracks), by: sortSpec, context: sortContext)
+        let visible = TrackFiltering.filtered(CarPlayTrackFilter.filtered(tracks), filter: filter, context: filterContext)
+        return TrackSorting.sorted(visible, by: sortSpec, context: sortContext)
+    }
+
+    /// 有筛选且筛到空（底层曲库非空）= 显示筛选空态，而不是「曲库为空」。
+    private var isFilteredEmpty: Bool {
+        filter != nil && !tracks.isEmpty && sortedTracks.isEmpty
+    }
+
+    private var filterContext: TrackFilterContext {
+        TrackFilterContext(
+            albumYearsById: albumYearSortCache,
+            playCountsByStableId: playCountsByStableId
+        )
     }
 
     private var sortContext: TrackSortContext {
@@ -150,6 +167,30 @@ struct TrackListView: View {
         TrackSortPreference.save(sortSpec, key: "sortPreference_\(identifier)")
     }
 
+    /// 筛选偏好（曲库按 identifier 持久化；歌单由 PlaylistDetailScreen 内存态处理）。
+    private func loadFilterPreference() {
+        guard let identifier = listIdentifier else { return }
+        filter = TrackFilterPreference.loadOptional(key: "filterPreference_\(identifier)")
+    }
+
+    private func saveFilterPreference() {
+        guard let identifier = listIdentifier else { return }
+        TrackFilterPreference.save(filter, key: "filterPreference_\(identifier)")
+    }
+
+    /// 菜单展开时按需准备筛选上下文（专辑年份 + 播放次数）。
+    private func prepareFilterOptions() {
+        prepareSortContext(for: .year)
+        loadPlayCounts()
+    }
+
+    private func loadPlayCounts() {
+        Task {
+            let counts = await TrackPlayCountsProvider.shared.playCounts()
+            playCountsByStableId = counts
+        }
+    }
+
     var body: some View {
         // We pass the sorted tracks and state bindings to the Inner View.
         // The Inner View observes PlayerEngine, so IT updates, but THIS view (and the Toolbar) remains stable.
@@ -161,7 +202,12 @@ struct TrackListView: View {
             selectedTracks: $selectedTracks,
             recentlyActedTracks: $recentlyActedTracks,
             locateTrackId: locateTrackId,
-            onEnterBulkMode: { id in enterBulkMode(initialSelection: id) }
+            onEnterBulkMode: { id in enterBulkMode(initialSelection: id) },
+            isFilteredEmpty: isFilteredEmpty,
+            onClearFilter: {
+                filter = nil
+                saveFilterPreference()
+            }
         )
         // MARK: - TOOLBAR
         // Since PlayerEngine is not observed in this view, this Toolbar will not rebuild on every frame.
@@ -206,6 +252,29 @@ struct TrackListView: View {
             } else {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
+                        TrackFilterMenuContent(
+                            filter: $filter,
+                            options: { field in
+                                TrackFiltering.options(field: field, tracks: tracks, context: filterContext)
+                            },
+                            onChange: saveFilterPreference,
+                            onPrepare: prepareFilterOptions
+                        )
+                    } label: {
+                        Image(
+                            systemName: filter == nil
+                                ? "line.3.horizontal.decrease.circle"
+                                : "line.3.horizontal.decrease.circle.fill"
+                        )
+                        .font(.title3)
+                        .foregroundColor(accentColor)
+                        .padding(DesignTokens.space4)
+                        .contentShape(Rectangle())
+                        .simultaneousGesture(TapGesture().onEnded { prepareFilterOptions() })
+                    }
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Menu {
                         TrackSortMenuContent(fields: sortFields, spec: $sortSpec, onSelect: saveSortPreference)
                     } label: {
                         Image(systemName: "arrow.up.arrow.down.circle")
@@ -227,10 +296,25 @@ struct TrackListView: View {
         } message: {
             Text(Localized.deleteFilesConfirmationMessage(selectedTracks.count))
         }
-        .onAppear { loadSortPreference() }
+        .onAppear {
+            loadSortPreference()
+            loadFilterPreference()
+        }
         // 排序上下文按需加载：仅当前字段需要时构建一次（替代 sortedTracks 每次求值查库）
         .task(id: sortSpec.field) {
             prepareSortContext(for: sortSpec.field)
+        }
+        // 筛选上下文按需加载：年份用专辑缓存；播放次数从 Provider 取（已缓存则不重复拉全表）
+        .task(id: filter?.storageValue) {
+            guard let filter else { return }
+            switch filter.field {
+            case .year:
+                prepareSortContext(for: .year)
+            case .playCount:
+                loadPlayCounts()
+            default:
+                break
+            }
         }
         .task(id: tracks.count) {
             prepareSortContext(for: sortSpec.field)
@@ -253,6 +337,10 @@ struct TrackListContentView: View {
     /// 定位目标行（nil = 不滚动）
     let locateTrackId: String?
     let onEnterBulkMode: (String?) -> Void
+    /// 有筛选且筛到空（底层曲库非空）→ 显示筛选空态。
+    var isFilteredEmpty: Bool = false
+    /// 筛选空态的「清除筛选」动作。
+    var onClearFilter: () -> Void = {}
 
     // Only THIS view updates when the song progresses
     @Environment(PlayerEngine.self) private var playerEngine
@@ -388,10 +476,21 @@ struct TrackListContentView: View {
     var body: some View {
         if tracks.isEmpty {
             VStack(spacing: DesignTokens.space16) {
-                Image(systemName: "music.note").font(.system(size: DesignTokens.font40)).foregroundColor(.secondary)
-                Text(Localized.noSongsFound).font(.headline)
-                Text(Localized.yourMusicWillAppearHere).font(.subheadline).foregroundColor(.secondary)
+                Image(systemName: isFilteredEmpty ? "line.3.horizontal.decrease.circle" : "music.note")
+                    .font(.system(size: DesignTokens.font40))
+                    .foregroundColor(.secondary)
+                Text(isFilteredEmpty ? "filter_empty_title".localized : Localized.noSongsFound)
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                if isFilteredEmpty {
+                    Button("filter_empty_action".localized, action: onClearFilter)
+                        .font(.subheadline)
+                        .foregroundColor(accentColor)
+                } else {
+                    Text(Localized.yourMusicWillAppearHere).font(.subheadline).foregroundColor(.secondary)
+                }
             }
+            .padding(.horizontal, DesignTokens.space24)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             ScrollViewReader { proxy in

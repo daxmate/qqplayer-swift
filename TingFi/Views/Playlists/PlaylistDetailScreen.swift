@@ -31,6 +31,10 @@ struct PlaylistDetailScreen: View {
     /// 分片：跨文件可见（原 private）
     /// 排序规则（共享模型；默认手动顺序，兼容旧 playlistOrder）。
     @State var sortSpec: TrackSortSpec = .init(field: .manualOrder)
+    /// 单选筛选（内存态，与歌单排序一致，不持久化）。
+    @State var filter: TrackFilter?
+    /// 播放次数筛选上下文（只在需要时加载）。
+    @State var playCountsByStableId: [String: Int] = [:]
     @State private var showSortMenu = false
     /// 分片：跨文件可见（原 private）
     @State var recentlyActedTracks: Set<String> = []
@@ -297,9 +301,19 @@ struct PlaylistDetailScreen: View {
                                     spec: $sortSpec,
                                     onSelect: saveSortPreference
                                 )
+                                Divider()
+                                TrackFilterMenuContent(
+                                    filter: $filter,
+                                    options: { field in
+                                        TrackFiltering.options(field: field, tracks: tracks, context: filterContext)
+                                    },
+                                    onChange: {},
+                                    onPrepare: prepareFilterOptions
+                                )
                             } label: {
                                 Image(systemName: "arrow.up.arrow.down")
                                     .foregroundColor(accentColor)
+                                    .simultaneousGesture(TapGesture().onEnded { prepareFilterOptions() })
                             }
                         }
                         .textCase(nil)
@@ -308,17 +322,27 @@ struct PlaylistDetailScreen: View {
                 } else {
                     Section {
                         VStack(spacing: DesignTokens.space16) {
-                            Image(systemName: "music.note")
+                            let isFilteredEmpty = filter != nil && !tracks.isEmpty
+                            Image(systemName: isFilteredEmpty ? "line.3.horizontal.decrease.circle" : "music.note")
                                 .font(.system(size: DesignTokens.font40))
                                 .foregroundColor(.secondary)
 
-                            Text(Localized.noSongsFound)
+                            Text(isFilteredEmpty ? "filter_empty_title".localized : Localized.noSongsFound)
                                 .font(.headline)
-
-                            Text(Localized.yourMusicWillAppearHere)
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
                                 .multilineTextAlignment(.center)
+
+                            if isFilteredEmpty {
+                                Button("filter_empty_action".localized) {
+                                    filter = nil
+                                }
+                                .font(.subheadline)
+                                .foregroundColor(accentColor)
+                            } else {
+                                Text(Localized.yourMusicWillAppearHere)
+                                    .font(.subheadline)
+                                    .foregroundColor(.secondary)
+                                    .multilineTextAlignment(.center)
+                            }
                         }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, DesignTokens.space40)

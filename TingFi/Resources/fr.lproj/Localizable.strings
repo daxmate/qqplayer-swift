@@ -361,6 +361,19 @@
 "sort_size_largest" = "Taille (Plus grand)";
 "sort_size_smallest" = "Taille (Plus petit)";
 
+/* Track Filter */
+"filter" = "Filtre";
+"filter_clear" = "Effacer le filtre";
+"filter_format" = "Format";
+"filter_sample_rate" = "Fréquence d’échantillonnage";
+"filter_year" = "Année";
+"filter_play_count" = "Nombre d’écoutes";
+"filter_unknown" = "Inconnu";
+"filter_play_count_never" = "Jamais écoutée";
+"filter_play_count_at_least" = "%d+ écoutes";
+"filter_empty_title" = "Aucun morceau correspondant";
+"filter_empty_action" = "Effacer le filtre";
+
 /* Queue Actions */
 "play_next" = "Lire ensuite";
 "add_to_queue" = "Ajouter à la file";

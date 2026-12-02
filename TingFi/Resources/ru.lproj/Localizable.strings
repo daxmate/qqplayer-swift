@@ -361,6 +361,19 @@
 "sort_size_largest" = "Размер (сначала большие)";
 "sort_size_smallest" = "Размер (сначала маленькие)";
 
+/* Track Filter */
+"filter" = "Фильтр";
+"filter_clear" = "Сбросить фильтр";
+"filter_format" = "Формат";
+"filter_sample_rate" = "Частота дискретизации";
+"filter_year" = "Год";
+"filter_play_count" = "Число прослушиваний";
+"filter_unknown" = "Неизвестно";
+"filter_play_count_never" = "Не прослушивалось";
+"filter_play_count_at_least" = "%d+ прослушиваний";
+"filter_empty_title" = "Нет подходящих треков";
+"filter_empty_action" = "Сбросить фильтр";
+
 /* Queue Actions */
 "play_next" = "Воспроизвести следующим";
 "add_to_queue" = "Добавить в очередь";

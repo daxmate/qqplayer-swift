@@ -396,6 +396,19 @@
 "sort_size_largest" = "サイズ（大きい順）";
 "sort_size_smallest" = "サイズ（小さい順）";
 
+/* Track Filter */
+"filter" = "フィルター";
+"filter_clear" = "フィルターをクリア";
+"filter_format" = "フォーマット";
+"filter_sample_rate" = "サンプルレート";
+"filter_year" = "年";
+"filter_play_count" = "再生回数";
+"filter_unknown" = "不明";
+"filter_play_count_never" = "未再生";
+"filter_play_count_at_least" = "%d回以上再生";
+"filter_empty_title" = "一致する曲がありません";
+"filter_empty_action" = "フィルターをクリア";
+
 /* Queue Actions */
 "play_next" = "次に再生";
 "add_to_queue" = "キューに追加";

@@ -396,6 +396,19 @@
 "sort_size_largest" = "按文件大小 (从大到小)";
 "sort_size_smallest" = "按文件大小 (从小到大)";
 
+/* Track Filter */
+"filter" = "筛选";
+"filter_clear" = "清除筛选";
+"filter_format" = "格式";
+"filter_sample_rate" = "采样率";
+"filter_year" = "年份";
+"filter_play_count" = "播放次数";
+"filter_unknown" = "未知";
+"filter_play_count_never" = "从未播放";
+"filter_play_count_at_least" = "%d+ 次";
+"filter_empty_title" = "没有符合条件的歌曲";
+"filter_empty_action" = "清除筛选";
+
 /* Queue Actions */
 "play_next" = "下一首播放";
 "add_to_queue" = "添加到播放队列";
