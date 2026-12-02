@@ -98,7 +98,6 @@ struct IntentPlaybackServiceTests {
     }
 }
 
-
 // MARK: - 小组件播控按钮（WidgetPlaybackIntents）
 
 /// 契约测试：小组件「正在播放」的三个按钮各自指向正确的播放动作，且 Intent
