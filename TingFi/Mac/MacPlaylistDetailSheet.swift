@@ -100,13 +100,26 @@ struct MacManualPlaylistDetailView: View {
                     .foregroundColor(.secondary)
             }
             Spacer()
-            Button("playlist_manage_play_all".localized) { onPlayAll() }
-            Button(Localized.m3uExportMenu) { MacM3UActions.exportPlaylist(playlist) }
-            Button("playlist_manage_rename".localized) {
+            MacActionButton(
+                title: "playlist_manage_play_all".localized,
+                systemImage: "play.fill"
+            ) { onPlayAll() }
+            MacActionButton(
+                title: Localized.m3uExportMenu,
+                systemImage: "square.and.arrow.up"
+            ) { MacM3UActions.exportPlaylist(playlist) }
+            MacActionButton(
+                title: "playlist_manage_rename".localized,
+                systemImage: "pencil"
+            ) {
                 renameText = currentTitle
                 showRenameAlert = true
             }
-            Button(Localized.deletePlaylist, role: .destructive) {
+            MacActionButton(
+                title: Localized.deletePlaylist,
+                systemImage: "trash",
+                role: .destructive
+            ) {
                 showDeleteConfirm = true
             }
         }

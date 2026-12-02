@@ -285,6 +285,13 @@ enum MacSettingsCatalog {
         aliases: ["语言", "語言", "语言选择", "language", "言語", "언어", "idioma"]
     )
 
+    static let appearanceActionButtonStyle = Item(
+        id: "settings.appearance.actionButtonStyle",
+        category: .appearance,
+        titleKey: "button_style_title",
+        aliases: ["按钮样式", "按鈕樣式", "图标", "文字", "图标加文字", "button style", "icon", "text"]
+    )
+
     static let appearancePlayerGlassBackground = Item(
         id: "settings.appearance.playerGlassBackground",
         category: .appearance,
@@ -401,6 +408,7 @@ enum MacSettingsCatalog {
         appearanceTheme,
         appearanceAccentColor,
         appearanceLanguage,
+        appearanceActionButtonStyle,
         recommendationWeightLibrary,
         recommendationWeightPlay,
         recommendationWeightFavorite,

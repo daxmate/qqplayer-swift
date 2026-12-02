@@ -163,6 +163,10 @@
 "accent_purple" = "Фиолетовый";
 "accent_pink" = "Розовый";
 "accent_teal" = "Бирюзовый";
+"button_style_title" = "Стиль кнопок";
+"button_style_icon" = "Значок";
+"button_style_text" = "Текст";
+"button_style_icon_and_text" = "Значок + текст";
 "appearance" = "Внешний вид";
 "information" = "Информация";
 "minimalist_library_icons" = "Минималистичные иконки медиатеки";

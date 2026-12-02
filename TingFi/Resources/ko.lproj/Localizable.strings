@@ -198,6 +198,10 @@
 "accent_purple" = "보라색";
 "accent_pink" = "분홍색";
 "accent_teal" = "청록색";
+"button_style_title" = "버튼 스타일";
+"button_style_icon" = "아이콘";
+"button_style_text" = "텍스트";
+"button_style_icon_and_text" = "아이콘 + 텍스트";
 "appearance" = "모양";
 "information" = "정보";
 "minimalist_library_icons" = "라이브러리 아이콘 간소화";

@@ -266,6 +266,7 @@
 		9ACD49E47E264D64BEDA65AE /* ReplayGainMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C71594BDD84FBC804390D8 /* ReplayGainMigrationTests.swift */; };
 		EAC0B9D81A5A4033A476BCB3 /* ArtistAvatarStyleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91B494DC1111498C844F77EB /* ArtistAvatarStyleTests.swift */; };
 		AC01D567691449A38B9EE4ED /* MacWindowChromeShapeContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 659A23446F2344CFA49FB66D /* MacWindowChromeShapeContractTests.swift */; };
+		A7B1C2D3E4F5A6B7C8D9E0F2 /* ActionButtonStyleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B1C2D3E4F5A6B7C8D9E0F1 /* ActionButtonStyleTests.swift */; };
 		6D490478A6654DCBAE19E6B3 /* RecommendationV4Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FB70FCB22084B2391F35FB9 /* RecommendationV4Tests.swift */; };
 		35F7CD13AB6B4F1A975F7C6D /* MacMainWindowSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4323B5D44747F4B389B86A /* MacMainWindowSelectionTests.swift */; };
 		00F46980BF684F8698DEE559 /* MacMainWindowLookupContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DA557B4D3D477A9FC6F869 /* MacMainWindowLookupContractTests.swift */; };
@@ -595,6 +596,7 @@
 		44C71594BDD84FBC804390D8 /* ReplayGainMigrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReplayGainMigrationTests.swift; sourceTree = "<group>"; };
 		91B494DC1111498C844F77EB /* ArtistAvatarStyleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ArtistAvatarStyleTests.swift; sourceTree = "<group>"; };
 		659A23446F2344CFA49FB66D /* MacWindowChromeShapeContractTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacWindowChromeShapeContractTests.swift; sourceTree = "<group>"; };
+		A7B1C2D3E4F5A6B7C8D9E0F1 /* ActionButtonStyleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ActionButtonStyleTests.swift; sourceTree = "<group>"; };
 		2FB70FCB22084B2391F35FB9 /* RecommendationV4Tests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecommendationV4Tests.swift; sourceTree = "<group>"; };
 		7B4323B5D44747F4B389B86A /* MacMainWindowSelectionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacMainWindowSelectionTests.swift; sourceTree = "<group>"; };
 		E6DA557B4D3D477A9FC6F869 /* MacMainWindowLookupContractTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacMainWindowLookupContractTests.swift; sourceTree = "<group>"; };
@@ -616,6 +618,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				Mac/MacActionButton.swift,
 				Mac/MacAlbumArtistViews.swift,
 				Mac/MacAlbumGrid.swift,
 				Mac/MacAppearance.swift,
@@ -805,6 +808,7 @@
 				Helpers/LocalizationHelper.swift,
 				Helpers/ObjCExceptionCatcher.m,
 				Mac/AccentInjector.swift,
+				Mac/MacActionButton.swift,
 				Mac/MacAlbumArtistViews.swift,
 				Mac/MacAlbumGrid.swift,
 				Mac/MacAppearance.swift,
@@ -983,6 +987,7 @@
 				TingFiMacApp.swift,
 				Resources/SimplifiedToTraditional.tsv,
 				Resources/TraditionalToSimplified.tsv,
+				Services/ActionButtonStyle.swift,
 				Services/AlignedLyricsStore.swift,
 				Services/LyricsAlignment/LyricAlignmentAligner.swift,
 				Services/LyricsAlignment/LyricAlignmentService.swift,
@@ -1713,6 +1718,7 @@
 				1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */,
 				160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */,
 				E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */,
+				A7B1C2D3E4F5A6B7C8D9E0F1 /* ActionButtonStyleTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2294,6 +2300,7 @@
 				AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */,
 				8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */,
 				E059A04EF39948C2ACAF1D11 /* MacLibrarySelectionStoreTests.swift in Sources */,
+				A7B1C2D3E4F5A6B7C8D9E0F2 /* ActionButtonStyleTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

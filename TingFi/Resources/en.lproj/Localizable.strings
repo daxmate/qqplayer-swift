@@ -198,6 +198,10 @@
 "accent_purple" = "Purple";
 "accent_pink" = "Pink";
 "accent_teal" = "Teal";
+"button_style_title" = "Button Style";
+"button_style_icon" = "Icon";
+"button_style_text" = "Text";
+"button_style_icon_and_text" = "Icon + Text";
 "appearance" = "Appearance";
 "information" = "Information";
 "minimalist_library_icons" = "Minimalist library icons";

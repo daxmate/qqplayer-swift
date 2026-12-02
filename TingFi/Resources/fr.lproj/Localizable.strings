@@ -163,6 +163,10 @@
 "accent_purple" = "Violet";
 "accent_pink" = "Rose";
 "accent_teal" = "Sarcelle";
+"button_style_title" = "Style des boutons";
+"button_style_icon" = "Icône";
+"button_style_text" = "Texte";
+"button_style_icon_and_text" = "Icône + texte";
 "appearance" = "Apparence";
 "information" = "Informations";
 "minimalist_library_icons" = "Icônes minimalistes";

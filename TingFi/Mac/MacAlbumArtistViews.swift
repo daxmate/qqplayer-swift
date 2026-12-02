@@ -140,9 +140,9 @@ struct MacAlbumDetailSheet: View {
                     }
                 }
                 Spacer()
-                Button("play".localized) { onPlay() }
+                MacActionButton(title: "play".localized, systemImage: "play.fill") { onPlay() }
                     .keyboardShortcut(.return)
-                Button("close".localized) { dismiss() }
+                MacActionButton(title: "close".localized, systemImage: "xmark") { dismiss() }
                     .keyboardShortcut(.cancelAction)
             }
             .padding()
@@ -289,9 +289,9 @@ struct MacArtistDetailSheet: View {
                     .font(.title2)
                     .fontWeight(.bold)
                 Spacer()
-                Button("play".localized) { onPlay() }
+                MacActionButton(title: "play".localized, systemImage: "play.fill") { onPlay() }
                     .keyboardShortcut(.return)
-                Button("close".localized) { dismiss() }
+                MacActionButton(title: "close".localized, systemImage: "xmark") { dismiss() }
                     .keyboardShortcut(.cancelAction)
             }
             .padding()

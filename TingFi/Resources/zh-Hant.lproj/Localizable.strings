@@ -272,6 +272,10 @@
 "accent_purple" = "紫色";
 "accent_pink" = "粉色";
 "accent_teal" = "青色";
+"button_style_title" = "按鈕樣式";
+"button_style_icon" = "圖示";
+"button_style_text" = "文字";
+"button_style_icon_and_text" = "圖示 + 文字";
 "appearance" = "外觀";
 
 "information" = "關於";

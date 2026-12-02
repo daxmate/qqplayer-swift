@@ -198,6 +198,10 @@
 "accent_purple" = "Morado";
 "accent_pink" = "Rosa";
 "accent_teal" = "Verde azulado";
+"button_style_title" = "Estilo de botones";
+"button_style_icon" = "Icono";
+"button_style_text" = "Texto";
+"button_style_icon_and_text" = "Icono + texto";
 "appearance" = "Apariencia";
 "information" = "Información";
 "minimalist_library_icons" = "Iconos minimalistas de la biblioteca";

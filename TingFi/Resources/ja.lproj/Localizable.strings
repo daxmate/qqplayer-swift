@@ -198,6 +198,10 @@
 "accent_purple" = "パープル";
 "accent_pink" = "ピンク";
 "accent_teal" = "ティール";
+"button_style_title" = "ボタンスタイル";
+"button_style_icon" = "アイコン";
+"button_style_text" = "テキスト";
+"button_style_icon_and_text" = "アイコン + テキスト";
 "appearance" = "外観";
 "information" = "情報";
 "minimalist_library_icons" = "ライブラリのアイコンをシンプルに";

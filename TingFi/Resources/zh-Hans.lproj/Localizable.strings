@@ -198,6 +198,10 @@
 "accent_purple" = "紫色";
 "accent_pink" = "粉色";
 "accent_teal" = "青色";
+"button_style_title" = "按钮样式";
+"button_style_icon" = "图标";
+"button_style_text" = "文字";
+"button_style_icon_and_text" = "图标 + 文字";
 "appearance" = "外观";
 "information" = "关于";
 "minimalist_library_icons" = "极简媒体库图标";

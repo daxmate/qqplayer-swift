@@ -165,24 +165,29 @@ struct MacReclaimAreaView: View {
 
                 Spacer()
 
-                Button {
+                MacActionButton(
+                    title: "reclaim_restore_selected".localized(with: selection.count),
+                    systemImage: "arrow.uturn.backward"
+                ) {
                     restore(selectedEntries)
-                } label: {
-                    Label("reclaim_restore_selected".localized(with: selection.count), systemImage: "arrow.uturn.backward")
                 }
                 .disabled(selection.isEmpty || isWorking)
 
-                Button(role: .destructive) {
+                MacActionButton(
+                    title: "reclaim_delete_selected".localized(with: selection.count),
+                    systemImage: "trash",
+                    role: .destructive
+                ) {
                     pendingPurge = .selected(selectedEntries)
-                } label: {
-                    Label("reclaim_delete_selected".localized(with: selection.count), systemImage: "trash")
                 }
                 .disabled(selection.isEmpty || isWorking)
 
-                Button(role: .destructive) {
+                MacActionButton(
+                    title: "reclaim_purge_all".localized,
+                    systemImage: "trash.slash",
+                    role: .destructive
+                ) {
                     pendingPurge = .all(entries)
-                } label: {
-                    Text("reclaim_purge_all".localized)
                 }
                 .disabled(entries.isEmpty || isWorking)
             }

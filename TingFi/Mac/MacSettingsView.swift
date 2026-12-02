@@ -294,6 +294,8 @@ private struct MacLyricsSettingsView: View {
 private struct MacAppearanceSettingsView: View {
     /// App 强调色（macOS 上 Color.accentColor 跟随系统而非 App tint，统一读环境值）
     @Environment(\.appAccentColor) private var appAccentColor
+    /// 动作条按钮外观（App 级注入，见 `TingFiMacApp`）
+    @Environment(ActionButtonStyleStore.self) private var actionButtonStyle
     @State private var deleteSettings = DeleteSettings.load()
     /// 语言选择（App 内热切换；跟随系统 = 空字符串）
     @AppStorage(AppLanguage.storageKey) private var appLanguageRaw = ""
@@ -331,6 +333,18 @@ private struct MacAppearanceSettingsView: View {
                 .settingsAnchor(MacSettingsCatalog.appearanceTheme)
             }
 
+            // 页面动作条按钮外观（2026-12-02）：图标（默认）/ 文字 / 图标+文字。
+            Section(Localized.buttonStyleTitle) {
+                Picker(Localized.buttonStyleTitle, selection: actionButtonStyleBinding) {
+                    ForEach(ActionButtonStyle.allCases) { style in
+                        Text(style.localizedTitle).tag(style)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .settingsAnchor(MacSettingsCatalog.appearanceActionButtonStyle)
+            }
+
             Section(Localized.accentColor) {
                 HStack(spacing: DesignTokens.space12) {
                     ForEach(MacAppearance.accentPresets, id: \.key) { preset in
@@ -365,6 +379,14 @@ private struct MacAppearanceSettingsView: View {
                 AppLanguage.apply(language)
                 appLanguageRaw = language.storageValue
             }
+        )
+    }
+
+    /// 动作条按钮外观绑定：写 store 即持久化（store 是 App 级 @Observable 环境对象）。
+    private var actionButtonStyleBinding: Binding<ActionButtonStyle> {
+        Binding(
+            get: { actionButtonStyle.style },
+            set: { actionButtonStyle.style = $0 }
         )
     }
 

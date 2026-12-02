@@ -84,11 +84,18 @@ extension MacSyncRunSection {
                 }
                 Spacer(minLength: DesignTokens.space8)
                 if model.phase.isBusy {
-                    Button("sync_run_cancel".localized, role: .destructive) {
+                    MacActionButton(
+                        title: "sync_run_cancel".localized,
+                        systemImage: "stop.circle",
+                        role: .destructive
+                    ) {
                         model.cancelSync()
                     }
                 } else {
-                    Button(startButtonTitle) {
+                    MacActionButton(
+                        title: startButtonTitle,
+                        systemImage: "arrow.triangle.2.circlepath"
+                    ) {
                         model.startSync()
                     }
                     .disabled(!model.startAvailability.canStart)
