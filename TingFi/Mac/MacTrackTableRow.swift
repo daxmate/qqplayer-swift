@@ -44,8 +44,10 @@ final class MacTrackTableRow: NSObject, Identifiable {
     @objc let formatIsKnown: Int
     @objc let sampleRate: Int
     @objc let sampleRateIsKnown: Int
+    @objc let playCount: Int
+    @objc let playCountIsKnown: Int
 
-    init(id: String, track: Track, artistName: String, albumName: String, albumYear: Int?) {
+    init(id: String, track: Track, artistName: String, albumName: String, albumYear: Int?, playCount: Int?) {
         self.id = id
         self.track = track
         let displayTitle = DisplayScriptNormalizer.display(track.title)
@@ -78,5 +80,7 @@ final class MacTrackTableRow: NSObject, Identifiable {
         self.formatIsKnown = format.isEmpty ? 0 : 1
         self.sampleRate = track.sampleRate ?? 0
         self.sampleRateIsKnown = track.sampleRate == nil ? 0 : 1
+        self.playCount = playCount ?? 0
+        self.playCountIsKnown = playCount == nil ? 0 : 1
     }
 }

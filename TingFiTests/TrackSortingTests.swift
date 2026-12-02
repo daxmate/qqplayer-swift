@@ -146,6 +146,36 @@ struct TrackSortingTests {
         #expect(TrackSorting.formatDisplay(forPath: "/music/no-ext") == nil)
     }
 
+    // MARK: - 播放次数
+
+    @Test("playCount 升/降序：0 与未记录都参与，未知沉底")
+    func playCountOrdering() {
+        let tracks = [
+            makeTrack("t1", title: "a"),
+            makeTrack("t2", title: "b"),
+            makeTrack("t3", title: "c"),
+            makeTrack("", title: "d"),
+        ]
+        // t1 = 5 次；t2 无记录 → 0；t3 = 0；空 stableId → 未知。
+        let context = TrackSortContext(playCountsByStableId: ["t1": 5, "t3": 0])
+        #expect(stableIds(sorted(tracks, .playCount, .ascending, context: context)) == ["t2", "t3", "t1", ""])
+        #expect(stableIds(sorted(tracks, .playCount, .descending, context: context)) == ["t1", "t2", "t3", ""])
+    }
+
+    @Test("playCount storageValue 往返与 menuOrder 位置")
+    func playCountPreferenceAndMenuOrder() {
+        let spec = TrackSortSpec(field: .playCount, direction: .descending)
+        #expect(spec.storageValue == "playCount:descending")
+        #expect(TrackSortSpec(storageValue: spec.storageValue) == spec)
+        #expect(TrackSortSpec(storageValue: "playCount:ascending") == TrackSortSpec(field: .playCount, direction: .ascending))
+        let index = TrackSortField.menuOrder.firstIndex(of: .playCount)
+        #expect(index != nil)
+        if let index {
+            #expect(TrackSortField.menuOrder[index - 1] == .dateAdded)
+            #expect(TrackSortField.menuOrder[index + 1] == .fileSize)
+        }
+    }
+
     // MARK: - 未知值末尾
 
     @Test("未知值升/降序都排末尾")

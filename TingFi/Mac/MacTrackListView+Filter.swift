@@ -35,7 +35,8 @@ extension MacTrackListView {
                     track: $0,
                     artistName: artistNameResolver($0) ?? "",
                     albumName: albumTitle(for: $0),
-                    albumYear: facts.albumYear(forTrack: $0)
+                    albumYear: facts.albumYear(forTrack: $0),
+                    playCount: playCountSortValue(for: $0)
                 )
             }
             .sorted(using: sourceSort)
@@ -43,6 +44,13 @@ extension MacTrackListView {
     }
 
     // MARK: - 筛选（单选；先筛后排）
+
+    /// 播放次数排序值：stableId 为空 = 未知（nil）；有 stableId 无记录 = 已知 0。
+    func playCountSortValue(for track: Track) -> Int? {
+        let trimmed = track.stableId.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        return playCountsByStableId[trimmed] ?? 0
+    }
 
     var filterContext: TrackFilterContext {
         var years: [Int64: Int] = [:]
@@ -67,7 +75,7 @@ extension MacTrackListView {
     func loadPlayCounts() {
         Task {
             playCountsByStableId = await playCountsProvider.playCounts()
-            if filter?.field == .playCount {
+            if filter?.field == .playCount || sortSpec?.field == .playCount {
                 syncDisplayedRows(album: albumFilter)
             }
         }

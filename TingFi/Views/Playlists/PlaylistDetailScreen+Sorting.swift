@@ -31,7 +31,8 @@ extension PlaylistDetailScreen {
         TrackSortContext(
             artistNamesById: artistSortCache,
             albumNamesById: albumSortCache,
-            albumYearsById: albumYearSortCache
+            albumYearsById: albumYearSortCache,
+            playCountsByStableId: playCountsByStableId
         )
     }
 
@@ -69,6 +70,8 @@ extension PlaylistDetailScreen {
             } catch {
                 AppLog.error(.ui, "Failed to build album sort cache: \(error)")
             }
+        case .playCount:
+            loadPlayCounts()
         default:
             break
         }

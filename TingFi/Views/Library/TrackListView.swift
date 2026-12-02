@@ -62,7 +62,8 @@ struct TrackListView: View {
         TrackSortContext(
             artistNamesById: artistSortCache,
             albumNamesById: albumSortCache,
-            albumYearsById: albumYearSortCache
+            albumYearsById: albumYearSortCache,
+            playCountsByStableId: playCountsByStableId
         )
     }
 
@@ -85,6 +86,8 @@ struct TrackListView: View {
             } catch {
                 AppLog.error(.ui, "Failed to build album sort cache: \(error)")
             }
+        case .playCount:
+            loadPlayCounts()
         default:
             break
         }

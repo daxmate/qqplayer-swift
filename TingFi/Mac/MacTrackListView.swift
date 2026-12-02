@@ -87,7 +87,8 @@ struct MacTrackListView: View {
     /// macOS 26 SDK 的 Table sortOrder 使用 SortDescriptor。
     @State var sortOrder: [SortDescriptor<MacTrackTableRow>] = []
     /// 当前排序规则（nil = 默认顺序；与 sortOrder 一起持久化/恢复）
-    @State private var sortSpec: TrackSortSpec?
+    /// 分片可见：MacTrackListView+Filter 的计数到货重排需要读取。
+    @State var sortSpec: TrackSortSpec?
     /// 单选筛选（nil = 无筛选；持久化 macFilterPreference；先筛后排）
     @State var filter: TrackFilter?
     /// 播放次数筛选上下文（只在需要时加载）
@@ -158,6 +159,12 @@ struct MacTrackListView: View {
             .onChange(of: sortOrder) { _, newSort in
                 // 用 onChange 传入的新排序重建，不用旧闭包捕获的 self.sortOrder
                 syncDisplayedRows(sort: newSort, album: albumFilter)
+            }
+            // 播放次数排序需要一次异步计数加载；到货后 loadPlayCounts 内部重建行。
+            .task(id: sortSpec?.field) {
+                if sortSpec?.field == .playCount {
+                    loadPlayCounts()
+                }
             }
             .onChange(of: tracks) { _, newTracks in
                 // 关键修复（2026-09-03 现场探针定位）：onChange 闭包捕获的是变化前的

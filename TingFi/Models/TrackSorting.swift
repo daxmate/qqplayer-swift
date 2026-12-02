@@ -27,6 +27,7 @@ enum TrackSortField: String, CaseIterable, Codable, Sendable {
     case album
     case duration
     case dateAdded
+    case playCount
     case fileSize
     case year
     case format
@@ -40,6 +41,7 @@ enum TrackSortField: String, CaseIterable, Codable, Sendable {
         .album,
         .duration,
         .dateAdded,
+        .playCount,
         .fileSize,
         .year,
         .format,
@@ -57,6 +59,7 @@ enum TrackSortField: String, CaseIterable, Codable, Sendable {
         case .album: return "album".localized
         case .duration: return "duration".localized
         case .dateAdded: return "sort_field_date_added".localized
+        case .playCount: return "track_detail_play_count".localized
         case .fileSize: return "track_detail_file_size".localized
         case .year: return "track_detail_year".localized
         case .format: return "track_detail_format".localized
@@ -123,6 +126,8 @@ struct TrackSortContext: Equatable, Sendable {
     var artistNamesById: [Int64: String] = [:]
     var albumNamesById: [Int64: String] = [:]
     var albumYearsById: [Int64: Int] = [:]
+    /// 播放次数（stableId → 次数）；缺记录按 0 处理，stableId 为空才算未知。
+    var playCountsByStableId: [String: Int] = [:]
 }
 
 // MARK: - 持久化
@@ -232,6 +237,8 @@ enum TrackSorting {
             return numberKey(track.durationMs.map { Int64($0) })
         case .dateAdded:
             return numberKey(track.id)
+        case .playCount:
+            return playCountKey(track.stableId, context.playCountsByStableId)
         case .fileSize:
             return numberKey(track.fileSize)
         case .year:
@@ -252,6 +259,13 @@ enum TrackSorting {
     private static func numberKey(_ value: Int64?) -> SortKey {
         guard let value else { return .unknown }
         return .number(value)
+    }
+
+    /// 播放次数键：stableId 为空 = 未知；有 stableId 但无记录 = 已知 0。
+    private static func playCountKey(_ stableId: String, _ counts: [String: Int]) -> SortKey {
+        let trimmed = stableId.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return .unknown }
+        return .number(Int64(counts[trimmed] ?? 0))
     }
 
     /// 相等值兜底：title（归一化）升序 → stableId 升序 → 输入顺序（确定性）。

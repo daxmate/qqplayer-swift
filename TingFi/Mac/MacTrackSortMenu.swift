@@ -37,6 +37,8 @@ enum MacTrackSortDescriptors {
             return pair(\.durationIsKnown, \.durationMs, ascending: ascending)
         case .dateAdded:
             return pair(\.dateAddedIsKnown, \.dateAdded, ascending: ascending)
+        case .playCount:
+            return pair(\.playCountIsKnown, \.playCount, ascending: ascending)
         case .fileSize:
             return pair(\.fileSizeIsKnown, \.fileSize, ascending: ascending)
         case .year:
