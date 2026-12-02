@@ -79,6 +79,8 @@
 /* M3U 歌單匯入 / 匯出 */
 "m3u_import_menu" = "匯入 M3U 歌單…";
 "m3u_export_menu" = "匯出為 M3U…";
+"m3u_export_current_menu" = "匯出目前歌單為 M3U…";
+"m3u_export_playlist_missing" = "這個歌單已不在曲庫裡，請重新選擇後再匯出。";
 "m3u_import_success_title" = "歌單已匯入";
 "m3u_import_summary" = "歌單「%@」\n條目 %d · 符合 %d · 未符合 %d · 略過重複 %d";
 "m3u_import_nothing_title" = "沒有可匯入的歌曲";

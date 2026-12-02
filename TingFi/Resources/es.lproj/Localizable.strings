@@ -45,6 +45,8 @@
 /* Importación / exportación de listas M3U */
 "m3u_import_menu" = "Importar lista M3U…";
 "m3u_export_menu" = "Exportar como M3U…";
+"m3u_export_current_menu" = "Exportar la lista actual como M3U…";
+"m3u_export_playlist_missing" = "Esta lista ya no está en la biblioteca. Vuelve a seleccionarla e inténtalo de nuevo.";
 "m3u_import_success_title" = "Lista importada";
 "m3u_import_summary" = "Lista «%@»\nEntradas: %d · Coincidencias: %d · Sin coincidencia: %d · Duplicados omitidos: %d";
 "m3u_import_nothing_title" = "Nada que importar";

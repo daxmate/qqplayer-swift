@@ -45,6 +45,8 @@
 /* M3U 歌单导入 / 导出 */
 "m3u_import_menu" = "导入 M3U 歌单…";
 "m3u_export_menu" = "导出为 M3U…";
+"m3u_export_current_menu" = "导出当前歌单为 M3U…";
+"m3u_export_playlist_missing" = "这个歌单已不在曲库里，请重新选择后再导出。";
 "m3u_import_success_title" = "歌单已导入";
 "m3u_import_summary" = "歌单「%@」\n条目 %d · 匹配 %d · 未匹配 %d · 跳过重复 %d";
 "m3u_import_nothing_title" = "没有可导入的歌曲";

@@ -279,6 +279,7 @@
 		7A7952D948824D1F83E50598 /* DuplicateDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */; };
 		AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */; };
 		8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */; };
+		E059A04EF39948C2ACAF1D11 /* MacLibrarySelectionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -607,6 +608,7 @@
 		A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DuplicateDetectorTests.swift; sourceTree = "<group>"; };
 		1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryBackupTests.swift; sourceTree = "<group>"; };
 		160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepTimerControllerTests.swift; sourceTree = "<group>"; };
+		E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacLibrarySelectionStoreTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -834,6 +836,7 @@
 				Services/M3UPlaylistMatching.swift,
 				Services/MacIdleLastPlayed.swift,
 				Services/MacLegacyDataDirectoryMigrator.swift,
+				Services/MacLibrarySelectionStore.swift,
 				Services/MusicLibraryDirectoryMigrator.swift,
 				Mac/MacLegacyLibraryImporter.swift,
 				Mac/MacLibraryAccessGate.swift,
@@ -1709,6 +1712,7 @@
 				A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */,
 				1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */,
 				160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */,
+				E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2289,6 +2293,7 @@
 				7A7952D948824D1F83E50598 /* DuplicateDetectorTests.swift in Sources */,
 				AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */,
 				8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */,
+				E059A04EF39948C2ACAF1D11 /* MacLibrarySelectionStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

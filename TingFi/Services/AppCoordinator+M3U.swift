@@ -224,6 +224,8 @@ extension AppCoordinator {
 extension Localized {
     static var m3uImportMenu: String { "m3u_import_menu".localized }
     static var m3uExportMenu: String { "m3u_export_menu".localized }
+    static var m3uExportCurrentMenu: String { "m3u_export_current_menu".localized }
+    static var m3uExportPlaylistMissing: String { "m3u_export_playlist_missing".localized }
     static var m3uImportSuccessTitle: String { "m3u_import_success_title".localized }
     static var m3uImportNothingTitle: String { "m3u_import_nothing_title".localized }
     static var m3uImportFailedTitle: String { "m3u_import_failed_title".localized }

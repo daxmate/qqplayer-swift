@@ -45,6 +45,8 @@
 /* M3U プレイリストの読み込み / 書き出し */
 "m3u_import_menu" = "M3U プレイリストを読み込む…";
 "m3u_export_menu" = "M3U として書き出す…";
+"m3u_export_current_menu" = "現在のプレイリストを M3U で書き出す…";
+"m3u_export_playlist_missing" = "このプレイリストはライブラリにありません。選び直してから書き出してください。";
 "m3u_import_success_title" = "プレイリストを読み込みました";
 "m3u_import_summary" = "プレイリスト「%@」\n項目 %d · 一致 %d · 不一致 %d · 重複スキップ %d";
 "m3u_import_nothing_title" = "読み込める曲がありません";

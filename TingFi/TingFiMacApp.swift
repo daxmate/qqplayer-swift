@@ -115,6 +115,8 @@ struct TingFiMacApp: App {
     @State private var deleteSettings = DeleteSettings.load()
     /// 文件菜单「导出曲库备份…」的进行中状态（菜单项据 isExporting 禁用并换文案）。
     @State private var libraryBackupController = MacLibraryBackupController()
+    /// 侧栏当前选中的自建歌单镜像（「文件 → 导出当前歌单为 M3U…」据此置灰）。
+    @State private var librarySelection = MacLibrarySelectionStore.shared
     /// 语言选择（设置 → 外观 → 语言）：变化时主窗内容重建、菜单文案随 body 重算
     @AppStorage(AppLanguage.storageKey) private var appLanguageRaw = ""
     /// 语言切换用的视图标识（空字符串 = 跟随系统）
@@ -351,6 +353,14 @@ struct TingFiMacApp: App {
                 } label: {
                     Text(Localized.m3uImportMenu)
                 }
+
+                // M3U 当前歌单导出（2026-12-02）：跟随侧栏选中的自建歌单，非自建歌单置灰。
+                Button {
+                    MacM3UActions.exportCurrentPlaylist()
+                } label: {
+                    Text(Localized.m3uExportCurrentMenu)
+                }
+                .disabled(librarySelection.selectedUserPlaylistId == nil)
             }
             CommandGroup(after: .newItem) {
                 Divider()

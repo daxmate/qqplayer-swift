@@ -86,6 +86,22 @@ enum MacM3UActions {
         }
     }
 
+    // MARK: - 导出当前歌单为 M3U…
+
+    /// 「文件 → 导出当前歌单为 M3U…」：目标 = 侧栏当前选中的用户自建歌单。
+    static func exportCurrentPlaylist() {
+        guard let id = MacLibrarySelectionStore.shared.selectedUserPlaylistId else { return }
+        guard let playlist = (try? LibraryReads.playlists())?.first(where: { $0.id == id }) else {
+            showAlert(
+                style: .warning,
+                title: Localized.m3uExportFailedTitle,
+                message: Localized.m3uExportPlaylistMissing
+            )
+            return
+        }
+        exportPlaylist(playlist)
+    }
+
     // MARK: - 提示
 
     private static func showImportSummary(_ outcome: M3UImportOutcome) {

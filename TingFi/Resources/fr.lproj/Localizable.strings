@@ -613,6 +613,8 @@
 /* Import / export de listes M3U */
 "m3u_import_menu" = "Importer une liste M3U…";
 "m3u_export_menu" = "Exporter en M3U…";
+"m3u_export_current_menu" = "Exporter la playlist actuelle au format M3U…";
+"m3u_export_playlist_missing" = "Cette playlist n’est plus dans la bibliothèque. Sélectionnez-la à nouveau puis réessayez.";
 "m3u_import_success_title" = "Liste importée";
 "m3u_import_summary" = "Liste « %@ »\nEntrées : %d · Correspondances : %d · Sans correspondance : %d · Doublons ignorés : %d";
 "m3u_import_nothing_title" = "Rien à importer";

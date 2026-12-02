@@ -45,6 +45,8 @@
 /* M3U playlist import / export */
 "m3u_import_menu" = "Import M3U Playlist…";
 "m3u_export_menu" = "Export as M3U…";
+"m3u_export_current_menu" = "Export Current Playlist as M3U…";
+"m3u_export_playlist_missing" = "This playlist is no longer in your library. Select it again and retry the export.";
 "m3u_import_success_title" = "Playlist Imported";
 "m3u_import_summary" = "Playlist “%@”\nEntries: %d · Matched: %d · Unmatched: %d · Duplicates skipped: %d";
 "m3u_import_nothing_title" = "Nothing to Import";

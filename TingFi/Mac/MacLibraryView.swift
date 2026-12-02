@@ -266,6 +266,10 @@ struct MacLibraryView: View {
         // 两栏主界面的最小尺寸走单一事实源（见 MacMainWindowMetrics）：窗口能缩到多小
         // 由这里决定，scene 侧配 `.windowResizability(.contentMinSize)` 才生效。
         .frame(minWidth: MacMainWindowMetrics.minWidth, minHeight: MacMainWindowMetrics.minHeight)
+        // 「文件 → 导出当前歌单为 M3U…」要跟随侧栏选中项（菜单拿不到 @State，故镜像到共享 store）
+        .onChange(of: selection, initial: true) { _, newSelection in
+            MacLibrarySelectionStore.shared.update(newSelection)
+        }
         .toolbar {
             toolbarContent
         }
