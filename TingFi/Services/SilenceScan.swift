@@ -56,59 +56,37 @@ enum SilenceScan {
     ///   - channelCount: 声道数，必须 >= 1。
     ///   - parameters: 阈值 / 最小时长 / 余量。
     /// - Returns: 升序、互不重叠的静音区间；输入非法时返回空数组。
+    ///
+    /// 内部走 `SilenceScanAccumulator`，分块入口与一次性入口共用同一状态机口径。
     static func silentRanges(
         in samples: [Float],
         sampleRate: Double,
         channelCount: Int = 1,
         parameters: SilenceScanParameters = .default
     ) -> [Range<TimeInterval>] {
-        guard sampleRate.isFinite, sampleRate > 0,
-              channelCount >= 1,
-              parameters.thresholdDBFS.isFinite,
-              parameters.minimumDuration.isFinite, parameters.minimumDuration >= 0,
-              parameters.edgeMargin.isFinite, parameters.edgeMargin >= 0,
-              samples.count >= channelCount
-        else { return [] }
+        var accumulator = SilenceScanAccumulator(
+            sampleRate: sampleRate,
+            channelCount: channelCount,
+            parameters: parameters
+        )
+        accumulator.append(samples)
+        return accumulator.finish()
+    }
 
-        let threshold = parameters.amplitudeThreshold
-        let frameCount = samples.count / channelCount
-        let secondsPerFrame = 1 / sampleRate
-        var ranges: [Range<TimeInterval>] = []
-        var silentStart: Int?
-
-        func framePeak(_ frame: Int) -> Float {
-            let base = frame * channelCount
-            var peak: Float = 0
-            for channel in 0 ..< channelCount {
-                let sample = samples[base + channel]
-                // NaN / 无穷按「有声」处理，宁可少跳也不要误切。
-                guard sample.isFinite else { return .infinity }
-                peak = max(peak, abs(sample))
-            }
-            return peak
-        }
-
-        func appendSilence(from start: Int, to end: Int) {
-            let startTime = Double(start) * secondsPerFrame
-            let endTime = Double(end) * secondsPerFrame
-            guard endTime - startTime >= parameters.minimumDuration else { return }
-            let trimmedStart = startTime + parameters.edgeMargin
-            let trimmedEnd = endTime - parameters.edgeMargin
-            guard trimmedStart < trimmedEnd else { return }
-            ranges.append(trimmedStart ..< trimmedEnd)
-        }
-
-        for frame in 0 ..< frameCount {
-            if framePeak(frame) <= threshold {
-                if silentStart == nil { silentStart = frame }
-            } else if let start = silentStart {
-                appendSilence(from: start, to: frame)
-                silentStart = nil
-            }
-        }
-        if let start = silentStart {
-            appendSilence(from: start, to: frameCount)
-        }
-        return ranges
+    /// 按既有口径裁剪一段静音：最小时长按原始静音计时，两侧余量向内收缩。
+    /// 不足最小时长或收缩后为空时返回 nil。
+    static func trimmedRange(
+        from startFrame: Int,
+        to endFrame: Int,
+        secondsPerFrame: Double,
+        parameters: SilenceScanParameters
+    ) -> Range<TimeInterval>? {
+        let startTime = Double(startFrame) * secondsPerFrame
+        let endTime = Double(endFrame) * secondsPerFrame
+        guard endTime - startTime >= parameters.minimumDuration else { return nil }
+        let trimmedStart = startTime + parameters.edgeMargin
+        let trimmedEnd = endTime - parameters.edgeMargin
+        guard trimmedStart < trimmedEnd else { return nil }
+        return trimmedStart ..< trimmedEnd
     }
 }
