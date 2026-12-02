@@ -44,6 +44,7 @@ enum MacSettingsCatalog {
         case shortcuts
         case sync
         case recommendations
+        case notifications
         case appearance
         case about
 
@@ -62,6 +63,7 @@ enum MacSettingsCatalog {
             case .sync: return "settings_category_sync"
             case .recommendations: return "settings_category_recommendation"
             case .appearance: return "settings_category_appearance"
+            case .notifications: return "notif_category"
             case .about: return "settings_category_about"
             }
         }
@@ -81,6 +83,7 @@ enum MacSettingsCatalog {
             case .sync: return "arrow.triangle.2.circlepath"
             case .recommendations: return "sparkles"
             case .appearance: return "paintbrush"
+            case .notifications: return "bell"
             case .about: return "info.circle"
             }
         }
@@ -98,6 +101,7 @@ enum MacSettingsCatalog {
             case .sync: return ["同步", "局域网同步", "配对", "sync", "pair"]
             case .recommendations: return ["推荐", "口味", "AI", "recommendation", "profile"]
             case .appearance: return ["界面", "外观", "主题", "配色", "appearance", "theme"]
+            case .notifications: return ["通知", "提醒", "notifications", "alerts"]
             case .about: return ["关于", "版本", "about", "version"]
             }
         }
@@ -405,6 +409,34 @@ enum MacSettingsCatalog {
     )
 
     /// 全部条目（顺序 = ⌘K 结果里同分类内的展示顺序）。
+    static let notificationSleepTimer = Item(
+        id: "settings.notifications.sleepTimer",
+        category: .notifications,
+        titleKey: "notif_event_sleep_timer",
+        aliases: ["睡眠定时", "定时结束", "sleep timer", "sleep"]
+    )
+
+    static let notificationLibraryScan = Item(
+        id: "settings.notifications.libraryScan",
+        category: .notifications,
+        titleKey: "notif_event_library_scan",
+        aliases: ["曲库扫描", "扫描完成", "library scan", "scan"]
+    )
+
+    static let notificationSync = Item(
+        id: "settings.notifications.sync",
+        category: .notifications,
+        titleKey: "notif_event_sync",
+        aliases: ["同步完成", "同步通知", "sync"]
+    )
+
+    static let notificationLyricsAlignment = Item(
+        id: "settings.notifications.lyricsAlignment",
+        category: .notifications,
+        titleKey: "notif_event_lyrics_alignment",
+        aliases: ["歌词对齐", "对齐完成", "lyrics alignment", "alignment"]
+    )
+
     static let items: [Item] = [
         playbackEqualizer,
         playbackSleepTimerButton,
@@ -441,6 +473,10 @@ enum MacSettingsCatalog {
         recommendationLastFMKey,
         recommendationITunesLookup,
         recommendationArtistRelation,
+        notificationSleepTimer,
+        notificationLibraryScan,
+        notificationSync,
+        notificationLyricsAlignment,
         aboutVersion,
         aboutAppName,
         aboutGitHub,

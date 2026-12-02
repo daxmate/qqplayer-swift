@@ -357,6 +357,10 @@ final class MacSyncRunViewModel: ObservableObject {
         refreshProgress(for: source)
         guard phase.isTerminal else { return }
         refreshReportSummary(for: source)
+        // B11：同步成功完成 → 本地通知（失败不发，按最小改动）。
+        if phase == .done {
+            Task { await NotificationService.shared.notifySyncFinished() }
+        }
         scheduleReportRefresh(for: source)
         refreshAvailability()
     }

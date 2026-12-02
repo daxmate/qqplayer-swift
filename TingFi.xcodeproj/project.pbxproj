@@ -290,6 +290,7 @@
 		20D0A4DD243147ED80CFB62E /* CrossfadeEnvelopeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039E7CF82AA041A4B13A710A /* CrossfadeEnvelopeTests.swift */; };
 		DC366C12226549F9A45D69C3 /* CrossfadePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */; };
 		403D2C67FB5647BA9C52D511 /* CrossfadeStateMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */; };
+		DFC50A637BDE42B99B9C6929 /* NotificationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -629,6 +630,7 @@
 		039E7CF82AA041A4B13A710A /* CrossfadeEnvelopeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadeEnvelopeTests.swift; sourceTree = "<group>"; };
 		8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadePolicyTests.swift; sourceTree = "<group>"; };
 		F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadeStateMachineTests.swift; sourceTree = "<group>"; };
+		EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationServiceTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -686,6 +688,7 @@
 				"Mac/MacOnlineSearchView+ResultRow.swift",
 				"Mac/MacOnlineSearchView+SearchDownload.swift",
 				Mac/MacOnlineSearchView.swift,
+				Mac/MacNotificationSettingsView.swift,
 				Mac/MacOnlineSettingsView.swift,
 				Mac/MacPairApprovalCardView.swift,
 				Mac/MacPlayerBar.swift,
@@ -829,6 +832,7 @@
 				Helpers/EnvironmentLoader.swift,
 				Helpers/LocalizationHelper.swift,
 				"Helpers/Localized+Crossfade.swift",
+				"Helpers/Localized+Notifications.swift",
 				"Helpers/Localized+SkipSilence.swift",
 				Helpers/ObjCExceptionCatcher.m,
 				Mac/AccentInjector.swift,
@@ -871,6 +875,7 @@
 				Services/MacIdleLastPlayed.swift,
 				Services/MacLegacyDataDirectoryMigrator.swift,
 				Services/MacLibrarySelectionStore.swift,
+				Services/NotificationService.swift,
 				Services/MusicLibraryDirectoryMigrator.swift,
 				Mac/MacLegacyLibraryImporter.swift,
 				Mac/MacLibraryAccessGate.swift,
@@ -898,6 +903,7 @@
 				"Mac/MacOnlineSearchView+ResultRow.swift",
 				"Mac/MacOnlineSearchView+SearchDownload.swift",
 				Mac/MacOnlineSearchView.swift,
+				Mac/MacNotificationSettingsView.swift,
 				Mac/MacOnlineSettingsView.swift,
 				Mac/MacPairApprovalCardView.swift,
 				Mac/MacPlayerBar.swift,
@@ -987,6 +993,7 @@
 				Models/AppNotifications.swift,
 				Models/DatabaseModels.swift,
 				"Models/DisplayText+Models.swift",
+				Models/NotificationSettings.swift,
 				Models/PlayerGlassSetting.swift,
 				Models/SettingsModels.swift,
 				Models/SFBTrack.swift,
@@ -1766,6 +1773,7 @@
 				039E7CF82AA041A4B13A710A /* CrossfadeEnvelopeTests.swift */,
 				8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */,
 				F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */,
+				EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2357,6 +2365,7 @@
 				20D0A4DD243147ED80CFB62E /* CrossfadeEnvelopeTests.swift in Sources */,
 				DC366C12226549F9A45D69C3 /* CrossfadePolicyTests.swift in Sources */,
 				403D2C67FB5647BA9C52D511 /* CrossfadeStateMachineTests.swift in Sources */,
+				DFC50A637BDE42B99B9C6929 /* NotificationServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

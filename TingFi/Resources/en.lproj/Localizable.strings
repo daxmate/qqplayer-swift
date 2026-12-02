@@ -1473,3 +1473,27 @@
 "crossfade_enabled_description" = "Blends the end of the current track into the next. Off by default; works only for native playback with matching format and sample rate.";
 "crossfade_duration" = "Crossfade Duration";
 "crossfade_duration_seconds" = "%d s";
+
+/* Local notifications (B11) */
+"notif_category" = "Notifications";
+"notif_events_header" = "Notification events";
+"notif_event_sleep_timer" = "Sleep timer ended";
+"notif_event_sleep_timer_desc" = "Alert when the sleep timer ends";
+"notif_event_library_scan" = "Library scan finished";
+"notif_event_library_scan_desc" = "Alert when a library scan completes";
+"notif_event_sync" = "Sync finished";
+"notif_event_sync_desc" = "Alert when syncing between devices completes";
+"notif_event_lyrics_alignment" = "Lyrics alignment finished";
+"notif_event_lyrics_alignment_desc" = "Alert when a lyrics alignment task completes";
+"notif_permission_hint" = "Notifications are turned off. Enable them in System Settings.";
+"notif_open_system_settings" = "Open System Settings";
+"notif_sleep_timer_title" = "Sleep timer ended";
+"notif_sleep_timer_body" = "“%@” was paused";
+"notif_sleep_timer_body_generic" = "Playback paused";
+"notif_library_scan_title" = "Library scan finished";
+"notif_library_scan_body" = "Your library has been updated";
+"notif_sync_title" = "Sync finished";
+"notif_sync_body" = "Your library is in sync across devices";
+"notif_lyrics_title" = "Lyrics alignment finished";
+"notif_lyrics_body" = "Timeline updated for “%@”";
+"notif_lyrics_body_generic" = "Lyrics timeline updated";

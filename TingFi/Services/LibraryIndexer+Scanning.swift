@@ -87,6 +87,7 @@ extension LibraryIndexer {
                 // 主扫跑到这里 = 曲库行已建立（空库也算终态）→ 开 changeLog 同步前置门。
                 markMainScanCompletedThisLaunch()
                 AppLog.info(.general, "✅ iOS library scan completed. Found \(tracksFound) tracks.")
+                onScanCompleted?()
             }
 
         } catch {
@@ -242,6 +243,7 @@ extension LibraryIndexer {
                 markMainScanCompletedThisLaunch()
                 AppLog.info(.general, "✅ macOS scan completed. Found \(tracksFound) tracks.")
                 MacScanLogger.log("scan completed, tracksFound: \(tracksFound), skippedDataless: \(skippedDataless)")
+                onScanCompleted?()
 
                 // 云端文件下载完成后自动补扫入列（60s 后重扫，最多 5 轮）
                 autoscheduleRescan(skippedDataless: skippedDataless)

@@ -1473,3 +1473,27 @@
 "crossfade_enabled_description" = "現在の曲の終わりを次の曲へ滑らかにつなぎます。既定ではオフ。形式とサンプルレートが一致するネイティブ再生でのみ有効です。";
 "crossfade_duration" = "クロスフェードの長さ";
 "crossfade_duration_seconds" = "%d 秒";
+
+/* Local notifications (B11) */
+"notif_category" = "通知";
+"notif_events_header" = "通知イベント";
+"notif_event_sleep_timer" = "スリープタイマー終了";
+"notif_event_sleep_timer_desc" = "スリープタイマー終了時に通知します";
+"notif_event_library_scan" = "ライブラリのスキャン完了";
+"notif_event_library_scan_desc" = "スキャン完了時に通知します";
+"notif_event_sync" = "同期完了";
+"notif_event_sync_desc" = "デバイス間の同期完了時に通知します";
+"notif_event_lyrics_alignment" = "歌詞の同期完了";
+"notif_event_lyrics_alignment_desc" = "歌詞同期の完了時に通知します";
+"notif_permission_hint" = "通知がオフになっています。システム設定で有効にしてください。";
+"notif_open_system_settings" = "システム設定を開く";
+"notif_sleep_timer_title" = "スリープタイマー終了";
+"notif_sleep_timer_body" = "「%@」を一時停止しました";
+"notif_sleep_timer_body_generic" = "再生を一時停止しました";
+"notif_library_scan_title" = "ライブラリスキャン完了";
+"notif_library_scan_body" = "ライブラリを更新しました";
+"notif_sync_title" = "同期完了";
+"notif_sync_body" = "デバイス間でライブラリを同期しました";
+"notif_lyrics_title" = "歌詞の同期完了";
+"notif_lyrics_body" = "「%@」のタイムラインを更新しました";
+"notif_lyrics_body_generic" = "歌詞のタイムラインを更新しました";

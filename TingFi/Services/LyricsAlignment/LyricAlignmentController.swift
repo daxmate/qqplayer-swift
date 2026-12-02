@@ -62,6 +62,8 @@ final class LyricAlignmentController {
     private let store: AlignedLyricsStore
     /// 对齐产物变化后的刷新动作（默认：清该歌歌词缓存 + 广播 `.lyricsDidChange`）。
     private let onLyricsChanged: @MainActor (String) -> Void
+    /// 对齐**成功**完成后的通知钩子（B11；组合根接线，失败 / 取消不调用）。
+    var onFinished: (@MainActor (Track) -> Void)?
     private var runTask: Task<Void, Never>?
     /// 代次：取消 / 重开都会 +1，旧任务的任何状态写入都按代次丢弃。
     private var runGeneration = 0
@@ -143,6 +145,7 @@ final class LyricAlignmentController {
                 guard self.runGeneration == generation else { return }
                 self.state = .finished(report)
                 self.onLyricsChanged(track.stableId)
+                self.onFinished?(track)
             } catch {
                 guard self.runGeneration == generation else { return }
                 self.state = Self.state(for: error)

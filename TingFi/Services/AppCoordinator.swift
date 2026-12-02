@@ -27,6 +27,8 @@ class AppCoordinator {
     let fileCleanupManager = FileCleanupManager.shared
     /// 睡眠定时唯一控制器（双端共用；A5）。视图经 `.environment` 读取，不直连单例。
     let sleepTimer: SleepTimerController
+    /// 本地通知服务（B11）：四类事件的唯一发送入口（设置页也读它）。
+    let notificationService = NotificationService.shared
 
     private var cancellables = Set<AnyCancellable>()
 
@@ -38,9 +40,13 @@ class AppCoordinator {
     private init() {
         // 组合根装配：控制器只依赖两个闭包；曲终拦截 / 手动换曲通知接到引擎挂点（唯一装配点）。
         let player = PlayerEngine.shared
+        let notifications = NotificationService.shared
         let timer = SleepTimerController(
             pausePlayback: { player.pause() },
-            setFadeGain: { player.applySleepFadeGain($0) }
+            setFadeGain: { player.applySleepFadeGain($0) },
+            onCountdownFinished: {
+                Task { await notifications.notifySleepTimerFinished(track: player.currentTrack) }
+            }
         )
         sleepTimer = timer
         player.sleepTimerTrackEndInterceptor = { [weak timer] in
@@ -53,6 +59,13 @@ class AppCoordinator {
         #endif
         player.externalTrackSelectionObserver = { [weak timer] in
             timer?.handleExternalTrackChange()
+        }
+        // B11：曲库扫描 / 歌词对齐完成的事件也只在组合根接线（被调方不直连通知服务）。
+        libraryIndexer.onScanCompleted = {
+            Task { await notifications.notifyLibraryScanFinished() }
+        }
+        LyricAlignmentController.shared.onFinished = { track in
+            Task { await notifications.notifyLyricsAlignmentFinished(track: track) }
         }
         setupBindings()
     }

@@ -1468,3 +1468,27 @@
 "crossfade_enabled_description" = "Плавно соединяет конец текущего трека со следующим. По умолчанию выключено; работает только при нативном воспроизведении с совпадающим форматом и частотой дискретизации.";
 "crossfade_duration" = "Длительность кроссфейда";
 "crossfade_duration_seconds" = "%d с";
+
+/* Local notifications (B11) */
+"notif_category" = "Уведомления";
+"notif_events_header" = "События уведомлений";
+"notif_event_sleep_timer" = "Таймер сна завершён";
+"notif_event_sleep_timer_desc" = "Уведомлять по окончании таймера сна";
+"notif_event_library_scan" = "Сканирование библиотеки завершено";
+"notif_event_library_scan_desc" = "Уведомлять по завершении сканирования";
+"notif_event_sync" = "Синхронизация завершена";
+"notif_event_sync_desc" = "Уведомлять по завершении синхронизации между устройствами";
+"notif_event_lyrics_alignment" = "Выравнивание текста завершено";
+"notif_event_lyrics_alignment_desc" = "Уведомлять по завершении выравнивания текста";
+"notif_permission_hint" = "Уведомления отключены. Включите их в системных настройках.";
+"notif_open_system_settings" = "Открыть системные настройки";
+"notif_sleep_timer_title" = "Таймер сна завершён";
+"notif_sleep_timer_body" = "«%@» приостановлен";
+"notif_sleep_timer_body_generic" = "Воспроизведение приостановлено";
+"notif_library_scan_title" = "Сканирование завершено";
+"notif_library_scan_body" = "Библиотека обновлена";
+"notif_sync_title" = "Синхронизация завершена";
+"notif_sync_body" = "Библиотека синхронизирована между устройствами";
+"notif_lyrics_title" = "Выравнивание текста завершено";
+"notif_lyrics_body" = "Временная шкала обновлена для «%@»";
+"notif_lyrics_body_generic" = "Временная шкала текста обновлена";

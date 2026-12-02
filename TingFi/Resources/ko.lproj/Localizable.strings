@@ -1473,3 +1473,27 @@
 "crossfade_enabled_description" = "현재 곡의 끝부분을 다음 곡과 자연스럽게 이어 줍니다. 기본값은 꺼짐이며, 형식과 샘플레이트가 같은 네이티브 재생에서만 동작합니다.";
 "crossfade_duration" = "크로스페이드 길이";
 "crossfade_duration_seconds" = "%d초";
+
+/* Local notifications (B11) */
+"notif_category" = "알림";
+"notif_events_header" = "알림 이벤트";
+"notif_event_sleep_timer" = "수면 타이머 종료";
+"notif_event_sleep_timer_desc" = "수면 타이머가 끝나면 알려줍니다";
+"notif_event_library_scan" = "라이브러리 스캔 완료";
+"notif_event_library_scan_desc" = "스캔이 끝나면 알려줍니다";
+"notif_event_sync" = "동기화 완료";
+"notif_event_sync_desc" = "기기 간 동기화가 끝나면 알려줍니다";
+"notif_event_lyrics_alignment" = "가사 정렬 완료";
+"notif_event_lyrics_alignment_desc" = "가사 정렬이 끝나면 알려줍니다";
+"notif_permission_hint" = "알림이 꺼져 있습니다. 시스템 설정에서 켜 주세요.";
+"notif_open_system_settings" = "시스템 설정 열기";
+"notif_sleep_timer_title" = "수면 타이머 종료";
+"notif_sleep_timer_body" = "\"%@\" 재생을 일시정지했습니다";
+"notif_sleep_timer_body_generic" = "재생이 일시정지되었습니다";
+"notif_library_scan_title" = "라이브러리 스캔 완료";
+"notif_library_scan_body" = "라이브러리가 업데이트되었습니다";
+"notif_sync_title" = "동기화 완료";
+"notif_sync_body" = "기기 간 라이브러리가 동기화되었습니다";
+"notif_lyrics_title" = "가사 정렬 완료";
+"notif_lyrics_body" = "\"%@\"의 타임라인이 업데이트되었습니다";
+"notif_lyrics_body_generic" = "가사 타임라인이 업데이트되었습니다";

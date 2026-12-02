@@ -72,6 +72,18 @@ struct SettingsView: View {
                 }
                 .glassClearRowBackground()
 
+                // B11 本地通知：四类事件开关（默认全关，进子页再开）
+                Section {
+                    NavigationLink(destination: SettingsNotificationsView()) {
+                        SettingsCategoryRow(
+                            title: Localized.notifCategory,
+                            systemImage: "bell.badge.fill",
+                            tint: .red
+                        )
+                    }
+                }
+                .glassClearRowBackground()
+
                 Section {
                     NavigationLink(destination: FeatureGuideView()) {
                         SettingsCategoryRow(

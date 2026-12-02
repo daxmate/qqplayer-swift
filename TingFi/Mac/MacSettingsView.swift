@@ -82,6 +82,8 @@ struct MacSettingsView: View {
                         MacAppearanceSettingsView()
                     case .recommendations:
                         MacRecommendationSettingsView()
+                    case .notifications:
+                        MacNotificationSettingsView()
                     case .about:
                         MacAboutSettingsView()
                     }

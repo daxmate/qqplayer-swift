@@ -1473,3 +1473,27 @@
 "crossfade_enabled_description" = "Mezcla el final de la pista actual con la siguiente. Desactivado por defecto; solo funciona con reproducción nativa y el mismo formato y frecuencia de muestreo.";
 "crossfade_duration" = "Duración del fundido";
 "crossfade_duration_seconds" = "%d s";
+
+/* Local notifications (B11) */
+"notif_category" = "Notificaciones";
+"notif_events_header" = "Eventos de notificación";
+"notif_event_sleep_timer" = "Temporizador de sueño finalizado";
+"notif_event_sleep_timer_desc" = "Avisar cuando termine el temporizador de sueño";
+"notif_event_library_scan" = "Exploración de la biblioteca finalizada";
+"notif_event_library_scan_desc" = "Avisar al finalizar la exploración de la biblioteca";
+"notif_event_sync" = "Sincronización finalizada";
+"notif_event_sync_desc" = "Avisar al completar la sincronización entre dispositivos";
+"notif_event_lyrics_alignment" = "Alineación de letras finalizada";
+"notif_event_lyrics_alignment_desc" = "Avisar al completar la alineación de letras";
+"notif_permission_hint" = "Las notificaciones están desactivadas. Actívalas en los Ajustes del sistema.";
+"notif_open_system_settings" = "Abrir Ajustes del sistema";
+"notif_sleep_timer_title" = "Temporizador de sueño finalizado";
+"notif_sleep_timer_body" = "“%@” se ha pausado";
+"notif_sleep_timer_body_generic" = "Reproducción en pausa";
+"notif_library_scan_title" = "Exploración de la biblioteca finalizada";
+"notif_library_scan_body" = "Tu biblioteca se ha actualizado";
+"notif_sync_title" = "Sincronización finalizada";
+"notif_sync_body" = "Tu biblioteca está sincronizada entre dispositivos";
+"notif_lyrics_title" = "Alineación de letras finalizada";
+"notif_lyrics_body" = "Línea de tiempo actualizada para “%@”";
+"notif_lyrics_body_generic" = "Línea de tiempo de la letra actualizada";

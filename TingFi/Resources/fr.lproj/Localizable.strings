@@ -1471,3 +1471,27 @@
 "crossfade_enabled_description" = "Enchaîne la fin du morceau actuel avec le suivant. Désactivé par défaut ; fonctionne uniquement en lecture native avec un format et une fréquence d’échantillonnage identiques.";
 "crossfade_duration" = "Durée du fondu";
 "crossfade_duration_seconds" = "%d s";
+
+/* Local notifications (B11) */
+"notif_category" = "Notifications";
+"notif_events_header" = "Événements de notification";
+"notif_event_sleep_timer" = "Minuteur de sommeil terminé";
+"notif_event_sleep_timer_desc" = "Alerter à la fin du minuteur de sommeil";
+"notif_event_library_scan" = "Analyse de la bibliothèque terminée";
+"notif_event_library_scan_desc" = "Alerter à la fin de l’analyse de la bibliothèque";
+"notif_event_sync" = "Synchronisation terminée";
+"notif_event_sync_desc" = "Alerter à la fin de la synchronisation entre appareils";
+"notif_event_lyrics_alignment" = "Alignement des paroles terminé";
+"notif_event_lyrics_alignment_desc" = "Alerter à la fin de l’alignement des paroles";
+"notif_permission_hint" = "Les notifications sont désactivées. Activez-les dans les Réglages système.";
+"notif_open_system_settings" = "Ouvrir les Réglages système";
+"notif_sleep_timer_title" = "Minuteur de sommeil terminé";
+"notif_sleep_timer_body" = "« %@ » a été mis en pause";
+"notif_sleep_timer_body_generic" = "Lecture en pause";
+"notif_library_scan_title" = "Analyse de la bibliothèque terminée";
+"notif_library_scan_body" = "Votre bibliothèque a été mise à jour";
+"notif_sync_title" = "Synchronisation terminée";
+"notif_sync_body" = "Votre bibliothèque est synchronisée entre appareils";
+"notif_lyrics_title" = "Alignement des paroles terminé";
+"notif_lyrics_body" = "Chronologie mise à jour pour « %@ »";
+"notif_lyrics_body_generic" = "Chronologie des paroles mise à jour";

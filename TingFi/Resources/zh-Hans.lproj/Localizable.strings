@@ -1477,3 +1477,27 @@
 "crossfade_enabled_description" = "当前曲目结尾与下一首平滑衔接。默认关闭，仅对格式与采样率一致的 native 播放生效。";
 "crossfade_duration" = "淡化时长";
 "crossfade_duration_seconds" = "%d 秒";
+
+/* Local notifications (B11) */
+"notif_category" = "通知";
+"notif_events_header" = "通知事件";
+"notif_event_sleep_timer" = "睡眠定时结束";
+"notif_event_sleep_timer_desc" = "睡眠定时到点时提醒";
+"notif_event_library_scan" = "曲库扫描完成";
+"notif_event_library_scan_desc" = "扫描结束后提醒";
+"notif_event_sync" = "同步完成";
+"notif_event_sync_desc" = "设备间同步完成后提醒";
+"notif_event_lyrics_alignment" = "歌词对齐完成";
+"notif_event_lyrics_alignment_desc" = "对齐任务完成后提醒";
+"notif_permission_hint" = "通知权限已关闭，请在系统设置中开启。";
+"notif_open_system_settings" = "去系统设置";
+"notif_sleep_timer_title" = "睡眠定时结束";
+"notif_sleep_timer_body" = "「%@」已暂停";
+"notif_sleep_timer_body_generic" = "播放已暂停";
+"notif_library_scan_title" = "曲库扫描完成";
+"notif_library_scan_body" = "曲库已更新";
+"notif_sync_title" = "同步完成";
+"notif_sync_body" = "设备间曲库已同步";
+"notif_lyrics_title" = "歌词对齐完成";
+"notif_lyrics_body" = "「%@」的时间轴已更新";
+"notif_lyrics_body_generic" = "歌词时间轴已更新";
