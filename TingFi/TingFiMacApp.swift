@@ -229,7 +229,7 @@ struct TingFiMacApp: App {
             // 是「只有部分 UI 变色」的根因，2026-11-13 修复）。
             AccentInjector {
                 MacLibraryAccessGate {
-                    MacLibraryView()
+                    MacLibraryView(librarySelection: librarySelection)
                         // 语言热切换：重建主窗内容 + 同步日期/数字 Locale（播放态在 PlayerEngine 单例，不受影响）
                         .id(appLanguageIdentity)
                         .environment(\.locale, AppLanguage.locale(forStoredCode: appLanguageRaw))
@@ -255,8 +255,8 @@ struct TingFiMacApp: App {
             // 「显示」菜单的侧栏 / 播放条开关（菜单与主窗共用的唯一状态源）
             .environment(MacViewMenuState.shared)
             .environment(MacLibraryFactsStore.shared)
-            // 侧栏选中歌单镜像（2026-12-02）：组合根持有，经环境注入主窗与菜单共享
-            .environment(librarySelection)
+            // 侧栏选中歌单镜像（2026-12-02）：组合根持有，显式传入主窗（菜单直接读）。
+            // 不走环境注入：环境注入契约要求 `.environment(<Type>.xxx)` 形态，显式参数更直白。
             // 桌面浮窗管理器（批 5b）；浮窗内容另由管理器手工 hosting 装配（见 MacDesktopWindowsManager）
             .environment(DesktopWindowsManager.shared)
             .environment(EQManager.shared)

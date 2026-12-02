@@ -38,7 +38,9 @@ struct MacLibraryView: View {
     @Environment(DesktopWindowsManager.self) private var desktopWindows
     /// 整窗玻璃判定结果的上送通道（窗口内容根据此切工具栏背景可见性）
     @Environment(MacWindowGlassChromeState.self) private var glassChromeState
-    @Environment(MacLibrarySelectionStore.self) private var librarySelection
+    /// 侧栏选中项镜像（「文件 → 导出当前歌单为 M3U…」用）：由组合根显式传入；
+    /// 不用环境注入，避免与服务单例/环境契约互斥。
+    let librarySelection: MacLibrarySelectionStore
 
     /// 侧栏选中项（分区 / 自动歌单 / 用户歌单）；语义与回退口径见 `MacLibrarySelection`
     /// 分片：跨文件可见（原 private）
