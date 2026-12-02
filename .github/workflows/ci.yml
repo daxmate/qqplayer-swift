@@ -27,7 +27,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
+      - name: Clear stale git locks
+        shell: bash
+        run: |
+          ws="${GITHUB_WORKSPACE:-$PWD}"
+          rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      - id: checkout
+        uses: actions/checkout@v7
+        continue-on-error: true
+      - name: Retry checkout (transient git 128)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
       - run: bash scripts/check-aoci-abs-paths.sh
 
   swift:
@@ -44,7 +55,18 @@ jobs:
     timeout-minutes: 90
     runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'qqplayer-macos' || 'macos-latest' }}
     steps:
-      - uses: actions/checkout@v7
+      # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
+      - name: Clear stale git locks
+        shell: bash
+        run: |
+          ws="${GITHUB_WORKSPACE:-$PWD}"
+          rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      - id: checkout
+        uses: actions/checkout@v7
+        continue-on-error: true
+      - name: Retry checkout (transient git 128)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
 
       # lint 工具锁版本（2026-09-12）：`brew install` 不锁版本，swiftlint/swiftformat
       # 规则集随上游最新版漂移，会在无关提交上突然连红。改为固定发布的 release 资产，
@@ -201,7 +223,18 @@ jobs:
     runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'qqplayer-macos' || 'macos-latest' }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
+      - name: Clear stale git locks
+        shell: bash
+        run: |
+          ws="${GITHUB_WORKSPACE:-$PWD}"
+          rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      - id: checkout
+        uses: actions/checkout@v7
+        continue-on-error: true
+      - name: Retry checkout (transient git 128)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
 
       - name: Run local sync harness (closure + assertions)
         run: bash scripts/run-local-sync-tests.sh
@@ -220,7 +253,18 @@ jobs:
     runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'qqplayer-macos' || 'macos-latest' }}
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v7
+      # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
+      - name: Clear stale git locks
+        shell: bash
+        run: |
+          ws="${GITHUB_WORKSPACE:-$PWD}"
+          rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      - id: checkout
+        uses: actions/checkout@v7
+        continue-on-error: true
+      - name: Retry checkout (transient git 128)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
 
       # 无缓存步骤：原因见 swift job 顶部注释（actions/cache 归档在 job 前置阶段被强制下载，
       # 本机带宽撑不住 2.5 MB / 100s 超时，会把整轮卡死在 Set up job）。
@@ -334,7 +378,18 @@ jobs:
     timeout-minutes: 60
     # 自托管 runner 的 _work / build/ 跨 run 保留（Swift job 同理），故不配 SPM 缓存步骤。
     steps:
-      - uses: actions/checkout@v7
+      # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
+      - name: Clear stale git locks
+        shell: bash
+        run: |
+          ws="${GITHUB_WORKSPACE:-$PWD}"
+          rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      - id: checkout
+        uses: actions/checkout@v7
+        continue-on-error: true
+      - name: Retry checkout (transient git 128)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
 
       - name: Probe simulator runtime compatibility
         id: probe
