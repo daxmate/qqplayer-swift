@@ -9,6 +9,16 @@
 
 import Foundation
 
+/// `String.localized` 在 App 里由 LocalizationHelper 提供；本 harness 只编纯逻辑
+/// 生产源码，不编那份文件，故补同形替身（与 reco-v4-harness/shims.swift 一致）。
+extension String {
+    var localized: String { self }
+
+    func localized(with arguments: CVarArg...) -> String {
+        String(format: self, arguments: arguments)
+    }
+}
+
 var checks = 0
 var failures: [String] = []
 

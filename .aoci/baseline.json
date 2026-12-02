@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T07:53:00Z",
+  "updated_at": "2026-12-02T08:01:14Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -11744,9 +11744,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "08a21f3e9a4e1a2fa3f291d3aaf722b42cf234fdb5f93346f789fba1aed0dc41",
-      "size": 505431,
-      "normalized_sha256": "08a21f3e9a4e1a2fa3f291d3aaf722b42cf234fdb5f93346f789fba1aed0dc41"
+      "sha256": "de088495caf586c79d6b77f9e1c3457be96eeb3e2eb09255e4f39ab21e9ca8ea",
+      "size": 505491,
+      "normalized_sha256": "de088495caf586c79d6b77f9e1c3457be96eeb3e2eb09255e4f39ab21e9ca8ea"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12008,9 +12008,9 @@
     },
     "scripts/mac-legacy-cleanup-harness/main.swift": {
       "role": "index",
-      "sha256": "7d18cbfa3ff5898dcbff85cf5ba0df40b1bf57d6b37fd907c4f4076aacdc0023",
-      "size": 5203,
-      "normalized_sha256": "7d18cbfa3ff5898dcbff85cf5ba0df40b1bf57d6b37fd907c4f4076aacdc0023"
+      "sha256": "ee29592c3e499a9d78c2e02bf6070b1c1827f6dd72d6a260d6ecb52449325493",
+      "size": 5577,
+      "normalized_sha256": "ee29592c3e499a9d78c2e02bf6070b1c1827f6dd72d6a260d6ecb52449325493"
     },
     "scripts/mac-view-menu-harness/main.swift": {
       "role": "index",

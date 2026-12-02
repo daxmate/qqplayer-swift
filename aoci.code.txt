@@ -1194,7 +1194,7 @@ TingFiMac.xcscheme[FV5T]: F:macOS scheme：构建 TingFiMac target，产物 Ting
 TingFiSiri.xcscheme[FV5S]: F:Siri 测试 scheme：构建 TingFiSiriTests 并挂载 TingFi 宿主 | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:-
 
 ===/<repository>/scripts/mac-legacy-cleanup-harness/===
-main.swift[TQ5S]: F:旧版清理逻辑的 swiftc 夹具与断言：候选路径、同版本只提示一次、跳过记忆、trash 成功与失败 | R:code:TingFi/Mac/MacLegacyAppCleanup.swift | A:- | S:不依赖模拟器与 Xcode 工程，直编生产源码；断言失败必须非零退出
+main.swift[TQ5S]: F:旧版清理逻辑的 swiftc 夹具与断言：候选路径、同版本只提示一次、跳过记忆、trash 成功与失败 | R:code:TingFi/Mac/MacLegacyAppCleanup.swift | A:-；另补 String.localized 替身供生产源码单独编译 | S:不依赖模拟器与 Xcode 工程，直编生产源码；断言失败必须非零退出
 
 ===/<repository>/assets/dmg/===
 background.svg[SZ5T]: F:DMG 安装窗口背景矢量源（1320×1080 @2x）：浅色薄荷/珊瑚渐变、标题、拖拽安装与覆盖旧版两行提示、虚线箭头、声波装饰 | R:code:assets/dmg/background.png, code:scripts/make-dmg.sh | A:- | S:改文案或配色后必须用 rsvg-convert 重出 660×540 与 1320×1080 两张 PNG；图标位置 160,240/500,240 须留白，不写图标标签（Finder 自绘）
