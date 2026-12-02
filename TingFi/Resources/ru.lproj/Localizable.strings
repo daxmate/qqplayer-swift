@@ -1410,3 +1410,24 @@
 "library_backup_share_action" = "Поделиться…";
 "library_backup_failed_title" = "Не удалось экспортировать резервную копию";
 "library_backup_failed_message" = "Не удалось создать резервную копию. %@";
+/* i18n batch 1: sync connect, legacy cleanup, download/playback hints, EQ & import errors, Siri */
+"sync_connect_identity_detail" = "Не удалось прочитать идентификатор этого устройства.";
+"sync_connect_transport_detail" = "Не удалось подключиться к другому устройству.";
+"mac_legacy_detected_title" = "Обнаружена старая версия TingFi";
+"mac_legacy_move_to_trash" = "Переместить в Корзину";
+"mac_legacy_later" = "Позже";
+"mac_legacy_moved_title" = "Старая версия перемещена в Корзину";
+"mac_legacy_moved_info" = "Чтобы удалить её полностью, очистите Корзину.";
+"mac_legacy_ok" = "ОК";
+"mac_legacy_delete_failed_title" = "Не удалось удалить старую версию";
+"download_no_source_hint" = "(Нет доступного источника загрузки для этой песни — возможно, требуется подписка или есть ограничения по региону/правам.)";
+"playback_no_tracks_hint" = "Нечего воспроизводить. Сначала выберите песню на iPhone.";
+"eq_error_cannot_delete_builtin" = "Встроенные пресеты нельзя удалить";
+"eq_error_invalid_import" = "Некорректные данные импорта пресета";
+"eq_error_invalid_graphiceq_format" = "Неверный формат GraphicEQ. Ожидается: «GraphicEQ: freq1 gain1; freq2 gain2; ...»";
+"eq_error_preset_not_found" = "Пресет не найден";
+"library_import_legacy_db_not_found" = "Файл qqplayer.db не найден в выбранной папке";
+"library_import_legacy_destination_not_writable" = "Нет доступа на запись в папку назначения: %@";
+"library_import_legacy_copy_failed" = "Не удалось скопировать: %@";
+"library_import_legacy_copy_failed_named" = "Не удалось скопировать %@: %@";
+"siri_song_not_found" = "Не удалось найти эту песню в вашей медиатеке TingFi.";

@@ -1415,3 +1415,24 @@
 "library_backup_share_action" = "Share…";
 "library_backup_failed_title" = "Backup Export Failed";
 "library_backup_failed_message" = "The backup could not be created. %@";
+/* i18n batch 1: sync connect, legacy cleanup, download/playback hints, EQ & import errors, Siri */
+"sync_connect_identity_detail" = "Couldn't read this device's identity.";
+"sync_connect_transport_detail" = "Couldn't connect to the other device.";
+"mac_legacy_detected_title" = "Older version of TingFi detected";
+"mac_legacy_move_to_trash" = "Move to Trash";
+"mac_legacy_later" = "Later";
+"mac_legacy_moved_title" = "Older version moved to Trash";
+"mac_legacy_moved_info" = "To remove it completely, empty the Trash.";
+"mac_legacy_ok" = "OK";
+"mac_legacy_delete_failed_title" = "Failed to remove older version";
+"download_no_source_hint" = "(No download source available for this song — it may require a membership or be restricted by region/rights.)";
+"playback_no_tracks_hint" = "Nothing to play. Choose a song on your iPhone first.";
+"eq_error_cannot_delete_builtin" = "Cannot delete built-in presets";
+"eq_error_invalid_import" = "Invalid preset import data";
+"eq_error_invalid_graphiceq_format" = "Invalid GraphicEQ format. Expected: 'GraphicEQ: freq1 gain1; freq2 gain2; ...'";
+"eq_error_preset_not_found" = "Preset not found";
+"library_import_legacy_db_not_found" = "qqplayer.db was not found in the selected folder";
+"library_import_legacy_destination_not_writable" = "Destination is not writable: %@";
+"library_import_legacy_copy_failed" = "Copy failed: %@";
+"library_import_legacy_copy_failed_named" = "%@ could not be copied: %@";
+"siri_song_not_found" = "I couldn't find that song in your TingFi library.";

@@ -1415,3 +1415,24 @@
 "library_backup_share_action" = "共有…";
 "library_backup_failed_title" = "バックアップの書き出しに失敗しました";
 "library_backup_failed_message" = "バックアップを作成できませんでした。%@";
+/* i18n batch 1: sync connect, legacy cleanup, download/playback hints, EQ & import errors, Siri */
+"sync_connect_identity_detail" = "このデバイスの識別情報を読み込めませんでした。";
+"sync_connect_transport_detail" = "相手のデバイスに接続できませんでした。";
+"mac_legacy_detected_title" = "旧バージョンの TingFi が見つかりました";
+"mac_legacy_move_to_trash" = "ゴミ箱に入れる";
+"mac_legacy_later" = "あとで";
+"mac_legacy_moved_title" = "旧バージョンをゴミ箱に移動しました";
+"mac_legacy_moved_info" = "完全に削除するには、ゴミ箱を空にしてください。";
+"mac_legacy_ok" = "OK";
+"mac_legacy_delete_failed_title" = "旧バージョンを削除できませんでした";
+"download_no_source_hint" = "（この曲には利用可能なダウンロード元がありません。メンバー限定または権利制限の可能性があります）";
+"playback_no_tracks_hint" = "再生できる曲がありません。先に iPhone で曲を選んでください。";
+"eq_error_cannot_delete_builtin" = "内蔵プリセットは削除できません";
+"eq_error_invalid_import" = "プリセットのインポートデータが無効です";
+"eq_error_invalid_graphiceq_format" = "GraphicEQ の形式が無効です。例：'GraphicEQ: freq1 gain1; freq2 gain2; ...'";
+"eq_error_preset_not_found" = "プリセットが見つかりません";
+"library_import_legacy_db_not_found" = "選択したフォルダに qqplayer.db が見つかりません";
+"library_import_legacy_destination_not_writable" = "保存先に書き込めません：%@";
+"library_import_legacy_copy_failed" = "コピーに失敗しました：%@";
+"library_import_legacy_copy_failed_named" = "%@ をコピーできませんでした：%@";
+"siri_song_not_found" = "TingFi のライブラリにその曲が見つかりませんでした。";

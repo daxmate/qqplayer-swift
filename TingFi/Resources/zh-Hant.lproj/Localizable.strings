@@ -1740,3 +1740,24 @@
 "library_backup_share_action" = "分享…";
 "library_backup_failed_title" = "備份匯出失敗";
 "library_backup_failed_message" = "無法建立備份檔案。%@";
+/* i18n batch 1: sync connect, legacy cleanup, download/playback hints, EQ & import errors, Siri */
+"sync_connect_identity_detail" = "無法讀取本機身分資訊。";
+"sync_connect_transport_detail" = "無法與對方裝置建立連線。";
+"mac_legacy_detected_title" = "偵測到舊版 TingFi";
+"mac_legacy_move_to_trash" = "移到垃圾桶";
+"mac_legacy_later" = "稍後再說";
+"mac_legacy_moved_title" = "舊版已移到垃圾桶";
+"mac_legacy_moved_info" = "如需徹底刪除，可在垃圾桶中清倒。";
+"mac_legacy_ok" = "好";
+"mac_legacy_delete_failed_title" = "舊版刪除失敗";
+"download_no_source_hint" = "（該歌曲暫無可用下載來源，可能是會員/VIP或版權受限）";
+"playback_no_tracks_hint" = "沒有可播放的曲目，請先在 iPhone 上選擇歌曲";
+"eq_error_cannot_delete_builtin" = "無法刪除內建預設集";
+"eq_error_invalid_import" = "預設集匯入資料無效";
+"eq_error_invalid_graphiceq_format" = "GraphicEQ 格式無效。應為：'GraphicEQ: 頻率1 增益1; 頻率2 增益2; ...'";
+"eq_error_preset_not_found" = "找不到預設集";
+"library_import_legacy_db_not_found" = "所選資料夾中找不到 qqplayer.db";
+"library_import_legacy_destination_not_writable" = "目標位置不可寫入：%@";
+"library_import_legacy_copy_failed" = "複製失敗：%@";
+"library_import_legacy_copy_failed_named" = "%@ 複製失敗：%@";
+"siri_song_not_found" = "我在你的 TingFi 曲庫裡找不到這首歌。";

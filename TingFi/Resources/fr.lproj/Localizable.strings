@@ -1413,3 +1413,24 @@
 "library_backup_share_action" = "Partager…";
 "library_backup_failed_title" = "Échec de l'exportation de la sauvegarde";
 "library_backup_failed_message" = "Impossible de créer la sauvegarde. %@";
+/* i18n batch 1: sync connect, legacy cleanup, download/playback hints, EQ & import errors, Siri */
+"sync_connect_identity_detail" = "Impossible de lire l'identité de cet appareil.";
+"sync_connect_transport_detail" = "Impossible de se connecter à l'autre appareil.";
+"mac_legacy_detected_title" = "Ancienne version de TingFi détectée";
+"mac_legacy_move_to_trash" = "Placer dans la corbeille";
+"mac_legacy_later" = "Plus tard";
+"mac_legacy_moved_title" = "L'ancienne version a été placée dans la corbeille";
+"mac_legacy_moved_info" = "Pour la supprimer définitivement, videz la corbeille.";
+"mac_legacy_ok" = "OK";
+"mac_legacy_delete_failed_title" = "Échec de la suppression de l'ancienne version";
+"download_no_source_hint" = "(Aucune source de téléchargement disponible pour ce titre ; il peut nécessiter un abonnement ou être limité par région/droits.)";
+"playback_no_tracks_hint" = "Rien à lire. Choisissez d'abord une chanson sur votre iPhone.";
+"eq_error_cannot_delete_builtin" = "Impossible de supprimer les préréglages intégrés";
+"eq_error_invalid_import" = "Données d'importation de préréglage non valides";
+"eq_error_invalid_graphiceq_format" = "Format GraphicEQ non valide. Attendu : « GraphicEQ: freq1 gain1; freq2 gain2; ... »";
+"eq_error_preset_not_found" = "Préréglage introuvable";
+"library_import_legacy_db_not_found" = "qqplayer.db est introuvable dans le dossier sélectionné";
+"library_import_legacy_destination_not_writable" = "Impossible d'écrire à destination : %@";
+"library_import_legacy_copy_failed" = "Échec de la copie : %@";
+"library_import_legacy_copy_failed_named" = "Impossible de copier %@ : %@";
+"siri_song_not_found" = "Je n'ai pas trouvé ce titre dans votre bibliothèque TingFi.";
