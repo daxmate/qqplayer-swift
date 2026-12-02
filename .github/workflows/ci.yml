@@ -60,6 +60,17 @@ jobs:
         run: |
           ws="${GITHUB_WORKSPACE:-$PWD}"
           rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      # 自托管 runner 的 fetch 指向本机检出（见 scripts/ci-ensure-local-source.sh）；
+      # 先确认目标 commit 在本地，不在就从 GitHub 补一次。托管 runner 上自动跳过。
+      - name: Ensure local git source has target commit
+        shell: bash
+        run: |
+          SRC=/Users/dax/codes/tingfi
+          if [ -x "$SRC/scripts/ci-ensure-local-source.sh" ]; then
+            bash "$SRC/scripts/ci-ensure-local-source.sh" "${{ github.sha }}"
+          else
+            echo "no local checkout on this runner; checkout uses network"
+          fi
       - id: checkout
         uses: actions/checkout@v7
         continue-on-error: true
@@ -89,6 +100,17 @@ jobs:
         run: |
           ws="${GITHUB_WORKSPACE:-$PWD}"
           rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      # 自托管 runner 的 fetch 指向本机检出（见 scripts/ci-ensure-local-source.sh）；
+      # 先确认目标 commit 在本地，不在就从 GitHub 补一次。托管 runner 上自动跳过。
+      - name: Ensure local git source has target commit
+        shell: bash
+        run: |
+          SRC=/Users/dax/codes/tingfi
+          if [ -x "$SRC/scripts/ci-ensure-local-source.sh" ]; then
+            bash "$SRC/scripts/ci-ensure-local-source.sh" "${{ github.sha }}"
+          else
+            echo "no local checkout on this runner; checkout uses network"
+          fi
       - id: checkout
         uses: actions/checkout@v7
         continue-on-error: true
@@ -257,6 +279,17 @@ jobs:
         run: |
           ws="${GITHUB_WORKSPACE:-$PWD}"
           rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      # 自托管 runner 的 fetch 指向本机检出（见 scripts/ci-ensure-local-source.sh）；
+      # 先确认目标 commit 在本地，不在就从 GitHub 补一次。托管 runner 上自动跳过。
+      - name: Ensure local git source has target commit
+        shell: bash
+        run: |
+          SRC=/Users/dax/codes/tingfi
+          if [ -x "$SRC/scripts/ci-ensure-local-source.sh" ]; then
+            bash "$SRC/scripts/ci-ensure-local-source.sh" "${{ github.sha }}"
+          else
+            echo "no local checkout on this runner; checkout uses network"
+          fi
       - id: checkout
         uses: actions/checkout@v7
         continue-on-error: true
@@ -287,6 +320,17 @@ jobs:
         run: |
           ws="${GITHUB_WORKSPACE:-$PWD}"
           rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      # 自托管 runner 的 fetch 指向本机检出（见 scripts/ci-ensure-local-source.sh）；
+      # 先确认目标 commit 在本地，不在就从 GitHub 补一次。托管 runner 上自动跳过。
+      - name: Ensure local git source has target commit
+        shell: bash
+        run: |
+          SRC=/Users/dax/codes/tingfi
+          if [ -x "$SRC/scripts/ci-ensure-local-source.sh" ]; then
+            bash "$SRC/scripts/ci-ensure-local-source.sh" "${{ github.sha }}"
+          else
+            echo "no local checkout on this runner; checkout uses network"
+          fi
       - id: checkout
         uses: actions/checkout@v7
         continue-on-error: true
@@ -412,6 +456,17 @@ jobs:
         run: |
           ws="${GITHUB_WORKSPACE:-$PWD}"
           rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      # 自托管 runner 的 fetch 指向本机检出（见 scripts/ci-ensure-local-source.sh）；
+      # 先确认目标 commit 在本地，不在就从 GitHub 补一次。托管 runner 上自动跳过。
+      - name: Ensure local git source has target commit
+        shell: bash
+        run: |
+          SRC=/Users/dax/codes/tingfi
+          if [ -x "$SRC/scripts/ci-ensure-local-source.sh" ]; then
+            bash "$SRC/scripts/ci-ensure-local-source.sh" "${{ github.sha }}"
+          else
+            echo "no local checkout on this runner; checkout uses network"
+          fi
       - id: checkout
         uses: actions/checkout@v7
         continue-on-error: true
