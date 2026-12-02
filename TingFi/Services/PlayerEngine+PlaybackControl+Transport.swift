@@ -23,7 +23,7 @@
                 AppLaunchBootstrap.ensure(reason: "cold-play")
                 let restored = await AppLaunchBootstrap.restoreStateIfNeeded(reason: "cold-play")
                 guard restored else {
-                    let message = "没有可播放的曲目，请先在 iPhone 上选择歌曲"
+                    let message = "playback_no_tracks_hint".localized
                     AppLog.error(.general, "❌ play() 无曲目可播：状态恢复后仍为空")
                     self.reportPlaybackFailure(message)
                     return

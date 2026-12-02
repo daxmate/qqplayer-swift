@@ -126,7 +126,7 @@ extension MacOnlineSearchView {
                 // noPlayURL 高频原因：VIP/版权受限歌曲 → 直链代理(200 空响应)与
                 // cenguigui 兜底都取不到 URL。给用户可理解的提示而非裸错误码。
                 if let ne = error as? NeteaseOnlineError, case .noPlayURL = ne {
-                    message += "（该歌曲暂无可用下载源，可能是会员/VIP或版权受限）"
+                    message += "download_no_source_hint".localized
                 } else {
                     let reason = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
                     if !reason.isEmpty {

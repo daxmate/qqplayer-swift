@@ -43,11 +43,11 @@ enum MacLegacyLibraryImporter {
         var errorDescription: String? {
             switch self {
             case .sourceMissing:
-                return "qqplayer.db not found in the selected folder"
+                return "library_import_legacy_db_not_found".localized
             case let .destinationUnavailable(path):
-                return "destination is not writable: \(path)"
+                return "library_import_legacy_destination_not_writable".localized(with: path)
             case let .copyFailed(reason):
-                return "copy failed: \(reason)"
+                return "library_import_legacy_copy_failed".localized(with: reason)
             }
         }
     }
@@ -148,7 +148,7 @@ enum MacLegacyLibraryImporter {
                 outcome.copiedFiles.append(name)
             } catch {
                 try? rollback(backups, fileManager: fileManager)
-                throw ImportError.copyFailed("\(name) 拷贝失败：\(error.localizedDescription)")
+                throw ImportError.copyFailed("library_import_legacy_copy_failed_named".localized(with: name, error.localizedDescription))
             }
         }
 

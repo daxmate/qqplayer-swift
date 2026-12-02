@@ -135,15 +135,15 @@ enum MacLegacyAppCleanupPresenter {
     private static func presentAlert(for installed: [URL], logic: MacLegacyAppCleanupLogic) {
         let alert = NSAlert()
         alert.alertStyle = .informational
-        alert.messageText = "检测到旧版本 TingFi"
+        alert.messageText = "mac_legacy_detected_title".localized
         alert.informativeText = """
         本 App 已改名为 TingFi（功能与数据不变）。检测到机器上仍保留旧版 TingFi，        两个 App 会同时存在：
         \(installed.map(\.path).joined(separator: "\n"))
 
         建议删除旧版，避免误开旧版或重复占用磁盘空间。删除只是移到废纸篓，可随时恢复。
         """
-        alert.addButton(withTitle: "移到废纸篓")
-        alert.addButton(withTitle: "稍后再说")
+        alert.addButton(withTitle: "mac_legacy_move_to_trash".localized)
+        alert.addButton(withTitle: "mac_legacy_later".localized)
 
         guard alert.runModal() == .alertFirstButtonReturn else {
             logic.rememberSkip()
@@ -160,9 +160,9 @@ enum MacLegacyAppCleanupPresenter {
         if failures.isEmpty {
             let done = NSAlert()
             done.alertStyle = .informational
-            done.messageText = "旧版已移到废纸篓"
-            done.informativeText = "如需彻底删除，可在废纸篓中清倒。"
-            done.addButton(withTitle: "好")
+            done.messageText = "mac_legacy_moved_title".localized
+            done.informativeText = "mac_legacy_moved_info".localized
+            done.addButton(withTitle: "mac_legacy_ok".localized)
             done.runModal()
         } else {
             let detail = failures
@@ -170,12 +170,12 @@ enum MacLegacyAppCleanupPresenter {
                 .joined(separator: "\n")
             let failed = NSAlert()
             failed.alertStyle = .warning
-            failed.messageText = "旧版删除失败"
+            failed.messageText = "mac_legacy_delete_failed_title".localized
             failed.informativeText = """
             以下旧版 App 未能移到废纸篓，请手动删除：
             \(detail)
             """
-            failed.addButton(withTitle: "好")
+            failed.addButton(withTitle: "mac_legacy_ok".localized)
             failed.runModal()
         }
     }

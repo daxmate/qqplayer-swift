@@ -41,13 +41,13 @@ enum EQError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .cannotDeleteBuiltInPreset:
-            return "Cannot delete built-in presets"
+            return "eq_error_cannot_delete_builtin".localized
         case .invalidImportData:
-            return "Invalid preset import data"
+            return "eq_error_invalid_import".localized
         case .invalidGraphicEQFormat:
-            return "Invalid GraphicEQ format. Expected format: 'GraphicEQ: freq1 gain1; freq2 gain2; ...'"
+            return "eq_error_invalid_graphiceq_format".localized
         case .presetNotFound:
-            return "Preset not found"
+            return "eq_error_preset_not_found".localized
         }
     }
 }
