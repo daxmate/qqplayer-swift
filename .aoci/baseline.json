@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T10:45:57Z",
+  "updated_at": "2026-12-02T11:04:09Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -5972,9 +5972,9 @@
     },
     "TingFi.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "3b486d028e9676c077313522a8fc2dcd0f8a51358dc531fb6334e45405824422",
-      "size": 213870,
-      "normalized_sha256": "3b486d028e9676c077313522a8fc2dcd0f8a51358dc531fb6334e45405824422"
+      "sha256": "c90d76d45140dcc8ba4449cbc95650be19ac9f3017ffdc1cb6784205971732d2",
+      "size": 214498,
+      "normalized_sha256": "c90d76d45140dcc8ba4449cbc95650be19ac9f3017ffdc1cb6784205971732d2"
     },
     "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -8868,6 +8868,18 @@
       "size": 1773,
       "normalized_sha256": "179fcfe6673fa841e86d644fd7c367956d60a675f0047ca542a5a68f4891bb21"
     },
+    "TingFi/Services/SilenceProfileCache.swift": {
+      "role": "index",
+      "sha256": "0dabf56486f1ede5ced0b038a10bc9348f63c3af7a10aa3a4d4c2fbe6b13f01d",
+      "size": 2716,
+      "normalized_sha256": "0dabf56486f1ede5ced0b038a10bc9348f63c3af7a10aa3a4d4c2fbe6b13f01d"
+    },
+    "TingFi/Services/SilenceProfileScanner.swift": {
+      "role": "index",
+      "sha256": "4f41a190ab02a4a060682fabfef7212957b3ff5768353a71e120b21758ac518d",
+      "size": 12551,
+      "normalized_sha256": "4f41a190ab02a4a060682fabfef7212957b3ff5768353a71e120b21758ac518d"
+    },
     "TingFi/Services/SilenceScan.swift": {
       "role": "index",
       "sha256": "44eb0494f8bd8327bce85c8cfd4febeffc12cf80f0f189d1d256fbb9a0416add",
@@ -11256,6 +11268,12 @@
       "size": 4905,
       "normalized_sha256": "bcf78f26596e82a8988f4ee09d01386f2eb6f45fdf9cd1f04bd3b9704733943a"
     },
+    "TingFiTests/SilenceProfileScannerTests.swift": {
+      "role": "index",
+      "sha256": "0fe2507f93a096d7ab45f9f5f6b5356e9caf3e3dc041aa56fb255aca0cd44beb",
+      "size": 15888,
+      "normalized_sha256": "0fe2507f93a096d7ab45f9f5f6b5356e9caf3e3dc041aa56fb255aca0cd44beb"
+    },
     "TingFiTests/SilenceScanStreamTests.swift": {
       "role": "index",
       "sha256": "f4bea3eb6138fc0ad1971593f756dea779ed7fed4c0c8bab740379855ebef9e0",
@@ -11792,9 +11810,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "76eddf2d6b4659d17dea912200169db82bbf52081c2f43befd0ed378c22db052",
-      "size": 510278,
-      "normalized_sha256": "76eddf2d6b4659d17dea912200169db82bbf52081c2f43befd0ed378c22db052"
+      "sha256": "5fbfba34d5780f17527592de37774534f262bf511f578e483af876909dc619f8",
+      "size": 511526,
+      "normalized_sha256": "5fbfba34d5780f17527592de37774534f262bf511f578e483af876909dc619f8"
     },
     "aoci.meta.txt": {
       "role": "index",
