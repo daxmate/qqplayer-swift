@@ -44,7 +44,7 @@ class AppCoordinator {
         let timer = SleepTimerController(
             pausePlayback: { player.pause() },
             setFadeGain: { player.applySleepFadeGain($0) },
-            onCountdownFinished: {
+            onSleepTimerEnded: {
                 Task { await notifications.notifySleepTimerFinished(track: player.currentTrack) }
             }
         )

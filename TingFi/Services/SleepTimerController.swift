@@ -95,8 +95,8 @@ final class SleepTimerController {
     private let fadeDuration: TimeInterval
     private let pausePlayback: @MainActor () -> Void
     private let setFadeGain: @MainActor (Double) -> Void
-    /// 倒计时自然结束后的通知钩子（B11；组合根接线，不在这里发通知）。
-    private let onCountdownFinished: (@MainActor () -> Void)?
+    /// 睡眠定时真正结束（倒计时到期 / 播完当前曲停）后的通知钩子（B11；组合根接线）。
+    private let onSleepTimerEnded: (@MainActor () -> Void)?
 
     private var ticker: Task<Void, Never>?
 
@@ -108,7 +108,7 @@ final class SleepTimerController {
         fadeDuration: TimeInterval = SleepTimerController.fadeDuration,
         pausePlayback: @escaping @MainActor () -> Void,
         setFadeGain: @escaping @MainActor (Double) -> Void,
-        onCountdownFinished: (@MainActor () -> Void)? = nil
+        onSleepTimerEnded: (@MainActor () -> Void)? = nil
     ) {
         self.defaults = defaults
         self.storageKey = storageKey
@@ -117,7 +117,7 @@ final class SleepTimerController {
         self.fadeDuration = fadeDuration
         self.pausePlayback = pausePlayback
         self.setFadeGain = setFadeGain
-        self.onCountdownFinished = onCountdownFinished
+        self.onSleepTimerEnded = onSleepTimerEnded
         restore()
     }
 
@@ -188,6 +188,7 @@ final class SleepTimerController {
         mode = .off
         persist()
         AppLog.info(.general, "🌙 睡眠定时：当前曲已播完，停止续播")
+        onSleepTimerEnded?()
         return true
     }
 
@@ -234,7 +235,7 @@ final class SleepTimerController {
         remainingSeconds = 0
         persist()
         AppLog.info(.general, "🌙 睡眠定时到期：已淡出并暂停")
-        onCountdownFinished?()
+        onSleepTimerEnded?()
     }
 
     private func startTicker() {
