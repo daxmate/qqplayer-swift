@@ -1436,3 +1436,5 @@
 "library_import_legacy_copy_failed" = "コピーに失敗しました：%@";
 "library_import_legacy_copy_failed_named" = "%@ をコピーできませんでした：%@";
 "siri_song_not_found" = "TingFi のライブラリにその曲が見つかりませんでした。";
+"mac_legacy_detected_info" = "この App は TingFi に改名されました（機能とデータは変わりません）。旧バージョンの TingFi がまだインストールされているため、2 つの App が共存します：\n%@\n\n誤って旧バージョンを開いたり、ディスク容量を二重に使ったりしないよう、旧バージョンの削除をおすすめします。削除してもゴミ箱に移動するだけで、いつでも元に戻せます。";
+"mac_legacy_delete_failed_info" = "次の旧バージョンの App をゴミ箱に移動できませんでした。手動で削除してください：\n%@";

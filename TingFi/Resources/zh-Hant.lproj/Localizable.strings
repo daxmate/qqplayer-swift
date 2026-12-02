@@ -1761,3 +1761,5 @@
 "library_import_legacy_copy_failed" = "複製失敗：%@";
 "library_import_legacy_copy_failed_named" = "%@ 複製失敗：%@";
 "siri_song_not_found" = "我在你的 TingFi 曲庫裡找不到這首歌。";
+"mac_legacy_detected_info" = "本 App 已改名為 TingFi（功能與資料不變）。偵測到機器上仍保留舊版 TingFi，兩個 App 會同時存在：\n%@\n\n建議刪除舊版，避免誤開舊版或重複佔用磁碟空間。刪除只是移到垃圾桶，可隨時復原。";
+"mac_legacy_delete_failed_info" = "以下舊版 App 未能移到垃圾桶，請手動刪除：\n%@";

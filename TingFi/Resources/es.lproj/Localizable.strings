@@ -1436,3 +1436,5 @@
 "library_import_legacy_copy_failed" = "Error al copiar: %@";
 "library_import_legacy_copy_failed_named" = "No se pudo copiar %@: %@";
 "siri_song_not_found" = "No encontré esa canción en tu biblioteca de TingFi.";
+"mac_legacy_detected_info" = "Esta app se ha renombrado a TingFi (funciones y datos sin cambios). Todavía hay una versión anterior de TingFi instalada, por lo que ambas apps coexistirían:\n%@\n\nTe recomendamos eliminar la versión anterior para no abrirla por error ni duplicar el uso de disco. Al eliminarla solo se mueve a la papelera y se puede recuperar.";
+"mac_legacy_delete_failed_info" = "Las siguientes apps antiguas no se pudieron mover a la papelera. Elimínalas manualmente:\n%@";

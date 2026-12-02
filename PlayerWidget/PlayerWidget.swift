@@ -231,7 +231,7 @@ struct PlayerWidget: Widget {
                     Color.clear
                 }
         }
-        .configurationDisplayName("Now Playing")
+        .configurationDisplayName("widget_now_playing")
         .description("Control your music playback from your home screen")
         .supportedFamilies([.systemMedium])
         .contentMarginsDisabled()

@@ -1436,3 +1436,5 @@
 "library_import_legacy_copy_failed" = "Copy failed: %@";
 "library_import_legacy_copy_failed_named" = "%@ could not be copied: %@";
 "siri_song_not_found" = "I couldn't find that song in your TingFi library.";
+"mac_legacy_detected_info" = "This app has been renamed to TingFi (features and data unchanged). An older version of TingFi is still installed, so both apps would coexist:\n%@\n\nWe recommend removing the older version to avoid opening it by mistake or wasting disk space. Removing it only moves it to the Trash and can be undone.";
+"mac_legacy_delete_failed_info" = "The following older apps could not be moved to the Trash. Please delete them manually:\n%@";

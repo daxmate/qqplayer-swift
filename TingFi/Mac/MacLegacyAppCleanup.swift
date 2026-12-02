@@ -136,12 +136,7 @@ enum MacLegacyAppCleanupPresenter {
         let alert = NSAlert()
         alert.alertStyle = .informational
         alert.messageText = "mac_legacy_detected_title".localized
-        alert.informativeText = """
-        本 App 已改名为 TingFi（功能与数据不变）。检测到机器上仍保留旧版 TingFi，        两个 App 会同时存在：
-        \(installed.map(\.path).joined(separator: "\n"))
-
-        建议删除旧版，避免误开旧版或重复占用磁盘空间。删除只是移到废纸篓，可随时恢复。
-        """
+        alert.informativeText = "mac_legacy_detected_info".localized(with: installed.map(\.path).joined(separator: "\n"))
         alert.addButton(withTitle: "mac_legacy_move_to_trash".localized)
         alert.addButton(withTitle: "mac_legacy_later".localized)
 
@@ -171,10 +166,7 @@ enum MacLegacyAppCleanupPresenter {
             let failed = NSAlert()
             failed.alertStyle = .warning
             failed.messageText = "mac_legacy_delete_failed_title".localized
-            failed.informativeText = """
-            以下旧版 App 未能移到废纸篓，请手动删除：
-            \(detail)
-            """
+            failed.informativeText = "mac_legacy_delete_failed_info".localized(with: detail)
             failed.addButton(withTitle: "mac_legacy_ok".localized)
             failed.runModal()
         }
