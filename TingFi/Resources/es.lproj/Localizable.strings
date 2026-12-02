@@ -1140,7 +1140,7 @@
 /* ── Canciones duplicadas (2026-12-01 B4) ── */
 "duplicates_title" = "Canciones duplicadas";
 "duplicates_entry" = "Buscar canciones duplicadas…";
-"duplicates_description" = "Busca pistas idénticas o que probablemente sean duplicadas (mismo título y artista, duración similar). En macOS puedes mover las copias a la Papelera; en iOS esta vista es solo de lectura.";
+"duplicates_description" = "Busca pistas idénticas o que probablemente sean duplicadas (mismo título y artista, duración similar). En macOS las copias se mueven a la Papelera; en iOS se eliminan según tus ajustes de eliminación o se mueven al Área de recuperación.";
 "duplicates_scanning" = "Analizando la biblioteca…";
 "duplicates_empty" = "No se han encontrado canciones duplicadas.";
 "duplicates_empty_library" = "La biblioteca está vacía.";

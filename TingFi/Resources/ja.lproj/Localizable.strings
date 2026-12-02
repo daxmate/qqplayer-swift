@@ -1140,7 +1140,7 @@
 /* ── 重複した曲（2026-12-01 B4） ── */
 "duplicates_title" = "重複した曲";
 "duplicates_entry" = "重複した曲を検索…";
-"duplicates_description" = "同一、または重複の可能性が高い曲（タイトルとアーティストが同じで長さが近いもの）を検索します。macOS ではコピーをゴミ箱に移動できます。iOS では閲覧のみです。";
+"duplicates_description" = "同一、または重複の可能性が高い曲（タイトルとアーティストが同じで長さが近いもの）を検索します。macOS ではコピーをゴミ箱に移動し、iOS では削除設定に従って削除するか復元領域に移動します。";
 "duplicates_scanning" = "ライブラリをスキャン中…";
 "duplicates_empty" = "重複した曲は見つかりませんでした。";
 "duplicates_empty_library" = "ライブラリは空です。";

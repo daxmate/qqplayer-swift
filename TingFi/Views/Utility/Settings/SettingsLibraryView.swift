@@ -45,7 +45,7 @@ struct SettingsLibraryView: View {
             }
             .glassClearRowBackground()
 
-            // 查找重复歌曲（2026-12-01 B4 批）：iOS 只读（检测/分组在 Services）。
+            // 查找重复歌曲（2026-12-01 B4 批；2026-12-02 支持删除）：检测/分组在 Services。
             Section {
                 NavigationLink(destination: DuplicateSongsView()) {
                     HStack {

@@ -1138,7 +1138,7 @@
 /* ── Morceaux en double (2026-12-01 B4) ── */
 "duplicates_title" = "Morceaux en double";
 "duplicates_entry" = "Rechercher les morceaux en double…";
-"duplicates_description" = "Recherche les pistes identiques ou probablement en double (même titre et artiste, durée similaire). Sur macOS, vous pouvez déplacer les copies dans la corbeille ; sur iOS, cette vue est en lecture seule.";
+"duplicates_description" = "Recherche les pistes identiques ou probablement en double (même titre et artiste, durée similaire). Sur macOS, les copies sont déplacées dans la corbeille ; sur iOS, elles sont supprimées selon vos réglages de suppression ou déplacées dans la Corbeille de l'app.";
 "duplicates_scanning" = "Analyse de la bibliothèque…";
 "duplicates_empty" = "Aucun morceau en double trouvé.";
 "duplicates_empty_library" = "La bibliothèque est vide.";

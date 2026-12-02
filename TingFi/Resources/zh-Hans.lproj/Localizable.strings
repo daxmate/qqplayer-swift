@@ -1140,7 +1140,7 @@
 /* ── 重复歌曲（2026-12-01 B4） ── */
 "duplicates_title" = "重复歌曲";
 "duplicates_entry" = "查找重复歌曲…";
-"duplicates_description" = "找出完全相同或疑似重复的曲目（标题与歌手相同、时长接近）。macOS 可把副本移到废纸篓，iOS 仅支持查看。";
+"duplicates_description" = "找出完全相同或疑似重复的曲目（标题与歌手相同、时长接近）。macOS 会把副本移到废纸篓；iOS 按删除设置删除或移入回收区。";
 "duplicates_scanning" = "正在扫描曲库…";
 "duplicates_empty" = "没有发现重复歌曲。";
 "duplicates_empty_library" = "曲库还是空的。";

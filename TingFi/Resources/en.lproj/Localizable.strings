@@ -1136,7 +1136,7 @@
 /* ── Duplicate songs (2026-12-01 B4) ── */
 "duplicates_title" = "Duplicate Songs";
 "duplicates_entry" = "Find Duplicate Songs…";
-"duplicates_description" = "Finds tracks that are identical or likely duplicates (same title and artist, similar length). On macOS you can move copies to the Trash; on iOS this view is read-only.";
+"duplicates_description" = "Finds tracks that are identical or likely duplicates (same title and artist, similar length). On macOS copies are moved to the Trash; on iOS they are deleted according to your deletion settings or moved to the Reclaim Area.";
 "duplicates_scanning" = "Scanning library…";
 "duplicates_empty" = "No duplicate songs found.";
 "duplicates_empty_library" = "The library is empty.";
