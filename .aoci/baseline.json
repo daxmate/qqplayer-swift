@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T14:12:36Z",
+  "updated_at": "2026-12-02T14:38:41Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -113,15 +113,21 @@
     },
     "PlayerWidget/PlayerWidget.swift": {
       "role": "index",
-      "sha256": "166ec4c6d00443df5dd4d8d6b93c2beb8f0e5f81a01ebbcd35e4d926f203321b",
-      "size": 9443,
-      "normalized_sha256": "166ec4c6d00443df5dd4d8d6b93c2beb8f0e5f81a01ebbcd35e4d926f203321b"
+      "sha256": "e60cb832fa64e2eb936f404f58e7b5bf08f98460920a6c27765766487f4abac1",
+      "size": 9538,
+      "normalized_sha256": "e60cb832fa64e2eb936f404f58e7b5bf08f98460920a6c27765766487f4abac1"
     },
     "PlayerWidget/PlayerWidgetBundle.swift": {
       "role": "index",
       "sha256": "4dc5c715426380295229a3e588d8f41cf744083e63d592a416f6c340e4d3f50e",
       "size": 255,
       "normalized_sha256": "4dc5c715426380295229a3e588d8f41cf744083e63d592a416f6c340e4d3f50e"
+    },
+    "PlayerWidget/PlayerWidgetLayouts.swift": {
+      "role": "index",
+      "sha256": "2b73a2cd747d9e790008a0d09facca52c5edfd95b7b14ccb64aac7dcf99d0a3d",
+      "size": 8635,
+      "normalized_sha256": "2b73a2cd747d9e790008a0d09facca52c5edfd95b7b14ccb64aac7dcf99d0a3d"
     },
     "PlayerWidget/PlaylistWidget.swift": {
       "role": "index",
@@ -143,39 +149,39 @@
     },
     "PlayerWidget/en.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "7ceb59ebc79bde716b2b2d3245af2e7eedf579d8cdf2aef4e3cecaa8dec12026",
-      "size": 329,
-      "normalized_sha256": "7ceb59ebc79bde716b2b2d3245af2e7eedf579d8cdf2aef4e3cecaa8dec12026"
+      "sha256": "3c6565d20b017c7aa22462ac5e1e63399074e825e46c80175b9d574b43dc29e9",
+      "size": 359,
+      "normalized_sha256": "3c6565d20b017c7aa22462ac5e1e63399074e825e46c80175b9d574b43dc29e9"
     },
     "PlayerWidget/es.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "6ee3bbc389a0f0244c2dcea2d51161e01b4d58e0225648be69ffb5189383b3a0",
-      "size": 372,
-      "normalized_sha256": "6ee3bbc389a0f0244c2dcea2d51161e01b4d58e0225648be69ffb5189383b3a0"
+      "sha256": "4ad9715a9470d1b3e57dceb2d2d0db16e39c91ac10dcc6f39fa110c896a4474b",
+      "size": 410,
+      "normalized_sha256": "4ad9715a9470d1b3e57dceb2d2d0db16e39c91ac10dcc6f39fa110c896a4474b"
     },
     "PlayerWidget/fr.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "3537de436a2cf0b50f4e582f52f0826ce8191ef15efe85949372df6520aff17c",
-      "size": 349,
-      "normalized_sha256": "3537de436a2cf0b50f4e582f52f0826ce8191ef15efe85949372df6520aff17c"
+      "sha256": "06d77e66796160ebefed6d2128b05b5f81c1cd36d3397556bcdf50efe2ecddff",
+      "size": 381,
+      "normalized_sha256": "06d77e66796160ebefed6d2128b05b5f81c1cd36d3397556bcdf50efe2ecddff"
     },
     "PlayerWidget/ja.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "4019aabc07472cf6b62fd0a329a84775e9a4672eab9fc04dd309a6533f747dbf",
-      "size": 360,
-      "normalized_sha256": "4019aabc07472cf6b62fd0a329a84775e9a4672eab9fc04dd309a6533f747dbf"
+      "sha256": "1638289d7fff75d793fab021899e3ffa4b8e4b84023a0cc41b869b20a2716d7c",
+      "size": 395,
+      "normalized_sha256": "1638289d7fff75d793fab021899e3ffa4b8e4b84023a0cc41b869b20a2716d7c"
     },
     "PlayerWidget/ko.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "c13ed8ec99c00a312cefcb725e4c8395f4b408d84575a5c6b41f577d14a6db68",
-      "size": 356,
-      "normalized_sha256": "c13ed8ec99c00a312cefcb725e4c8395f4b408d84575a5c6b41f577d14a6db68"
+      "sha256": "57687b99010150da23efdc8062c45348185851a4f066c2336c1e52a0c2863cef",
+      "size": 389,
+      "normalized_sha256": "57687b99010150da23efdc8062c45348185851a4f066c2336c1e52a0c2863cef"
     },
     "PlayerWidget/ru.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "4d3367d58f67a32c5ebe3108c42aaadd8265e8d34a165486d83cad6195b3bf64",
-      "size": 437,
-      "normalized_sha256": "4d3367d58f67a32c5ebe3108c42aaadd8265e8d34a165486d83cad6195b3bf64"
+      "sha256": "6fde1f8a7e4b277e64401fb2830d65649fb1caf46c2fd1fa64ea69929aaa3ed5",
+      "size": 470,
+      "normalized_sha256": "6fde1f8a7e4b277e64401fb2830d65649fb1caf46c2fd1fa64ea69929aaa3ed5"
     },
     "PlayerWidget/zh-Hans.lproj/InfoPlist.strings": {
       "role": "index",
@@ -185,9 +191,9 @@
     },
     "PlayerWidget/zh-Hans.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "912c14380ec472cbe61d3a524ac8e7a31b5ff5309cec9cd4fda93a2722818b78",
-      "size": 341,
-      "normalized_sha256": "912c14380ec472cbe61d3a524ac8e7a31b5ff5309cec9cd4fda93a2722818b78"
+      "sha256": "d3d23296790c3665485843dca1bd9bec3f9983ae4f82e34a02d91a16741433f4",
+      "size": 373,
+      "normalized_sha256": "d3d23296790c3665485843dca1bd9bec3f9983ae4f82e34a02d91a16741433f4"
     },
     "PlayerWidget/zh-Hant.lproj/InfoPlist.strings": {
       "role": "index",
@@ -197,9 +203,9 @@
     },
     "PlayerWidget/zh-Hant.lproj/Localizable.strings": {
       "role": "index",
-      "sha256": "bbacbd4a047477e7d1b4b87dd304087169a10d8bca34331e782901fa88c44560",
-      "size": 341,
-      "normalized_sha256": "bbacbd4a047477e7d1b4b87dd304087169a10d8bca34331e782901fa88c44560"
+      "sha256": "1ec32896415e6f0d9c3210605d9c138ab4f618f98c66b25d24243b6bbd91dffe",
+      "size": 373,
+      "normalized_sha256": "1ec32896415e6f0d9c3210605d9c138ab4f618f98c66b25d24243b6bbd91dffe"
     },
     "PlayerWidgetExtension.entitlements": {
       "role": "index",
@@ -7256,9 +7262,9 @@
     },
     "TingFi/Models/WidgetData.swift": {
       "role": "index",
-      "sha256": "3b9941331302d88041a3998f8e263b94c925a7686c4d923563e39baa44f831a3",
-      "size": 8608,
-      "normalized_sha256": "3b9941331302d88041a3998f8e263b94c925a7686c4d923563e39baa44f831a3"
+      "sha256": "340c52309e0a26c06e0b53a42eb97068b9e6a85ef282493d465fb17533ad6157",
+      "size": 9819,
+      "normalized_sha256": "340c52309e0a26c06e0b53a42eb97068b9e6a85ef282493d465fb17533ad6157"
     },
     "TingFi/PrivacyInfo.xcprivacy": {
       "role": "index",
@@ -8468,9 +8474,9 @@
     },
     "TingFi/Services/PlayerEngine+NowPlaying+Widget.swift": {
       "role": "index",
-      "sha256": "b9b2562eee1e0fe5278ec4cb2e239a8666665a813bbf4ad7659642e6167ece17",
-      "size": 3584,
-      "normalized_sha256": "b9b2562eee1e0fe5278ec4cb2e239a8666665a813bbf4ad7659642e6167ece17"
+      "sha256": "666a740b0a14e460537dda284e103bb0e7c22c178b3259fa9bd42522ff7c42ea",
+      "size": 5088,
+      "normalized_sha256": "666a740b0a14e460537dda284e103bb0e7c22c178b3259fa9bd42522ff7c42ea"
     },
     "TingFi/Services/PlayerEngine+NowPlaying.swift": {
       "role": "index",
@@ -10976,9 +10982,9 @@
     },
     "TingFiTests/ModelCodableTests.swift": {
       "role": "index",
-      "sha256": "0563b19d3b81fa790fa866dfdd0422a038427613bb70df52ebf83dadf7edbf60",
-      "size": 5612,
-      "normalized_sha256": "0563b19d3b81fa790fa866dfdd0422a038427613bb70df52ebf83dadf7edbf60"
+      "sha256": "1f7cf60d898028eb621b09190d18093957ab78b664c6a346dd6e37a177e184f0",
+      "size": 7504,
+      "normalized_sha256": "1f7cf60d898028eb621b09190d18093957ab78b664c6a346dd6e37a177e184f0"
     },
     "TingFiTests/ModelsRoundTripTests.swift": {
       "role": "index",
@@ -11834,9 +11840,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "76cfb5d2b59488c254d4a90f79dd8860aeaedfbbbf1d69561facba892389b841",
-      "size": 513312,
-      "normalized_sha256": "76cfb5d2b59488c254d4a90f79dd8860aeaedfbbbf1d69561facba892389b841"
+      "sha256": "f2b3032ed1595499fafeb1ac1f20ee96c6ef799186200bab6ea777c888ed404c",
+      "size": 514339,
+      "normalized_sha256": "f2b3032ed1595499fafeb1ac1f20ee96c6ef799186200bab6ea777c888ed404c"
     },
     "aoci.meta.txt": {
       "role": "index",
