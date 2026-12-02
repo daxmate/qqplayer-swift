@@ -68,8 +68,6 @@ enum DisplayScriptContract {
         WhitelistEntry(fileSuffix: "TingFi/Mac/MacScrapeSettingsView.swift", lineSnippet: "albumTitle = album.title", reason: "同上：重命名模板样本值"),
         // 先绑定局部变量、渲染的是 display 后的值
         WhitelistEntry(fileSuffix: "TingFi/Mac/MacTagEditorCandidateRow.swift", lineSnippet: "if let artist = candidate.artist", reason: "绑定局部变量后交给 DisplayScriptNormalizer.display(artist) 渲染，原值不直接显示"),
-        // 排序 key：Table 列排序用的 @objc 存储属性，单元格实际渲染 row.track.displayTitle
-        WhitelistEntry(fileSuffix: "TingFi/Mac/MacTrackListView.swift", lineSnippet: "self.title = track.title", reason: "Table 排序列值（单元格渲染走 row.track.displayTitle）"),
         // 传输载荷：跨端同步的字段，属于数据不是显示
         WhitelistEntry(fileSuffix: "TingFi/Mac/MacSyncLocalContentProvider.swift", lineSnippet: "title: track.title,", reason: "同步载荷字段（跨端传输数据，非显示）"),
 
