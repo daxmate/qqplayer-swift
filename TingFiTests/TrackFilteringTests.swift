@@ -108,22 +108,33 @@ struct TrackFilteringTests {
         #expect(stableIds(matched) == ["nil"])
     }
 
-    @Test("year 取专辑年份命中")
-    func yearUsesAlbumYear() {
+    @Test("year 按专辑年代命中")
+    func yearUsesAlbumDecade() {
         let tracks = [makeTrack("a", albumId: 1), makeTrack("b", albumId: 2)]
-        let context = TrackFilterContext(albumYearsById: [1: 2020, 2: 1999])
-        let filter = makeFilter(.year, .year(2020))
+        let context = TrackFilterContext(albumYearsById: [1: 2026, 2: 2019])
+        let filter = makeFilter(.year, .decade("2020s"))
         let matched = tracks.filter { TrackFiltering.matches($0, filter: filter, context: context) }
         #expect(stableIds(matched) == ["a"])
     }
 
-    @Test("year 专辑缺失命中 unknown")
+    @Test("年代分桶边界 1959/1960/2020/2026/非法年份")
+    func decadeBucketBoundaries() {
+        #expect(SmartPlaylistStore.decadeKey(ofYear: 1959) == "1950s")
+        #expect(SmartPlaylistStore.decadeKey(ofYear: 1960) == "1960s")
+        #expect(SmartPlaylistStore.decadeKey(ofYear: 2020) == "2020s")
+        #expect(SmartPlaylistStore.decadeKey(ofYear: 2026) == "2020s")
+        #expect(SmartPlaylistStore.decadeKey(ofYear: nil) == "unknown")
+        #expect(SmartPlaylistStore.decadeKey(ofYear: 0) == "unknown")
+        #expect(SmartPlaylistStore.decadeKey(ofYear: 99999) == "unknown")
+    }
+
+    @Test("year 专辑缺失或非法年份命中 unknown")
     func yearMissingAlbumIsUnknown() {
-        let tracks = [makeTrack("a", albumId: 1), makeTrack("noalbum")]
-        let context = TrackFilterContext(albumYearsById: [1: 2020])
+        let tracks = [makeTrack("a", albumId: 1), makeTrack("invalid", albumId: 2), makeTrack("noalbum")]
+        let context = TrackFilterContext(albumYearsById: [1: 2020, 2: 99999])
         let filter = makeFilter(.year, .unknown)
         let matched = tracks.filter { TrackFiltering.matches($0, filter: filter, context: context) }
-        #expect(stableIds(matched) == ["noalbum"])
+        #expect(stableIds(matched) == ["invalid", "noalbum"])
     }
 
     @Test("playCount 桶边界 0/1/9/10/49/50")
@@ -165,7 +176,7 @@ struct TrackFilteringTests {
             makeFilter(.format, .unknown),
             makeFilter(.sampleRate, .sampleRate(44100)),
             makeFilter(.sampleRate, .unknown),
-            makeFilter(.year, .year(2020)),
+            makeFilter(.year, .decade("2020s")),
             makeFilter(.year, .unknown),
             makeFilter(.playCount, .playCountNever),
             makeFilter(.playCount, .playCountAtLeast(10)),
@@ -176,6 +187,10 @@ struct TrackFilteringTests {
         }
         #expect(TrackFilter(storageValue: "sampleRate:44100")?.field == .sampleRate)
         #expect(TrackFilter(storageValue: "playCount:>=10")?.value == .playCountAtLeast(10))
+        #expect(TrackFilter(storageValue: "year:2020s")?.value == .decade("2020s"))
+        #expect(TrackFilter(storageValue: "decade:2020s")?.value == .decade("2020s"))
+        #expect(TrackFilter(storageValue: "year:2018")?.value == .decade("2010s"))
+        #expect(TrackFilter(storageValue: "year:1900s") == nil)
         #expect(TrackFilter(storageValue: "bogus") == nil)
     }
 
@@ -198,7 +213,20 @@ struct TrackFilteringTests {
             tracks: [makeTrack("x", albumId: 1), makeTrack("y", albumId: 2), makeTrack("z")],
             context: TrackFilterContext(albumYearsById: [1: 2020, 2: 1998])
         )
-        #expect(years.map(\.value) == [.year(2020), .year(1998), .unknown])
+        #expect(years.map(\.value) == [.decade("2020s"), .decade("1990s"), .unknown])
+    }
+
+    @Test("年代选项：只列非空桶、由新到旧、unknown 最末")
+    func decadeOptionsOrderAndCounts() {
+        let tracks = [
+            makeTrack("a", albumId: 1), makeTrack("b", albumId: 2),
+            makeTrack("c", albumId: 3), makeTrack("d", albumId: 4),
+            makeTrack("n1"), makeTrack("n2"),
+        ]
+        let context = TrackFilterContext(albumYearsById: [1: 1958, 2: 1995, 3: 1998, 4: 2024])
+        let options = TrackFiltering.options(field: .year, tracks: tracks, context: context)
+        #expect(options.map(\.value) == [.decade("2020s"), .decade("1990s"), .decade("1950s"), .unknown])
+        #expect(options.map(\.count) == [1, 2, 1, 2])
     }
 
     @Test("playCount 选项固定桶序且只列非空桶")
@@ -237,5 +265,28 @@ struct TrackFilteringTests {
 
         #expect(pipeline() == ["flac-new", "flac-old", "flac-unknown"])
         #expect(pipeline() == pipeline())
+    }
+
+    @Test("先筛后排：年代筛选 + 播放次数排序")
+    func decadeFilterThenPlayCountSort() {
+        let tracks = [
+            makeTrack("a20", albumId: 1),
+            makeTrack("c90", albumId: 3),
+            makeTrack("b20", albumId: 2),
+            makeTrack("noalbum"),
+        ]
+        let context = TrackFilterContext(
+            albumYearsById: [1: 2021, 2: 2026, 3: 1994],
+            playCountsByStableId: ["a20": 2, "b20": 9, "c90": 100]
+        )
+        let filter = makeFilter(.year, .decade("2020s"))
+        let spec = TrackSortSpec(field: .playCount, direction: .descending)
+        let visible = TrackFiltering.filtered(tracks, filter: filter, context: context)
+        let sorted = TrackSorting.sorted(
+            visible,
+            by: spec,
+            context: TrackSortContext(playCountsByStableId: context.playCountsByStableId)
+        ).map(\.stableId)
+        #expect(sorted == ["b20", "a20"])
     }
 }

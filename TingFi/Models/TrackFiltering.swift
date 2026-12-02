@@ -27,7 +27,7 @@ enum TrackFilterField: String, CaseIterable, Codable, Sendable {
         switch self {
         case .format: return "filter_format".localized
         case .sampleRate: return "filter_sample_rate".localized
-        case .year: return "filter_year".localized
+        case .year: return "smart_decades".localized
         case .playCount: return "filter_play_count".localized
         }
     }
@@ -39,7 +39,7 @@ enum TrackFilterField: String, CaseIterable, Codable, Sendable {
 enum TrackFilterValue: Hashable, Sendable {
     case format(String)
     case sampleRate(Int)
-    case year(Int)
+    case decade(String)
     case unknown
     case playCountNever
     case playCountAtLeast(Int)
@@ -63,9 +63,9 @@ struct TrackFilter: Hashable, Sendable {
         case let (.sampleRate, .sampleRate(rate)):
             guard rate > 0 else { return nil }
             self.value = .sampleRate(rate)
-        case let (.year, .year(year)):
-            guard year > 0 else { return nil }
-            self.value = .year(year)
+        case let (.year, .decade(key)):
+            guard SmartPlaylistStore.decadeBucketDefinitions.contains(where: { $0.key == key }) else { return nil }
+            self.value = .decade(key)
         case (.playCount, .playCountNever):
             self.value = .playCountNever
         case let (.playCount, .playCountAtLeast(minimum)):
@@ -78,12 +78,12 @@ struct TrackFilter: Hashable, Sendable {
     }
 
     /// UserDefaults 稳定编码：format:FLAC / sampleRate:44100 / year:unknown /
-    /// playCount:never / playCount:>=10。
+    /// year:2020s（年代桶 key）/ playCount:never / playCount:>=10。
     var storageValue: String {
         switch value {
         case let .format(raw): return "\(field.rawValue):\(raw)"
         case let .sampleRate(rate): return "sampleRate:\(rate)"
-        case let .year(year): return "year:\(year)"
+        case let .decade(key): return "year:\(key)"
         case .unknown: return "\(field.rawValue):unknown"
         case .playCountNever: return "playCount:never"
         case let .playCountAtLeast(minimum): return "playCount:>=\(minimum)"
@@ -92,7 +92,10 @@ struct TrackFilter: Hashable, Sendable {
 
     init?(storageValue: String) {
         let parts = storageValue.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
-        guard parts.count == 2, let field = TrackFilterField(rawValue: String(parts[0])) else { return nil }
+        guard parts.count == 2 else { return nil }
+        // 「decade:」仅为读取兼容的年代前缀，等价于 year 字段（写入始终用 year）。
+        let fieldToken = String(parts[0])
+        guard let field = TrackFilterField(rawValue: fieldToken == "decade" ? "year" : fieldToken) else { return nil }
         let raw = String(parts[1])
         switch field {
         case .format:
@@ -113,9 +116,10 @@ struct TrackFilter: Hashable, Sendable {
             if raw == "unknown" {
                 self.init(field: .year, value: .unknown)
             } else if let year = Int(raw) {
-                self.init(field: .year, value: .year(year))
+                // legacy「year:2018」按年代归一化；新值直接是桶 key（year:2020s）。
+                self.init(field: .year, value: .decade(SmartPlaylistStore.decadeKey(ofYear: year)))
             } else {
-                return nil
+                self.init(field: .year, value: .decade(raw))
             }
         case .playCount:
             if raw == "never" {
@@ -141,7 +145,7 @@ struct TrackFilterOption: Identifiable, Equatable, Sendable {
         switch value {
         case let .format(raw): return "format:\(raw)"
         case let .sampleRate(rate): return "sampleRate:\(rate)"
-        case let .year(year): return "year:\(year)"
+        case let .decade(key): return "year:\(key)"
         case .unknown: return "unknown"
         case .playCountNever: return "playCount:never"
         case let .playCountAtLeast(minimum): return "playCount:>=\(minimum)"
@@ -192,14 +196,15 @@ enum TrackFiltering {
         case let .sampleRate(expected):
             guard filter.field == .sampleRate else { return false }
             return track.sampleRate == expected
-        case let .year(expected):
+        case let .decade(expected):
             guard filter.field == .year else { return false }
-            return albumYear(for: track, context: context) == expected
+            let key = SmartPlaylistStore.decadeKey(ofYear: albumYear(for: track, context: context))
+            return key == expected
         case .unknown:
             switch filter.field {
             case .format: return TrackSorting.formatDisplay(forPath: track.path) == nil
             case .sampleRate: return track.sampleRate == nil
-            case .year: return albumYear(for: track, context: context) == nil
+            case .year: return SmartPlaylistStore.decadeKey(ofYear: albumYear(for: track, context: context)) == "unknown"
             case .playCount: return playCount(for: track, context: context) == 0
             }
         case .playCountNever:
@@ -212,7 +217,7 @@ enum TrackFiltering {
     }
 
     /// 菜单选项：只列当前曲目里真实存在的值。
-    /// 顺序：format 字母升序、sampleRate / year 数值降序、playCount 固定桶序；未知最末。
+    /// 顺序：format 字母升序、sampleRate 数值降序、year 年代桶由新到旧、playCount 固定桶序；未知最末。
     static func options(
         field: TrackFilterField,
         tracks: [Track],
@@ -254,19 +259,18 @@ enum TrackFiltering {
             }
             return options
         case .year:
-            var counts: [Int: Int] = [:]
-            var unknownCount = 0
+            var counts: [String: Int] = [:]
             for track in tracks {
-                if let year = albumYear(for: track, context: context) {
-                    counts[year, default: 0] += 1
-                } else {
-                    unknownCount += 1
-                }
+                let key = SmartPlaylistStore.decadeKey(ofYear: albumYear(for: track, context: context))
+                counts[key, default: 0] += 1
             }
-            var options = counts
-                .sorted { $0.key > $1.key }
-                .map { TrackFilterOption(value: .year($0.key), title: "\($0.key)", count: $0.value) }
-            if unknownCount > 0 {
+            // 桶定义由旧到新，菜单按新到旧展示；unknown 桶（无年份）有量时排最末。
+            var options: [TrackFilterOption] = []
+            for bucket in SmartPlaylistStore.decadeBucketDefinitions.reversed() where bucket.key != "unknown" {
+                guard let count = counts[bucket.key], count > 0 else { continue }
+                options.append(TrackFilterOption(value: .decade(bucket.key), title: bucket.label, count: count))
+            }
+            if let unknownCount = counts["unknown"], unknownCount > 0 {
                 options.append(TrackFilterOption(value: .unknown, title: "filter_unknown".localized, count: unknownCount))
             }
             return options
