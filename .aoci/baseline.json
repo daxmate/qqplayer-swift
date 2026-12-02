@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T08:38:18Z",
+  "updated_at": "2026-12-02T08:48:04Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -11060,9 +11060,9 @@
     },
     "TingFiTests/QuarkClientTests.swift": {
       "role": "index",
-      "sha256": "e5a18163b9bb817f166732161b4d73e915edf50d7ef48addffcdddabe06e40b0",
-      "size": 62519,
-      "normalized_sha256": "e5a18163b9bb817f166732161b4d73e915edf50d7ef48addffcdddabe06e40b0"
+      "sha256": "fb42a493f761f045b80ef289bf42db065c8be14254fdc9862d0bca2123d0d1c5",
+      "size": 62535,
+      "normalized_sha256": "fb42a493f761f045b80ef289bf42db065c8be14254fdc9862d0bca2123d0d1c5"
     },
     "TingFiTests/QuarkCookieStoreTests.swift": {
       "role": "index",
@@ -11744,9 +11744,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "bae535d04eb929d42ba68bed670857fa6afe79eb6c25d380e896c7171349bfb1",
-      "size": 506304,
-      "normalized_sha256": "bae535d04eb929d42ba68bed670857fa6afe79eb6c25d380e896c7171349bfb1"
+      "sha256": "23eb19baec52bde4cd23128698b1f461365b347ab7017f464fe4e8b43fc6f3bf",
+      "size": 506377,
+      "normalized_sha256": "23eb19baec52bde4cd23128698b1f461365b347ab7017f464fe4e8b43fc6f3bf"
     },
     "aoci.meta.txt": {
       "role": "index",
