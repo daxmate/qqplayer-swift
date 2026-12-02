@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T08:48:04Z",
+  "updated_at": "2026-12-02T08:50:27Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -11744,9 +11744,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "23eb19baec52bde4cd23128698b1f461365b347ab7017f464fe4e8b43fc6f3bf",
-      "size": 506377,
-      "normalized_sha256": "23eb19baec52bde4cd23128698b1f461365b347ab7017f464fe4e8b43fc6f3bf"
+      "sha256": "42c54aecc4a4f6ba2ac5e99e8a9af992790bb9c965ee7a559b5ef3c85347163d",
+      "size": 506563,
+      "normalized_sha256": "42c54aecc4a4f6ba2ac5e99e8a9af992790bb9c965ee7a559b5ef3c85347163d"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -11924,15 +11924,15 @@
     },
     "scripts/dsq-shared/migrate/main.swift": {
       "role": "index",
-      "sha256": "c074f6381ecc959cac89d010d10c94dbc8da5ff99df080e1072be55a11c8d789",
-      "size": 3297,
-      "normalized_sha256": "c074f6381ecc959cac89d010d10c94dbc8da5ff99df080e1072be55a11c8d789"
+      "sha256": "68255e32bf79d2d7a34236c857c966a36344faf7667ea343307d7f3b8c77f203",
+      "size": 3664,
+      "normalized_sha256": "68255e32bf79d2d7a34236c857c966a36344faf7667ea343307d7f3b8c77f203"
     },
     "scripts/dsq-shared/selftest/main.swift": {
       "role": "index",
-      "sha256": "ee2c5889a875ec9f3f45423d6ec7fcfbc264062ad8604726a80e0300db9a1f83",
-      "size": 13289,
-      "normalized_sha256": "ee2c5889a875ec9f3f45423d6ec7fcfbc264062ad8604726a80e0300db9a1f83"
+      "sha256": "2511edf10bb662d8f98e2c3c00d32034f64b17b2a25a8bc6b63be23e03a6ff56",
+      "size": 13656,
+      "normalized_sha256": "2511edf10bb662d8f98e2c3c00d32034f64b17b2a25a8bc6b63be23e03a6ff56"
     },
     "scripts/dup-detector/selftest/main.swift": {
       "role": "index",

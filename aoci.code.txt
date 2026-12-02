@@ -1098,10 +1098,10 @@ TrackFilterMenuContent.swift[AU6T]: F:iOS 曲库与歌单共用的筛选菜单�
 TrackSortMenuContent.swift[AU6T]: F:iOS 曲库与歌单共用的排序菜单内容：按 TrackSortField.menuOrder 出字段、方向切换、当前项打勾 | R:code:TingFi/Models/TrackSorting.swift | A:TrackSortMenuContent | S:歌单额外显示 manualOrder，曲库不显示；选中回调负责持久化（曲库）或留在内存（歌单）
 
 ===/<repository>/scripts/dsq-shared/migrate/===
-main.swift[XV7T]: F:迁移命令行入口：解析 --dry-run/--apply/--help，装配 public-resources 与推荐模型两项迁移，调用 DSQSharedMigrator；默认 dry-run | R:code:scripts/dsq-shared-migrate.sh, code:TingFi/Services/DSQSharedMigrator.swift, code:TingFi/Services/DSQSharedPaths.swift | A:usage, apply | S:默认 apply=false，只有显式 --apply 才动盘
+main.swift[XV7T]: F:迁移命令行入口：解析 --dry-run/--apply/--help，装配 public-resources 与推荐模型迁移，调用 DSQSharedMigrator；补 String.localized 替身（生产由 LocalizationHelper 提供）保证 swiftc 直编可编译；默认 dry-run | R:code:scripts/dsq-shared-migrate.sh, code:TingFi/Services/DSQSharedMigrator.swift, code:TingFi/Services/DSQSharedPaths.swift | A:usage, apply | S:默认 apply=false，只有显式 --apply 才动盘
 
 ===/<repository>/scripts/dsq-shared/selftest/===
-main.swift[XQ7M]: F:DSQShared 无模拟器自检（swiftc 直编生产源码）：环境变量覆盖、无容器回落、dry-run 零变更、迁移幂等、目标非空不覆盖、空目标、同卷 move、跨卷 copy | R:code:TingFi/Services/DSQSharedPaths.swift, code:TingFi/Services/DSQSharedMigrator.swift | A:expect, expectEqual | S:失败汇总后以非零退出；通过时打印断言总数
+main.swift[XQ7M]: F:DSQShared 无模拟器自检（swiftc 直编生产源码）：环境变量覆盖、无容器回落、dry-run 零变更、迁移幂等、目标非空不覆盖、空目标、同卷 move、跨卷 copy；补 String.localized 替身（生产由 LocalizationHelper 提供）保证直编可编译 | R:code:TingFi/Services/DSQSharedPaths.swift, code:TingFi/Services/DSQSharedMigrator.swift | A:expect, expectEqual | S:失败汇总后以非零退出；通过时打印断言总数
 
 ===/<repository>/TingFi/Views/Utility/Settings/===
 LibraryBackupSettingsSection.swift[AU5T]: F:设置→资料库「导出曲库备份」：入口、进行中/成功摘要/失败提示与系统分享；读库、组 JSON、写临时文件都在 Service | R:code:TingFi/Services/LibraryBackupExportService.swift, code:TingFi/Views/Playlists/M3UActivityView.swift | A:LibraryBackupSettingsSection,exportBackup | S:导出期间按钮禁用防重入，失败也必须复位 isExporting；成功先弹摘要，分享按需再开 sheet
