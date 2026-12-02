@@ -1438,3 +1438,32 @@
 "siri_song_not_found" = "TingFi のライブラリにその曲が見つかりませんでした。";
 "mac_legacy_detected_info" = "この App は TingFi に改名されました（機能とデータは変わりません）。旧バージョンの TingFi がまだインストールされているため、2 つの App が共存します：\n%@\n\n誤って旧バージョンを開いたり、ディスク容量を二重に使ったりしないよう、旧バージョンの削除をおすすめします。削除してもゴミ箱に移動するだけで、いつでも元に戻せます。";
 "mac_legacy_delete_failed_info" = "次の旧バージョンの App をゴミ箱に移動できませんでした。手動で削除してください：\n%@";
+
+// MARK: - 服务层错误（i18n 批次 2）
+
+"quark_error_invalid_share_link" = "無効な Quark 共有リンク: %@";
+"quark_error_login_required" = "Quark Drive へのログインが必要です";
+"http_error_status" = "HTTP %d";
+"invalid_response_error" = "無効なレスポンス";
+"scrape_batch_disabled" = "バッチスクレイピングが有効になっていません";
+"scrape_batch_empty_targets" = "バッチスクレイピングの対象が選択されていません";
+"netease_error_no_play_url" = "再生 URL を取得できませんでした";
+"invalid_url_error" = "無効な URL";
+"http_error_with_code" = "HTTP エラー: %d";
+"spotify_error_forbidden_detail" = "Spotify へのアクセスが拒否されました: %@";
+"spotify_error_forbidden_help" = "Spotify へのアクセスが拒否されました。この Spotify アプリで Web API アクセスが有効になっていること、およびクライアント認証情報が同じアプリのものであることを確認してください。";
+"spotify_error_auth" = "認証エラー";
+"spotify_error_no_token" = "有効なアクセストークンがありません";
+"tag_write_unsupported_format" = "この形式はタグの書き込みに対応していません: %@";
+"tag_write_file_unreadable" = "ファイルを読み取れません";
+"tag_write_failed" = "タグの書き込みに失敗しました: %@";
+"dsq_migrate_verify_failed" = "移行後の検証に失敗しました: 期待 %d ファイル / %lld バイト、実際 %d ファイル / %lld バイト";
+"dsq_migrate_enumerate_failed" = "ディレクトリを列挙できませんでした: %@";
+"gequhai_error_no_share_link" = "この曲には Quark Drive の共有リンクがありません";
+"gequhai_error_share_invalid" = "Quark 共有リンクが空か期限切れです";
+"gequhai_error_no_audio" = "共有にダウンロード可能な音声ファイルがありません";
+"gequhai_error_login_required" = "Quark Drive へのログインが必要です";
+"aria2_error_connect_failed" = "aria2 RPC 接続に失敗しました（daemon が起動していないか、アドレスが正しくありません）";
+"aria2_error_secret" = "aria2 RPC secret エラー（Unauthorized）";
+"aria2_error_rpc" = "aria2 RPC エラー: %@";
+"aria2_error_invalid_response" = "aria2 RPC レスポンスが不正です";

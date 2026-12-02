@@ -1433,3 +1433,32 @@
 "siri_song_not_found" = "Не удалось найти эту песню в вашей медиатеке TingFi.";
 "mac_legacy_detected_info" = "Приложение переименовано в TingFi (функции и данные не изменились). На компьютере всё ещё установлена старая версия TingFi, поэтому обе программы будут сосуществовать:\n%@\n\nРекомендуем удалить старую версию, чтобы не открыть её по ошибке и не занимать место дважды. Удаление лишь перемещает её в Корзину, и его можно отменить.";
 "mac_legacy_delete_failed_info" = "Следующие старые приложения не удалось переместить в Корзину. Удалите их вручную:\n%@";
+
+// MARK: - 服务层错误（i18n 批次 2）
+
+"quark_error_invalid_share_link" = "Недействительная ссылка Quark: %@";
+"quark_error_login_required" = "Требуется вход в Quark Drive";
+"http_error_status" = "HTTP %d";
+"invalid_response_error" = "Недействительный ответ";
+"scrape_batch_disabled" = "Пакетный скрапинг не включён";
+"scrape_batch_empty_targets" = "Не выбрано ни одного трека для пакетного скрапинга";
+"netease_error_no_play_url" = "URL воспроизведения не получен";
+"invalid_url_error" = "Недействительный URL";
+"http_error_with_code" = "Ошибка HTTP: %d";
+"spotify_error_forbidden_detail" = "Доступ к Spotify запрещён: %@";
+"spotify_error_forbidden_help" = "Доступ к Spotify запрещён. Убедитесь, что для этого приложения Spotify включён доступ к Web API и клиентские учётные данные принадлежат тому же приложению.";
+"spotify_error_auth" = "Ошибка аутентификации";
+"spotify_error_no_token" = "Нет действительного токена доступа";
+"tag_write_unsupported_format" = "Запись тегов не поддерживается для этого формата: %@";
+"tag_write_file_unreadable" = "Файл не читается";
+"tag_write_failed" = "Не удалось записать теги: %@";
+"dsq_migrate_verify_failed" = "Проверка после миграции не пройдена: ожидалось %d файлов / %lld байт, получено %d файлов / %lld байт";
+"dsq_migrate_enumerate_failed" = "Не удалось перечислить каталог: %@";
+"gequhai_error_no_share_link" = "У этой песни нет ссылки Quark Drive";
+"gequhai_error_share_invalid" = "Ссылка Quark пуста или устарела";
+"gequhai_error_no_audio" = "В ссылке нет аудиофайлов для скачивания";
+"gequhai_error_login_required" = "Требуется вход в Quark Drive";
+"aria2_error_connect_failed" = "Не удалось подключиться к aria2 RPC (daemon не запущен или неверный адрес)";
+"aria2_error_secret" = "Ошибка secret aria2 RPC (Unauthorized)";
+"aria2_error_rpc" = "Ошибка aria2 RPC: %@";
+"aria2_error_invalid_response" = "Недействительный ответ aria2 RPC";

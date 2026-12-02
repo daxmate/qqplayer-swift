@@ -1438,3 +1438,32 @@
 "siri_song_not_found" = "I couldn't find that song in your TingFi library.";
 "mac_legacy_detected_info" = "This app has been renamed to TingFi (features and data unchanged). An older version of TingFi is still installed, so both apps would coexist:\n%@\n\nWe recommend removing the older version to avoid opening it by mistake or wasting disk space. Removing it only moves it to the Trash and can be undone.";
 "mac_legacy_delete_failed_info" = "The following older apps could not be moved to the Trash. Please delete them manually:\n%@";
+
+// MARK: - 服务层错误（i18n 批次 2）
+
+"quark_error_invalid_share_link" = "Invalid Quark share link: %@";
+"quark_error_login_required" = "Sign in to Quark Drive required";
+"http_error_status" = "HTTP %d";
+"invalid_response_error" = "Invalid response";
+"scrape_batch_disabled" = "Batch scraping is not enabled";
+"scrape_batch_empty_targets" = "No tracks selected for batch scraping";
+"netease_error_no_play_url" = "No play URL returned";
+"invalid_url_error" = "Invalid URL";
+"http_error_with_code" = "HTTP error: %d";
+"spotify_error_forbidden_detail" = "Spotify access forbidden: %@";
+"spotify_error_forbidden_help" = "Spotify access was forbidden. Make sure Web API access is enabled for this Spotify app and that the client credentials belong to the same app.";
+"spotify_error_auth" = "Authentication error";
+"spotify_error_no_token" = "No valid access token";
+"tag_write_unsupported_format" = "Writing tags is not supported for this format: %@";
+"tag_write_file_unreadable" = "File is not readable";
+"tag_write_failed" = "Failed to write tags: %@";
+"dsq_migrate_verify_failed" = "Post-migration verification failed: expected %d files / %lld bytes, got %d files / %lld bytes";
+"dsq_migrate_enumerate_failed" = "Could not enumerate directory: %@";
+"gequhai_error_no_share_link" = "This song has no Quark Drive share link";
+"gequhai_error_share_invalid" = "The Quark share link is empty or has expired";
+"gequhai_error_no_audio" = "No downloadable audio files in the share";
+"gequhai_error_login_required" = "Sign in to Quark Drive required";
+"aria2_error_connect_failed" = "aria2 RPC connection failed (daemon not running or wrong address)";
+"aria2_error_secret" = "aria2 RPC secret error (Unauthorized)";
+"aria2_error_rpc" = "aria2 RPC error: %@";
+"aria2_error_invalid_response" = "Invalid aria2 RPC response";

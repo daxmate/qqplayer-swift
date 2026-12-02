@@ -1763,3 +1763,32 @@
 "siri_song_not_found" = "我在你的 TingFi 曲庫裡找不到這首歌。";
 "mac_legacy_detected_info" = "本 App 已改名為 TingFi（功能與資料不變）。偵測到機器上仍保留舊版 TingFi，兩個 App 會同時存在：\n%@\n\n建議刪除舊版，避免誤開舊版或重複佔用磁碟空間。刪除只是移到垃圾桶，可隨時復原。";
 "mac_legacy_delete_failed_info" = "以下舊版 App 未能移到垃圾桶，請手動刪除：\n%@";
+
+// MARK: - 服务层错误（i18n 批次 2）
+
+"quark_error_invalid_share_link" = "無效的 Quark 分享連結：%@";
+"quark_error_login_required" = "需要登入夸克網盤";
+"http_error_status" = "HTTP %d";
+"invalid_response_error" = "回應內容無效";
+"scrape_batch_disabled" = "批次刮削未開啟";
+"scrape_batch_empty_targets" = "批次刮削目標為空";
+"netease_error_no_play_url" = "未取得播放位址";
+"invalid_url_error" = "無效的 URL";
+"http_error_with_code" = "HTTP 錯誤：%d";
+"spotify_error_forbidden_detail" = "Spotify 存取被拒絕：%@";
+"spotify_error_forbidden_help" = "Spotify 存取被拒絕。請確認該 Spotify App 已啟用 Web API 存取，並且用戶端憑證屬於同一個 App。";
+"spotify_error_auth" = "認證失敗";
+"spotify_error_no_token" = "沒有有效的存取權杖";
+"tag_write_unsupported_format" = "該格式不支援寫入標籤：%@";
+"tag_write_file_unreadable" = "檔案無法讀取";
+"tag_write_failed" = "寫入標籤失敗：%@";
+"dsq_migrate_verify_failed" = "遷移後驗證失敗：期望 %d 個檔案 / %lld 位元組，實際 %d 個檔案 / %lld 位元組";
+"dsq_migrate_enumerate_failed" = "無法列舉目錄：%@";
+"gequhai_error_no_share_link" = "該歌曲沒有夸克網盤分享連結";
+"gequhai_error_share_invalid" = "夸克分享連結為空或已失效";
+"gequhai_error_no_audio" = "分享中沒有可下載的音訊檔案";
+"gequhai_error_login_required" = "需要登入夸克網盤";
+"aria2_error_connect_failed" = "aria2 RPC 連線失敗（daemon 未啟動或位址不正確）";
+"aria2_error_secret" = "aria2 RPC secret 錯誤（Unauthorized）";
+"aria2_error_rpc" = "aria2 RPC 錯誤：%@";
+"aria2_error_invalid_response" = "aria2 RPC 回應無效";

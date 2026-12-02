@@ -1436,3 +1436,32 @@
 "siri_song_not_found" = "Je n'ai pas trouvé ce titre dans votre bibliothèque TingFi.";
 "mac_legacy_detected_info" = "Cette app a été renommée TingFi (fonctionnalités et données inchangées). Une ancienne version de TingFi est encore installée, les deux apps coexisteraient donc :\n%@\n\nNous vous recommandons de supprimer l'ancienne version pour éviter de l'ouvrir par erreur ou de gaspiller de l'espace disque. La suppression la place simplement dans la corbeille et reste réversible.";
 "mac_legacy_delete_failed_info" = "Les anciennes apps suivantes n'ont pas pu être placées dans la corbeille. Supprimez-les manuellement :\n%@";
+
+// MARK: - 服务层错误（i18n 批次 2）
+
+"quark_error_invalid_share_link" = "Lien de partage Quark non valide : %@";
+"quark_error_login_required" = "Connexion à Quark Drive requise";
+"http_error_status" = "HTTP %d";
+"invalid_response_error" = "Réponse non valide";
+"scrape_batch_disabled" = "Le scraping par lots n'est pas activé";
+"scrape_batch_empty_targets" = "Aucune piste sélectionnée pour le scraping par lots";
+"netease_error_no_play_url" = "Aucune URL de lecture renvoyée";
+"invalid_url_error" = "URL non valide";
+"http_error_with_code" = "Erreur HTTP : %d";
+"spotify_error_forbidden_detail" = "Accès Spotify refusé : %@";
+"spotify_error_forbidden_help" = "L'accès à Spotify a été refusé. Vérifiez que l'accès à la Web API est activé pour cette app Spotify et que les identifiants client appartiennent à la même app.";
+"spotify_error_auth" = "Erreur d'authentification";
+"spotify_error_no_token" = "Aucun jeton d'accès valide";
+"tag_write_unsupported_format" = "L'écriture des tags n'est pas prise en charge pour ce format : %@";
+"tag_write_file_unreadable" = "Le fichier est illisible";
+"tag_write_failed" = "Échec de l'écriture des tags : %@";
+"dsq_migrate_verify_failed" = "La vérification après migration a échoué : %d fichiers / %lld octets attendus, %d fichiers / %lld octets obtenus";
+"dsq_migrate_enumerate_failed" = "Impossible d'énumérer le dossier : %@";
+"gequhai_error_no_share_link" = "Ce morceau n'a pas de lien de partage Quark Drive";
+"gequhai_error_share_invalid" = "Le lien de partage Quark est vide ou a expiré";
+"gequhai_error_no_audio" = "Aucun fichier audio téléchargeable dans le partage";
+"gequhai_error_login_required" = "Connexion à Quark Drive requise";
+"aria2_error_connect_failed" = "Échec de la connexion RPC aria2 (daemon non démarré ou adresse incorrecte)";
+"aria2_error_secret" = "Erreur de secret RPC aria2 (Unauthorized)";
+"aria2_error_rpc" = "Erreur RPC aria2 : %@";
+"aria2_error_invalid_response" = "Réponse RPC aria2 invalide";
