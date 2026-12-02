@@ -8,7 +8,7 @@
 #     推候选分支 = PR 流程的前置步骤，会绕过「本地自验 → 合入本地 main → 直推 main」的口径；
 #     本项**不可绕过**（2026-09-22 拆掉 QQPLAYER_ALLOW_BRANCH_PUSH=1 例外开关）。本项最前置、fail-fast。
 #  ⓪ 发版 tag 放行（2026-11-22 用户拍板修）：④ 原先用 `remote_ref != refs/heads/main` 判，
-#     把 refs/tags/* 也当成「非 main 分支」拦掉 —— 与发版流程（PROJECT_RULES/qqplayer-swift.md
+#     把 refs/tags/* 也当成「非 main 分支」拦掉 —— 与发版流程（PROJECT_RULES/tingfi.md
 #     第 7 步 git push origin vx.y.z）冲突，v1.10.0 的 tag 就这样漏在本地。
 #     现在只放行 refs/tags/v*（发版 tag），其余 tag 照拦；分支口径一字未改。
 #
@@ -47,7 +47,7 @@ while read -r _local_ref local_sha remote_ref remote_sha; do
     echo "❌ 拒绝推送非 main 分支：$remote_ref"
     echo ""
     echo "   口径依据：工作区 ~/.openclaw/coding/AGENTS.md 顶部①「交付口径」（自验通过 → 合入本地 main → 直推 main；禁发 PR、禁推候选分支）"
-    echo "             + PROJECT_RULES/qqplayer-swift.md「交付流程」"
+    echo "             + PROJECT_RULES/tingfi.md「交付流程」"
     echo "   危害：推候选分支 = PR 流程的前置步骤，会绕过「本地自验 → 合入本地 main → 直推 main」的口径。"
     echo ""
     echo "   本仓库只推 main。本项不可绕过：无任何环境变量可放行"

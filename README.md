@@ -370,7 +370,7 @@ TingFiApp.swift（iOS 入口）      TingFiMacApp.swift（macOS 入口）
 ## 安装与构建 🚀
 
 ### 环境要求
-- **Xcode** 16+（推荐 Xcode 26+；项目使用 folder-synchronized groups 与 Swift 6 严格并发）。CI 不锁定 Xcode 版本：推送到 `main` 时四个 job 跑在自托管 runner `qqplayer-macos`（用该机安装的 Xcode）；PR 与 `workflow_dispatch` 跑 GitHub 托管 `macos-latest` 的默认 Xcode。CI 已移除 `actions/cache` 步骤（自托管上归档下载会撞 100s 超时，卡死 Set up job）。
+- **Xcode** 16+（推荐 Xcode 26+；项目使用 folder-synchronized groups 与 Swift 6 严格并发）。CI 不锁定 Xcode 版本：推送到 `main` 时各 job 跑在自托管 runner `tingfi-macos`（同机两个 worker，用该机安装的 Xcode）；PR 与 `workflow_dispatch` 跑 GitHub 托管 `macos-latest` 的默认 Xcode。CI 已移除 `actions/cache` 步骤（自托管上归档下载会撞 100s 超时，卡死 Set up job）。
 - **Git**
 - iOS 端：有效的 Apple 开发者账号（CarPlay / Siri 能力签名）与真机
 - 依赖已锁定：`TingFi.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` 已入库，SPM 版本可复现构建
@@ -395,7 +395,7 @@ TingFiApp.swift（iOS 入口）      TingFiMacApp.swift（macOS 入口）
 
 ```bash
 git clone git@github.com:daxmate/tingfi.git
-cd qqplayer-swift
+cd tingfi
 ```
 
 1. 打开 `TingFi.xcodeproj`，选择 **TingFi** scheme

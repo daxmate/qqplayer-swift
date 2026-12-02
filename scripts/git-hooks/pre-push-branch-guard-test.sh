@@ -2,7 +2,7 @@
 # 自证测试：scripts/git-hooks/pre-push 的第 ④ 项「非 main 分支一律拦（不可绕过）」（2026-09-22 用户拍板）
 #
 # 做法：在临时目录建本地仓库 + 本地 bare remote（全程不联网），装上被验钩子，断言五条：
-#   ① 推非 main 分支 → 被拦（退出码非 0，输出含 AGENTS.md 与 PROJECT_RULES/qqplayer-swift.md）
+#   ① 推非 main 分支 → 被拦（退出码非 0，输出含 AGENTS.md 与 PROJECT_RULES/tingfi.md）
 #   ② 带 QQPLAYER_ALLOW_BRANCH_PUSH=1 → **仍被拦**（例外开关已拆，无放行路径）
 #   ②b 带 SKIP_PREPUSH=1 → **仍被拦**（本地检查开关不得放行分支推送）
 #   ③ 推 main → 不被本项拦（最小可控场景：单提交 / 无 merge / 无 .swift 改动）
@@ -50,7 +50,7 @@ out1="$(cd "$repo" && git push origin feat/x 2>&1)"; rc1=$?
 echo "$out1"
 if [ "$rc1" -ne 0 ]; then ok "退出码非 0（=${rc1}）"; else no "退出码应为非 0，实际 $rc1"; fi
 case "$out1" in *AGENTS.md*) ok "输出含 AGENTS.md" ;; *) no "输出缺 AGENTS.md" ;; esac
-case "$out1" in *PROJECT_RULES/qqplayer-swift.md*) ok "输出含 PROJECT_RULES/qqplayer-swift.md" ;; *) no "输出缺 PROJECT_RULES/qqplayer-swift.md" ;; esac
+case "$out1" in *PROJECT_RULES/tingfi.md*) ok "输出含 PROJECT_RULES/tingfi.md" ;; *) no "输出缺 PROJECT_RULES/tingfi.md" ;; esac
 if git -C "$remote" rev-parse --verify -q refs/heads/feat/x >/dev/null; then
   no "远端不应出现 refs/heads/feat/x"
 else

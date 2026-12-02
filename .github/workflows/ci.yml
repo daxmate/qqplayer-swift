@@ -16,7 +16,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# runner 选型（安全口径）：qqplayer-swift 是公开仓库，pull_request 一律走 GitHub 托管
+# runner 选型（安全口径）：tingfi 是公开仓库，pull_request 一律走 GitHub 托管
 # runner；只有 push 到 main 才走自托管（xmini）。否则任何人开 PR 都能在本机执行代码。
 jobs:
   aoci-index-hygiene:
@@ -52,7 +52,7 @@ jobs:
     # ~/.local/bin；GitHub 托管 runner 上没有，pull_request 也就不跑本 job
     # （PR 也不允许直推 main，见 scripts/git-hooks/pre-push 的分支守卫）。
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: qqplayer-macos
+    runs-on: tingfi-macos
     timeout-minutes: 10
     steps:
       - name: Clear stale git locks
@@ -81,7 +81,7 @@ jobs:
     # 运行时版本不匹配时 dlopen 失败、bundle 整体崩，GitHub 托管 runner 更是连框架都没有。
     # 硬塞进本 job ⇒ PR 一律编译红（且托管 runner 无该框架）。
     timeout-minutes: 90
-    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'qqplayer-macos' || 'macos-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'tingfi-macos' || 'macos-latest' }}
     steps:
       # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
       - name: Clear stale git locks
@@ -248,7 +248,7 @@ jobs:
   # 协议桩）⇒ 不拉依赖、不起模拟器，冷跑约 45s（实测：闭包解析 9 轮 + 编译 66 文件 + 500 断言）。
   local-harness:
     name: Local sync harness (swiftc, no simulator)
-    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'qqplayer-macos' || 'macos-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'tingfi-macos' || 'macos-latest' }}
     timeout-minutes: 20
     steps:
       # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
@@ -278,7 +278,7 @@ jobs:
     # ② sidebar 与交通灯重叠 ③ 扫描从不执行（isIndexing 未置 true）→ 库永远为空。
     # 其中图标类问题可用产物断言抓住：AppIcon.icns / Assets.car 必须在 app 里。
     # 编译级验证无法覆盖布局/行为，macOS 单测 target 后续补齐。
-    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'qqplayer-macos' || 'macos-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'tingfi-macos' || 'macos-latest' }}
     timeout-minutes: 90
     steps:
       # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
@@ -402,7 +402,7 @@ jobs:
     name: Siri tests (self-hosted, runtime-gated)
     # PR 一律不跑：托管 runner 无 AppIntentsTesting.framework，且 PR 不该占自托管机器。
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'qqplayer-macos' || 'macos-latest' }}
+    runs-on: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && 'tingfi-macos' || 'macos-latest' }}
     timeout-minutes: 60
     # 自托管 runner 的 _work / build/ 跨 run 保留（Swift job 同理），故不配 SPM 缓存步骤。
     steps:

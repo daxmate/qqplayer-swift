@@ -11,13 +11,13 @@ LICENSE[SG3L]: F:GNU GPL-3.0 许可证全文，本仓库整体遵循该许可 | 
 NOTICE.md[SG6T]: F:来源声明：QQPlayer 是 Cosmos Music Player 的 GPL-3.0 衍生作品，列明上游作者与本地修改范围 | R:code:LICENSE | A:- | S:上游已就 GPLv3 §7 书面同意（2026-09-14）允许经 App Store 分发，但不免除源码公开义务
 PRIVACY.md[SG6S]: F:中英双语《婷听 TingFi 隐私政策》（原 QQPlayer）：不收集个人数据；音乐文件仅本地/iCloud；歌词请求会向第三方发送曲名与艺术家 | R:- | A:- | S:歌词功能联网向网易云音乐与 LRCLIB 发送歌曲标题与歌手名（政策已披露），新增联网或数据功能须同步更新本政策
 PlayerWidgetExtension.entitlements[FI4T]: F:PlayerWidgetExtension target 的 entitlements，App Group group.com.daxmate.qqplayer.ios | R:code:PlayerWidget/PlayerWidget.entitlements | A:- | S:App Group 必须与主 App 一致，否则 Widget 扩展无法访问共享容器
-README.md[SZ7L]: F:项目总览：现名「婷听 TingFi」（原 QQPlayer）、平台矩阵与版号口径、双端功能清单、局域网配对与同步、目录/脚本清单、测试与构建；8 语言本地化；含标签刮削与下载后自动刮削 | R:code:docs/logging.md,code:scripts/build-app.sh | A:- | S:功能矩阵须与 target 能力同步；CI main 走自托管、PR 走 macos-latest；批量刮削取首候选写全字段且不改名，下载后自动刮削默认关；图只放 assets/screenshots；倍速上限 1.0x；跨端续播默认开；工程与 target 已改名 TingFi
+README.md[SZ7L]: F:项目总览：现名「婷听 TingFi」（原 QQPlayer）、平台矩阵与版号口径、双端功能清单、局域网配对与同步、目录/脚本清单、测试与构建；8 语言本地化；含标签刮削与下载后自动刮削 | R:code:docs/logging.md,code:scripts/build-app.sh | A:- | S:功能矩阵须与 target 能力同步；CI main 走自托管 tingfi-macos（两 worker）、PR 走 macos-latest；批量刮削取首候选写全字段且不改名，下载后自动刮削默认关；图只放 assets/screenshots；倍速上限 1.0x；跨端续播默认开；工程、target、仓库均改名 TingFi，克隆目录 cd tingfi
 CHANGELOG.md[SL5L]: F:版本变更日志（Keep a Changelog + 语义化版本，中文）：每版一节，含新功能/改进/修复与对比链接；2.5.0 收录 M3U 歌单导入导出、重复歌曲检测、曲库备份导出、动作条外观三档；2.4.0 收录 TingFi 更名与曲库/数据目录迁移 | R:- | A:- | S:CHANGELOG 只写中文，英文只进 GitHub Release 正文；发版必带 patch 升号 + 本节 + 对比链接行；节末紧跟 [x.y.z]: compare 链接再进上一版
 TingFiMac-Info.plist[FN5T]: F:macOS target 的 Info.plist 补充片段：用显式 plist 承载数组型键 NSBonjourServices（_tingfi-sync._tcp） | R:code:TingFi/Info.plist,code:TingFi/Sync/SyncListener.swift,code:TingFi/Sync/SyncBrowser.swift | A:NSBonjourServices | S:INFOPLIST_KEY_NSBonjourServices 不被 Xcode 支持，须显式 plist 合并；服务类型三处必须一致
 TingFiMac.entitlements[FS8T]: F:macOS 授权：App Group B6FA37AYT5.dsqcommon（共享资源根）＋ network.client；未声明 App Sandbox（非沙盒，便于共享根与旧路径 symlink） | R:code:TingFi/Services/DSQSharedPaths.swift, code:TingFi/TingFi.entitlements | A:com.apple.security.application-groups | S:App Group 必须与 DSQSharedPaths 的共享根一致
 
 ===/<repository>/.github/workflows/===
-ci.yml[OQ7L]: F:GitHub Actions CI 六 job：AOCI 结构守卫、AOCI 覆盖度门禁（push main 限定自托管）、Swift 单测/lint/零警告、local-harness、macOS 构建+资源断言+swiftc harness、Siri；checkout 前清残留 git 锁并对 128 重试 | R:code:scripts/xcbuild.sh,code:scripts/check-aoci-abs-paths.sh,code:scripts/check-aoci-aligned.sh,code:scripts/run-local-sync-tests.sh,code:scripts/run-dsq-shared-tests.sh | A:jobs aoci-index-hygiene,aoci-coverage,Swift,local-harness,macOS,Siri | S:push main 走自托管 qqplayer-macos、PR 回落 macos-latest；aoci-coverage 仅 push main 跑（aoci 仅 macOS 二进制），覆盖度不齐即红
+ci.yml[OQ7L]: F:GitHub Actions CI 六 job：AOCI 结构守卫、AOCI 覆盖度门禁（push main 限定自托管）、Swift 单测/lint/零警告、local-harness、macOS 构建+资源断言+swiftc harness、Siri；checkout 前清残留 git 锁并对 128 重试 | R:code:scripts/xcbuild.sh,code:scripts/check-aoci-abs-paths.sh,code:scripts/check-aoci-aligned.sh,code:scripts/run-local-sync-tests.sh,code:scripts/run-dsq-shared-tests.sh | A:jobs aoci-index-hygiene,aoci-coverage,Swift,local-harness,macOS,Siri | S:push main 走自托管 tingfi-macos（同机两个 worker 并行）、PR 回落 macos-latest；aoci-coverage 仅 push main 跑（aoci 仅 macOS 二进制），覆盖度不齐即红
 
 ===/<repository>/PlayerWidget/===
 Info.plist[FV4T]: F:Widget 扩展 Info.plist，声明 NSExtensionPointIdentifier 为 com.apple.widgetkit-extension | R:- | A:- | S:-
@@ -1081,7 +1081,7 @@ make-dmg.sh[OV7M]: F:生成带 Finder 安装窗口布局的未签名 DMG：660×
 
 ===/<repository>/scripts/git-hooks/===
 pre-commit[XQ6S]: F:提交前钩子：swiftformat/swiftlint 加编译警告零容忍加 target 成员检查 | R:code:scripts/git-hooks/pre-push | A:- | S:构建一律走 scripts/xcbuild.sh 禁裸 xcodebuild；环境问题可 SKIP_WARNING_CHECK=1 绕过 CI 兜底
-pre-push[XQ6S]: F:推送前门禁：main 禁 merge 提交、swiftformat/swiftlint、target 成员归属、非 main 分支拦截、tag 分型放行、AOCI 索引覆盖度（未对齐即拦） | R:code:scripts/git-hooks/pre-commit,code:scripts/check-aoci-aligned.sh | A:- | S:只允许直推 main，候选分支不可绕过（ALLOW_BRANCH_PUSH 例外已拆）；refs/tags/v* 发版 tag 直接放行，其他 tag 一律拒绝（tag 无分支语义，不参与线性历史与文件范围检查）；本地 sha 全零的删除分支/删 tag 不拦；不跑编译测试；AOCI 校验只要 aoci 缺失就 fail-closed
+pre-push[XQ6S]: F:推送前门禁：main 禁 merge 提交、swiftformat/swiftlint、target 成员归属、非 main 分支拦截、tag 分型放行、AOCI 索引覆盖度（未对齐即拦） | R:code:scripts/git-hooks/pre-commit,code:scripts/check-aoci-aligned.sh | A:- | S:只允许直推 main，候选分支不可绕过（ALLOW_BRANCH_PUSH 例外已拆）；refs/tags/v* 发版 tag 直接放行，其他 tag 一律拒绝（tag 无分支语义，不参与线性历史与文件范围检查）；本地 sha 全零的删除分支/删 tag 不拦；不跑编译测试；AOCI 校验 aoci 缺失即 fail-closed；规则文档指向 PROJECT_RULES/tingfi.md
 
 ===/<repository>/scripts/sync-harness/===
 GRDBShim.swift[TN4T]: F:harness 专用最小 GRDB 模块桩（两个 Record 协议）不参与 App target | R:- | A:- | S:只给出同名空协议即可编译未改动的生产源码；单独编为 module GRDB 后 link

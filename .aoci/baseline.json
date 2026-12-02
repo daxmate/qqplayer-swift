@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T06:19:15Z",
+  "updated_at": "2026-12-02T06:28:52Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -17,9 +17,9 @@
     },
     ".github/workflows/ci.yml": {
       "role": "index",
-      "sha256": "969bbc7f57344e72b40140215973e6556bb03442b823aa9ef673d2a673ea31ff",
-      "size": 32750,
-      "normalized_sha256": "969bbc7f57344e72b40140215973e6556bb03442b823aa9ef673d2a673ea31ff"
+      "sha256": "533777fa5150cbaa2a4a71b218fc464c0490d842117ea54859627a97c6839ed0",
+      "size": 32732,
+      "normalized_sha256": "533777fa5150cbaa2a4a71b218fc464c0490d842117ea54859627a97c6839ed0"
     },
     ".gitignore": {
       "role": "index",
@@ -5852,9 +5852,9 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "a4512a58be0f68fd9add36ca9a51dcb4a0696ee00a983e4a5edb7220a6c138c5",
-      "size": 42814,
-      "normalized_sha256": "a4512a58be0f68fd9add36ca9a51dcb4a0696ee00a983e4a5edb7220a6c138c5"
+      "sha256": "e76fd297b1396189fb4aca72d2ef73e98dbbf675dfa86fc34a49ed0df63c0b4e",
+      "size": 42823,
+      "normalized_sha256": "e76fd297b1396189fb4aca72d2ef73e98dbbf675dfa86fc34a49ed0df63c0b4e"
     },
     "Share/Base.lproj/MainInterface.storyboard": {
       "role": "index",
@@ -11696,9 +11696,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "67ed55c819ac8ff05ace119530f78c98d6ea4b097cfeca34aecdbcc37a6c65ea",
-      "size": 502798,
-      "normalized_sha256": "67ed55c819ac8ff05ace119530f78c98d6ea4b097cfeca34aecdbcc37a6c65ea"
+      "sha256": "3a44e7e4d3aa216ba1d9f5fb2e544d072118b525cd6186e03672f9474437c059",
+      "size": 502928,
+      "normalized_sha256": "3a44e7e4d3aa216ba1d9f5fb2e544d072118b525cd6186e03672f9474437c059"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -11912,15 +11912,15 @@
     },
     "scripts/git-hooks/pre-push": {
       "role": "index",
-      "sha256": "def9192cde08b0c12abd718817c15eaf5449eb193480b19fe02497d98cbbc94c",
-      "size": 6866,
-      "normalized_sha256": "def9192cde08b0c12abd718817c15eaf5449eb193480b19fe02497d98cbbc94c"
+      "sha256": "9d85fc6f1f2b57e91d3fe00ec1d1c9b3c5e749369f0752ace6ab69fb8a920b6a",
+      "size": 6850,
+      "normalized_sha256": "9d85fc6f1f2b57e91d3fe00ec1d1c9b3c5e749369f0752ace6ab69fb8a920b6a"
     },
     "scripts/git-hooks/pre-push-branch-guard-test.sh": {
       "role": "observe",
-      "sha256": "b7b2b261004b56e48d094ec2dd949f021be16ddc62edf08f77e4486c179a7e95",
-      "size": 5622,
-      "normalized_sha256": "b7b2b261004b56e48d094ec2dd949f021be16ddc62edf08f77e4486c179a7e95"
+      "sha256": "39aeab2a5cc3d6af28ac3e199629480082b6121ce0c5e55fc6c0e9b8e423a7e0",
+      "size": 5590,
+      "normalized_sha256": "39aeab2a5cc3d6af28ac3e199629480082b6121ce0c5e55fc6c0e9b8e423a7e0"
     },
     "scripts/mac-chrome-harness/HarnessSupport.swift": {
       "role": "index",
