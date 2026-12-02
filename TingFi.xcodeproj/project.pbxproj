@@ -281,6 +281,7 @@
 		AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */; };
 		8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */; };
 		E059A04EF39948C2ACAF1D11 /* MacLibrarySelectionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */; };
+		052C0E484EAC42C4B5ECC8CD /* TrackSortingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFB5034FE054993871FF716 /* TrackSortingTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -611,6 +612,7 @@
 		1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryBackupTests.swift; sourceTree = "<group>"; };
 		160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepTimerControllerTests.swift; sourceTree = "<group>"; };
 		E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacLibrarySelectionStoreTests.swift; sourceTree = "<group>"; };
+		5EFB5034FE054993871FF716 /* TrackSortingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackSortingTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -727,6 +729,7 @@
 				Mac/MacTrackGroupedView.swift,
 				Mac/MacTrackListView.swift,
 				Mac/MacTrackSortMenu.swift,
+				Mac/MacTrackTableRow.swift,
 				Mac/MacViewMenuState.swift,
 				Mac/MacVisualizerView.swift,
 				Mac/MacVolumeControl.swift,
@@ -832,6 +835,8 @@
 				Mac/MacLegacyAppCleanup.swift,
 				Mac/MacLibraryBackupActions.swift,
 				Mac/MacM3UActions.swift,
+				Mac/MacTrackTableRow.swift,
+				Models/TrackSorting.swift,
 				"Services/AppCoordinator+M3U.swift",
 				Services/LibraryBackupBuilder.swift,
 				Services/LibraryBackupExportService.swift,
@@ -1719,6 +1724,7 @@
 				160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */,
 				E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */,
 				A7B1C2D3E4F5A6B7C8D9E0F1 /* ActionButtonStyleTests.swift */,
+				5EFB5034FE054993871FF716 /* TrackSortingTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2301,6 +2307,7 @@
 				8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */,
 				E059A04EF39948C2ACAF1D11 /* MacLibrarySelectionStoreTests.swift in Sources */,
 				A7B1C2D3E4F5A6B7C8D9E0F2 /* ActionButtonStyleTests.swift in Sources */,
+				052C0E484EAC42C4B5ECC8CD /* TrackSortingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

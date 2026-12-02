@@ -87,6 +87,8 @@ final class MacLibraryFactsStore {
         var title: String = ""
         var trackCount: Int = 0
         var representativeTrack: Track?
+        /// 专辑年份（排序键；nil = 未知）
+        var year: Int?
     }
 
     /// 歌单卡事实（条目数 / 代表曲目）。
@@ -108,13 +110,14 @@ final class MacLibraryFactsStore {
             Loader(
                 albumFacts: { albumId in
                     let tracks = (try? DatabaseManager.shared.getTracksByAlbumId(albumId)) ?? []
-                    let title = (try? DatabaseManager.shared.read { db in
+                    let album = try? DatabaseManager.shared.read { db in
                         try Album.fetchOne(db, key: albumId)
-                    })?.title ?? ""
+                    }
                     return AlbumFacts(
-                        title: title,
+                        title: album?.title ?? "",
                         trackCount: tracks.count,
-                        representativeTrack: tracks.first
+                        representativeTrack: tracks.first,
+                        year: album?.year
                     )
                 },
                 artistTrackCount: { artistId in
@@ -218,6 +221,12 @@ final class MacLibraryFactsStore {
     func albumTitle(forTrack track: Track) -> String {
         guard let albumId = track.albumId else { return "" }
         return albumFacts(forAlbumId: albumId).title
+    }
+
+    /// 歌曲 Table 的 year 排序键（同一 facts 缓存，不额外查库）。
+    func albumYear(forTrack track: Track) -> Int? {
+        guard let albumId = track.albumId else { return nil }
+        return albumFacts(forAlbumId: albumId).year
     }
 
     // MARK: - 显式补齐（**非渲染期唯一入口**；读路径绝不调用）

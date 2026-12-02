@@ -387,6 +387,8 @@
 "sort_ascending" = "Ascendente";
 "sort_descending" = "Descendente";
 "sort_default" = "Orden predeterminado";
+"sort_manual_order" = "Orden manual";
+"sort_field_date_added" = "Fecha de adición";
 "sort_date_newest" = "Fecha de adición (más recientes)";
 "sort_date_oldest" = "Fecha de adición (más antiguas)";
 "sort_name_az" = "Nombre (A-Z)";

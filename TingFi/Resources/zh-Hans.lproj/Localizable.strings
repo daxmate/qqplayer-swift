@@ -387,6 +387,8 @@
 "sort_ascending" = "升序";
 "sort_descending" = "降序";
 "sort_default" = "默认顺序";
+"sort_manual_order" = "手动顺序";
+"sort_field_date_added" = "添加时间";
 "sort_date_newest" = "按添加时间 (从新到旧)";
 "sort_date_oldest" = "按添加时间 (从旧到新)";
 "sort_name_az" = "按名称 (A-Z)";

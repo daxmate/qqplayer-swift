@@ -352,6 +352,8 @@
 "sort_ascending" = "Croissant";
 "sort_descending" = "Décroissant";
 "sort_default" = "Ordre par défaut";
+"sort_manual_order" = "Ordre manuel";
+"sort_field_date_added" = "Date d'ajout";
 "sort_date_newest" = "Date d'ajout (Plus récent)";
 "sort_date_oldest" = "Date d'ajout (Plus ancien)";
 "sort_name_az" = "Nom (A-Z)";

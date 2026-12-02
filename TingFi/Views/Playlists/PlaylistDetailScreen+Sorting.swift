@@ -3,7 +3,7 @@
 //  TingFi
 //
 //  歌单详情页的**排序**分区：排序求值 + 排序偏好持久化：
-//  sortedTracks（按 sortOption 求值 + CarPlay 过滤） · loadSortPreference / saveSortPreference
+//  sortedTracks（按共享 TrackSortSpec 求值 + CarPlay 过滤） · loadSortPreference / saveSortPreference
 //  （UserDefaults 读写）。
 //
 //  2026-09-21 从 PlaylistDetailScreen.swift 原样搬出（纯搬家，无逻辑变更）。同族文件：
@@ -22,55 +22,48 @@ extension PlaylistDetailScreen {
     /// 分片：跨文件可见（原 private）
     var sortedTracks: [Track] {
         // CarPlay 连接时剔除不兼容格式（名单与判据的唯一入口 = CarPlayTrackFilter）
-        let filteredTracks = CarPlayTrackFilter.filtered(tracks)
+        TrackSorting.sorted(CarPlayTrackFilter.filtered(tracks), by: sortSpec, context: sortContext)
+    }
 
-        switch sortOption {
-        case .playlistOrder:
-            // Respect the playlist position order (tracks are already loaded in position order)
-            return filteredTracks
-        case .dateNewest:
-            return filteredTracks.sorted { ($0.id ?? 0) > ($1.id ?? 0) }
-        case .dateOldest:
-            return filteredTracks.sorted { ($0.id ?? 0) < ($1.id ?? 0) }
-        case .nameAZ:
-            return filteredTracks.sorted { $0.title.lowercased() < $1.title.lowercased() }
-        case .nameZA:
-            return filteredTracks.sorted { $0.title.lowercased() > $1.title.lowercased() }
-        case .artistAZ:
-            // Pre-fetch all artist names for performance
-            return filteredTracks.sorted { track1, track2 in
-                let artist1 = artistSortCache[track1.artistId ?? -1] ?? ""
-                let artist2 = artistSortCache[track2.artistId ?? -1] ?? ""
-                return artist1.lowercased() < artist2.lowercased()
+    var sortContext: TrackSortContext {
+        TrackSortContext(
+            artistNamesById: artistSortCache,
+            albumNamesById: albumSortCache,
+            albumYearsById: albumYearSortCache
+        )
+    }
+
+    /// 按当前字段准备排序上下文（歌手 / 专辑名 / 专辑年份均一次批量加载）。
+    func prepareSortContext(for field: TrackSortField) {
+        switch field {
+        case .artist:
+            artistSortCache = buildArtistCache(for: tracks)
+        case .album, .year:
+            let albumIds = Array(Set(tracks.compactMap { $0.albumId }))
+            do {
+                let metadata = try LibraryReads.albumSortMetadata(albumIds: albumIds)
+                albumSortCache = metadata.names
+                albumYearSortCache = metadata.years
+            } catch {
+                AppLog.error(.ui, "Failed to build album sort cache: \(error)")
             }
-        case .artistZA:
-            // Pre-fetch all artist names for performance
-            return filteredTracks.sorted { track1, track2 in
-                let artist1 = artistSortCache[track1.artistId ?? -1] ?? ""
-                let artist2 = artistSortCache[track2.artistId ?? -1] ?? ""
-                return artist1.lowercased() > artist2.lowercased()
-            }
-        case .sizeLargest:
-            return filteredTracks.sorted { ($0.fileSize ?? 0) > ($1.fileSize ?? 0) }
-        case .sizeSmallest:
-            return filteredTracks.sorted { ($0.fileSize ?? 0) < ($1.fileSize ?? 0) }
+        default:
+            break
         }
     }
 
     /// 分片：跨文件可见（原 private）
     func loadSortPreference() {
         guard let playlistId = playlist.id else { return }
-        let key = "sortPreference_playlist_\(playlistId)"
-        if let savedRawValue = UserDefaults.standard.string(forKey: key),
-           let saved = TrackSortOption(rawValue: savedRawValue) {
-            sortOption = saved
-        }
+        sortSpec = TrackSortPreference.load(
+            key: "sortPreference_playlist_\(playlistId)",
+            default: TrackSortSpec(field: .manualOrder)
+        )
     }
 
     /// 分片：跨文件可见（原 private）
     func saveSortPreference() {
         guard let playlistId = playlist.id else { return }
-        let key = "sortPreference_playlist_\(playlistId)"
-        UserDefaults.standard.set(sortOption.rawValue, forKey: key)
+        TrackSortPreference.save(sortSpec, key: "sortPreference_playlist_\(playlistId)")
     }
 }

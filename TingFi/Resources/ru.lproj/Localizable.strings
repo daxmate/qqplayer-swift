@@ -352,6 +352,8 @@
 "sort_ascending" = "По возрастанию";
 "sort_descending" = "По убыванию";
 "sort_default" = "По умолчанию";
+"sort_manual_order" = "Ручной порядок";
+"sort_field_date_added" = "Дата добавления";
 "sort_date_newest" = "Дата добавления (сначала новые)";
 "sort_date_oldest" = "Дата добавления (сначала старые)";
 "sort_name_az" = "Название (A-Z)";

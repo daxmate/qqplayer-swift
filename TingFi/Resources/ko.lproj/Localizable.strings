@@ -387,6 +387,8 @@
 "sort_ascending" = "오름차순";
 "sort_descending" = "내림차순";
 "sort_default" = "기본 순서";
+"sort_manual_order" = "수동 순서";
+"sort_field_date_added" = "추가한 날짜";
 "sort_date_newest" = "추가한 날짜(최신순)";
 "sort_date_oldest" = "추가한 날짜(오래된순)";
 "sort_name_az" = "이름(A-Z)";

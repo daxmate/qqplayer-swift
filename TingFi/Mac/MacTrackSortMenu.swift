@@ -5,64 +5,99 @@
 //  macOS 歌曲列表的工具条「排序」菜单（TingFiMac target only）。
 //
 //  背景（2026-11-23）：列表为纯净观感隐藏了表头（MacTrackListView 的
-//  `.tableColumnHeaders(.hidden)`），点列头排序的入口随之消失；排序状态
-//  `sortOrder` 与 `.onChange(of: sortOrder)` 的重排逻辑仍在。本视图只把
-//  「字段 + 方向」翻译成 SortDescriptor 数组写回 sortOrder —— 排序实现完全复用
-//  既有链路（Table 原生排序 + displayedRows 镜像），不另起一套排序代码。
+//  .tableColumnHeaders(.hidden)），点列头排序的入口随之消失；排序状态
+//  sortOrder 与 .onChange(of: sortOrder) 的重排逻辑仍在。本视图把「字段 + 方向」
+//  翻译成 SortDescriptor 数组写回 sortOrder —— 排序实现完全复用既有链路
+//  （Table 原生排序 + displayedRows 镜像），不另起一套排序代码。
 //
-//  ⚠️ 排序 KeyPath 必须指向 MacTrackTableRow 的 @objc 存储属性：SortDescriptor /
-//  TableColumn(value:) 经 OC runtime 内省，计算属性会运行期 fatal（见
-//  MacTrackListView.swift 文件头，2026-09-02 用户实测）。
+//  ⚠️ 排序 KeyPath 必须指向 MacTrackTableRow 的 @objc 存储属性：SortDescriptor
+//  经 OC runtime 内省，计算属性会运行期 fatal（见 MacTrackTableRow.swift）。
+//
+//  2026-12-02 排序补齐：字段改用共享 TrackSortField（与 iOS 同一套）；
+//  未知值排末尾靠「IsKnown 逆序 + 字段键」两条 descriptor 组合（SortDescriptor
+//  单条无法同时满足升/降序的未知末尾）。
 //
 
 import SwiftUI
 
-/// 列表可排序字段（顺序 = 菜单里的展示顺序）。
-enum MacTrackSortField: CaseIterable {
-    case title
-    case artist
-    case album
-    case duration
-
-    /// 菜单文案：复用列表列头同一批本地化 key（title / artist / album / duration）。
-    var title: String {
-        switch self {
-        case .title: return "title".localized
-        case .artist: return "artist".localized
-        case .album: return "album".localized
-        case .duration: return "duration".localized
+/// 共享规则 → Table 排序描述符（唯一翻译入口）。
+enum MacTrackSortDescriptors {
+    static func descriptors(for spec: TrackSortSpec) -> [SortDescriptor<MacTrackTableRow>] {
+        let ascending = spec.direction == .ascending
+        switch spec.field {
+        case .manualOrder:
+            return []
+        case .title:
+            return pair(\.titleIsKnown, \.sortTitle, ascending: ascending)
+        case .artist:
+            return pair(\.artistIsKnown, \.sortArtist, ascending: ascending)
+        case .album:
+            return pair(\.albumIsKnown, \.sortAlbum, ascending: ascending)
+        case .duration:
+            return pair(\.durationIsKnown, \.durationMs, ascending: ascending)
+        case .dateAdded:
+            return pair(\.dateAddedIsKnown, \.dateAdded, ascending: ascending)
+        case .fileSize:
+            return pair(\.fileSizeIsKnown, \.fileSize, ascending: ascending)
+        case .year:
+            return pair(\.albumYearIsKnown, \.albumYear, ascending: ascending)
+        case .format:
+            return pair(\.formatIsKnown, \.format, ascending: ascending)
+        case .sampleRate:
+            return pair(\.sampleRateIsKnown, \.sampleRate, ascending: ascending)
         }
     }
 
-    /// 升/降序对应的排序描述符（字段 ↔ @objc 存储属性一一对应）。
-    func descriptor(ascending: Bool) -> SortDescriptor<MacTrackTableRow> {
-        let order: SortOrder = ascending ? .forward : .reverse
-        switch self {
-        case .title: return SortDescriptor(\.title, order: order)
-        case .artist: return SortDescriptor(\.artistName, order: order)
-        case .album: return SortDescriptor(\.albumName, order: order)
-        case .duration: return SortDescriptor(\.durationMs, order: order)
-        }
+    /// IsKnown 逆序（1 在前 = 未知排末尾）+ 字段键按方向排序。
+    private static func pair<Value: Comparable>(
+        _ known: KeyPath<MacTrackTableRow, Int>,
+        _ value: KeyPath<MacTrackTableRow, Value>,
+        ascending: Bool
+    ) -> [SortDescriptor<MacTrackTableRow>] {
+        [
+            SortDescriptor(known, order: .reverse),
+            SortDescriptor(value, order: ascending ? .forward : .reverse),
+        ]
     }
 }
 
-/// 工具条「排序」菜单：字段 × 方向 + 「默认顺序」复位。
-/// 当前生效项靠菜单勾选 + 标题箭头（↑ / ↓）标出（表头已隐藏，没有列头指示器）。
+/// 工具条「排序」菜单：字段 → 升/降序 + 「默认顺序」复位。
+/// 当前生效项靠菜单勾选标出（表头已隐藏，没有列头指示器）。
 struct MacTrackSortMenu: View {
     @Binding var sortOrder: [SortDescriptor<MacTrackTableRow>]
+    /// nil = 默认顺序。
+    @Binding var spec: TrackSortSpec?
+
+    private let fields = TrackSortField.menuOrder.filter { $0 != .manualOrder }
 
     var body: some View {
         Menu {
-            Toggle(isOn: defaultOrderBinding) {
-                Text("sort_default".localized)
+            Button {
+                apply(nil)
+            } label: {
+                HStack {
+                    Text("sort_default".localized)
+                    if spec == nil { Image(systemName: "checkmark") }
+                }
             }
             Divider()
-            ForEach(MacTrackSortField.allCases, id: \.self) { field in
-                Toggle(isOn: directionBinding(for: field, ascending: true)) {
-                    Text("\(field.title) ↑")
-                }
-                Toggle(isOn: directionBinding(for: field, ascending: false)) {
-                    Text("\(field.title) ↓")
+            ForEach(fields, id: \.self) { field in
+                Menu {
+                    Button {
+                        apply(TrackSortSpec(field: field, direction: .ascending))
+                    } label: {
+                        directionLabel(field, .ascending)
+                    }
+                    Button {
+                        apply(TrackSortSpec(field: field, direction: .descending))
+                    } label: {
+                        directionLabel(field, .descending)
+                    }
+                } label: {
+                    HStack {
+                        Text(field.localizedTitle)
+                        if spec?.field == field { Image(systemName: "checkmark") }
+                    }
                 }
             }
         } label: {
@@ -74,26 +109,19 @@ struct MacTrackSortMenu: View {
         .help("sort".localized)
     }
 
-    /// 「默认顺序」= 清空 sortOrder：Table 回到曲目原始顺序（= 隐藏表头之前的表现）。
-    private var defaultOrderBinding: Binding<Bool> {
-        Binding(
-            get: { sortOrder.isEmpty },
-            set: { isOn in
-                if isOn { sortOrder = [] }
+    private func directionLabel(_ field: TrackSortField, _ direction: TrackSortDirection) -> some View {
+        HStack {
+            Text(direction == .ascending ? "sort_ascending".localized : "sort_descending".localized)
+            if spec == TrackSortSpec(field: field, direction: direction) {
+                Image(systemName: "checkmark")
             }
-        )
+        }
     }
 
-    /// 单项勾选状态：只在「恰好是这一条描述符」时为真。
-    /// 用描述符**值**比较（SortDescriptor 对 NSObject 行类型是 Equatable）；
-    /// 不比较 keyPath —— 从 descriptor 取出的 PartialKeyPath 与字面量 `==` 不成立（实测）。
-    private func directionBinding(for field: MacTrackSortField, ascending: Bool) -> Binding<Bool> {
-        let target = field.descriptor(ascending: ascending)
-        return Binding(
-            get: { sortOrder == [target] },
-            set: { isOn in
-                if isOn { sortOrder = [target] }
-            }
-        )
+    /// 写回 sortOrder（触发 Table 重排）+ 持久化。默认顺序 = 清空 sortOrder。
+    private func apply(_ newSpec: TrackSortSpec?) {
+        spec = newSpec
+        sortOrder = newSpec.map(MacTrackSortDescriptors.descriptors(for:)) ?? []
+        TrackSortPreference.save(newSpec, key: TrackSortPreference.macKey)
     }
 }

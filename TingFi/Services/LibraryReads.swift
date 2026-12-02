@@ -107,6 +107,22 @@ enum LibraryReads {
         try DatabaseManager.shared.getAlbumsByArtistId(artistId)
     }
 
+    /// 排序上下文：按 id 批量取专辑名 + 年份（一次查询，禁止逐条查库）。
+    static func albumSortMetadata(albumIds: [Int64]) throws -> (names: [Int64: String], years: [Int64: Int]) {
+        guard !albumIds.isEmpty else { return ([:], [:]) }
+        let albums = try DatabaseManager.shared.read { db in
+            try Album.filter(albumIds.contains(Column("id"))).fetchAll(db)
+        }
+        var names: [Int64: String] = [:]
+        var years: [Int64: Int] = [:]
+        for album in albums {
+            guard let id = album.id else { continue }
+            names[id] = album.title
+            if let year = album.year { years[id] = year }
+        }
+        return (names, years)
+    }
+
     /// 专辑 id → 标题（重复检测等需要「按 id 批量显示专辑名」的场景）。
     static func albumTitlesById() throws -> [Int64: String] {
         try DatabaseManager.shared.getAllAlbums().reduce(into: [Int64: String]()) { result, album in

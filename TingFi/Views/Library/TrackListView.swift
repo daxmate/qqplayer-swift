@@ -12,10 +12,14 @@ struct TrackListView: View {
     @Environment(AppCoordinator.self) private var appCoordinator
 
     // Local State
-    @State private var sortOption: TrackSortOption = .dateNewest
+    /// 排序规则（共享模型；默认按添加时间从新到旧，兼容旧 dateNewest）。
+    @State private var sortSpec: TrackSortSpec = .init(field: .dateAdded, direction: .descending)
     @State private var recentlyActedTracks: Set<String> = []
     /// 按歌手排序时的歌手名缓存（.task 按需加载，替代 sortedTracks 每次求值全表查询）
     @State private var artistSortCache: [Int64: String] = [:]
+    /// 专辑名 / 年份排序缓存（album / year 字段激活时一次批量加载）
+    @State private var albumSortCache: [Int64: String] = [:]
+    @State private var albumYearSortCache: [Int64: Int] = [:]
 
     // Bulk selection state
     @State private var isBulkMode = false
@@ -36,33 +40,41 @@ struct TrackListView: View {
         self.locateTrackId = locateTrackId
     }
 
-    // Sorting logic stays here
+    // Sorting logic stays here（唯一求值入口 = TrackSorting）
     private var sortedTracks: [Track] {
         // CarPlay 连接时剔除不兼容格式（名单与判据的唯一入口 = CarPlayTrackFilter）
-        let filteredTracks = CarPlayTrackFilter.filtered(tracks)
+        TrackSorting.sorted(CarPlayTrackFilter.filtered(tracks), by: sortSpec, context: sortContext)
+    }
 
-        switch sortOption {
-        case .playlistOrder: return filteredTracks
-        case .dateNewest: return filteredTracks.sorted { ($0.id ?? 0) > ($1.id ?? 0) }
-        case .dateOldest: return filteredTracks.sorted { ($0.id ?? 0) < ($1.id ?? 0) }
-        case .nameAZ: return filteredTracks.sorted { $0.title.lowercased() < $1.title.lowercased() }
-        case .nameZA: return filteredTracks.sorted { $0.title.lowercased() > $1.title.lowercased() }
-        case .artistAZ:
-            // Pre-fetch all artist names for performance
-            return filteredTracks.sorted { track1, track2 in
-                let artist1 = artistSortCache[track1.artistId ?? -1] ?? ""
-                let artist2 = artistSortCache[track2.artistId ?? -1] ?? ""
-                return artist1.lowercased() < artist2.lowercased()
+    private var sortContext: TrackSortContext {
+        TrackSortContext(
+            artistNamesById: artistSortCache,
+            albumNamesById: albumSortCache,
+            albumYearsById: albumYearSortCache
+        )
+    }
+
+    /// 菜单字段：手动顺序只在歌单上下文出现。
+    private var sortFields: [TrackSortField] {
+        playlist == nil ? TrackSortField.menuOrder.filter { $0 != .manualOrder } : TrackSortField.menuOrder
+    }
+
+    /// 按当前字段准备排序上下文（歌手 / 专辑名 / 专辑年份均一次批量加载）。
+    private func prepareSortContext(for field: TrackSortField) {
+        switch field {
+        case .artist:
+            artistSortCache = buildArtistCache(for: tracks)
+        case .album, .year:
+            let albumIds = Array(Set(tracks.compactMap { $0.albumId }))
+            do {
+                let metadata = try LibraryReads.albumSortMetadata(albumIds: albumIds)
+                albumSortCache = metadata.names
+                albumYearSortCache = metadata.years
+            } catch {
+                AppLog.error(.ui, "Failed to build album sort cache: \(error)")
             }
-        case .artistZA:
-            // Pre-fetch all artist names for performance
-            return filteredTracks.sorted { track1, track2 in
-                let artist1 = artistSortCache[track1.artistId ?? -1] ?? ""
-                let artist2 = artistSortCache[track2.artistId ?? -1] ?? ""
-                return artist1.lowercased() > artist2.lowercased()
-            }
-        case .sizeLargest: return filteredTracks.sorted { ($0.fileSize ?? 0) > ($1.fileSize ?? 0) }
-        case .sizeSmallest: return filteredTracks.sorted { ($0.fileSize ?? 0) < ($1.fileSize ?? 0) }
+        default:
+            break
         }
     }
 
@@ -127,15 +139,15 @@ struct TrackListView: View {
     // Persistence
     private func loadSortPreference() {
         guard let identifier = listIdentifier else { return }
-        if let savedRawValue = UserDefaults.standard.string(forKey: "sortPreference_\(identifier)"),
-           let saved = TrackSortOption(rawValue: savedRawValue) {
-            sortOption = saved
-        }
+        sortSpec = TrackSortPreference.load(
+            key: "sortPreference_\(identifier)",
+            default: TrackSortSpec(field: .dateAdded, direction: .descending)
+        )
     }
 
     private func saveSortPreference() {
         guard let identifier = listIdentifier else { return }
-        UserDefaults.standard.set(sortOption.rawValue, forKey: "sortPreference_\(identifier)")
+        TrackSortPreference.save(sortSpec, key: "sortPreference_\(identifier)")
     }
 
     var body: some View {
@@ -194,17 +206,7 @@ struct TrackListView: View {
             } else {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
-                        ForEach(TrackSortOption.allCases, id: \.self) { option in
-                            Button(action: {
-                                sortOption = option
-                                saveSortPreference()
-                            }) {
-                                HStack {
-                                    Text(option.localizedString)
-                                    if sortOption == option { Image(systemName: "checkmark") }
-                                }
-                            }
-                        }
+                        TrackSortMenuContent(fields: sortFields, spec: $sortSpec, onSelect: saveSortPreference)
                     } label: {
                         Image(systemName: "arrow.up.arrow.down.circle")
                             .font(.title3)
@@ -226,16 +228,12 @@ struct TrackListView: View {
             Text(Localized.deleteFilesConfirmationMessage(selectedTracks.count))
         }
         .onAppear { loadSortPreference() }
-        // 歌手名缓存按需加载：仅在歌手排序激活时构建一次（替代 sortedTracks 每次求值全表查询）
-        .task(id: sortOption) {
-            if sortOption == .artistAZ || sortOption == .artistZA {
-                artistSortCache = buildArtistCache(for: tracks)
-            }
+        // 排序上下文按需加载：仅当前字段需要时构建一次（替代 sortedTracks 每次求值查库）
+        .task(id: sortSpec.field) {
+            prepareSortContext(for: sortSpec.field)
         }
         .task(id: tracks.count) {
-            if sortOption == .artistAZ || sortOption == .artistZA {
-                artistSortCache = buildArtistCache(for: tracks)
-            }
+            prepareSortContext(for: sortSpec.field)
         }
     }
 }

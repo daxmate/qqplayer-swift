@@ -125,29 +125,3 @@ struct LikedSongsScreen: View {
         }
     }
 }
-
-enum TrackSortOption: String, CaseIterable {
-    case playlistOrder
-    case dateNewest
-    case dateOldest
-    case nameAZ
-    case nameZA
-    case artistAZ
-    case artistZA
-    case sizeLargest
-    case sizeSmallest
-
-    var localizedString: String {
-        switch self {
-        case .playlistOrder: return "Manual Order"
-        case .dateNewest: return Localized.sortDateNewest
-        case .dateOldest: return Localized.sortDateOldest
-        case .nameAZ: return Localized.sortNameAZ
-        case .nameZA: return Localized.sortNameZA
-        case .artistAZ: return "Artist A-Z"
-        case .artistZA: return "Artist Z-A"
-        case .sizeLargest: return Localized.sortSizeLargest
-        case .sizeSmallest: return Localized.sortSizeSmallest
-        }
-    }
-}

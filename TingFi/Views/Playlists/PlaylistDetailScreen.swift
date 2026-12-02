@@ -29,7 +29,8 @@ struct PlaylistDetailScreen: View {
     @State var artworks: [UIImage] = []
     @State private var settings = DeleteSettings.load()
     /// 分片：跨文件可见（原 private）
-    @State var sortOption: TrackSortOption = .playlistOrder
+    /// 排序规则（共享模型；默认手动顺序，兼容旧 playlistOrder）。
+    @State var sortSpec: TrackSortSpec = .init(field: .manualOrder)
     @State private var showSortMenu = false
     /// 分片：跨文件可见（原 private）
     @State var recentlyActedTracks: Set<String> = []
@@ -57,6 +58,9 @@ struct PlaylistDetailScreen: View {
     /// 分片：跨文件可见（原 private）
     /// 按歌手排序时的歌手名缓存（.task 按需加载，替代 sortedTracks 每次求值全表查询）
     @State var artistSortCache: [Int64: String] = [:]
+    /// 专辑名 / 年份排序缓存（album / year 字段激活时一次批量加载）
+    @State var albumSortCache: [Int64: String] = [:]
+    @State var albumYearSortCache: [Int64: Int] = [:]
 
     var body: some View {
         ZStack {
@@ -260,7 +264,7 @@ struct PlaylistDetailScreen: View {
                             .listRowSeparator(index < sortedTracks.count - 1 ? .visible : .hidden)
                             .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                         }
-                        .onMove(perform: sortOption == .playlistOrder ? { source, destination in
+                        .onMove(perform: sortSpec.field == .manualOrder ? { source, destination in
                             guard let playlistId = playlist.id else { return }
                             do {
                                 // Calculate actual destination index
@@ -288,19 +292,11 @@ struct PlaylistDetailScreen: View {
 
                             // Sort menu button
                             Menu {
-                                ForEach(TrackSortOption.allCases, id: \.self) { option in
-                                    Button(action: {
-                                        sortOption = option
-                                        saveSortPreference()
-                                    }) {
-                                        HStack {
-                                            Text(option.localizedString)
-                                            if sortOption == option {
-                                                Image(systemName: "checkmark")
-                                            }
-                                        }
-                                    }
-                                }
+                                TrackSortMenuContent(
+                                    fields: TrackSortField.menuOrder,
+                                    spec: $sortSpec,
+                                    onSelect: saveSortPreference
+                                )
                             } label: {
                                 Image(systemName: "arrow.up.arrow.down")
                                     .foregroundColor(accentColor)
@@ -390,16 +386,12 @@ struct PlaylistDetailScreen: View {
             loadCustomCover()
             loadArtistNameCache()
         }
-        // 歌手名缓存按需加载：仅在歌手排序激活时构建一次（替代 sortedTracks 每次求值全表查询）
-        .task(id: sortOption) {
-            if sortOption == .artistAZ || sortOption == .artistZA {
-                artistSortCache = buildArtistCache(for: tracks)
-            }
+        // 排序上下文按需加载：仅当前字段需要时构建一次（替代 sortedTracks 每次求值查库）
+        .task(id: sortSpec.field) {
+            prepareSortContext(for: sortSpec.field)
         }
         .task(id: tracks.count) {
-            if sortOption == .artistAZ || sortOption == .artistZA {
-                artistSortCache = buildArtistCache(for: tracks)
-            }
+            prepareSortContext(for: sortSpec.field)
         }
         .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in
             loadPlaylistTracks()

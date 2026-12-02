@@ -387,6 +387,8 @@
 "sort_ascending" = "昇順";
 "sort_descending" = "降順";
 "sort_default" = "デフォルト順";
+"sort_manual_order" = "手動順序";
+"sort_field_date_added" = "追加日";
 "sort_date_newest" = "追加日（新しい順）";
 "sort_date_oldest" = "追加日（古い順）";
 "sort_name_az" = "名前（A-Z）";

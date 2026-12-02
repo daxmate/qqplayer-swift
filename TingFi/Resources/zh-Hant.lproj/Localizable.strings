@@ -557,6 +557,8 @@
 "sort_descending" = "遞減";
 
 "sort_default" = "預設順序";
+"sort_manual_order" = "手動順序";
+"sort_field_date_added" = "添加時間";
 
 "sort_date_newest" = "按添加時間 (從新到舊)";
 
