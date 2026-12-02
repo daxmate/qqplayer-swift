@@ -103,8 +103,10 @@ struct PlayerWidgetView: View {
 
     var body: some View {
         switch family {
-        case .systemMedium:
-            MediumWidgetView(entry: entry)
+        case .systemSmall:
+            SmallWidgetView(entry: entry)
+        case .systemLarge:
+            LargeWidgetView(entry: entry)
         default:
             MediumWidgetView(entry: entry)
         }
@@ -245,7 +247,7 @@ struct PlayerWidget: Widget {
         }
         .configurationDisplayName("widget_now_playing")
         .description("Control your music playback from your home screen")
-        .supportedFamilies([.systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
         .contentMarginsDisabled()
     }
 }

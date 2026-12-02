@@ -7,6 +7,26 @@
 
 import Foundation
 
+// MARK: - Widget Queue Item
+
+/// One "up next" row in the large widget. Text only — artwork never travels
+/// through UserDefaults (shared artwork file stays the single image channel).
+struct WidgetQueueItem: Codable, Hashable {
+    let title: String
+    let artist: String
+}
+
+/// Single truncation point for the queue preview: the widget payload stays
+/// bounded no matter how long the playback queue is.
+enum WidgetQueuePreviewBuilder {
+    static let maxItems = 3
+
+    static func make(from upcoming: [(title: String, artist: String)]) -> [WidgetQueueItem]? {
+        let items = upcoming.prefix(maxItems).map { WidgetQueueItem(title: $0.title, artist: $0.artist) }
+        return items.isEmpty ? nil : items
+    }
+}
+
 // MARK: - Widget Track Data
 struct WidgetTrackData: Codable {
     let trackId: String
@@ -15,14 +35,30 @@ struct WidgetTrackData: Codable {
     let isPlaying: Bool
     let lastUpdated: Date
     let backgroundColorHex: String
+    /// Optional so snapshots written by older app versions still decode.
+    let durationSeconds: Double?
+    let elapsedSeconds: Double?
+    let queuePreview: [WidgetQueueItem]?
 
-    init(trackId: String, title: String, artist: String, isPlaying: Bool, backgroundColorHex: String) {
+    init(
+        trackId: String,
+        title: String,
+        artist: String,
+        isPlaying: Bool,
+        backgroundColorHex: String,
+        durationSeconds: Double? = nil,
+        elapsedSeconds: Double? = nil,
+        queuePreview: [WidgetQueueItem]? = nil
+    ) {
         self.trackId = trackId
         self.title = title
         self.artist = artist
         self.isPlaying = isPlaying
         self.lastUpdated = Date()
         self.backgroundColorHex = backgroundColorHex
+        self.durationSeconds = durationSeconds
+        self.elapsedSeconds = elapsedSeconds
+        self.queuePreview = queuePreview
     }
 }
 

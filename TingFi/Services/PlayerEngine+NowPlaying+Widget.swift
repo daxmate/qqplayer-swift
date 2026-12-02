@@ -13,6 +13,31 @@
     extension PlayerEngine {
         // MARK: - Widget Integration
 
+        /// Up to three tracks after the current one for the large widget.
+        /// Reuses the existing queue/index and the batch artist-name resolver —
+        /// no second queue source, and only called from the low-frequency
+        /// widget sync path (track change / play-pause / seek), never per second.
+        private func makeWidgetQueuePreview() -> [WidgetQueueItem]? {
+            guard currentIndex >= 0, currentIndex < playbackQueue.count else { return nil }
+            let upcoming = Array(playbackQueue.dropFirst(currentIndex + 1).prefix(WidgetQueuePreviewBuilder.maxItems))
+            guard !upcoming.isEmpty else { return nil }
+
+            var fallbackArtistIds: [String: Int64] = [:]
+            for queued in upcoming {
+                if let artistId = queued.artistId {
+                    fallbackArtistIds[queued.stableId] = artistId
+                }
+            }
+            let names = (try? LibraryReads.artistDisplayNames(
+                forTrackStableIds: upcoming.map(\.stableId),
+                fallbackArtistIdsByStableId: fallbackArtistIds
+            )) ?? [:]
+
+            return WidgetQueuePreviewBuilder.make(from: upcoming.map {
+                (title: $0.displayTitle, artist: names[$0.stableId] ?? Localized.unknownArtist)
+            })
+        }
+
         func updateWidgetData() {
             guard let track = currentTrack else {
                 WidgetDataManager.shared.clearCurrentTrack()
@@ -64,7 +89,10 @@
                     title: track.displayTitle,
                     artist: artistName,
                     isPlaying: isPlaying,
-                    backgroundColorHex: colorHex
+                    backgroundColorHex: colorHex,
+                    durationSeconds: duration > 0 ? duration : nil,
+                    elapsedSeconds: playbackTime > 0 ? playbackTime : nil,
+                    queuePreview: makeWidgetQueuePreview()
                 )
 
                 // 写盘 + 小组件刷新下沉后台（saveCurrentTrack 内部有 UserDefaults.synchronize

@@ -121,6 +121,53 @@ struct ModelCodableTests {
         #expect(decoded.backgroundColorHex == data.backgroundColorHex)
     }
 
+    // MARK: - Widget 尺寸批次（2x2 / 4x4）
+
+    @Test("WidgetTrackData 解码旧快照：新增可选字段为 nil")
+    func widgetTrackDataDecodesLegacySnapshot() throws {
+        // 旧版本 App 写入的 JSON：没有 duration / elapsed / queuePreview。
+        let legacyJSON = """
+        {"trackId":"legacy","title":"Old Song","artist":"Old Artist","isPlaying":true,"lastUpdated":0,"backgroundColorHex":"FF0000"}
+        """
+        let decoded = try JSONDecoder().decode(WidgetTrackData.self, from: Data(legacyJSON.utf8))
+
+        #expect(decoded.trackId == "legacy")
+        #expect(decoded.isPlaying)
+        #expect(decoded.durationSeconds == nil)
+        #expect(decoded.elapsedSeconds == nil)
+        #expect(decoded.queuePreview == nil)
+    }
+
+    @Test("WidgetTrackData 新字段 round-trip")
+    func widgetTrackDataRoundTripsProgressAndQueue() throws {
+        let data = WidgetTrackData(
+            trackId: "t1",
+            title: "T",
+            artist: "A",
+            isPlaying: false,
+            backgroundColorHex: "00FF00",
+            durationSeconds: 215,
+            elapsedSeconds: 42.5,
+            queuePreview: [WidgetQueueItem(title: "Next", artist: "Someone")]
+        )
+
+        let decoded = try JSONDecoder().decode(WidgetTrackData.self, from: try JSONEncoder().encode(data))
+
+        #expect(decoded.durationSeconds == 215)
+        #expect(decoded.elapsedSeconds == 42.5)
+        #expect(decoded.queuePreview == [WidgetQueueItem(title: "Next", artist: "Someone")])
+    }
+
+    @Test("Widget 队列预览最多 3 首")
+    func widgetQueuePreviewTruncatesToThree() {
+        let upcoming = (1 ... 5).map { (title: "Song \($0)", artist: "Artist \($0)") }
+
+        let preview = WidgetQueuePreviewBuilder.make(from: upcoming)
+
+        #expect(preview?.count == 3)
+        #expect(preview?.map(\.title) == ["Song 1", "Song 2", "Song 3"])
+    }
+
     // MARK: - 枚举 rawValue 契约（持久化依赖，去掉显式 rawValue 后防止隐式值漂移）
 
     @Test("DSDPlaybackMode rawValue 契约")
