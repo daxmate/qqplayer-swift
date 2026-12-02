@@ -285,6 +285,7 @@
 		125D842145914AABBAE7A252 /* TrackFilteringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D0B9397D2A402CA74C8DD9 /* TrackFilteringTests.swift */; };
 		E80084D495044C09B90D18FA /* SilenceScanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D5DB913C924CE5931524EE /* SilenceScanTests.swift */; };
 		B8D5C0C4B54141DAA6341009 /* SilenceScanStreamTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */; };
+		AD247D3A1EF843D58D0FC407 /* SilenceProfileScannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -619,6 +620,7 @@
 		D2D0B9397D2A402CA74C8DD9 /* TrackFilteringTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackFilteringTests.swift; sourceTree = "<group>"; };
 		25D5DB913C924CE5931524EE /* SilenceScanTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SilenceScanTests.swift; sourceTree = "<group>"; };
 		4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SilenceScanStreamTests.swift; sourceTree = "<group>"; };
+		6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SilenceProfileScannerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1317,6 +1319,8 @@
 				Services/ReplayGainTagReader.swift,
 				Services/SilenceScan.swift,
 				Services/SilenceScanAccumulator.swift,
+				Services/SilenceProfileCache.swift,
+				Services/SilenceProfileScanner.swift,
 			);
 			target = B1A000000000000000000007 /* TingFiMac */;
 		};
@@ -1744,6 +1748,7 @@
 				D2D0B9397D2A402CA74C8DD9 /* TrackFilteringTests.swift */,
 				25D5DB913C924CE5931524EE /* SilenceScanTests.swift */,
 				4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */,
+				6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2330,6 +2335,7 @@
 				125D842145914AABBAE7A252 /* TrackFilteringTests.swift in Sources */,
 				E80084D495044C09B90D18FA /* SilenceScanTests.swift in Sources */,
 				B8D5C0C4B54141DAA6341009 /* SilenceScanStreamTests.swift in Sources */,
+				AD247D3A1EF843D58D0FC407 /* SilenceProfileScannerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
