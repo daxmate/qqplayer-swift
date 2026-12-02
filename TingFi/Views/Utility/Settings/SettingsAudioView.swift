@@ -7,6 +7,7 @@
 //  2026-11-12 设置页分类化迁移）。文案 / 存储字段 / 默认值 / 显示顺序与迁移前逐行一致。
 //
 
+import Foundation
 import SwiftUI
 
 struct SettingsAudioView: View {
@@ -82,6 +83,28 @@ struct SettingsAudioView: View {
                 Text(Localized.skipSilenceEnabledDescription)
                     .font(.caption)
                     .foregroundColor(.secondary)
+
+                Toggle(Localized.crossfadeEnabled, isOn: $deleteSettings.crossfadeEnabled)
+                    .onChange(of: deleteSettings.crossfadeEnabled) { _, _ in
+                        deleteSettings.save()
+                    }
+
+                Text(Localized.crossfadeEnabledDescription)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+
+                if deleteSettings.crossfadeEnabled {
+                    Picker(Localized.crossfadeDuration, selection: $deleteSettings.crossfadeSeconds) {
+                        ForEach(CrossfadePolicy.durationOptions, id: \.self) { seconds in
+                            Text(String(format: Localized.crossfadeDurationSeconds, Int(seconds)))
+                                .tag(seconds)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .onChange(of: deleteSettings.crossfadeSeconds) { _, _ in
+                        deleteSettings.save()
+                    }
+                }
             }
             .glassClearRowBackground()
         }

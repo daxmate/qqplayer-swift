@@ -142,6 +142,20 @@ enum MacSettingsCatalog {
         aliases: ["静音", "跳过静音", "开头静音", "silence", "skip", "gap"]
     )
 
+    static let playbackCrossfade = Item(
+        id: "settings.playback.crossfade",
+        category: .playback,
+        titleKey: "crossfade_enabled",
+        aliases: ["交叉淡化", "淡入淡出", "淡化", "crossfade", "fade"]
+    )
+
+    static let playbackCrossfadeDuration = Item(
+        id: "settings.playback.crossfadeDuration",
+        category: .playback,
+        titleKey: "crossfade_duration",
+        aliases: ["淡化时长", "交叉淡化时长", "crossfade duration", "duration"]
+    )
+
     static let playbackVisualizer = Item(
         id: "settings.playback.visualizer",
         category: .playback,
@@ -396,6 +410,8 @@ enum MacSettingsCatalog {
         playbackSleepTimerButton,
         playbackVisualizer,
         playbackSkipSilence,
+        playbackCrossfade,
+        playbackCrossfadeDuration,
         lyricsFontSize,
         lyricsShowTranslation,
         lyricsShowRoman,

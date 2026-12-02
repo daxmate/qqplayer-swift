@@ -1469,3 +1469,7 @@
 "aria2_error_secret" = "aria2 RPC secret 오류(Unauthorized)";
 "aria2_error_rpc" = "aria2 RPC 오류: %@";
 "aria2_error_invalid_response" = "유효하지 않은 aria2 RPC 응답";
+"crossfade_enabled" = "크로스페이드";
+"crossfade_enabled_description" = "현재 곡의 끝부분을 다음 곡과 자연스럽게 이어 줍니다. 기본값은 꺼짐이며, 형식과 샘플레이트가 같은 네이티브 재생에서만 동작합니다.";
+"crossfade_duration" = "크로스페이드 길이";
+"crossfade_duration_seconds" = "%d초";

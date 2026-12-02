@@ -1467,3 +1467,7 @@
 "aria2_error_secret" = "Erreur de secret RPC aria2 (Unauthorized)";
 "aria2_error_rpc" = "Erreur RPC aria2 : %@";
 "aria2_error_invalid_response" = "Réponse RPC aria2 invalide";
+"crossfade_enabled" = "Fondu enchaîné";
+"crossfade_enabled_description" = "Enchaîne la fin du morceau actuel avec le suivant. Désactivé par défaut ; fonctionne uniquement en lecture native avec un format et une fréquence d’échantillonnage identiques.";
+"crossfade_duration" = "Durée du fondu";
+"crossfade_duration_seconds" = "%d s";

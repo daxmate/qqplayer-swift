@@ -259,6 +259,13 @@ struct DeleteSettings: Codable {
     /// UI 只有这一个总开关。旧设置文件无该 key 时必须解码为 false（见 init(from:)）。
     var skipSilenceEnabled: Bool = false
 
+    // MARK: - 交叉淡化（2026-12-02 拍板：默认关；仅 native 同格式；手动 next/prev 固定 0.4s 不读此值）
+
+    /// 自动切曲交叉淡化总开关（默认关：老用户升级行为不变）。
+    var crossfadeEnabled: Bool = false
+    /// 自动切曲淡化时长（秒）；clamp 1...12，默认 4。旧设置缺 key 时按默认值解码。
+    var crossfadeSeconds: Double = CrossfadePolicy.defaultSeconds
+
     // MARK: - E3 桌面浮窗 v2（迷你模式：主窗 ⇄ 迷你窗+桌面歌词，用户 2026-09-06 拍板）
 
     /// 主界面显示「进入迷你模式」按钮（v2；默认开。仅控制主窗工具栏入口可见性，
@@ -385,6 +392,9 @@ struct DeleteSettings: Codable {
         visualizerEnabled = try container.decodeIfPresent(Bool.self, forKey: .visualizerEnabled) ?? true
         // 切曲跳静音：旧设置文件无 key → 关（禁止整份解码失败）。
         skipSilenceEnabled = try container.decodeIfPresent(Bool.self, forKey: .skipSilenceEnabled) ?? false
+        crossfadeEnabled = try container.decodeIfPresent(Bool.self, forKey: .crossfadeEnabled) ?? false
+        let storedCrossfadeSeconds = try container.decodeIfPresent(Double.self, forKey: .crossfadeSeconds)
+        crossfadeSeconds = CrossfadePolicy.clamp(storedCrossfadeSeconds ?? CrossfadePolicy.defaultSeconds)
         showMiniWindowButton = try container.decodeIfPresent(Bool.self, forKey: .showMiniWindowButton) ?? true
         miniLyricsEnabled = try container.decodeIfPresent(Bool.self, forKey: .miniLyricsEnabled) ?? true
         desktopLyricFontSize = try container.decodeIfPresent(Double.self, forKey: .desktopLyricFontSize) ?? 26

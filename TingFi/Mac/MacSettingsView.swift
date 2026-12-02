@@ -214,6 +214,30 @@ private struct MacPlaybackSettingsView: View {
                 Text(Localized.skipSilenceEnabledDescription)
                     .font(.caption)
                     .foregroundColor(.secondary)
+
+                Toggle(Localized.crossfadeEnabled, isOn: $deleteSettings.crossfadeEnabled)
+                    .onChange(of: deleteSettings.crossfadeEnabled) { _, _ in
+                        deleteSettings.save()
+                    }
+                    .settingsAnchor(MacSettingsCatalog.playbackCrossfade)
+
+                Text(Localized.crossfadeEnabledDescription)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+
+                if deleteSettings.crossfadeEnabled {
+                    Picker(Localized.crossfadeDuration, selection: $deleteSettings.crossfadeSeconds) {
+                        ForEach(CrossfadePolicy.durationOptions, id: \.self) { seconds in
+                            Text(String(format: Localized.crossfadeDurationSeconds, Int(seconds)))
+                                .tag(seconds)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .onChange(of: deleteSettings.crossfadeSeconds) { _, _ in
+                        deleteSettings.save()
+                    }
+                    .settingsAnchor(MacSettingsCatalog.playbackCrossfadeDuration)
+                }
             }
         }
         .formStyle(.grouped)

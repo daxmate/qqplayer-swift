@@ -1469,3 +1469,7 @@
 "aria2_error_secret" = "Error del secreto RPC de aria2 (Unauthorized)";
 "aria2_error_rpc" = "Error RPC de aria2: %@";
 "aria2_error_invalid_response" = "Respuesta RPC de aria2 no válida";
+"crossfade_enabled" = "Fundido cruzado";
+"crossfade_enabled_description" = "Mezcla el final de la pista actual con la siguiente. Desactivado por defecto; solo funciona con reproducción nativa y el mismo formato y frecuencia de muestreo.";
+"crossfade_duration" = "Duración del fundido";
+"crossfade_duration_seconds" = "%d s";

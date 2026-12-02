@@ -1464,3 +1464,7 @@
 "aria2_error_secret" = "Ошибка secret aria2 RPC (Unauthorized)";
 "aria2_error_rpc" = "Ошибка aria2 RPC: %@";
 "aria2_error_invalid_response" = "Недействительный ответ aria2 RPC";
+"crossfade_enabled" = "Кроссфейд";
+"crossfade_enabled_description" = "Плавно соединяет конец текущего трека со следующим. По умолчанию выключено; работает только при нативном воспроизведении с совпадающим форматом и частотой дискретизации.";
+"crossfade_duration" = "Длительность кроссфейда";
+"crossfade_duration_seconds" = "%d с";

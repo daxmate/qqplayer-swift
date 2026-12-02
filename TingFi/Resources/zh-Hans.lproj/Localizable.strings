@@ -1473,3 +1473,7 @@
 "aria2_error_secret" = "aria2 RPC secret 错误（Unauthorized）";
 "aria2_error_rpc" = "aria2 RPC 错误：%@";
 "aria2_error_invalid_response" = "aria2 RPC 响应非法";
+"crossfade_enabled" = "交叉淡化";
+"crossfade_enabled_description" = "当前曲目结尾与下一首平滑衔接。默认关闭，仅对格式与采样率一致的 native 播放生效。";
+"crossfade_duration" = "淡化时长";
+"crossfade_duration_seconds" = "%d 秒";

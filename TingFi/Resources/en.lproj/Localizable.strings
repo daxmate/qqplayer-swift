@@ -1469,3 +1469,7 @@
 "aria2_error_secret" = "aria2 RPC secret error (Unauthorized)";
 "aria2_error_rpc" = "aria2 RPC error: %@";
 "aria2_error_invalid_response" = "Invalid aria2 RPC response";
+"crossfade_enabled" = "Crossfade";
+"crossfade_enabled_description" = "Blends the end of the current track into the next. Off by default; works only for native playback with matching format and sample rate.";
+"crossfade_duration" = "Crossfade Duration";
+"crossfade_duration_seconds" = "%d s";

@@ -1469,3 +1469,7 @@
 "aria2_error_secret" = "aria2 RPC secret エラー（Unauthorized）";
 "aria2_error_rpc" = "aria2 RPC エラー: %@";
 "aria2_error_invalid_response" = "aria2 RPC レスポンスが不正です";
+"crossfade_enabled" = "クロスフェード";
+"crossfade_enabled_description" = "現在の曲の終わりを次の曲へ滑らかにつなぎます。既定ではオフ。形式とサンプルレートが一致するネイティブ再生でのみ有効です。";
+"crossfade_duration" = "クロスフェードの長さ";
+"crossfade_duration_seconds" = "%d 秒";

@@ -287,6 +287,9 @@
 		B8D5C0C4B54141DAA6341009 /* SilenceScanStreamTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */; };
 		AD247D3A1EF843D58D0FC407 /* SilenceProfileScannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */; };
 		339774271ADB4EF491E777D4 /* SkipSilenceStartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85D89897D0C84DDEBBE9E44D /* SkipSilenceStartTests.swift */; };
+		20D0A4DD243147ED80CFB62E /* CrossfadeEnvelopeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 039E7CF82AA041A4B13A710A /* CrossfadeEnvelopeTests.swift */; };
+		DC366C12226549F9A45D69C3 /* CrossfadePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */; };
+		403D2C67FB5647BA9C52D511 /* CrossfadeStateMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -623,6 +626,9 @@
 		4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SilenceScanStreamTests.swift; sourceTree = "<group>"; };
 		6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SilenceProfileScannerTests.swift; sourceTree = "<group>"; };
 		85D89897D0C84DDEBBE9E44D /* SkipSilenceStartTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SkipSilenceStartTests.swift; sourceTree = "<group>"; };
+		039E7CF82AA041A4B13A710A /* CrossfadeEnvelopeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadeEnvelopeTests.swift; sourceTree = "<group>"; };
+		8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadePolicyTests.swift; sourceTree = "<group>"; };
+		F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadeStateMachineTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -822,6 +828,7 @@
 				Helpers/AppLanguage.swift,
 				Helpers/EnvironmentLoader.swift,
 				Helpers/LocalizationHelper.swift,
+				"Helpers/Localized+Crossfade.swift",
 				"Helpers/Localized+SkipSilence.swift",
 				Helpers/ObjCExceptionCatcher.m,
 				Mac/AccentInjector.swift,
@@ -855,6 +862,7 @@
 				Models/TrackFiltering.swift,
 				Models/TrackSorting.swift,
 				"Services/AppCoordinator+M3U.swift",
+				Services/CrossfadeModels.swift,
 				Services/LibraryBackupBuilder.swift,
 				Services/LibraryBackupExportService.swift,
 				Services/LibraryBackupModels.swift,
@@ -1755,6 +1763,9 @@
 				4F49613BA7A94A54B6E90A54 /* SilenceScanStreamTests.swift */,
 				6433954700F74340B03DFAAF /* SilenceProfileScannerTests.swift */,
 				85D89897D0C84DDEBBE9E44D /* SkipSilenceStartTests.swift */,
+				039E7CF82AA041A4B13A710A /* CrossfadeEnvelopeTests.swift */,
+				8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */,
+				F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2343,6 +2354,9 @@
 				B8D5C0C4B54141DAA6341009 /* SilenceScanStreamTests.swift in Sources */,
 				AD247D3A1EF843D58D0FC407 /* SilenceProfileScannerTests.swift in Sources */,
 				339774271ADB4EF491E777D4 /* SkipSilenceStartTests.swift in Sources */,
+				20D0A4DD243147ED80CFB62E /* CrossfadeEnvelopeTests.swift in Sources */,
+				DC366C12226549F9A45D69C3 /* CrossfadePolicyTests.swift in Sources */,
+				403D2C67FB5647BA9C52D511 /* CrossfadeStateMachineTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
