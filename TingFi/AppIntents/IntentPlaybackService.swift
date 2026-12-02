@@ -27,6 +27,25 @@ final class IntentPlaybackService {
         playerEngine.pause()
     }
 
+    /// Entry point for the now-playing widget's transport buttons
+    /// (see WidgetPlaybackIntents.swift). No-ops when nothing is loaded.
+    func performWidgetPlayback(_ action: WidgetPlaybackAction) async {
+        guard currentTrack != nil else { return }
+
+        switch action {
+        case .previousTrack:
+            await playerEngine.previousTrack()
+        case .togglePlayPause:
+            if isPlaying {
+                pause()
+            } else {
+                resume()
+            }
+        case .nextTrack:
+            await playerEngine.nextTrack()
+        }
+    }
+
     /// Starts playback of a queue, setting up the background audio session
     /// first — required when Siri launches the app in the background.
     func play(tracks: [Track], startingAt index: Int = 0) async {

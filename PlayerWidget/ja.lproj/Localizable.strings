@@ -4,3 +4,7 @@
 "no_playlists_yet" = "プレイリストはまだありません";
 "widget_song_one" = "%d曲";
 "widget_song_other" = "%d曲";
+"widget_previous_track" = "前の曲";
+"widget_play" = "再生";
+"widget_pause" = "一時停止";
+"widget_next_track" = "次の曲";

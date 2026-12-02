@@ -4,3 +4,7 @@
 "no_playlists_yet" = "Aún no hay listas de reproducción";
 "widget_song_one" = "%d canción";
 "widget_song_other" = "%d canciones";
+"widget_previous_track" = "Pista anterior";
+"widget_play" = "Reproducir";
+"widget_pause" = "Pausar";
+"widget_next_track" = "Pista siguiente";

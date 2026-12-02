@@ -764,6 +764,7 @@
 		239B24A22EE5F806009F83F1 /* Exceptions for "TingFi" folder in "PlayerWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				AppIntents/Intents/WidgetPlaybackIntents.swift,
 				Models/WidgetData.swift,
 				Services/AppLog.swift,
 				Services/LibraryRoot.swift,

@@ -4,3 +4,7 @@
 "no_playlists_yet" = "暫無播放列表";
 "widget_song_one" = "%d 首歌曲";
 "widget_song_other" = "%d 首歌曲";
+"widget_previous_track" = "上一首";
+"widget_play" = "播放";
+"widget_pause" = "暫停";
+"widget_next_track" = "下一首";

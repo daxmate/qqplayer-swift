@@ -123,8 +123,16 @@ struct TingFiApp: App {
         PlayerGlassBackground.registerDefaults()
         // 跨端续播默认开（2026-11-25）：老用户显式落盘的「关」一次性翻成「开」
         DeleteSettings.migratePlaybackPositionDefaultOnIfNeeded()
+
+        // 小组件播控（上一首/播放暂停/下一首）：handler 与 App Intents 可用性无关，
+        // 部署下限（iOS 18.5）起点击即生效；openAppWhenRun 保证 Intent 在 App 进程执行。
+        let intentPlayback = IntentPlaybackService()
+        WidgetPlaybackCommandCenter.shared.handler = { action in
+            await intentPlayback.performWidgetPlayback(action)
+        }
+
         if #available(iOS 26.0, *) {
-            AppIntentsDependencies.register()
+            AppIntentsDependencies.register(playback: intentPlayback)
         }
     }
 

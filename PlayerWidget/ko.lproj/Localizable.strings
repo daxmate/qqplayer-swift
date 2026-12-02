@@ -4,3 +4,7 @@
 "no_playlists_yet" = "아직 재생목록이 없습니다";
 "widget_song_one" = "%d곡";
 "widget_song_other" = "%d곡";
+"widget_previous_track" = "이전 곡";
+"widget_play" = "재생";
+"widget_pause" = "일시정지";
+"widget_next_track" = "다음 곡";

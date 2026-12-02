@@ -4,3 +4,7 @@
 "no_playlists_yet" = "Aucune playlist";
 "widget_song_one" = "%d titre";
 "widget_song_other" = "%d titres";
+"widget_previous_track" = "Piste précédente";
+"widget_play" = "Lire";
+"widget_pause" = "Suspendre";
+"widget_next_track" = "Piste suivante";

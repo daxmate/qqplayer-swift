@@ -97,3 +97,61 @@ struct IntentPlaybackServiceTests {
         #expect(service.pendingMix == nil)
     }
 }
+
+
+// MARK: - 小组件播控按钮（WidgetPlaybackIntents）
+
+/// 契约测试：小组件「正在播放」的三个按钮各自指向正确的播放动作，且 Intent
+/// 一定在 App 进程执行（openAppWhenRun）——播放本身需要真机 + 音频会话，
+/// 这里只锁「Intent 存在、映射正确、没有 handler 时安全降级」。
+/// 说明：视图层「无当前曲目时禁用」由 PlayerWidgetExtension 内的 hasTrack 决定，
+/// 测试 target 无法 import 扩展，故那条走真机验收。
+@MainActor
+struct WidgetPlaybackIntentsTests {
+    /// 闭包捕获引用类型，避免在 @MainActor 闭包里改捕获的局部 var。
+    @MainActor
+    final class Recorder {
+        var actions: [WidgetPlaybackAction] = []
+    }
+
+    @Test("三个 Intent 的 identifier / action / openAppWhenRun 与小组件按钮一一对应")
+    func intentsExposeStableContract() {
+        #expect(WidgetPreviousTrackIntent.action == .previousTrack)
+        #expect(WidgetPlayPauseIntent.action == .togglePlayPause)
+        #expect(WidgetNextTrackIntent.action == .nextTrack)
+
+        #expect(WidgetPreviousTrackIntent.identifier == "com.daxmate.tingfi.widget.previousTrack")
+        #expect(WidgetPlayPauseIntent.identifier == "com.daxmate.tingfi.widget.togglePlayPause")
+        #expect(WidgetNextTrackIntent.identifier == "com.daxmate.tingfi.widget.nextTrack")
+
+        #expect(WidgetPreviousTrackIntent.openAppWhenRun)
+        #expect(WidgetPlayPauseIntent.openAppWhenRun)
+        #expect(WidgetNextTrackIntent.openAppWhenRun)
+
+        #expect(WidgetPlaybackAction.allCases.count == 3)
+    }
+
+    @Test("perform() 把各自的 action 交给 App 侧 handler")
+    func intentsDispatchTheirOwnAction() async throws {
+        let recorder = Recorder()
+        WidgetPlaybackCommandCenter.shared.handler = { action in
+            recorder.actions.append(action)
+        }
+        defer { WidgetPlaybackCommandCenter.shared.handler = nil }
+
+        _ = try await WidgetPreviousTrackIntent().perform()
+        _ = try await WidgetPlayPauseIntent().perform()
+        _ = try await WidgetNextTrackIntent().perform()
+
+        #expect(recorder.actions == [.previousTrack, .togglePlayPause, .nextTrack])
+    }
+
+    @Test("没有 handler（widget 进程 / 未注册）时 perform 安全返回")
+    func performWithoutHandlerIsNoOp() async throws {
+        WidgetPlaybackCommandCenter.shared.handler = nil
+
+        _ = try await WidgetPreviousTrackIntent().perform()
+        _ = try await WidgetPlayPauseIntent().perform()
+        _ = try await WidgetNextTrackIntent().perform()
+    }
+}

@@ -119,6 +119,11 @@ struct MediumWidgetView: View {
         Color(hex: entry.trackData.backgroundColorHex)
     }
 
+    /// The provider uses `trackId == "none"` for its "nothing playing" entry.
+    private var hasTrack: Bool {
+        entry.trackData.trackId != "none"
+    }
+
     var body: some View {
         ZStack {
             // Gradient background matching app design
@@ -212,6 +217,13 @@ struct MediumWidgetView: View {
                                 .foregroundColor(.secondary)
                         }
                     }
+
+                    // Transport controls (previous / play-pause / next)
+                    WidgetPlaybackControls(
+                        isPlaying: entry.trackData.isPlaying,
+                        isEnabled: hasTrack,
+                        themeColor: themeColor
+                    )
                 }
                 .padding(.vertical, 4)
             }

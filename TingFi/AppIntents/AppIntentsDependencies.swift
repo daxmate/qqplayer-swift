@@ -11,8 +11,9 @@ import AppIntents
 @available(iOS 26.0, *)
 enum AppIntentsDependencies {
     @MainActor
-    static func register() {
-        AppDependencyManager.shared.add(dependency: IntentPlaybackService())
+    static func register(playback: IntentPlaybackService) {
+        AppDependencyManager.shared.add(dependency: playback)
+
         #if canImport(MediaIntents)
             if #available(iOS 27.0, *) {
                 AppDependencyManager.shared.add(dependency: IntentEntityStore())
