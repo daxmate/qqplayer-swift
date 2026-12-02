@@ -1151,6 +1151,7 @@
 "duplicates_select_hint" = "Marquer cette copie pour suppression.";
 "duplicates_selection_summary" = "%d sélectionné(s)";
 "duplicates_delete_selected" = "Déplacer dans la corbeille (%d)";
+"duplicates_delete_selected_ios" = "Supprimer la sélection (%d)";
 "duplicates_confirm_title" = "Déplacer les morceaux en double dans la corbeille ?";
 "duplicates_confirm_message" = "%d fichier(s) (%@) seront déplacés dans la corbeille et vous pourrez les restaurer depuis la corbeille.";
 "duplicates_confirm_action" = "Déplacer dans la corbeille";

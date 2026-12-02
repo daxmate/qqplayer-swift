@@ -1148,6 +1148,7 @@
 "duplicates_select_hint" = "Отметить эту копию для удаления.";
 "duplicates_selection_summary" = "Выбрано: %d";
 "duplicates_delete_selected" = "Переместить в Корзину (%d)";
+"duplicates_delete_selected_ios" = "Удалить выбранные (%d)";
 "duplicates_confirm_title" = "Переместить дубликаты песен в Корзину?";
 "duplicates_confirm_message" = "В Корзину будет перемещено файлов: %d (%@). Восстановить их можно из Корзины.";
 "duplicates_confirm_action" = "Переместить в Корзину";

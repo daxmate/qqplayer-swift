@@ -1153,6 +1153,7 @@
 "duplicates_select_hint" = "このコピーを削除対象にします。";
 "duplicates_selection_summary" = "%d 件選択中";
 "duplicates_delete_selected" = "ゴミ箱に移動（%d）";
+"duplicates_delete_selected_ios" = "選択項目を削除（%d）";
 "duplicates_confirm_title" = "重複した曲をゴミ箱に移動しますか？";
 "duplicates_confirm_message" = "%d 個のファイル（%@）をゴミ箱に移動します。ゴミ箱から復元できます。";
 "duplicates_confirm_action" = "ゴミ箱に移動";

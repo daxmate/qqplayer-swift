@@ -1153,6 +1153,7 @@
 "duplicates_select_hint" = "勾选表示将删除这一份。";
 "duplicates_selection_summary" = "已选择 %d 首";
 "duplicates_delete_selected" = "移到废纸篓（%d）";
+"duplicates_delete_selected_ios" = "删除所选（%d）";
 "duplicates_confirm_title" = "将重复歌曲移到废纸篓？";
 "duplicates_confirm_message" = "将把 %d 个文件（%@）移到废纸篓，之后可在废纸篓中恢复。";
 "duplicates_confirm_action" = "移到废纸篓";

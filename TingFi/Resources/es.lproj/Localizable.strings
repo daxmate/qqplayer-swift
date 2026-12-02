@@ -1153,6 +1153,7 @@
 "duplicates_select_hint" = "Marca esta copia para eliminarla.";
 "duplicates_selection_summary" = "%d seleccionadas";
 "duplicates_delete_selected" = "Mover a la Papelera (%d)";
+"duplicates_delete_selected_ios" = "Eliminar seleccionados (%d)";
 "duplicates_confirm_title" = "¿Mover las canciones duplicadas a la Papelera?";
 "duplicates_confirm_message" = "Se moverán %d archivo(s) (%@) a la Papelera y podrás restaurarlos desde la Papelera.";
 "duplicates_confirm_action" = "Mover a la Papelera";

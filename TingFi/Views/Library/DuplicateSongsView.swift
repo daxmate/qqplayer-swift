@@ -105,7 +105,7 @@ struct DuplicateSongsView: View {
             Button(role: .destructive) {
                 showsDeleteConfirm = true
             } label: {
-                Text("duplicates_delete_selected".localized(with: selectedStableIds.count))
+                Text("duplicates_delete_selected_ios".localized(with: selectedStableIds.count))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.bordered)

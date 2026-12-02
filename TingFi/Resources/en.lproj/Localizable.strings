@@ -1149,6 +1149,7 @@
 "duplicates_select_hint" = "Mark this copy for deletion.";
 "duplicates_selection_summary" = "%d selected";
 "duplicates_delete_selected" = "Move to Trash (%d)";
+"duplicates_delete_selected_ios" = "Delete Selected (%d)";
 "duplicates_confirm_title" = "Move duplicate songs to the Trash?";
 "duplicates_confirm_message" = "%d file(s) (%@) will be moved to the Trash and you can restore them from the Trash.";
 "duplicates_confirm_action" = "Move to Trash";

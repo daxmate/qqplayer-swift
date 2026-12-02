@@ -1478,6 +1478,7 @@
 "duplicates_select_hint" = "勾選表示將刪除這一份。";
 "duplicates_selection_summary" = "已選擇 %d 首";
 "duplicates_delete_selected" = "移到垃圾桶（%d）";
+"duplicates_delete_selected_ios" = "刪除所選（%d）";
 "duplicates_confirm_title" = "將重複歌曲移到垃圾桶？";
 "duplicates_confirm_message" = "將把 %d 個檔案（%@）移到垃圾桶，之後可從垃圾桶中恢復。";
 "duplicates_confirm_action" = "移到垃圾桶";

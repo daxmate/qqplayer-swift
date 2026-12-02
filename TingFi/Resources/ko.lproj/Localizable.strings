@@ -1153,6 +1153,7 @@
 "duplicates_select_hint" = "이 사본을 삭제 대상으로 표시합니다.";
 "duplicates_selection_summary" = "%d개 선택됨";
 "duplicates_delete_selected" = "휴지통으로 이동(%d)";
+"duplicates_delete_selected_ios" = "선택 항목 삭제(%d)";
 "duplicates_confirm_title" = "중복된 곡을 휴지통으로 이동할까요?";
 "duplicates_confirm_message" = "%d개 파일(%@)이 휴지통으로 이동되며, 휴지통에서 복원할 수 있습니다.";
 "duplicates_confirm_action" = "휴지통으로 이동";
