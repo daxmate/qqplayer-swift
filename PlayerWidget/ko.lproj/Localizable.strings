@@ -1,0 +1,6 @@
+/* PlayerWidget strings */
+"widget_now_playing" = "재생 중";
+"widget_paused" = "일시정지됨";
+"no_playlists_yet" = "아직 재생목록이 없습니다";
+"widget_song_one" = "%d곡";
+"widget_song_other" = "%d곡";

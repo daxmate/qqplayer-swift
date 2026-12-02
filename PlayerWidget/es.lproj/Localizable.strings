@@ -1,0 +1,6 @@
+/* PlayerWidget strings */
+"widget_now_playing" = "Reproduciendo";
+"widget_paused" = "En pausa";
+"no_playlists_yet" = "Aún no hay listas de reproducción";
+"widget_song_one" = "%d canción";
+"widget_song_other" = "%d canciones";

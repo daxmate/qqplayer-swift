@@ -199,7 +199,7 @@ struct MediumWidgetView: View {
                                 )
                                 .symbolEffect(.variableColor.iterative, isActive: true)
 
-                            Text("Now Playing")
+                            Text("widget_now_playing")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundColor(themeColor)
                         } else {
@@ -207,7 +207,7 @@ struct MediumWidgetView: View {
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundColor(.secondary)
 
-                            Text("Paused")
+                            Text("widget_paused")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundColor(.secondary)
                         }

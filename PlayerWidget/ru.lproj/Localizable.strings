@@ -1,0 +1,6 @@
+/* PlayerWidget strings */
+"widget_now_playing" = "Сейчас играет";
+"widget_paused" = "Пауза";
+"no_playlists_yet" = "Плейлистов пока нет";
+"widget_song_one" = "%d песня";
+"widget_song_other" = "%d песен";

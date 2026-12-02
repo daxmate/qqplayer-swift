@@ -1,0 +1,6 @@
+/* PlayerWidget strings */
+"widget_now_playing" = "再生中";
+"widget_paused" = "一時停止中";
+"no_playlists_yet" = "プレイリストはまだありません";
+"widget_song_one" = "%d曲";
+"widget_song_other" = "%d曲";

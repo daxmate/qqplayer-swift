@@ -1,0 +1,6 @@
+/* PlayerWidget strings */
+"widget_now_playing" = "正在播放";
+"widget_paused" = "已暫停";
+"no_playlists_yet" = "暫無播放列表";
+"widget_song_one" = "%d 首歌曲";
+"widget_song_other" = "%d 首歌曲";

@@ -1,0 +1,6 @@
+/* PlayerWidget strings */
+"widget_now_playing" = "Lecture en cours";
+"widget_paused" = "En pause";
+"no_playlists_yet" = "Aucune playlist";
+"widget_song_one" = "%d titre";
+"widget_song_other" = "%d titres";

@@ -107,7 +107,7 @@ struct MediumPlaylistView: View {
                         .font(.system(size: 32, weight: .light))
                         .foregroundColor(.secondary.opacity(0.5))
 
-                    Text("No playlists yet")
+                    Text("no_playlists_yet")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundColor(.secondary)
                 }
@@ -177,7 +177,7 @@ struct PlaylistCard: View {
                         .lineLimit(1)
                         .frame(width: 100)
 
-                    Text("\(playlist.trackCount) \(playlist.trackCount == 1 ? "song" : "songs")")
+                    Text(String.localizedStringWithFormat(NSLocalizedString(playlist.trackCount == 1 ? "widget_song_one" : "widget_song_other", comment: ""), playlist.trackCount))
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(.secondary)
                 }
