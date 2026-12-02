@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-02T23:40:20Z",
+  "updated_at": "2026-12-02T23:45:26Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -8432,9 +8432,9 @@
     },
     "TingFi/Services/NotificationService.swift": {
       "role": "index",
-      "sha256": "1a164c27f08083218b5a1728580fb636d2f87b201af9ee40a5bc33ff6096170a",
-      "size": 7628,
-      "normalized_sha256": "1a164c27f08083218b5a1728580fb636d2f87b201af9ee40a5bc33ff6096170a"
+      "sha256": "f3f78a957d7d2f2114644da4b5d3e1881d7d11f439c5e5ae71ca85e65e080ce2",
+      "size": 8719,
+      "normalized_sha256": "f3f78a957d7d2f2114644da4b5d3e1881d7d11f439c5e5ae71ca85e65e080ce2"
     },
     "TingFi/Services/NowPlayingArtworkGate.swift": {
       "role": "index",
@@ -11096,9 +11096,9 @@
     },
     "TingFiTests/NotificationServiceTests.swift": {
       "role": "index",
-      "sha256": "9dd092d8922b495ce097ab1cd1994f35fabcd31a6d2d4ea9449c2641ea07773e",
-      "size": 6770,
-      "normalized_sha256": "9dd092d8922b495ce097ab1cd1994f35fabcd31a6d2d4ea9449c2641ea07773e"
+      "sha256": "1db123959c5e9491ed2bdcd7f1a99ca357428a8c40e233febb44facb5e7bd9ae",
+      "size": 9707,
+      "normalized_sha256": "1db123959c5e9491ed2bdcd7f1a99ca357428a8c40e233febb44facb5e7bd9ae"
     },
     "TingFiTests/NowPlayingArtworkGateTests.swift": {
       "role": "index",
@@ -11912,9 +11912,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "ad1c642e8f92bff05d8ffe7bbe9a51ac5082bde0a15c240417ea18ec0d0c0c10",
-      "size": 520622,
-      "normalized_sha256": "ad1c642e8f92bff05d8ffe7bbe9a51ac5082bde0a15c240417ea18ec0d0c0c10"
+      "sha256": "5330b3a41e0939c3a9299d671e48f89669dba5ce2473d4eac1eb4e80f48838e9",
+      "size": 520816,
+      "normalized_sha256": "5330b3a41e0939c3a9299d671e48f89669dba5ce2473d4eac1eb4e80f48838e9"
     },
     "aoci.meta.txt": {
       "role": "index",

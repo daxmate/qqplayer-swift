@@ -17,6 +17,10 @@ import UserNotifications
 struct NotificationServiceTests {
     // MARK: - Fixtures
 
+    enum FakeCenterError: Error {
+        case addFailed
+    }
+
     final class FakeCenter: UserNotificationCenterClient {
         var delegate: (any UNUserNotificationCenterDelegate)?
         var status: UNAuthorizationStatus = .authorized
@@ -25,6 +29,8 @@ struct NotificationServiceTests {
         var statusAfterRequest: UNAuthorizationStatus?
         var requestCount = 0
         var sent: [(title: String, body: String, identifier: String)] = []
+        /// 接下来要失败的 add 次数（验证发送失败后可立即重试）。
+        var failuresRemaining = 0
 
         func authorizationStatus() async -> UNAuthorizationStatus { status }
 
@@ -35,8 +41,18 @@ struct NotificationServiceTests {
         }
 
         func add(title: String, body: String, identifier: String) async throws {
+            if failuresRemaining > 0 {
+                failuresRemaining -= 1
+                throw FakeCenterError.addFailed
+            }
             sent.append((title, body, identifier))
         }
+    }
+
+    /// 可控时钟：手动推进，验证短窗口去重的窗口边界。
+    final class Clock {
+        var now = Date(timeIntervalSince1970: 1_700_000_000)
+        func advance(_ seconds: TimeInterval) { now += seconds }
     }
 
     final class DefaultsFixture {
@@ -94,7 +110,7 @@ struct NotificationServiceTests {
         #expect(center.sent.isEmpty)
     }
 
-    @Test("已授权 + 开关打开：发送一次，重复回调幂等")
+    @Test("已授权 + 开关打开：窗口内重复回调只发一次，identifier 每次唯一")
     func sendsOncePerEvent() async {
         let fixture = DefaultsFixture()
         defer { fixture.cleanUp() }
@@ -106,7 +122,64 @@ struct NotificationServiceTests {
         await service.notifyLibraryScanFinished()
 
         #expect(center.sent.count == 1)
-        #expect(center.sent.first?.identifier == "tingfi.libraryScan")
+        #expect(center.sent.first?.identifier.hasPrefix("tingfi.library_scan.") == true)
+    }
+
+    @Test("窗口外再次触发同一事件：正常再发一次且 identifier 不重复")
+    func sendsAgainAfterDedupeWindow() async {
+        let fixture = DefaultsFixture()
+        defer { fixture.cleanUp() }
+        let center = FakeCenter()
+        let clock = Clock()
+        let service = NotificationService(
+            center: center,
+            defaults: fixture.defaults,
+            dedupeWindow: 2,
+            now: { clock.now }
+        )
+        NotificationPreferences.setEnabled(true, for: .sleepTimer, defaults: fixture.defaults)
+
+        await service.notifySleepTimerFinished(track: nil)
+        clock.advance(3)
+        await service.notifySleepTimerFinished(track: nil)
+
+        #expect(center.sent.count == 2)
+        let identifiers = center.sent.map(\.identifier)
+        #expect(identifiers.allSatisfy { $0.hasPrefix("tingfi.sleep_timer.") })
+        #expect(Set(identifiers).count == 2)
+    }
+
+    @Test("不同事件互不影响：窗口内各自都能发")
+    func differentEventsAreIndependent() async {
+        let fixture = DefaultsFixture()
+        defer { fixture.cleanUp() }
+        let center = FakeCenter()
+        let service = NotificationService(center: center, defaults: fixture.defaults)
+        NotificationPreferences.setEnabled(true, for: .libraryScan, defaults: fixture.defaults)
+        NotificationPreferences.setEnabled(true, for: .sync, defaults: fixture.defaults)
+
+        await service.notifyLibraryScanFinished()
+        await service.notifySyncFinished()
+
+        #expect(center.sent.count == 2)
+        #expect(center.sent[0].identifier.hasPrefix("tingfi.library_scan."))
+        #expect(center.sent[1].identifier.hasPrefix("tingfi.sync."))
+    }
+
+    @Test("发送失败后可立即重试（失败不占用去重窗口）")
+    func failedSendAllowsImmediateRetry() async {
+        let fixture = DefaultsFixture()
+        defer { fixture.cleanUp() }
+        let center = FakeCenter()
+        center.failuresRemaining = 1
+        let service = NotificationService(center: center, defaults: fixture.defaults)
+        NotificationPreferences.setEnabled(true, for: .sync, defaults: fixture.defaults)
+
+        await service.notifySyncFinished()
+        #expect(center.sent.isEmpty)
+
+        await service.notifySyncFinished()
+        #expect(center.sent.count == 1)
     }
 
     @Test("权限被拒：打开开关回落为关且不发送")

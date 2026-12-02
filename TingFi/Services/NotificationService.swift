@@ -8,7 +8,7 @@
 //  边界：
 //  - 只读 `NotificationPreferences`（开关）与系统授权状态；不持有任何业务状态。
 //  - 中心可注入（`UserNotificationCenterClient`）：单测用假实现，不弹真实通知。
-//  - 同一事件重复回调按 dedupeKey 幂等（一次会话内只发一次）。
+//  - 同一事件在短窗口内重复回调按 dedupeKey 去重（窗口外再次触发正常发送）。
 //  - 前台展示委托：实现 willPresent，至少出 banner，避免前台完全静默。
 //
 
@@ -77,17 +77,26 @@ final class NotificationService {
     private let defaults: UserDefaults
     /// 前台展示委托必须强持有：UNUserNotificationCenter.delegate 是 weak。
     private let presentationDelegate = NotificationPresentationDelegate()
-    /// 已发过的 dedupeKey（一次会话内幂等；进程重启后重新计数）。
-    private var deliveredKeys: Set<String> = []
+    /// 同一 dedupeKey 的去重窗口：窗口内的重复回调视为同一次事件的重复上报，只发一次；
+    /// 窗口外再次触发 = 用户真实的每一次新事件，必须正常发送。
+    private let dedupeWindow: TimeInterval
+    /// 各 dedupeKey 最近一次发送的时刻（只保留窗口内的条目，随发送自动修剪）。
+    private var lastDeliveredAt: [String: Date] = [:]
+    /// 当前时间来源（单测注入可控时钟；生产用 `Date.init`）。
+    private let now: () -> Date
 
     init(
         center: (any UserNotificationCenterClient)? = nil,
-        defaults: UserDefaults = .standard
+        defaults: UserDefaults = .standard,
+        dedupeWindow: TimeInterval = 2,
+        now: @escaping () -> Date = Date.init
     ) {
         // 默认实现在 init 内构造：默认参数在非隔离上下文求值，不能直接 new 受 MainActor 隔离的类型。
         let center = center ?? SystemUserNotificationCenter()
         self.center = center
         self.defaults = defaults
+        self.dedupeWindow = dedupeWindow
+        self.now = now
         NotificationPreferences.registerDefaults(defaults)
         center.delegate = presentationDelegate
     }
@@ -184,14 +193,20 @@ final class NotificationService {
             isEnabled: isEnabled(event),
             authorizationStatus: authorizationStatus
         ) else { return }
-        guard !deliveredKeys.contains(dedupeKey) else { return }
+        // 短窗口去重：只合并「同一次事件被重复回调」，不吞掉用户之后的再次触发。
+        let timestamp = now()
+        lastDeliveredAt = lastDeliveredAt.filter { timestamp.timeIntervalSince($0.value) < dedupeWindow }
+        guard lastDeliveredAt[dedupeKey] == nil else { return }
+        lastDeliveredAt[dedupeKey] = timestamp
 
-        deliveredKeys.insert(dedupeKey)
         do {
-            try await center.add(title: title, body: body, identifier: "tingfi.\(dedupeKey)")
+            // identifier 每次唯一：同 key 的新通知不会把上一条顶掉。
+            let identifier = "tingfi.\(event.rawValue).\(UUID().uuidString)"
+            try await center.add(title: title, body: body, identifier: identifier)
             AppLog.info(.general, "🔔 本地通知已发送：\(event.rawValue)")
         } catch {
-            deliveredKeys.remove(dedupeKey)
+            // 发送失败回滚去重记录，允许立即重试（保持原有行为）。
+            lastDeliveredAt.removeValue(forKey: dedupeKey)
             AppLog.error(.general, "本地通知发送失败（\(event.rawValue)）：\(error)")
         }
     }
