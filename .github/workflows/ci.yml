@@ -11,10 +11,11 @@ on:
 permissions:
   contents: read
 
-# 同一分支连推只保留最新一次 run（旧 run 取消），避免密集 push 并行跑多份占满 runner。
+# 同一 ref 串行排队：新 run 等前一个跑完，不取消在跑的 run。
+# 取消会把 runner 工作区留在半截状态，导致后续 Set up job 失败（2026-12-02 双会话抢跑实发）。
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 # runner 选型（安全口径）：tingfi 是公开仓库，pull_request 一律走 GitHub 托管
 # runner；只有 push 到 main 才走自托管（xmini）。否则任何人开 PR 都能在本机执行代码。
