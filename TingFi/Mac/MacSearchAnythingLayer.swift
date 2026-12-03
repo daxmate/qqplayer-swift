@@ -84,6 +84,9 @@ struct MacSearchAnythingLayer: View {
     /// App 强调色（选中高亮用；macOS 上 Color.accentColor 跟随系统而非 App tint）
     /// 分片：跨文件可见（原 private）
     @Environment(\.appAccentColor) var appAccentColor
+    /// 外观（行选中块深浅两档，读 MacRowSelectionMetrics）
+    /// 分片：跨文件可见（原 private 在 +Rows 分片不可见）
+    @Environment(\.colorScheme) var colorScheme
     @FocusState private var focused: Bool
 
     var body: some View {

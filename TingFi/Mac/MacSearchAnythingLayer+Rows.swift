@@ -39,11 +39,28 @@ extension MacSearchAnythingLayer {
         // 28pt 封面撑高行：上下留白 4 → 2，行高只比原图标行略高（不夸张）
         .padding(.vertical, DesignTokens.space2)
         .frame(maxWidth: .infinity, alignment: .leading)
+        // 选中态与曲库列表 / 侧栏同一套量值（内缩圆角 accent 块 + 左侧胶囊竖条；
+        // 浮层行高偏矮时竖条按 MacRowSelectionMetrics 的比例内缩即可，无需另立一档）
         .background(
-            RoundedRectangle(cornerRadius: DesignTokens.radius4)
-                .fill(isSelected ? appAccentColor.opacity(0.18) : Color.clear)
-                .padding(.horizontal, DesignTokens.space6)
+            RoundedRectangle(cornerRadius: DesignTokens.radius6, style: .continuous)
+                .fill(
+                    isSelected
+                        ? appAccentColor.opacity(MacRowSelectionMetrics.selectedOpacity(for: colorScheme))
+                        : Color.clear
+                )
+                .padding(.horizontal, MacRowSelectionMetrics.pillInsetX)
+                .padding(.vertical, MacRowSelectionMetrics.pillInsetY)
         )
+        .overlay(alignment: .leading) {
+            if isSelected {
+                Capsule()
+                    .fill(appAccentColor.opacity(MacRowSelectionMetrics.barOpacity))
+                    .frame(width: MacRowSelectionMetrics.barWidth)
+                    .padding(.leading, MacRowSelectionMetrics.pillInsetX + MacRowSelectionMetrics.barInsetX)
+                    .padding(.vertical, MacRowSelectionMetrics.pillInsetY + MacRowSelectionMetrics.barInsetY)
+                    .allowsHitTesting(false)
+            }
+        }
         .contentShape(Rectangle())
         // 双击 → 播放；单击 → 仅选中高亮。点行本身不收起浮层：只有播放 / 进歌手 / 进专辑才关。
         // 用 exclusive 组合而不是叠两个 onTapGesture：后者的命中依赖手势优先级（双击可能被

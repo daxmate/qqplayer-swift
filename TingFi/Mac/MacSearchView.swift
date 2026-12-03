@@ -100,6 +100,8 @@ struct MacSearchField: View {
 
 /// Grouped search results: 歌曲 / 专辑 / 艺术家 / 播放列表 sections in a List.
 struct MacSearchResultsView: View {
+    /// App 强调色（歌曲行自绘选中态用）
+    @Environment(\.appAccentColor) private var appAccentColor
     let results: MacSearchResults
     let activeTrackId: String?
     let isPlaying: Bool
@@ -160,6 +162,12 @@ struct MacSearchResultsView: View {
                                     artistName: artistNameResolver(track),
                                     isActive: track.stableId == activeTrackId,
                                     isPlaying: isPlaying
+                                )
+                                // 只有歌曲行有 `.tag`：选中态走统一入口，多选（⌘/Shift）
+                                // 语义由 List 原生 selection 提供，探针关掉系统实色块
+                                .macRowSelection(
+                                    isSelected: selectedSongIds.contains(track.stableId),
+                                    accent: appAccentColor
                                 )
                                 .tag(track.stableId)
                             }

@@ -34,18 +34,16 @@ struct MacSettingsView: View {
         HStack(spacing: DesignTokens.space0) {
             List(MacSettingsCatalog.Category.allCases, id: \.self, selection: $selectedCategory) { category in
                 // `Label(_:systemImage:)` 的图标不吃 `.tint`（恒为系统强调色＝蓝），
-                // 故与曲库侧栏同一做法：未选中行图标显式跟 App 强调色，选中行交给系统高亮
-                // （不覆盖前景色，否则选中态的对比色会被强调色顶掉）。
+                // 故与曲库侧栏同一做法：图标统一显式跟 App 强调色。
+                // 选中态走统一入口 `macRowSelection`（系统实色块由探针关掉，自绘浅 accent 底
+                // 上不再需要反白，强调色表达保持一致）。
                 Label {
                     Text(category.title)
                 } icon: {
-                    if category == selectedCategory {
-                        Image(systemName: category.icon)
-                    } else {
-                        Image(systemName: category.icon)
-                            .foregroundStyle(appAccentColor)
-                    }
+                    Image(systemName: category.icon)
+                        .foregroundStyle(appAccentColor)
                 }
+                .macRowSelection(isSelected: category == selectedCategory, accent: appAccentColor)
                 .tag(category)
             }
             .listStyle(.sidebar)

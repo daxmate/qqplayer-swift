@@ -303,3 +303,51 @@ final class MacRowSelectionOverlay: NSView {
         ).fill()
     }
 }
+
+// MARK: - SwiftUI 行选中态（侧栏 / 设置窗 / 搜索结果共用）
+
+/// 行选中态修饰器：内缩圆角 accent 块 + 左侧胶囊竖条 + 关系统选中实色块。
+///
+/// 为什么用 mini View 包一层：View 扩展方法拿不到 @Environment(\.colorScheme)，
+/// 而选中块深浅两档（14% / 20%）必须按外观取值，故把环境读取放进 ViewModifier。
+private struct MacRowSelectionModifier: ViewModifier {
+    let isSelected: Bool
+    let accent: Color
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content
+            .listRowBackground(
+                RoundedRectangle(cornerRadius: DesignTokens.radius6, style: .continuous)
+                    .fill(
+                        isSelected
+                            ? accent.opacity(MacRowSelectionMetrics.selectedOpacity(for: colorScheme))
+                            : Color.clear
+                    )
+                    .padding(.horizontal, MacRowSelectionMetrics.pillInsetX)
+                    .padding(.vertical, MacRowSelectionMetrics.pillInsetY)
+            )
+            .overlay(alignment: .leading) {
+                if isSelected {
+                    Capsule()
+                        .fill(accent.opacity(MacRowSelectionMetrics.barOpacity))
+                        .frame(width: MacRowSelectionMetrics.barWidth)
+                        // 竖条内缩 = 圆角块内缩 + 竖条自身内缩（不再写字面量）
+                        .padding(.leading, MacRowSelectionMetrics.pillInsetX + MacRowSelectionMetrics.barInsetX)
+                        .padding(.vertical, MacRowSelectionMetrics.pillInsetY + MacRowSelectionMetrics.barInsetY)
+                        .allowsHitTesting(false)
+                }
+            }
+            // 关掉系统选中实色块（表级、异步只设一次；见 MacTableSelectionStyle）
+            .background(MacSidebarSelectionStyleNone())
+    }
+}
+
+extension View {
+    /// 行选中态＝内缩圆角 accent 块＋左侧胶囊竖条＋关系统选中样式。
+    /// 只在 List 行内使用（底色由 .listRowBackground 提供，List 外不生效）。
+    func macRowSelection(isSelected: Bool, accent: Color) -> some View {
+        modifier(MacRowSelectionModifier(isSelected: isSelected, accent: accent))
+    }
+}

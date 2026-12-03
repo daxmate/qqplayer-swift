@@ -29,7 +29,7 @@ extension MacLibraryView {
         )
     }
 
-    /// 单行视图：只为自带 `colorScheme` 而独立成小结构
+    /// 单行视图：Label 组合 + 统一选中态入口
     /// （`MacLibraryView.swift` 有 <600 行结构预算，不往里加新成员）。
     /// 图标统一跟 App 强调色：自绘块的浅色底上不再需要反白，也保留原先的强调色表达。
     private struct SidebarRow: View {
@@ -38,8 +38,6 @@ extension MacLibraryView {
         let isSelected: Bool
         let accent: Color
 
-        @Environment(\.colorScheme) private var colorScheme
-
         var body: some View {
             Label {
                 Text(title)
@@ -47,28 +45,8 @@ extension MacLibraryView {
                 Image(systemName: systemImage)
                     .foregroundStyle(accent)
             }
-            .listRowBackground(
-                RoundedRectangle(cornerRadius: DesignTokens.radius6, style: .continuous)
-                    .fill(
-                        isSelected
-                            ? accent.opacity(MacRowSelectionMetrics.selectedOpacity(for: colorScheme))
-                            : Color.clear
-                    )
-                    .padding(.horizontal, MacRowSelectionMetrics.pillInsetX)
-                    .padding(.vertical, MacRowSelectionMetrics.pillInsetY)
-            )
-            .overlay(alignment: .leading) {
-                if isSelected {
-                    Capsule()
-                        .fill(accent.opacity(MacRowSelectionMetrics.barOpacity))
-                        .frame(width: MacRowSelectionMetrics.barWidth)
-                        .padding(.leading, 8)
-                        .padding(.vertical, 7)
-                        .allowsHitTesting(false)
-                }
-            }
-            // 关掉系统选中实色块（表级、异步只设一次；见 MacTableSelectionStyle）
-            .background(MacSidebarSelectionStyleNone())
+            // 行选中态统一走 `macRowSelection`（内缩圆角 accent 块 + 左侧胶囊竖条 + 关系统选中）
+            .macRowSelection(isSelected: isSelected, accent: accent)
         }
     }
 
