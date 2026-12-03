@@ -41,19 +41,16 @@ struct ListeningStatsView: View {
         .safeAreaInset(edge: .top, spacing: DesignTokens.space0) {
             sectionPickerHeader
         }
-        // 封面毛玻璃底：走「背景修饰器」接法，避免作为 ZStack 子节点参与布局撑宽页面。
-        // 两端都挂：macOS 中栏不铺就会露出分栏的不透明底色，与右栏玻璃割裂。
-        // 装饰底只在 iOS 存在（`ScreenSpecificBackgroundView` 不在 TingFiMac target），
-        // macOS 的回落态由窗口底兜底，这里用透明占位。
+        #if os(iOS)
+        // 封面毛玻璃底（仅 iOS）：走「背景修饰器」接法，避免作为 ZStack 子节点参与布局撑宽页面。
+        // macOS 不挂：整窗已由 MacWindowGlass 统一兜底，这里再铺一层 0.30 雾面会比右栏的 0.62 更暗，
+        // 中栏与右栏就会明显两种颜色（2026-12-03 真机回归）。macOS 中栏保持透明，跟着整窗玻璃走。
         .background {
             ArtworkGlassScreenBackground {
-                #if os(iOS)
-                    ScreenSpecificBackgroundView(screen: .stats)
-                #else
-                    Color.clear
-                #endif
+                ScreenSpecificBackgroundView(screen: .stats)
             }
         }
+        #endif
         .navigationTitle("stats_title".localized)
         .statsInlineNavigationTitle()
         .task {
