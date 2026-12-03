@@ -212,4 +212,70 @@ struct LyricAlignmentAlignerTests {
         #expect(abs(Double(result.matchedCharacters) / Double(result.characterCount) - 0.6) < 0.0001)
         #expect(!result.warnings.contains { $0.contains("低质判据触发") })
     }
+
+    // MARK: - P0-3 最短可读时长与后推
+
+    @Test("连续短行：0.2s 闪烁被后推到 ≥0.8s，且严格单调")
+    func shortHitsPushForward() throws {
+        let lines = [line("甲乙", 0), line("丙丁", 0.2), line("戊己", 0.4)]
+        let tokens = [
+            token("甲乙", 0, 0.2),
+            token("丙丁", 0.2, 0.4),
+            token("戊己", 0.4, 0.6),
+        ]
+
+        let result = try LyricAlignmentAligner.align(
+            lines: lines,
+            tokens: tokens,
+            duration: 30,
+            simplifyChinese: false
+        )
+
+        for index in result.lines.indices {
+            let current = result.lines[index]
+            if index > 0 {
+                #expect(current.start >= result.lines[index - 1].end - 0.001)
+            }
+            #expect(current.end - current.start >= 0.8 - 0.001)
+        }
+    }
+
+    @Test("超长行：ASR 只命中开头 0.5s，输出仍给足 0.8s")
+    func longLineGetsMinimumDisplayDuration() throws {
+        let text = "天地玄黄宇宙洪荒日月盈昃辰宿列张寒来暑往秋收冬藏"
+        let result = try LyricAlignmentAligner.align(
+            lines: [line(text, 0)],
+            tokens: [token(text, 0, 0.5)],
+            duration: 30,
+            simplifyChinese: false
+        )
+
+        #expect(result.lines.count == 1)
+        #expect(result.lines[0].end - result.lines[0].start >= 0.8 - 0.001)
+    }
+
+    @Test("末段密集：受 duration limit 截断，不越过结尾")
+    func denseTailClampsToDuration() throws {
+        let lines = [line("甲乙", 8.6), line("丙丁", 8.8), line("戊己", 9.0)]
+        let tokens = [
+            token("甲乙", 9.0, 9.2),
+            token("丙丁", 9.2, 9.4),
+            token("戊己", 9.4, 9.6),
+        ]
+
+        let result = try LyricAlignmentAligner.align(
+            lines: lines,
+            tokens: tokens,
+            duration: 9.5,
+            simplifyChinese: false
+        )
+
+        for index in result.lines.indices {
+            #expect(result.lines[index].start <= 9.5 + 0.001)
+            #expect(result.lines[index].end <= 9.5 + 0.001)
+            if index > 0 {
+                #expect(result.lines[index].start >= result.lines[index - 1].end - 0.001)
+            }
+        }
+    }
 }
