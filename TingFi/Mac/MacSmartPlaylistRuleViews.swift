@@ -109,6 +109,7 @@ struct MacSmartPlaylistRuleDetailView: View {
             content
         }
         .onAppear { loadTracks() }
+        .onChange(of: rule) { _, _ in loadTracks() }
         .onDisappear { loadTask?.cancel() }
         .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in
             loadTracks()
