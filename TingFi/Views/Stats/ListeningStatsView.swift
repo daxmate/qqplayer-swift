@@ -29,7 +29,7 @@ struct ListeningStatsView: View {
             .frame(maxWidth: 960, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .safeAreaInset(edge: .top, spacing: 0) {
+        .safeAreaInset(edge: .top, spacing: DesignTokens.space0) {
             sectionPickerHeader
         }
         #if os(iOS)
@@ -61,7 +61,7 @@ struct ListeningStatsView: View {
 
     /// 分段切换固定在页头，避免上卷内容钻到 macOS 叠加标题下方。
     private var sectionPickerHeader: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: DesignTokens.space0) {
             Picker(selection: $model.section) {
                 Text("stats_overview".localized)
                     .tag(ListeningStatsModel.Section.overview)
@@ -74,7 +74,7 @@ struct ListeningStatsView: View {
             .labelsHidden()
             .frame(maxWidth: 320, alignment: .leading)
 
-            Spacer(minLength: 0)
+            Spacer(minLength: DesignTokens.space0)
         }
         .padding(.horizontal, DesignTokens.space16)
         .padding(.vertical, DesignTokens.space8)
