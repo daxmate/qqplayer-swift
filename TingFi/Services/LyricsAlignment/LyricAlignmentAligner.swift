@@ -64,8 +64,10 @@ struct LyricAlignmentAligner {
     static let offsetLimitMAD: TimeInterval = 0.4
     /// 常数偏移的最少样本行数。
     static let minOffsetSamples = 3
-    /// 一行歌词的最短显示时长（秒）。
+    /// 内部估算用的最短时长（秒）：只用于插值/估算，不是最终输出下限。
     static let minLineDuration: TimeInterval = 0.2
+    /// 最终输出的最小可读行时长（秒）：冲突时后续行整体后推。
+    static let minDisplayDuration: TimeInterval = 0.8
     /// 无先验时估计每字时长的经验值（秒/字），用于估算行跨度。
     static let estimatedSecondsPerCharacter: TimeInterval = 0.22
 
@@ -185,10 +187,10 @@ struct LyricAlignmentAligner {
         for index in lines.indices {
             var start = max(starts[index] ?? previousEnd, previousEnd)
             if start > limit { start = limit }
-            var end = ends[index] ?? (start + minLineDuration)
-            if end < start + minLineDuration, start + minLineDuration <= limit {
-                end = start + minLineDuration
-            }
+            var end = ends[index] ?? (start + minDisplayDuration)
+            // 可读时长下限：冲突时后续行后推，而不是把行压成 0.2s（limit 边界除外）。
+            let minimumEnd = min(start + minDisplayDuration, limit)
+            if end < minimumEnd { end = minimumEnd }
             end = min(max(end, start), limit)
             aligned.append(
                 AlignedLyricLine(
