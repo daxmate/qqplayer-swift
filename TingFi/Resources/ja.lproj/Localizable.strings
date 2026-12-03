@@ -965,6 +965,7 @@
 "sync_source_all_library" = "ライブラリ全体";
 "sync_source_smart_group" = "スマートプレイリスト";
 "sync_run_pick_tracks" = "曲を選択";
+"sync_run_pick_tracks_hint" = "プレイリストをダブルクリックすると曲を選択できます。チェックすると一括同期します";
 "sync_run_smart_selected" = "%d / %d 選択中";
 "sync_run_smart_snapshot_badge" = "スナップショット";
 "sync_run_library_row_title" = "ライブラリ全体";

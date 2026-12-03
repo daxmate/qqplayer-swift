@@ -38,6 +38,11 @@ extension MacSyncRunSection {
                     peerSummaryRow
                 }
                 contentModePicker
+                if content.selectionMode == .playlists {
+                    Text("sync_run_pick_tracks_hint".localized)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 switch content.selectionMode {
                 case .library:
                     libraryRow
@@ -199,7 +204,7 @@ extension MacSyncRunSection {
     /// 曲目展开成相对路径存进 `SyncCollectionSelection.playlistBundle`，之后源的动态
     /// 变化**不跟随**（用户拍板：动态 → 快照）。行内「已选 n/N」的 n = 快照条数、
     /// N = 该源当前曲目数，两者不等就说明源变了而快照没变；「快照」徽标提示这份选择
-    /// 已定版。仍保留「挑选歌曲」入口（要精挑细选就走单曲级）。
+    /// 已定版。要精挑细选可双击该行（进单曲级）。
     private var smartSources: [SyncBrowseSourceOption] {
         content.browseSources.filter(\.isSmart)
     }
@@ -214,21 +219,28 @@ extension MacSyncRunSection {
                     .foregroundStyle(.secondary)
                 ForEach(sources) { option in
                     HStack(spacing: DesignTokens.space8) {
-                        Toggle(isOn: smartSourceBinding(option.ref)) {
-                            HStack(spacing: DesignTokens.space8) {
-                                Image(systemName: smartIconName(option))
-                                    .foregroundStyle(.secondary)
-                                    .frame(width: 16)
-                                Text(option.title)
-                                Text("smart_songs_count".localized(with: option.trackCount))
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                smartSnapshotBadge(option)
-                            }
+                        // 勾选框单点即切换（不再把标题当 Toggle label，避免双击误触发勾选）。
+                        Toggle("", isOn: smartSourceBinding(option.ref))
+                            .toggleStyle(.checkbox)
+                            .labelsHidden()
+                        HStack(spacing: DesignTokens.space8) {
+                            Image(systemName: smartIconName(option))
+                                .foregroundStyle(.secondary)
+                                .frame(width: 16)
+                            Text(option.title)
+                            Text("smart_songs_count".localized(with: option.trackCount))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            smartSnapshotBadge(option)
                         }
-                        .toggleStyle(.checkbox)
+                        .contentShape(Rectangle())
+                        .onTapGesture(count: 2) { content.pickTracks(in: option.ref) }
+                        .onTapGesture { toggleRowSelection(option.ref) }
                         Spacer(minLength: DesignTokens.space0)
-                        pickTracksButton(option.ref)
+                        if smartSnapshotBusyID == option.ref.id {
+                            ProgressView()
+                                .controlSize(.small)
+                        }
                     }
                 }
                 if let notice = smartSourceNotice {
@@ -251,29 +263,59 @@ extension MacSyncRunSection {
                 }
                 ForEach(content.playlistOptions) { option in
                     HStack(spacing: DesignTokens.space8) {
-                        Toggle(isOn: playlistBinding(option.id)) {
-                            HStack(spacing: DesignTokens.space8) {
-                                Text(option.title)
-                                Text("sync_run_songs_count".localized(with: option.trackCount))
+                        Toggle("", isOn: playlistBinding(option.id))
+                            .toggleStyle(.checkbox)
+                            .labelsHidden()
+                        HStack(spacing: DesignTokens.space8) {
+                            Text(option.title)
+                            Text("sync_run_songs_count".localized(with: option.trackCount))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            // 2026-11-16 P0：勾选后行内即时反馈（不新增文案键）。
+                            if content.selectedPlaylistIDs.contains(option.id) {
+                                Image(systemName: "checkmark.circle.fill")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                // 2026-11-16 P0：勾选后行内即时反馈（不新增文案键）。
-                                if content.selectedPlaylistIDs.contains(option.id) {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .font(.caption)
-                                        .foregroundStyle(accentColor)
-                                        .accessibilityHidden(true)
-                                }
+                                    .foregroundStyle(accentColor)
+                                    .accessibilityHidden(true)
                             }
                         }
-                        .toggleStyle(.checkbox)
+                        .contentShape(Rectangle())
+                        .onTapGesture(count: 2) { pickTracksRow(option.id) }
+                        .onTapGesture { content.togglePlaylist(option.id) }
                         Spacer(minLength: DesignTokens.space0)
-                        if let ref = SyncBrowseSourceRef.parse(id: option.id) {
-                            pickTracksButton(ref)
-                        }
                     }
                 }
             }
+        }
+    }
+
+    // MARK: - 行交互（单击勾选 / 双击挑歌）
+
+    /// 行主体单击 = 勾选切换（智能源 = 快照取数；歌单 = 直接切换）。
+    private func toggleRowSelection(_ ref: SyncBrowseSourceRef) {
+        if ref.kind == .smart {
+            toggleSmartSnapshot(ref)
+        } else {
+            content.togglePlaylist(ref.id)
+        }
+    }
+
+    /// 双击歌单行 = 进入单曲级并选好来源（原来的「挑选歌曲」按钮）。
+    private func pickTracksRow(_ id: String) {
+        guard let ref = SyncBrowseSourceRef.parse(id: id) else { return }
+        content.pickTracks(in: ref)
+    }
+
+    /// 智能源整组勾选：异步取快照，busy 只在本次操作期间显示（View 的 `@State`）。
+    /// 空结果 / 失败由模型返回既有提示键，这里只负责展示与收尾。
+    private func toggleSmartSnapshot(_ ref: SyncBrowseSourceRef) {
+        guard smartSnapshotBusyID == nil else { return }
+        smartSnapshotBusyID = ref.id
+        smartSourceNotice = nil
+        Task { @MainActor in
+            let notice = await content.toggleSmartSource(ref)
+            if smartSnapshotBusyID == ref.id { smartSnapshotBusyID = nil }
+            smartSourceNotice = notice
         }
     }
 
@@ -289,7 +331,7 @@ extension MacSyncRunSection {
             get: { content.isSmartSourceSelected(ref.id) },
             set: { isOn in
                 guard isOn != content.isSmartSourceSelected(ref.id) else { return }
-                smartSourceNotice = content.toggleSmartSource(ref)
+                toggleSmartSnapshot(ref)
             }
         )
     }
@@ -314,18 +356,6 @@ extension MacSyncRunSection {
                 .background(Color.gray.opacity(0.14), in: Capsule())
                 .foregroundStyle(.secondary)
         }
-    }
-
-    /// 下钻入口：切到单曲级 + 把该来源设为当前来源（已勾选的歌全部保留）。
-    /// 2026-11-16：链接样式改强调色（`accentColor`）——跟随用户在设置里选的强调色，
-    /// 不再固定系统链接蓝。
-    private func pickTracksButton(_ ref: SyncBrowseSourceRef) -> some View {
-        Button("sync_run_pick_tracks".localized) {
-            content.pickTracks(in: ref)
-        }
-        .buttonStyle(.plain)
-        .font(.caption)
-        .foregroundStyle(accentColor)
     }
 
     private func playlistBinding(_ id: String) -> Binding<Bool> {

@@ -78,13 +78,15 @@ final class MacSyncContentModel: ObservableObject {
     private(set) var direction: SyncTransferDirection?
     /// 本次内容会话的代号：切换方向 / 重建数据源即自增，**过期响应一律丢弃**
     /// （对端的响应可能晚于用户的下一步操作到达）。
-    private var generation = 0
+    /// 内容代际：方向切换 / 关闭面板递增，异步结果据此丢弃（扩展亦读）。
+    private(set) var generation = 0
     private var trackOffset = 0
     private var searchGate = SyncUISearchGate()
     private var localFacts: SyncUILibraryFacts = .empty
     let local: MacSyncLocalContentProvider
-    private var peer: MacSyncPeerContentProvider?
-    private var loadTask: Task<Void, Never>?
+    private(set) var peer: MacSyncPeerContentProvider?
+    /// 在途内容加载（扩展里的智能源快照取数前要取消它，故对本模块可读）。
+    private(set) var loadTask: Task<Void, Never>?
     /// 对端摘要请求句柄（审计 L6：修复前只有歌单/曲目两条存入 loadTask，摘要靠
     /// generation 丢弃结果——不对称，取消时也照应不到）
     private var summaryTask: Task<Void, Never>?
@@ -401,7 +403,7 @@ final class MacSyncContentModel: ObservableObject {
     /// 曲库根不存在 → `SyncHostCenter` 未接线）→ `.libraryUnavailable`；否则（没连上）
     /// → `.notConnected`。两件事事实源不同（前者事实是「连上了」，后者是「没连上」），
     /// 合并会把「库不可用」误报成「没连上」（2026-09-28 用户报告的形状）。
-    private func peerContentUnavailableError() -> SyncUIPeerContentError {
+    func peerContentUnavailableError() -> SyncUIPeerContentError {
         hostCenter.connectedPeer != nil && hostCenter.activeSession == nil
             ? .libraryUnavailable
             : .notConnected

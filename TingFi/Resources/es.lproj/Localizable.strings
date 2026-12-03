@@ -965,6 +965,7 @@
 "sync_source_all_library" = "Biblioteca completa";
 "sync_source_smart_group" = "Listas inteligentes";
 "sync_run_pick_tracks" = "Seleccionar canciones";
+"sync_run_pick_tracks_hint" = "Haz doble clic en una lista para elegir canciones; márcala para sincronizar toda la lista";
 "sync_run_smart_selected" = "%d de %d seleccionadas";
 "sync_run_smart_snapshot_badge" = "Instantánea";
 "sync_run_library_row_title" = "Biblioteca completa";

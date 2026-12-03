@@ -105,6 +105,8 @@ struct MacSyncRunSection: View {
     /// 智能源勾选的行内提示（nil = 无提示）。P1b：由 `toggleSmartSource` 返回、
     /// 视图自己持有——不进 `MacSyncContentModel` 的发布状态（迁移棘轮：不新增 @Published）。
     @State var smartSourceNotice: String?
+    /// 智能源快照取数中的行标识（nil = 空闲）。只做行内进度展示，不进模型发布状态。
+    @State var smartSnapshotBusyID: String?
 
     // MARK: - 设备页状态（原 `MacSyncCenterView`；拆分后仍由本类型持有 = 唯一观察者）
 
