@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T14:13:56Z",
+  "updated_at": "2026-12-03T15:03:22Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -53,9 +53,9 @@
     },
     "CHANGELOG.md": {
       "role": "index",
-      "sha256": "9f84d8fc213e01668b0971d97b648765c9d9ffcfe6252bfef071e947ac23db84",
-      "size": 38951,
-      "normalized_sha256": "9f84d8fc213e01668b0971d97b648765c9d9ffcfe6252bfef071e947ac23db84"
+      "sha256": "053ad50eb3e52cdd577232e0c3811a0550222b0574777a9151d6b63f72360cc7",
+      "size": 39457,
+      "normalized_sha256": "053ad50eb3e52cdd577232e0c3811a0550222b0574777a9151d6b63f72360cc7"
     },
     "LICENSE": {
       "role": "index",
@@ -5978,9 +5978,9 @@
     },
     "TingFi.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "855a728c14104f06d46eed4f37b66c48cf9133c594becdc0cbb47b7fb71eb7ea",
+      "sha256": "bd6f3e1de11859a6fa18f61784c9393123e4a1b611e66f91abf56161aa7892d6",
       "size": 222583,
-      "normalized_sha256": "855a728c14104f06d46eed4f37b66c48cf9133c594becdc0cbb47b7fb71eb7ea"
+      "normalized_sha256": "bd6f3e1de11859a6fa18f61784c9393123e4a1b611e66f91abf56161aa7892d6"
     },
     "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -12140,9 +12140,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "80b71bae34aec3a4d8413b6d6feabee276a5325831130d25b707b59ab07458e0",
-      "size": 541543,
-      "normalized_sha256": "80b71bae34aec3a4d8413b6d6feabee276a5325831130d25b707b59ab07458e0"
+      "sha256": "0edcd07e398e33e01b44f1c463502332c849904d4355fe076d049d947fc4f139",
+      "size": 541595,
+      "normalized_sha256": "0edcd07e398e33e01b44f1c463502332c849904d4355fe076d049d947fc4f139"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12260,9 +12260,9 @@
     },
     "scripts/build-app.sh": {
       "role": "index",
-      "sha256": "7ce6fbcfce281ad534a2022914aff0a85a53e3c071ff8b18dada8b8cad481fda",
-      "size": 14983,
-      "normalized_sha256": "7ce6fbcfce281ad534a2022914aff0a85a53e3c071ff8b18dada8b8cad481fda"
+      "sha256": "b53e12db991f37a63ce18302fa5153981dc8293ef13b077a1a39cdc699d0807d",
+      "size": 15181,
+      "normalized_sha256": "b53e12db991f37a63ce18302fa5153981dc8293ef13b077a1a39cdc699d0807d"
     },
     "scripts/bump-version.sh": {
       "role": "index",
