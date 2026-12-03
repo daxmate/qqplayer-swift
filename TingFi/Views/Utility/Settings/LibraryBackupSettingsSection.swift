@@ -7,7 +7,7 @@
 //  四个入口：导出资料库（JSON）/ 导入资料库 / 完整数据库备份 / 从备份恢复。
 //
 //  本视图只做入口、确认与结果提示；读库 / 合并 / SQLite backup 全部在 Service
-//  （后台任务执行），视图层不触碰 DatabaseManager。
+//  （后台任务执行），视图层不直接访问数据层。
 //
 
 import SwiftUI
@@ -173,16 +173,12 @@ struct LibraryBackupSettingsSection: View {
                     .appendingPathComponent(UUID().uuidString, isDirectory: true)
                 try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
                 let url = directory.appendingPathComponent(LibraryBackupDatabaseService.defaultFileName())
-                let bytes = try LibraryBackupDatabaseService.snapshot(to: url)
-                let size = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+                try LibraryBackupDatabaseService.snapshot(to: url)
                 await MainActor.run {
                     isBusy = false
+                    busyLabel = ""
                     shareURL = url
                     isShowingShareSheet = true
-                    presentResult(
-                        title: "library_backup_done_title".localized,
-                        message: "library_full_backup_done_message".localized(with: size)
-                    )
                 }
             } catch {
                 await MainActor.run {
