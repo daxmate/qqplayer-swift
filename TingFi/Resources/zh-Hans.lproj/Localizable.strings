@@ -1565,6 +1565,7 @@
 "smart_rule_edit" = "编辑";
 "smart_rule_delete" = "删除";
 "smart_rule_delete_confirm_title" = "删除这个智能歌单？";
+"smart_rule_missing" = "这个智能歌单已不存在";
 "smart_rule_name_placeholder" = "名称";
 "smart_rule_untitled" = "未命名智能歌单";
 "smart_rule_add_condition" = "添加条件";

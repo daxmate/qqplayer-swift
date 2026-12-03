@@ -63,7 +63,9 @@ extension MacLibraryView {
                 // 选中的用户歌单可能已被删除 → 纯函数口径优雅回退（不崩、不留空白）
                 selection = MacLibrarySelection.resolved(
                     selection,
-                    availableUserPlaylistIds: Set(snapshot.playlists.compactMap(\.id))
+                    availableUserPlaylistIds: Set(snapshot.playlists.compactMap(\.id)),
+                    // 自定义智能歌单同样按规则 id 校验：规则被删 → 回退（P1-B6 补漏）
+                    availableSmartRuleIds: Set(smartRules.map(\.id))
                 )
                 loadError = nil
             case .failure(let error):

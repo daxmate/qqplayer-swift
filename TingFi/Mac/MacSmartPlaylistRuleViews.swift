@@ -188,6 +188,13 @@ struct MacSmartPlaylistRuleDetailView: View {
 
 // MARK: - 编辑器
 
+/// 规则编辑器弹出目标（`rule == nil` = 新建）。
+/// 每次呈现都重新分配 `id`，`sheet(item:)` 才能在同一规则上连续编辑。
+struct MacSmartRuleEditorTarget: Identifiable {
+    let id = UUID()
+    let rule: SmartPlaylistRule?
+}
+
 struct MacSmartPlaylistRuleEditorSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var name: String

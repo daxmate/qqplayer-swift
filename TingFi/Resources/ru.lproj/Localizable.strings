@@ -1556,6 +1556,7 @@
 "smart_rule_edit" = "Изменить";
 "smart_rule_delete" = "Удалить";
 "smart_rule_delete_confirm_title" = "Удалить этот умный плейлист?";
+"smart_rule_missing" = "Этого умного плейлиста больше не существует";
 "smart_rule_name_placeholder" = "Название";
 "smart_rule_untitled" = "Умный плейлист без названия";
 "smart_rule_add_condition" = "Добавить условие";

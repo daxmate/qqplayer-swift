@@ -16,6 +16,7 @@ extension Localized {
     static var smartRuleEdit: String { "smart_rule_edit".localized }
     static var smartRuleDelete: String { "smart_rule_delete".localized }
     static var smartRuleDeleteConfirmTitle: String { "smart_rule_delete_confirm_title".localized }
+    static var smartRuleMissing: String { "smart_rule_missing".localized }
     static var smartRuleNamePlaceholder: String { "smart_rule_name_placeholder".localized }
     static var smartRuleUntitled: String { "smart_rule_untitled".localized }
     static var smartRuleAddCondition: String { "smart_rule_add_condition".localized }

@@ -1885,6 +1885,7 @@
 "smart_rule_edit" = "編輯";
 "smart_rule_delete" = "刪除";
 "smart_rule_delete_confirm_title" = "刪除這個智慧歌單？";
+"smart_rule_missing" = "這個智慧歌單已不存在";
 "smart_rule_name_placeholder" = "名稱";
 "smart_rule_untitled" = "未命名智慧歌單";
 "smart_rule_add_condition" = "新增條件";

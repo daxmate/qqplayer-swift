@@ -52,7 +52,8 @@ extension MacLibraryView {
                     isSelected: selection == .recommendations
                 )
                 .tag(MacLibrarySelection.recommendations)
-                // 智能列表（自动歌单）：条目与顺序全部来自 `SmartPlaylistKind` 单一事实源
+                // 智能歌单（自动歌单）：内置条目与顺序来自 `SmartPlaylistKind` 单一事实源；
+                // 其后追加用户自定义规则（P1-B6 补漏：Mac 侧可新建 / 编辑 / 删除 / 查看）。
                 Section {
                     ForEach(SmartPlaylistKind.allCases) { kind in
                         sidebarRow(
@@ -62,8 +63,39 @@ extension MacLibraryView {
                         )
                         .tag(MacLibrarySelection.smartPlaylist(kind))
                     }
+                    ForEach(smartRules) { rule in
+                        sidebarRow(
+                            rule.trimmedName.isEmpty ? Localized.smartRuleUntitled : rule.trimmedName,
+                            systemImage: "line.3.horizontal.decrease.circle",
+                            isSelected: selection == .smartPlaylistRule(rule.id)
+                        )
+                        .tag(MacLibrarySelection.smartPlaylistRule(rule.id))
+                        .contextMenu {
+                            Button {
+                                smartRuleEditorTarget = MacSmartRuleEditorTarget(rule: rule)
+                            } label: {
+                                Label(Localized.smartRuleEdit, systemImage: "pencil")
+                            }
+                            Button(role: .destructive) {
+                                smartRulePendingDelete = rule
+                            } label: {
+                                Label(Localized.smartRuleDelete, systemImage: "trash")
+                            }
+                        }
+                    }
                 } header: {
-                    Text("mac_sidebar_smart_playlists".localized)
+                    HStack(spacing: DesignTokens.space4) {
+                        Text("mac_sidebar_smart_playlists".localized)
+                        Spacer()
+                        Button {
+                            smartRuleEditorTarget = MacSmartRuleEditorTarget(rule: nil)
+                        } label: {
+                            Image(systemName: "plus")
+                        }
+                        .buttonStyle(.borderless)
+                        .help(Localized.smartRuleNew)
+                        .accessibilityLabel(Localized.smartRuleNew)
+                    }
                 }
                 // 我的列表（用户自建歌单）：标题行带「+ 新建」
                 Section {
@@ -136,6 +168,23 @@ extension MacLibraryView {
         } message: {
             Text(sidebarCreateError ?? "")
         }
+        .sheet(item: $smartRuleEditorTarget) { target in
+            MacSmartPlaylistRuleEditorSheet(rule: target.rule) { saved in
+                saveSmartRule(saved)
+            }
+        }
+        .alert(Localized.smartRuleDeleteConfirmTitle, isPresented: smartRuleDeleteConfirmBinding) {
+            Button(Localized.smartRuleDelete, role: .destructive) {
+                if let rule = smartRulePendingDelete {
+                    deleteSmartRule(rule)
+                }
+                smartRulePendingDelete = nil
+            }
+            Button(Localized.smartRuleCancel, role: .cancel) {
+                smartRulePendingDelete = nil
+            }
+        }
+        .onAppear { reloadSmartRules() }
         // 玻璃生效时剥离侧栏列自带的系统背板（见 MacSidebarMaterialStripper）：
         // macOS 26+ 整列由 `NSGlassEffectView` 包住内容（盖在整窗玻璃上就是米白面板 + 圆角硬边），
         // 隐藏无效、删了会带走内容 → 做法是「**摘玻璃、不换列**」：把内容搬进铺满列的普通容器，
@@ -176,5 +225,53 @@ extension MacLibraryView {
             get: { sidebarCreateError != nil },
             set: { if !$0 { sidebarCreateError = nil } }
         )
+    }
+
+    // MARK: - 自定义智能歌单规则（P1-B6 补漏）
+
+    /// 规则删除确认弹窗开关（smartRulePendingDelete 非 nil = 显示）。
+    private var smartRuleDeleteConfirmBinding: Binding<Bool> {
+        Binding(
+            get: { smartRulePendingDelete != nil },
+            set: { if !$0 { smartRulePendingDelete = nil } }
+        )
+    }
+
+    /// 规则唯一读写路径：SmartPlaylistRuleStore（App Support JSON，不建表）。
+    /// 与 MacPlaylistListView.reloadSmartRules() 同一条路径；加载后按同一口径回退选中项。
+    private func reloadSmartRules() {
+        let rules = SmartPlaylistRuleStore.load(from: SmartPlaylistRuleStore.defaultURL())
+        smartRules = rules
+        selection = MacLibrarySelection.resolved(
+            selection,
+            availableUserPlaylistIds: Set(playlists.compactMap { $0.id }),
+            availableSmartRuleIds: Set(rules.map { $0.id })
+        )
+    }
+
+    /// 保存规则（新建 / 编辑共用 upserting）：成功立即刷新并选中；失败提示，不静默。
+    private func saveSmartRule(_ rule: SmartPlaylistRule) {
+        let url = SmartPlaylistRuleStore.defaultURL()
+        let updated = SmartPlaylistRuleStore.upserting(rule, into: SmartPlaylistRuleStore.load(from: url))
+        guard SmartPlaylistRuleStore.save(updated, to: url) else {
+            sidebarCreateError = "failed_to_save".localized
+            return
+        }
+        smartRules = updated
+        selection = .smartPlaylistRule(rule.id)
+    }
+
+    /// 删除规则：成功立即刷新；被删规则正被选中时回退到 fallback（不崩、不留白）。
+    private func deleteSmartRule(_ rule: SmartPlaylistRule) {
+        let url = SmartPlaylistRuleStore.defaultURL()
+        let updated = SmartPlaylistRuleStore.removing(id: rule.id, from: SmartPlaylistRuleStore.load(from: url))
+        guard SmartPlaylistRuleStore.save(updated, to: url) else {
+            sidebarCreateError = "failed_to_save".localized
+            return
+        }
+        smartRules = updated
+        if case let .smartPlaylistRule(id) = selection, id == rule.id {
+            selection = .fallback
+        }
     }
 }

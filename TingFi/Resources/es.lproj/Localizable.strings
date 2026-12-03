@@ -1561,6 +1561,7 @@
 "smart_rule_edit" = "Editar";
 "smart_rule_delete" = "Eliminar";
 "smart_rule_delete_confirm_title" = "¿Eliminar esta lista inteligente?";
+"smart_rule_missing" = "Esta lista inteligente ya no existe";
 "smart_rule_name_placeholder" = "Nombre";
 "smart_rule_untitled" = "Lista inteligente sin título";
 "smart_rule_add_condition" = "Añadir condición";

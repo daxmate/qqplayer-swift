@@ -93,6 +93,11 @@ struct MacLibraryView: View {
     @State var newPlaylistName = ""
     /// 新建歌单失败提示（与 MacPlaylistListView 同款）
     @State var sidebarCreateError: String?
+    /// 用户自定义智能歌单规则快照（侧栏规则区 / 内容区共用；读写全走 SmartPlaylistRuleStore）
+    @State var smartRules: [SmartPlaylistRule] = []
+    /// 规则编辑器弹出目标 / 待删除规则（nil = 对应弹层关闭）
+    @State var smartRuleEditorTarget: MacSmartRuleEditorTarget?
+    @State var smartRulePendingDelete: SmartPlaylistRule?
     /// 索引中增量刷新任务（防抖）
     @State private var libraryRefreshTask: Task<Void, Never>?
     /// 曲库全量重载任务句柄（审计 M2：四表读移出主线程，prev 同名任务作废）

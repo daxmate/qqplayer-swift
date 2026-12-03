@@ -1561,6 +1561,7 @@
 "smart_rule_edit" = "Edit";
 "smart_rule_delete" = "Delete";
 "smart_rule_delete_confirm_title" = "Delete this smart playlist?";
+"smart_rule_missing" = "This smart playlist no longer exists";
 "smart_rule_name_placeholder" = "Name";
 "smart_rule_untitled" = "Untitled Smart Playlist";
 "smart_rule_add_condition" = "Add Condition";

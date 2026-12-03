@@ -1561,6 +1561,7 @@
 "smart_rule_edit" = "編集";
 "smart_rule_delete" = "削除";
 "smart_rule_delete_confirm_title" = "このスマートプレイリストを削除しますか？";
+"smart_rule_missing" = "このスマートプレイリストはもう存在しません";
 "smart_rule_name_placeholder" = "名前";
 "smart_rule_untitled" = "名称未設定のスマートプレイリスト";
 "smart_rule_add_condition" = "条件を追加";

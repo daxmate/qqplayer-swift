@@ -40,6 +40,17 @@ extension MacLibraryView {
             case let .smartPlaylist(kind):
                 // 自动歌单详情：复用既有 `MacSmartPlaylistDetailView`（不另立第二份实现）
                 MacSmartPlaylistDetailView(kind: kind)
+            case let .smartPlaylistRule(id):
+                // 用户自定义智能歌单：复用 MacSmartPlaylistRuleDetailView（P1-B6 已有实现）；
+                // 规则已不存在（如别处删除）→ 空态 + 返回，不留白。
+                if let rule = smartRules.first(where: { $0.id == id }) {
+                    MacSmartPlaylistRuleDetailView(
+                        rule: rule,
+                        onExit: { selection = .section(.tracks) }
+                    )
+                } else {
+                    smartRuleMissingView
+                }
             case let .userPlaylist(id):
                 // 用户歌单详情：复用既有 `MacManualPlaylistDetailView`；
                 // 快照里找不到该 id（删除瞬间）时给出空态，不崩、不留白
@@ -54,6 +65,21 @@ extension MacLibraryView {
                 }
             }
         }
+    }
+
+    /// 自定义智能歌单的规则已不存在（如另一窗口删除）：空态 + 返回按钮，不留白。
+    private var smartRuleMissingView: some View {
+        VStack(spacing: DesignTokens.space12) {
+            Image(systemName: "questionmark.circle")
+                .font(.system(size: DesignTokens.font40))
+                .foregroundColor(.secondary)
+            Text(Localized.smartRuleMissing)
+                .font(.callout)
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+            Button(Localized.back) { selection = .section(.tracks) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     /// 一级分区内容（原五态去掉 playlists：该入口已从侧栏移除）

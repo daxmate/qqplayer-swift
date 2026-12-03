@@ -1561,6 +1561,7 @@
 "smart_rule_edit" = "편집";
 "smart_rule_delete" = "삭제";
 "smart_rule_delete_confirm_title" = "이 스마트 재생목록을 삭제할까요?";
+"smart_rule_missing" = "이 스마트 재생목록은 더 이상 존재하지 않습니다";
 "smart_rule_name_placeholder" = "이름";
 "smart_rule_untitled" = "이름 없는 스마트 재생목록";
 "smart_rule_add_condition" = "조건 추가";

@@ -43,4 +43,30 @@ struct MacLibrarySelectionTests {
         #expect(MacLibrarySelection.resolved(selection, availableUserPlaylistIds: [3, 9]) == .section(.tracks))
         #expect(MacLibrarySelection.resolved(selection, availableUserPlaylistIds: []) == MacLibrarySelection.fallback)
     }
+
+    @Test("自定义智能歌单：规则仍存在 → 原样返回")
+    func existingSmartRuleStays() {
+        let id = UUID()
+        let selection = MacLibrarySelection.smartPlaylistRule(id)
+        #expect(
+            MacLibrarySelection.resolved(selection, availableUserPlaylistIds: [], availableSmartRuleIds: [id]) == selection
+        )
+    }
+
+    @Test("自定义智能歌单：规则被删除 → 回退到一级分区（歌曲）")
+    func missingSmartRuleFallsBack() {
+        let selection = MacLibrarySelection.smartPlaylistRule(UUID())
+        #expect(
+            MacLibrarySelection.resolved(selection, availableUserPlaylistIds: [], availableSmartRuleIds: []) == .section(.tracks)
+        )
+        #expect(
+            MacLibrarySelection.resolved(selection, availableUserPlaylistIds: [], availableSmartRuleIds: []) == MacLibrarySelection.fallback
+        )
+    }
+
+    @Test("自定义智能歌单：未提供规则集 → 不校验（兼容老调用点）")
+    func smartRuleUncheckedWithoutRuleIds() {
+        let selection = MacLibrarySelection.smartPlaylistRule(UUID())
+        #expect(MacLibrarySelection.resolved(selection, availableUserPlaylistIds: []) == selection)
+    }
 }
