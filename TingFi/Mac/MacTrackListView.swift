@@ -43,8 +43,8 @@ private enum MacTrackListMetrics {
     static let durationColumnWidth = MacTrackColumnLayout.durationColumnWidth
     /// 行尾操作列宽（悬停 ♥ 槽位）
     static let actionColumnWidth = MacTrackColumnLayout.actionColumnWidth
-    /// 当前播放行底色不透明度（accent 8%）
-    static let activeRowTintOpacity: Double = 0.08
+    /// 当前播放行封面角标直径（列表行比分组行大一档）
+    static let playingBadgeSize: CGFloat = 14
     /// 专辑列在 secondary 基础上压暗一档
     static let albumSecondaryOpacity: Double = 0.85
 }
@@ -244,21 +244,15 @@ struct MacTrackListView: View {
         Table(displayedRows, selection: $selectedRows, sortOrder: $sortOrder) {
             // 行内封面：无列头、不可排序；加载统一走 MacArtworkThumbnail（全项目唯一入口）
             TableColumn("") { row in
-                cellChrome(row) {
-                    MacArtworkThumbnail(
-                        track: row.track,
-                        size: MacTrackListMetrics.artworkSize,
-                        cornerRadius: MacTrackListMetrics.artworkCornerRadius
+                artworkCell(row)
+                    // 行选中块：写到所在 NSTableRowView 上（跨列连续），不再逐格铺。
+                    // 找不到行视图时没有自绘块，交互不受影响。
+                    .background(
+                        MacTableRowHighlight(
+                            isActive: row.track.stableId == activeTrackId,
+                            accent: appAccentColor
+                        )
                     )
-                }
-                // 当前播放行的整行底色：写到所在 NSTableRowView 上（跨列连续），
-                // 不再逐格铺（列间距会把底色切成几段）。找不到行视图时没有底色。
-                .background(
-                    MacTableRowHighlight(
-                        isActive: row.track.stableId == activeTrackId,
-                        tint: appAccentColor.opacity(MacTrackListMetrics.activeRowTintOpacity)
-                    )
-                )
             }
             .width(MacTrackListMetrics.artworkColumnWidth)
 
@@ -411,8 +405,28 @@ struct MacTrackListView: View {
 
     // MARK: - 行内视觉（2026-11-16 视觉增强）
 
+    /// 封面列单元格：封面 + 正在播放角标（单独成方法，避免 TableColumn 闭包
+    /// 表达式过复杂触发「unable to type-check in reasonable time」）。
+    private func artworkCell(_ row: MacTrackTableRow) -> some View {
+        let isActive = row.track.stableId == activeTrackId
+        return cellChrome(row) {
+            MacArtworkThumbnail(
+                track: row.track,
+                size: MacTrackListMetrics.artworkSize,
+                cornerRadius: MacTrackListMetrics.artworkCornerRadius
+            )
+            // 正在播放的唯一新标识：封面左下角小喇叭（不再铺 8% 整行淡底）
+            .overlay(alignment: .bottomLeading) {
+                if isActive {
+                    MacPlayingBadge(size: MacTrackListMetrics.playingBadgeSize)
+                        .padding(DesignTokens.space2)
+                }
+            }
+        }
+    }
+
     /// 单元格公共外壳：铺满单元格 + 悬停上报。
-    /// 当前播放行的整行底色不在这里铺（逐格 `.background` 会被列间距切成几段），
+    /// 整行选中块不在这里铺（逐格 `.background` 会被列间距切成几段），
     /// 改由封面列挂 `MacTableRowHighlight` 写到所在 `NSTableRowView` 上。
     private func cellChrome<Content: View>(
         _ row: MacTrackTableRow,

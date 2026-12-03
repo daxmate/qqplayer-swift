@@ -190,6 +190,8 @@ struct MacTrackGroupDimensionPicker: View {
 /// 本模式保留双击播放 + 悬停 ♥（详情 / 标签编辑等从 list 模式进入）。
 struct MacTrackGroupedListView: View {
     @Environment(\.appAccentColor) private var appAccentColor
+    /// 选中块底色深浅（浅色 14% / 深色 20%，常量与列表模式同一处）
+    @Environment(\.colorScheme) private var colorScheme
     /// 整窗玻璃是否生效（唯一判据入口，见 MacWindowGlass）；吸顶头在玻璃模式下不得铺不透明底
     @Environment(\.macWindowGlassActive) private var isWindowGlassActive
     /// 收藏切换唯一入口：行尾 ♥ 由宿主取环境后显式传入按钮（按钮本身不读环境，见其文件头）
@@ -339,9 +341,17 @@ struct MacTrackGroupedListView: View {
                 size: Metrics.artworkSize,
                 cornerRadius: DesignTokens.radius4
             )
+            // 正在播放的唯一标识：封面左下角小喇叭（与列表模式同一组件）
+            .overlay(alignment: .bottomLeading) {
+                if isActive {
+                    MacPlayingBadge(size: Metrics.playingBadgeSize)
+                        .padding(DesignTokens.space2)
+                }
+            }
             VStack(alignment: .leading, spacing: DesignTokens.space2) {
                 Text(track.displayTitle)
                     .font(.callout)
+                    .fontWeight(isActive ? .semibold : .regular)
                     .foregroundColor(isActive ? appAccentColor : .primary)
                     .lineLimit(1)
                 Text(artistName(track))
@@ -360,7 +370,18 @@ struct MacTrackGroupedListView: View {
         }
         .padding(.horizontal, DesignTokens.space12)
         .padding(.vertical, DesignTokens.space6)
-        .background(rowBackground(isActive: isActive, isSelected: isSelected, isHovered: isHovered))
+        .background(rowSelectionBackground(isSelected: isSelected, isHovered: isHovered))
+        // 选中行左侧 accent 胶囊竖条（与列表自绘同一套视觉语言）
+        .overlay(alignment: .leading) {
+            if isSelected {
+                Capsule()
+                    .fill(appAccentColor.opacity(MacRowSelectionMetrics.barOpacity))
+                    .frame(width: MacRowSelectionMetrics.barWidth)
+                    .padding(.leading, Metrics.selectionBarLeading)
+                    .padding(.vertical, Metrics.selectionBarVertical)
+                    .allowsHitTesting(false)
+            }
+        }
         .contentShape(Rectangle())
         .gesture(rowTapGesture(for: track))
         .onHover { inside in
@@ -382,12 +403,18 @@ struct MacTrackGroupedListView: View {
         )
     }
 
-    private func rowBackground(isActive: Bool, isSelected: Bool, isHovered: Bool) -> Color {
+    /// 行背景：选中 = 内缩圆角 accent 块（深浅随外观），悬停 = 内缩圆角弱底，
+    /// 其余透明；正在播放不再铺 8% 整行淡底（交给封面角标）。
+    private func rowSelectionBackground(isSelected: Bool, isHovered: Bool) -> some View {
+        RoundedRectangle(cornerRadius: DesignTokens.radius6, style: .continuous)
+            .fill(rowFill(isSelected: isSelected, isHovered: isHovered))
+            .padding(.horizontal, MacRowSelectionMetrics.pillInsetX)
+            .padding(.vertical, MacRowSelectionMetrics.pillInsetY)
+    }
+
+    private func rowFill(isSelected: Bool, isHovered: Bool) -> Color {
         if isSelected {
-            return appAccentColor.opacity(Metrics.selectedTintOpacity)
-        }
-        if isActive {
-            return appAccentColor.opacity(Metrics.activeTintOpacity)
+            return appAccentColor.opacity(MacRowSelectionMetrics.selectedOpacity(for: colorScheme))
         }
         if isHovered {
             return Color.primary.opacity(Metrics.hoverTintOpacity)
@@ -426,12 +453,13 @@ struct MacTrackGroupedListView: View {
     private enum Metrics {
         /// 行内封面边长（分组行比列表行紧凑）
         static let artworkSize: CGFloat = 28
-        /// 当前播放行底色不透明度（与列表模式一致）
-        static let activeTintOpacity: Double = 0.08
-        /// 单击选中行底色不透明度（略强于当前播放）
-        static let selectedTintOpacity: Double = 0.14
+        /// 当前播放行封面角标直径（比列表行小一档）
+        static let playingBadgeSize: CGFloat = 12
         /// 悬停行底色不透明度
         static let hoverTintOpacity: Double = 0.06
+        /// 选中行左侧竖条距行左 / 上下内缩
+        static let selectionBarLeading: CGFloat = 8
+        static let selectionBarVertical: CGFloat = 7
         /// 玻璃模式吸顶头的发丝分隔线不透明度（不铺底，只给一条界线）
         static let headerSeparatorOpacity: Double = 0.12
         /// 玻璃模式吸顶头分隔线高度（0.5pt 发丝）
