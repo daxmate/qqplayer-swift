@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T15:03:22Z",
+  "updated_at": "2026-12-03T15:14:34Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -12140,9 +12140,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "0edcd07e398e33e01b44f1c463502332c849904d4355fe076d049d947fc4f139",
-      "size": 541595,
-      "normalized_sha256": "0edcd07e398e33e01b44f1c463502332c849904d4355fe076d049d947fc4f139"
+      "sha256": "5d05e19e3c65e448c94e52dabe8753d75d37e0117448c8b4161ed70274d7c1f8",
+      "size": 541702,
+      "normalized_sha256": "5d05e19e3c65e448c94e52dabe8753d75d37e0117448c8b4161ed70274d7c1f8"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12416,9 +12416,9 @@
     },
     "scripts/make-dmg.sh": {
       "role": "index",
-      "sha256": "9a2e15c7c46528bdc048246c80af846e31049f77e8316378aa790537f3687a42",
-      "size": 8840,
-      "normalized_sha256": "9a2e15c7c46528bdc048246c80af846e31049f77e8316378aa790537f3687a42"
+      "sha256": "0a67b101250a0fe0facf4600fa0ffa9db1f97de458f7046b2f25305fea3eb72f",
+      "size": 9235,
+      "normalized_sha256": "0a67b101250a0fe0facf4600fa0ffa9db1f97de458f7046b2f25305fea3eb72f"
     },
     "scripts/pbxproj-membership.py": {
       "role": "index",
