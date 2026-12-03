@@ -108,6 +108,71 @@ struct LibraryBackupE2ETests {
         #expect(history.map(\.playedAt) == [1_700_000_000, 1_700_000_100])
     }
 
+    @Test("回归：导入后曲目艺名可读，再次导出不丢艺名")
+    func importPreservesArtistNames() throws {
+        let environment = try makeEnvironment()
+        defer { environment.cleanup() }
+
+        let source = try environment.makeSourceLibrary()
+        let (archive, fileURL) = try environment.exportArchive(from: source, date: fixedDate)
+        #expect(archive.tracks.first { $0.stableId == "s-1" }?.artist == "Alpha Artist")
+
+        let target = try environment.makeEmptyDatabase(named: "target-artist.sqlite")
+        _ = try LibraryBackupImportService.importArchive(
+            from: fileURL,
+            into: target,
+            now: fixedDate,
+            autoSnapshotDirectory: environment.autoSnapshotDirectory
+        )
+
+        // 艺名列读取走 track_artist 关系表：导入时必须写入。
+        let names = try target.getArtistDisplayNames(forTrackStableIds: ["s-1", "s-2", "s-3"])
+        #expect(names["s-1"] == "Alpha Artist")
+        #expect(names["s-2"] == "Alpha Artist")
+        #expect(names["s-3"] == "Beta Artist")
+
+        // 再次导出：导出的 track.artist 不为空，不因导入丢艺名。
+        let (reExported, _) = try environment.exportArchive(from: target, date: fixedDate)
+        let reExportedByID = Dictionary(uniqueKeysWithValues: reExported.tracks.map { ($0.stableId, $0) })
+        #expect(reExportedByID["s-1"]?.artist == "Alpha Artist")
+        #expect(reExportedByID["s-2"]?.artist == "Alpha Artist")
+        #expect(reExportedByID["s-3"]?.artist == "Beta Artist")
+    }
+
+    @Test("回归：归档曲目无艺人时不清空目标库既有艺人关系")
+    func importWithoutArtistKeepsExistingRelations() throws {
+        let environment = try makeEnvironment()
+        defer { environment.cleanup() }
+
+        let source = try environment.makeSourceLibrary()
+        let (archive, _) = try environment.exportArchive(from: source, date: fixedDate)
+        var stripped = archive
+        stripped.tracks = archive.tracks.map { track in
+            var copy = track
+            copy.artist = nil
+            return copy
+        }
+        let strippedURL = environment.directory.appendingPathComponent("no-artist.json")
+        try LibraryBackupCodec.encode(stripped).write(to: strippedURL)
+
+        let target = try environment.makeEmptyDatabase(named: "target-keep-artist.sqlite")
+        let localArtist = try target.upsertArtist(name: "Local Artist")
+        try target.setTrackArtists(
+            trackStableId: "s-1",
+            artistIds: [try #require(localArtist.id)]
+        )
+
+        _ = try LibraryBackupImportService.importArchive(
+            from: strippedURL,
+            into: target,
+            now: fixedDate,
+            autoSnapshotDirectory: environment.autoSnapshotDirectory
+        )
+
+        let names = try target.getArtistDisplayNames(forTrackStableIds: ["s-1"])
+        #expect(names["s-1"] == "Local Artist")
+    }
+
     @Test("重复导入同一文件：不重复建曲目，同名歌单建副本，曲目数不变")
     func duplicateImportIsIdempotentForTracks() throws {
         let environment = try makeEnvironment()

@@ -172,6 +172,15 @@ enum LibraryBackupImportService {
                 summary.createdTracks += 1
             }
 
+            // 艺名读取走 track_artist 关系表；归档带艺人时同步写入，
+            // 缺艺人时保留目标库既有关系（避免把已有数据清空）。
+            if let artistID {
+                try database.setTrackArtists(
+                    trackStableId: archivedTrack.stableId,
+                    artistIds: [artistID]
+                )
+            }
+
             if fileMissing {
                 summary.missingFiles += 1
             }
