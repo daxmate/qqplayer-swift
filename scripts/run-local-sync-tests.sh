@@ -46,9 +46,33 @@ for arg in "$@"; do
   esac
 done
 
-OUT_DIR="${TMPDIR:-/tmp}/qqp-sync-harness-build"
+# ── 缓存目录（可持久化）──────────────────────────────────────────────
+# 默认落在 TMPDIR：每次新目录 = 每次全量重编。想跨 run 复用就设
+# SYNC_HARNESS_CACHE_ROOT 指向持久目录（CI 里指向 runner 的 tool_cache）。
+#   <root>/work        GRDB 桩 + 闭包缓存 + 编译集清单
+#   <root>/obj/<key>   按「swiftc 版本 + 编译集内容摘要」分桶的 harness 二进制
+CACHE_ROOT="${SYNC_HARNESS_CACHE_ROOT:-${TMPDIR:-/tmp}}/qqp-sync-harness"
+OUT_DIR="$CACHE_ROOT/work"
 mkdir -p "$OUT_DIR"
-BIN="$OUT_DIR/sync-harness"
+BIN=""   # 编译段按内容 key 决定
+
+# 并发保护：同机可能同时跑 CI 与本机预检，共享缓存会互踩 → 目录锁串行化。
+LOCK_DIR="$CACHE_ROOT/.lock"
+lock_waited=0
+while ! mkdir "$LOCK_DIR" 2>/dev/null; do
+  lock_pid="$(cat "$LOCK_DIR/pid" 2>/dev/null || true)"
+  if [ -n "$lock_pid" ] && ! kill -0 "$lock_pid" 2>/dev/null; then
+    rm -rf "$LOCK_DIR" && continue
+  fi
+  lock_waited=$((lock_waited + 1))
+  if [ "$lock_waited" -gt 180 ]; then
+    echo "❌ 缓存目录被占用超过 3 分钟（$LOCK_DIR）；排查残留进程后 rm -rf 该目录"
+    exit 1
+  fi
+  sleep 1
+done
+printf '%s' "$$" > "$LOCK_DIR/pid"
+trap 'rm -rf "$LOCK_DIR"' EXIT INT TERM
 
 # ── 漂移守卫：SmartPlaylistKind（生产 vs harness 桩）──────────────────────────
 # `SyncBrowseSource.swift`（T11「来源挑歌」）依赖 `SmartPlaylistKind`，而它的生产宿主
@@ -121,18 +145,20 @@ PROD_COUNT=$((${#SOURCES[@]} - FIXTURE_COUNT))
 # 编译缓存：key = swiftc 版本 + 完整编译集内容摘要。源码集不变直接复跑上次产物。
 # --refresh 可强制重编（与闭包缓存同语义）。
 CACHE_KEY="$( { echo "$(swiftc --version | head -1)"; for f in "${SOURCES[@]}"; do shasum -a 256 "$f"; done; } | shasum -a 256 | awk '{print $1}' )"
-CACHE_KEY_FILE="$OUT_DIR/harness-cache-key"
-if [ "$REFRESH" -eq 0 ] && [ -x "$BIN" ] && [ -f "$CACHE_KEY_FILE" ] && [ "$(cat "$CACHE_KEY_FILE")" = "$CACHE_KEY" ]; then
+OBJ_DIR="$CACHE_ROOT/obj/$CACHE_KEY"
+BIN="$OBJ_DIR/sync-harness"
+if [ "$REFRESH" -eq 0 ] && [ -x "$BIN" ]; then
   echo "✅ harness 命中编译缓存（源码集未变，跳过 swiftc）"
 else
+  mkdir -p "$OBJ_DIR"
   echo "▶︎ swiftc 编译 harness（生产源码 $PROD_COUNT 个 + 夹具 $FIXTURE_COUNT 个）"
-  swiftc -swift-version 5 -I "$OUT_DIR" -L "$OUT_DIR" -lGRDB -o "$BIN" "${SOURCES[@]}" 2>&1 | tee "$OUT_DIR/compile.log"
+  swiftc -swift-version 5 -I "$OUT_DIR" -L "$OUT_DIR" -lGRDB -o "$BIN" "${SOURCES[@]}" 2>&1 | tee "$OBJ_DIR/compile.log"
   compile_status="${PIPESTATUS[0]}"
   if [ "$compile_status" -ne 0 ]; then
-    echo "❌ harness 编译失败（详见 $OUT_DIR/compile.log）"
+    echo "❌ harness 编译失败（详见 $OBJ_DIR/compile.log）"
+    rm -rf "$OBJ_DIR"
     exit 1
   fi
-  printf '%s' "$CACHE_KEY" > "$CACHE_KEY_FILE"
   echo "✅ harness 编译通过 → $BIN"
 fi
 

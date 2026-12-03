@@ -299,6 +299,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run local sync harness (closure + assertions)
+        # 持久缓存目录：跨 run 复用 GRDB 桩与 harness 二进制（编译集内容摘要为 key）。
+        # 用 runner.tool_cache 而不是 runner.temp —— 后者每个 job 都会被清。
+        env:
+          SYNC_HARNESS_CACHE_ROOT: ${{ runner.tool_cache }}/tingfi-sync-harness
         run: bash scripts/run-local-sync-tests.sh
 
       - name: Run DSQ shared resources harness (path resolver + migrator)
