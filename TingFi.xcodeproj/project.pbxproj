@@ -1339,6 +1339,7 @@
 				Sync/SyncTransferConcurrency.swift,
 				Sync/SyncTransferTiming.swift,
 				Sync/SyncWiringSelfCheck.swift,
+				Views/Components/GlassSegmentedControl.swift,
 				Views/Player/KaraokeControlBar.swift,
 				Views/Player/LyricAlignmentProgressSheet.swift,
 				Views/Player/PlayerGestureLogic.swift,

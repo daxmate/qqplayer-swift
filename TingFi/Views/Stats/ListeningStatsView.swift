@@ -74,16 +74,13 @@ struct ListeningStatsView: View {
     /// 分段切换固定在页头，避免上卷内容钻到 macOS 叠加标题下方。
     private var sectionPickerHeader: some View {
         HStack(spacing: DesignTokens.space0) {
-            Picker(selection: $model.section) {
-                Text("stats_overview".localized)
-                    .tag(ListeningStatsModel.Section.overview)
-                Text("stats_history".localized)
-                    .tag(ListeningStatsModel.Section.history)
-            } label: {
-                Text("stats_title".localized)
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
+            GlassSegmentedControl(
+                selection: $model.section,
+                options: [
+                    GlassSegmentOption(value: ListeningStatsModel.Section.overview, title: "stats_overview".localized),
+                    GlassSegmentOption(value: ListeningStatsModel.Section.history, title: "stats_history".localized),
+                ]
+            )
             .frame(maxWidth: 320, alignment: .leading)
 
             Spacer(minLength: DesignTokens.space0)
