@@ -123,7 +123,7 @@ LocalizationHelper.swift[CL7L]: F:字符串本地化唯一入口：String.locali
 Localized+Crossfade.swift[LL3T]: F:交叉淡化设置项的本地化文案入口：开关/说明/时长标题/秒单位 4 个 key 的计算属性扩展 | R:code:TingFi/Helpers/LocalizationHelper.swift | A:crossfadeEnabled,crossfadeEnabledDescription,crossfadeDuration,crossfadeDurationSeconds | S:LocalizationHelper 逼近 600 行结构预算，新文案 key 入口放独立扩展
 Localized+Notifications.swift[LL3T]: F:本地通知（B11）文案入口：设置页分类/事件开关 10 键、通知标题与正文 8 键、权限提示与入口 2 键，共 22 个 key 的计算属性扩展 | R:code:TingFi/Helpers/LocalizationHelper.swift | A:notifCategory,notifEventsHeader,notifSleepTimerTitle,notifLyricsTitle | S:LocalizationHelper 已达结构预算，新 key 走独立扩展；8 语同步
 Localized+SkipSilence.swift[LL3T]: F:跳过静音设置项的本地化文案入口：标题与说明两个 key 的计算属性扩展 | R:code:TingFi/Helpers/LocalizationHelper.swift | A:skipSilenceEnabledTitle,skipSilenceEnabledDescription | S:LocalizationHelper 逼近600行结构预算，新文案key入口放独立扩展
-Localized+SmartPlaylistRule.swift[SP2T]: F:智能歌单规则本地化入口（40 key）：字段/操作符/编辑器/校验/删除确认；文案在 8 语种 Localizable.strings，单独成文件避免 LocalizationHelper 破 600 行 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:Localized | S:key 8 语同步且与 en 键集一致；只做 key→文案映射
+Localized+SmartPlaylistRule.swift[SP2T]: F:智能歌单规则本地化入口（42 key）：字段/操作符/编辑器/校验/删除确认；文案在 8 语种 Localizable.strings，单独成文件避免 LocalizationHelper 破 600 行 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:Localized | S:key 8 语同步且与 en 键集一致；只做 key→文案映射
 ObjCExceptionCatcher.h[CR4T]: F:Objective-C 异常捕获桥头文件：声明 +tryCatch:error:，供 Swift 调用捕获 Swift 无法处理的 NSException | R:code:TingFi/Helpers/ObjCExceptionCatcher.m | A:ObjCExceptionCatcher | S:-
 ObjCExceptionCatcher.m[CR4T]: F:Objective-C 异常捕获实现：@try/@catch 包裹块，捕获 NSException 并转成 NSError（含 name/reason）并打日志 | R:code:TingFi/Helpers/ObjCExceptionCatcher.h | A:ObjCExceptionCatcher | S:成功返回 YES，捕获到异常返回 NO 并回填 NSError（domain ObjCException、code -1）
 AppLanguage.swift[CL8S]: F:App 内语言选择与热切换：持久化 qqplayer.appLanguage、按语言码缓存 lproj Bundle、写 AppleLanguages 供下次启动、切换后 post .qqplayerLanguageDidChange | R:code:TingFi/Helpers/LocalizationHelper.swift,code:TingFi/Models/AppNotifications.swift,code:TingFi/Resources/en.lproj/Localizable.strings | A:AppLanguage,AppLanguageResources,apply | S:Bundle 走 Bundle(path:xx.lproj) 且按语言码缓存；AppleLanguages 对当前进程无效，热切换只靠自定义 Bundle；system 存空串；apply 先写存储再 post 通知，通知层不引用 DB/Player
@@ -290,31 +290,31 @@ TraditionalToSimplified.tsv[CL6L]: F:繁体→简体字形映射表（TSV 逐字
 AppIntentVocabulary.plist[FL4T]: F:英文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句内品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/TingFiApp.swift | A:- | S:IntentName 须为系统 INIntent 类名；词表仅辅助识别，不改 Intent 路由
 AppShortcuts.strings[FL4T]: F:英文 App Shortcuts Siri 调用短语（key 即短语，${applicationName} 为 App 名占位符） | R:code:TingFi/Resources/zh-Hans.lproj/AppShortcuts.strings | A:- | S:key 必须与 TingFiAppShortcuts.swift 的短语逐字一致，否则 Siri 认不出
 InfoPlist.strings[FL3T]: F:英文 Info.plist 本地化：CFBundleDisplayName 与 CFBundleName 均为 TingFi，另含权限文案（相机=扫码配对、本地网络=发现同网设备） | R:code:TingFi/Resources/zh-Hans.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致（改单边会静默回退 base 文案）
-Localizable.strings[FL6L]: F:en 界面文案表（1424 键）；菜单、skip_silence2、crossfade4、stats30、rules40、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:en 界面文案表（1427 键）；菜单、skip_silence2、crossfade4、stats30、rules42、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/fr.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:法文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:法文 App Shortcuts Siri 调用短语（key 同英文短语，${applicationName} 占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（仅 value 本地化）
 InfoPlist.strings[FL3T]: F:法文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:TingFi/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
-Localizable.strings[FL6L]: F:fr 界面文案表（1424 键）；菜单、skip_silence2、crossfade4、stats30、rules40、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:fr 界面文案表（1427 键）；菜单、skip_silence2、crossfade4、stats30、rules42、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/ru.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:俄文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:俄文 App Shortcuts Siri 调用短语（key 同英文短语，${applicationName} 占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（仅 value 本地化）
 InfoPlist.strings[FL3T]: F:俄文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:TingFi/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
-Localizable.strings[FL6L]: F:ru 界面文案表（1424 键）；菜单、skip_silence2、crossfade4、stats30、rules40、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:ru 界面文案表（1427 键）；菜单、skip_silence2、crossfade4、stats30、rules42、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/zh-Hans.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:简体中文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 婷听（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:简体中文 App Shortcuts Siri 调用短语（key 为英文短语，仅 value 本地化） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致（${applicationName} 占位符保留）
 InfoPlist.strings[FL3T]: F:简体中文 Info.plist 权限文案本地化（相机扫码配对、本地网络发现设备）；CFBundleDisplayName/CFBundleName=婷听 | R:code:TingFi/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
-Localizable.strings[FL6L]: F:zh-Hans 界面文案表（1424 键）；菜单、skip_silence2、crossfade4、stats30、rules40、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:新增 key 先落这里再等量同步其余 7 语种；%d%% 的 %% 不能省；lyrics_display 与 settings_category_lyrics 同为「歌词」是有意；产品名 qqplayer=婷听
+Localizable.strings[FL6L]: F:zh-Hans 界面文案表（1427 键）；菜单、skip_silence2、crossfade4、stats30、rules42、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:新增 key 先落这里再等量同步其余 7 语种；%d%% 的 %% 不能省；lyrics_display 与 settings_category_lyrics 同为「歌词」是有意；产品名 qqplayer=婷听
 
 ===/<repository>/TingFi/Resources/zh-Hant.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:繁体中文 Siri 意图词表：INPlayMediaIntent/INAddMediaIntent 的 IntentExamples 语音短语，例句品牌名写字面量 婷聽（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:IntentName 须与 en 版一致（仅短语本地化）
 AppShortcuts.strings[FL4T]: F:繁体中文 App Shortcuts Siri 调用短语（key 为英文短语，仅 value 本地化） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:key 必须与英文短语逐字一致
 InfoPlist.strings[FL3T]: F:繁体中文 Info.plist 权限文案本地化（相机、本地网络）；CFBundleDisplayName/CFBundleName=婷聽 | R:code:TingFi/Resources/en.lproj/InfoPlist.strings | A:- | S:key 必须与 Info.plist 完全一致
-Localizable.strings[FL6L]: F:zh-Hant 界面文案表（1424 键）；菜单、skip_silence2、crossfade4、stats30、rules40、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:译文手工维护，别整份重跑 gen-zh-hant.py；引导文案里的文件夹名随显示名同步
+Localizable.strings[FL6L]: F:zh-Hant 界面文案表（1427 键）；菜单、skip_silence2、crossfade4、stats30、rules42、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:译文手工维护，别整份重跑 gen-zh-hant.py；引导文案里的文件夹名随显示名同步
 
 ===/<repository>/TingFi/Services/===
 ActionButtonStyle.swift[CU4T]: F:动作条按钮外观模型：图标 / 文字 / 图标+文字三档，UserDefaults key appearance.actionButtonStyle，默认图标，非法持久值读取时回落图标 | R:- | A:ActionButtonStyle,ActionButtonStyle.storageKey | S:读取必须容错非法原始值并回落 .icon；视图不注入 store、直接读同一 @AppStorage 键；只描述外观，不涉及按钮语义
@@ -758,7 +758,7 @@ PlaylistManagementView.swift[AU5S]: F:歌单管理页，列出全部歌单并支
 PlaylistSelectionView.swift[AU5M]: F:曲目加入/移出歌单的选择页，含新建歌单与删除确认 | R:code:TingFi/Views/Playlists/PlaylistDetailScreen.swift | A:PlaylistSelectionView,sortedPlaylists,addToPlaylist,removeFromPlaylist | S:进入时一次性查出该曲所在歌单 id 集合，避免逐行同步查库
 PlaylistSharedViews.swift[CU4T]: F:UIImage 扩展，把封面裁剪填充为方形缩略图 | R:- | A:squarePlaylistCover | S:用不透明渲染器输出固定尺寸方形图，默认 1024
 PlaylistTrackRowView.swift[AU5M]: F:歌单曲目行视图，展示播放高亮/封面/收藏态与上下文菜单 | R:code:TingFi/Views/Playlists/PlaylistDetailScreen.swift | A:PlaylistTrackRowView,isCurrentlyPlaying,removeFromPlaylist | S:播放高亮按 playerEngine.currentTrack?.stableId 判定；playlist != nil 时上下文菜单含「从歌单移除」（destructive，走 appCoordinator.removeFromPlaylist）
-PlaylistsScreen.swift[AU6L]: F:歌单列表主屏：网格展示普通与自动歌单，含编辑/删除/AI 生成、M3U 导入与 B6 智能规则卡片入口；装饰底包 ArtworkGlassScreenBackground 接封面毛玻璃 | R:code:TingFi/Views/Playlists/PlaylistDetailScreen.swift, code:TingFi/Views/Playlists/SmartPlaylistCardView.swift, code:TingFi/Services/AppCoordinator+M3U.swift | A:PlaylistsScreen,loadPlaylists,AIPlaylistSheet,handleM3UImport | S:playlistTracksCache 批量加载一次避免每卡片查库；玻璃底必须 .background 接，ZStack 子节点会撑宽整页；导入只取首个 URL，取消静默不弹错
+PlaylistsScreen.swift[AU6L]: F:歌单列表主屏：分「智能歌单/我的歌单」两段网格，各段末尾自带新建卡（普通歌单 0 条也显示），含编辑/删除/AI 生成、M3U 导入与 B6 智能规则卡片入口；装饰底包 ArtworkGlassScreenBackground 接封面毛玻璃 | R:code:TingFi/Views/Playlists/PlaylistDetailScreen.swift, code:TingFi/Views/Playlists/SmartPlaylistCardView.swift, code:TingFi/Services/AppCoordinator+M3U.swift | A:PlaylistsScreen,loadPlaylists,AIPlaylistSheet,handleM3UImport | S:playlistTracksCache 批量加载一次避免每卡片查库；玻璃底必须 .background 接，ZStack 子节点会撑宽整页；导入只取首个 URL，取消静默不弹错
 SmartPlaylistCardView.swift[AU5S]: F:自动歌单固定卡片视图，含 SmartPlaylistUILogic 纯决策（图标/副标题/封面布局） | R:code:TingFi/Views/Playlists/PlaylistsScreen.swift | A:SmartPlaylistUILogic,SmartPlaylistCardView | S:自动歌单卡片固定不可编辑；『最近播放』图标改用合法 SF Symbol（非法符号名只在运行期静默丢图标，靠符号合法性守卫测试兜）
 SmartPlaylistDetailScreen.swift[AU6M]: F:自动歌单详情页：展示曲目列表或年代桶列表，含空态与错误态；页面底接 ArtworkGlassScreenBackground 封面毛玻璃 | R:code:TingFi/Views/Playlists/PlaylistTrackRowView.swift, code:TingFi/Views/Utility/ArtworkGlassBackdrop.swift | A:SmartPlaylistDetailScreen,SmartPlaylistDecadeScreen,SmartPlaylistArtistCache | S:曲目行复用 PlaylistTrackRowView 以保持高亮/封面/菜单一致
 SmartPlaylistRuleViews.swift[SP6M]: F:iOS 智能歌单规则 UI：歌单页规则卡片（名称/条件摘要/计数）+新建卡片、Form Sheet 编辑器（名称/all-any/条件行）、详情复用 SmartPlaylistTrackList、长按编辑删除 | R:code:TingFi/Services/SmartPlaylistRuleStore.swift,code:TingFi/Views/Playlists/PlaylistsScreen.swift | A:SmartPlaylistRuleCardView,NewSmartPlaylistRuleCardView,SmartPlaylistRuleDetailScreen,SmartPlaylistRuleEditorSheet | S:不直连数据库（走 Engine 入口）；间距走 DesignTokens；保存按钮以 isValid 为唯一开关
@@ -1189,19 +1189,19 @@ SpeechAssetInstallPlanner.swift[IG6T]: F:语音模型资产安装的纯决策层
 AppIntentVocabulary.plist[FL4T]: F:es Siri 词汇表（意图名词与例句），品牌名按语种写字面量 TingFi | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:es Siri 短语（11 条，含占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语用口语形，识别依赖固定结构，不要改成书面体
 InfoPlist.strings[FL5T]: F:es Info.plist 本地化：CFBundleDisplayName 与 CFBundleName 均为 TingFi，另含权限提示（相机/本地网络） | R:code:TingFi/Info.plist | A:- | S:键必须与 Info.plist 完全一致，不一致会静默回退基串
-Localizable.strings[FL6L]: F:es 界面文案表（1424 键），中性拉美西语；菜单、skip_silence2、crossfade4、stats30、rules40、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:es 界面文案表（1427 键），中性拉美西语；菜单、skip_silence2、crossfade4、stats30、rules42、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/ja.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:ja Siri 词汇表（意图名词与例句），例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:ja Siri 短语（11 条，含占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语用口语形，与主 UI 敬体不同是刻意的，别统一
 InfoPlist.strings[FL5T]: F:ja Info.plist 权限提示（相机/本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:TingFi/Info.plist | A:- | S:键必须与 Info.plist 完全一致，否则静默回退基串
-Localizable.strings[FL6L]: F:ja 界面文案表（1424 键），です・ます体；菜单、skip_silence2、crossfade4、stats30、rules40、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:ja 界面文案表（1427 键），です・ます体；菜单、skip_silence2、crossfade4、stats30、rules42、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/TingFi/Resources/ko.lproj/===
 AppIntentVocabulary.plist[FL4T]: F:ko Siri 词汇表（意图名词与例句），例句品牌名写字面量 TingFi（不用 ${applicationName} 占位） | R:code:TingFi/Resources/en.lproj/AppIntentVocabulary.plist | A:- | S:结构须与 en 一致，只译字符串值
 AppShortcuts.strings[FL5T]: F:ko Siri 短语（11 条，含占位符） | R:code:TingFi/Resources/en.lproj/AppShortcuts.strings | A:- | S:短语结构与识别绑定，不要改语序
 InfoPlist.strings[FL5T]: F:ko Info.plist 权限提示（相机/本地网络）；CFBundleDisplayName/CFBundleName=TingFi | R:code:TingFi/Info.plist | A:- | S:键必须与 Info.plist 完全一致，否则静默回退基串
-Localizable.strings[FL6L]: F:ko 界面文案表（1424 键）；菜单、skip_silence2、crossfade4、stats30、rules40、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
+Localizable.strings[FL6L]: F:ko 界面文案表（1427 键）；菜单、skip_silence2、crossfade4、stats30、rules42、lastfm22、backup26、notif22、m3u_/sort_、sync_run_pick_tracks_hint、歌词对齐 keptOriginal、错误26 | R:code:TingFi/Resources/en.lproj/Localizable.strings | A:- | S:增删键必须 8 语同步；键集必须与 en 完全一致，由契约测试校验
 
 ===/<repository>/scripts/mac-chrome-harness/===
 HarnessSupport.swift[TQ5M]: F:窗口 chrome harness 夹具：真 NSWindow + NavigationSplitView（侧栏 210）+ 4 个 ToolbarItem，布局泵、视图树计数、断言与失败明细助手 | R:- | A:- | S:断言只做结构与几何；不截图；停放在 1×1 容器的玻璃计为不可见；每轮 flip 需等布局稳定再采样
