@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T03:49:20Z",
+  "updated_at": "2026-12-03T03:56:22Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -17,9 +17,9 @@
     },
     ".github/workflows/ci.yml": {
       "role": "index",
-      "sha256": "5621aafa5f8b5051468a46812f4493824900154a62b4424ed8982afb710d094d",
-      "size": 35743,
-      "normalized_sha256": "5621aafa5f8b5051468a46812f4493824900154a62b4424ed8982afb710d094d"
+      "sha256": "32c50f3fa6b37de5bf83b9051a13dfe8af791348ebf0c2f45b5bfe631a9fda83",
+      "size": 36043,
+      "normalized_sha256": "32c50f3fa6b37de5bf83b9051a13dfe8af791348ebf0c2f45b5bfe631a9fda83"
     },
     ".gitignore": {
       "role": "index",
@@ -12074,9 +12074,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "2107f55df84796059fb4ddd843612cfe6d2f5ad5cfe047c53e087e1674a3f4b9",
-      "size": 534273,
-      "normalized_sha256": "2107f55df84796059fb4ddd843612cfe6d2f5ad5cfe047c53e087e1674a3f4b9"
+      "sha256": "afd370b5a586f9f5e9d4d7fdbea2a9b517cc6c51ec17ab630373cb46a8b43a8b",
+      "size": 534295,
+      "normalized_sha256": "afd370b5a586f9f5e9d4d7fdbea2a9b517cc6c51ec17ab630373cb46a8b43a8b"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12398,9 +12398,9 @@
     },
     "scripts/run-local-sync-tests.sh": {
       "role": "index",
-      "sha256": "6dc4d9cdb1a0bb0a144fef84719cb50695642ac0c495723ebeaa5b4cd73b1173",
-      "size": 7665,
-      "normalized_sha256": "6dc4d9cdb1a0bb0a144fef84719cb50695642ac0c495723ebeaa5b4cd73b1173"
+      "sha256": "c2440cbd4d0f99cafdb5dfca38b1932701ee5727ec866aad538c01f224d6de1c",
+      "size": 8830,
+      "normalized_sha256": "c2440cbd4d0f99cafdb5dfca38b1932701ee5727ec866aad538c01f224d6de1c"
     },
     "scripts/run-mac-column-width-tests.sh": {
       "role": "index",
