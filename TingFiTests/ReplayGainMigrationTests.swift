@@ -34,7 +34,8 @@ struct ReplayGainMigrationTests {
         replaygain_album_gain REAL,
         replaygain_track_peak REAL,
         replaygain_album_peak REAL,
-        has_embedded_art INTEGER DEFAULT 0
+        has_embedded_art INTEGER DEFAULT 0,
+        is_offline INTEGER DEFAULT 0
     )
     """
 

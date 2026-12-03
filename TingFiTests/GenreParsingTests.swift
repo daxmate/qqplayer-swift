@@ -129,6 +129,7 @@ struct GenreParsingTests {
         replaygain_track_peak REAL,
         replaygain_album_peak REAL,
         has_embedded_art INTEGER DEFAULT 0,
+        is_offline INTEGER DEFAULT 0,
         replaygain_source TEXT,
         replaygain_analysis_state TEXT,
         replaygain_analyzed_at INTEGER,
