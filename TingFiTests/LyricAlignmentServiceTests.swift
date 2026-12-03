@@ -126,19 +126,22 @@ struct LyricAlignmentServiceTests {
             tokens: [
                 AsrToken(text: "第一句", start: 0, end: 1.5),
                 AsrToken(text: "第二句", start: 1.5, end: 3),
+                AsrToken(text: "第三句", start: 3, end: 4.5),
+                AsrToken(text: "第四句", start: 4.5, end: 6),
             ]
         )
-        let lyrics = plainLyrics("第一句\n第二句")
+        let lyrics = plainLyrics("第一句\n第二句\n第三句\n第四句")
 
         let report = try await service.align(track: fixture.track, currentLyrics: lyrics)
 
-        #expect(report.lineCount == 2)
-        #expect(report.matchedCount == 2)
+        #expect(report.lineCount == 4)
+        #expect(report.matchedCount == 4)
+        #expect(report.didWrite)
         #expect(report.localeIdentifier == "zh")
 
         let stored = try fixture.store.read(forStableId: fixture.track.stableId)
         let aligned = try #require(stored)
-        #expect(aligned.syncedLyrics.count == 2)
+        #expect(aligned.syncedLyrics.count == 4)
         #expect(abs((aligned.syncedLyrics[0].timestamp ?? -1) - 0) < 0.02)
         #expect(abs((aligned.syncedLyrics[1].timestamp ?? -1) - 1.5) < 0.02)
         #expect(aligned.syncedLyrics[0].text == "第一句")
@@ -154,12 +157,16 @@ struct LyricAlignmentServiceTests {
             fixture: fixture,
             tokens: [
                 AsrToken(text: "ありがとう", start: 1, end: 3),
+                AsrToken(text: "さようなら", start: 3, end: 5),
+                AsrToken(text: "おやすみ", start: 5, end: 7),
             ]
         )
         let lyrics = Lyrics(
             plainLyrics: "",
             syncedLyrics: [
                 LyricsLine(timestamp: 0.5, text: "ありがとう", translation: "谢谢", roman: "arigatou"),
+                LyricsLine(timestamp: 2.5, text: "さようなら", translation: nil, roman: "sayounara"),
+                LyricsLine(timestamp: 4.5, text: "おやすみ", translation: nil, roman: nil),
             ],
             isInstrumental: false,
             source: .netease
@@ -167,10 +174,10 @@ struct LyricAlignmentServiceTests {
 
         let report = try await service.align(track: fixture.track, currentLyrics: lyrics)
 
-        #expect(report.matchedCount == 1)
+        #expect(report.matchedCount == 3)
         #expect(report.localeIdentifier == "ja")
         let stored = try #require(try fixture.store.read(forStableId: fixture.track.stableId))
-        #expect(stored.syncedLyrics.count == 1)
+        #expect(stored.syncedLyrics.count == 3)
         #expect(abs((stored.syncedLyrics[0].timestamp ?? -1) - 1) < 0.02)
         #expect(stored.syncedLyrics[0].text == "ありがとう")
         #expect(stored.syncedLyrics[0].translation == "谢谢")
@@ -213,5 +220,141 @@ struct LyricAlignmentServiceTests {
         #expect(LyricAlignmentLanguageDetector.detectLanguageCode(in: "月亮代表我的心", systemLanguageCode: "en") == "zh")
         #expect(LyricAlignmentLanguageDetector.detectLanguageCode(in: "hello world", systemLanguageCode: "zh") == "en")
         #expect(LyricAlignmentLanguageDetector.detectLanguageCode(in: "♪♪", systemLanguageCode: "fr") == "fr")
+    }
+
+    // MARK: - P0-1 过滤非歌词行
+
+    @Test("过滤空行/credits：不参与对齐与覆盖率，原时间戳保留且索引不错位")
+    func filtersNonLyricLinesAndKeepsIndexes() async throws {
+        let fixture = try Fixture()
+        defer { fixture.cleanup() }
+        let service = makeService(
+            fixture: fixture,
+            tokens: [
+                AsrToken(text: "第一句歌词", start: 10, end: 12),
+                AsrToken(text: "第二句歌词", start: 12, end: 14),
+                AsrToken(text: "第三句歌词", start: 14, end: 16),
+            ]
+        )
+        let lyrics = Lyrics(
+            plainLyrics: "",
+            syncedLyrics: [
+                LyricsLine(timestamp: 0.5, text: "作词: 张三", translation: nil, roman: nil),
+                LyricsLine(timestamp: 0.8, text: "   ", translation: nil, roman: nil),
+                LyricsLine(timestamp: 1, text: "第一句歌词", translation: nil, roman: nil),
+                LyricsLine(timestamp: 2, text: "第二句歌词", translation: nil, roman: nil),
+                LyricsLine(timestamp: 3, text: "第三句歌词", translation: nil, roman: nil),
+            ],
+            isInstrumental: false,
+            source: .netease
+        )
+
+        let report = try await service.align(track: fixture.track, currentLyrics: lyrics)
+
+        #expect(report.didWrite)
+        #expect(report.lineCount == 3)
+        let stored = try #require(try fixture.store.read(forStableId: fixture.track.stableId))
+        #expect(stored.syncedLyrics.count == 5)
+        // 被过滤行不参与对齐，但文本与时间戳原样保留。
+        #expect(stored.syncedLyrics[0].text == "作词: 张三")
+        #expect(stored.syncedLyrics[0].timestamp == 0.5)
+        #expect(stored.syncedLyrics[1].timestamp == 0.8)
+        // 正文行按原下标写回，不错位。
+        #expect(abs((stored.syncedLyrics[2].timestamp ?? -1) - 10) < 0.05)
+        #expect(abs((stored.syncedLyrics[3].timestamp ?? -1) - 12) < 0.05)
+        #expect(abs((stored.syncedLyrics[4].timestamp ?? -1) - 14) < 0.05)
+        #expect(stored.alignedSourceTextHash == LyricAlignmentService.sourceTextHash(of: lyrics))
+    }
+
+    // MARK: - P0-2 质量门
+
+    @Test("质量门：coverage 0.5 不写库，didWrite=false 且有告警")
+    func qualityGateRejectsLowCoverage() async throws {
+        let fixture = try Fixture()
+        defer { fixture.cleanup() }
+        let service = makeService(
+            fixture: fixture,
+            tokens: [
+                AsrToken(text: "甲乙丙丁戊己庚辛壬癸", start: 0, end: 2),
+                AsrToken(text: "子丑寅卯辰巳午未申酉", start: 2, end: 4),
+                AsrToken(text: "天地玄黄宇宙洪荒日月", start: 4, end: 6),
+            ]
+        )
+        let lyrics = syncedLyrics([
+            "甲乙丙丁戊己庚辛壬癸",
+            "子丑寅卯辰巳午未申酉",
+            "天地玄黄宇宙洪荒日月",
+            "金木水火土风雨雷电冰",
+            "春夏秋冬东南西北中上",
+            "江河湖海山石田土草木",
+        ])
+
+        let report = try await service.align(track: fixture.track, currentLyrics: lyrics)
+
+        #expect(!report.didWrite)
+        #expect(abs(report.coverage - 0.5) < 0.0001)
+        #expect(report.warnings.contains { $0.contains("质量门") })
+        #expect(try fixture.store.read(forStableId: fixture.track.stableId) == nil)
+    }
+
+    @Test("质量门：命中行不足（<3）即使覆盖率 100% 也不写库")
+    func qualityGateRejectsTooFewAnchors() async throws {
+        let fixture = try Fixture()
+        defer { fixture.cleanup() }
+        let service = makeService(
+            fixture: fixture,
+            tokens: [
+                AsrToken(text: "第一句歌词", start: 0, end: 2),
+                AsrToken(text: "第二句歌词", start: 2, end: 4),
+            ]
+        )
+        let lyrics = syncedLyrics(["第一句歌词", "第二句歌词"])
+
+        let report = try await service.align(track: fixture.track, currentLyrics: lyrics)
+
+        #expect(report.coverage >= 0.99)
+        #expect(report.matchedCount == 2)
+        #expect(!report.didWrite)
+        #expect(try fixture.store.read(forStableId: fixture.track.stableId) == nil)
+    }
+
+    // MARK: - P0-4 源文本指纹
+
+    @Test("aligned 绑定源文本指纹：相同沿用、不同失效、旧产物兼容")
+    func alignedSourceTextHashBindsVersion() {
+        let source = syncedLyrics(["第一句歌词", "第二句歌词"])
+        let unchanged = syncedLyrics(["第一句歌词", "第二句歌词"])
+        let changed = syncedLyrics(["完全不同的歌词", "第二句歌词"])
+
+        let aligned = Lyrics(
+            plainLyrics: source.plainLyrics,
+            syncedLyrics: unchanged.syncedLyrics,
+            isInstrumental: false,
+            source: .netease,
+            alignedSourceTextHash: LyricAlignmentService.sourceTextHash(of: source)
+        )
+
+        #expect(!LyricAlignmentService.isStaleAligned(aligned, for: source))
+        #expect(LyricAlignmentService.isStaleAligned(aligned, for: changed))
+
+        let legacy = Lyrics(
+            plainLyrics: source.plainLyrics,
+            syncedLyrics: unchanged.syncedLyrics,
+            isInstrumental: false,
+            source: .netease
+        )
+        #expect(legacy.alignedSourceTextHash == nil)
+        #expect(!LyricAlignmentService.isStaleAligned(legacy, for: source))
+    }
+
+    private func syncedLyrics(_ texts: [String]) -> Lyrics {
+        Lyrics(
+            plainLyrics: texts.joined(separator: "\n"),
+            syncedLyrics: texts.enumerated().map { offset, text in
+                LyricsLine(timestamp: Double(offset) * 2, text: text, translation: nil, roman: nil)
+            },
+            isInstrumental: false,
+            source: .lrclib
+        )
     }
 }
