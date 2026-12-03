@@ -299,3 +299,135 @@ final class DecodedTrackSourceTests: XCTestCase {
         }
     }
 }
+
+// MARK: - 解码调度流水线（B1a 复审修复）
+
+/// 用假调度器验证 `DecodedSchedulePipeline` 的补排时机：
+/// 预灌 2 块、每次播完立刻补排、停止 / 代次失效不补排、队列深度恒定。
+final class DecodedSchedulePipelineTests: XCTestCase {
+    /// 假 playerNode 队列：只记「已排未播」块数，由测试决定何时播完。
+    private final class FakeScheduler {
+        private(set) var queuedCount = 0
+        private(set) var maxQueuedCount = 0
+
+        func schedule() {
+            queuedCount += 1
+            maxQueuedCount = max(maxQueuedCount, queuedCount)
+        }
+
+        func playBackOne() {
+            XCTAssertGreaterThan(queuedCount, 0, "队列为空时不应触发播放完成")
+            queuedCount -= 1
+        }
+    }
+
+    /// 按真实 pump 主循环驱动状态机（补排 → 补解），便于对时序下断言。
+    private final class Driver {
+        var pipeline = DecodedSchedulePipeline()
+        let scheduler = FakeScheduler()
+        private var remainingChunks: Int
+        private(set) var isFinished = false
+
+        init(remainingChunks: Int) {
+            self.remainingChunks = remainingChunks
+        }
+
+        /// 对应 `DecodedPlaybackPump.run()` 的一轮：先排待命块，再补解下一块。
+        func fill() {
+            while pipeline.shouldStartFetch {
+                pipeline.beginFetch()
+                if remainingChunks > 0 {
+                    remainingChunks -= 1
+                    pipeline.finishFetch(hasBuffer: true)
+                } else {
+                    pipeline.finishFetch(hasBuffer: false)
+                }
+                if pipeline.shouldSchedulePrefetched {
+                    pipeline.commitPrefetch()
+                    scheduler.schedule()
+                }
+            }
+            if pipeline.canFinishNaturally {
+                isFinished = true
+            }
+        }
+
+        func playBackOne() {
+            scheduler.playBackOne()
+            pipeline.didPlayBack()
+            fill()
+        }
+    }
+
+    func testPrefillsTwoBuffersAndKeepsOneDecodedAhead() {
+        let driver = Driver(remainingChunks: 10)
+        driver.fill()
+
+        XCTAssertEqual(driver.scheduler.queuedCount, 2, "首次调用应预灌 2 块")
+        XCTAssertEqual(driver.pipeline.scheduledCount, 2)
+        XCTAssertEqual(driver.pipeline.prefetchedCount, 1, "另外预解 1 块待命，供下一次播完立即补排")
+    }
+
+    func testRefillsImmediatelyAfterSinglePlayback() {
+        let driver = Driver(remainingChunks: 10)
+        driver.fill()
+
+        driver.playBackOne()
+
+        XCTAssertEqual(driver.scheduler.queuedCount, 2, "收到 1 次播完通知后应立刻补排，不等下一块播完")
+        XCTAssertEqual(driver.pipeline.scheduledCount, 2)
+        XCTAssertEqual(driver.pipeline.prefetchedCount, 1)
+    }
+
+    func testQueueDepthStaysAtTargetWhilePlaying() {
+        let driver = Driver(remainingChunks: 50)
+        driver.fill()
+
+        for _ in 0 ..< 30 {
+            driver.playBackOne()
+            if !driver.isFinished {
+                XCTAssertEqual(driver.scheduler.queuedCount, 2, "播放期间队列深度应恒定在配置值")
+            }
+        }
+
+        XCTAssertLessThanOrEqual(driver.scheduler.maxQueuedCount, 2, "队列深度不得超过目标值")
+    }
+
+    func testStopPreventsRefill() {
+        let driver = Driver(remainingChunks: 10)
+        driver.fill()
+        driver.pipeline.stop()
+
+        driver.playBackOne()
+
+        XCTAssertEqual(driver.scheduler.queuedCount, 1, "停止 / 代次失效后不应补排")
+        XCTAssertFalse(driver.pipeline.shouldStartFetch)
+        XCTAssertFalse(driver.pipeline.shouldSchedulePrefetched)
+    }
+
+    func testFetchFailureStopsPipeline() {
+        var pipeline = DecodedSchedulePipeline()
+        pipeline.beginFetch()
+        pipeline.failFetch()
+
+        XCTAssertTrue(pipeline.isStopped)
+        XCTAssertFalse(pipeline.shouldStartFetch)
+        XCTAssertFalse(pipeline.canFinishNaturally)
+    }
+
+    func testPlaysWholeTrackAndFinishesNaturally() {
+        let driver = Driver(remainingChunks: 12)
+        driver.fill()
+
+        var playbacks = 0
+        while !driver.isFinished, playbacks < 100 {
+            XCTAssertGreaterThan(driver.scheduler.queuedCount, 0, "播放期间队列不应空")
+            driver.playBackOne()
+            playbacks += 1
+        }
+
+        XCTAssertTrue(driver.isFinished, "源播完且队列排空后应正常结束")
+        XCTAssertEqual(driver.scheduler.queuedCount, 0)
+        XCTAssertEqual(playbacks, 12, "每一块都应恰好播放一次")
+    }
+}
