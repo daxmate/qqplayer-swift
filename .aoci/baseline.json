@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T10:08:29Z",
+  "updated_at": "2026-12-03T10:17:29Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -6962,9 +6962,9 @@
     },
     "TingFi/Mac/MacTableRowHighlight.swift": {
       "role": "index",
-      "sha256": "ad3e268018db3862db9f85fadfbe7d0119744aa5ace17733a4c9174076de2efb",
-      "size": 14316,
-      "normalized_sha256": "ad3e268018db3862db9f85fadfbe7d0119744aa5ace17733a4c9174076de2efb"
+      "sha256": "ed78346122ce7bbe51a5d4fe82d2387843d1c514edd8d1689e7fc8d13f67703f",
+      "size": 14308,
+      "normalized_sha256": "ed78346122ce7bbe51a5d4fe82d2387843d1c514edd8d1689e7fc8d13f67703f"
     },
     "TingFi/Mac/MacTagEditorCandidateRow.swift": {
       "role": "index",
