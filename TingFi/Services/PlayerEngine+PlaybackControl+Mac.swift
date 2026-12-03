@@ -406,6 +406,12 @@
             lastKnownPlaybackPositionUpdatedAt = Date()
             updateNowPlayingInfoEnhanced()
             AppLog.info(.general, "✅ macOS seek to \(clamped)s")
+            // macOS 无预载链：seek 会取消武装，不在这里重算的话，一次 seek 之后整首歌
+            // 都不会再淡化（2026-12-03 xhome 实测：每次 seek 后只剩原路径切歌）。
+            // paused 时无需补：arm 自带 isPlaying 守卫，恢复播放时 play() 会重新武装。
+            if wasPlaying {
+                _ = armCrossfadeIfPossible()
+            }
         }
 
         func cancelPendingCompletions() {
