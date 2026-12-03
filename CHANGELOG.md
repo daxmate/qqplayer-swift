@@ -2,6 +2,14 @@
 
 本文件记录 TingFi 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.7.1] - 2026-12-03
+
+### 🐛 修复
+
+- 播放统计页顶部「概览 / 历史」切换器改回与排行榜一致的原生分段控件，iOS 与 macOS 上跟系统观感统一；同时移除一次性实验组件，其他功能不受影响。
+
+[2.7.1]: https://github.com/daxmate/tingfi/compare/v2.7.0...v2.7.1
+
 ## [2.7.0] - 2026-12-03
 
 ### ✨ 新功能
