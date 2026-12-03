@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T11:40:50Z",
+  "updated_at": "2026-12-03T11:45:46Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -5978,9 +5978,9 @@
     },
     "TingFi.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "7c1c20f655b68ffde5e1413749edb8fbcb72302c3126c7afea07fc054e2a2959",
-      "size": 222583,
-      "normalized_sha256": "7c1c20f655b68ffde5e1413749edb8fbcb72302c3126c7afea07fc054e2a2959"
+      "sha256": "e92f4cf2be633d168f6131faa63db61088641193aa9c56d95c17b47c8c1a63d7",
+      "size": 222633,
+      "normalized_sha256": "e92f4cf2be633d168f6131faa63db61088641193aa9c56d95c17b47c8c1a63d7"
     },
     "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -9888,6 +9888,12 @@
       "size": 5292,
       "normalized_sha256": "f5ec147bb3f58c2ef82399775dd02d41ab5f9b885db6bed110211ba2056fd171"
     },
+    "TingFi/Views/Components/GlassSegmentedControl.swift": {
+      "role": "index",
+      "sha256": "b88aad9276426eda8f491530bf6bc60fc939b468abf76aba24b59e8cbb551133",
+      "size": 4198,
+      "normalized_sha256": "b88aad9276426eda8f491530bf6bc60fc939b468abf76aba24b59e8cbb551133"
+    },
     "TingFi/Views/Library/BulkPlaylistSelectionView.swift": {
       "role": "index",
       "sha256": "e6149f36ff697c9640cd0555b20f689f8c32f6746aecb6c0fd5dc81dc626c30e",
@@ -10244,9 +10250,9 @@
     },
     "TingFi/Views/Stats/ListeningStatsView.swift": {
       "role": "index",
-      "sha256": "04e90f41a9ac4e0faa6c7a55af9d5fc3bee71b67587ae8707fe52d7192def47a",
-      "size": 13230,
-      "normalized_sha256": "04e90f41a9ac4e0faa6c7a55af9d5fc3bee71b67587ae8707fe52d7192def47a"
+      "sha256": "009364cd2a21f47f64a8cb48e0114a0c9f99b0e645f692630bc8a1de05f6dfaa",
+      "size": 13187,
+      "normalized_sha256": "009364cd2a21f47f64a8cb48e0114a0c9f99b0e645f692630bc8a1de05f6dfaa"
     },
     "TingFi/Views/TutorialView.swift": {
       "role": "index",
@@ -12134,9 +12140,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "a687e706b2190b2ff6f7637ca3e650204c53528ccba96ee61aa811666caeaf8b",
-      "size": 541270,
-      "normalized_sha256": "a687e706b2190b2ff6f7637ca3e650204c53528ccba96ee61aa811666caeaf8b"
+      "sha256": "fbf7e5d6996de856d120cee511bff901962d007c8cff49e52cb3417537c156c4",
+      "size": 542234,
+      "normalized_sha256": "fbf7e5d6996de856d120cee511bff901962d007c8cff49e52cb3417537c156c4"
     },
     "aoci.meta.txt": {
       "role": "index",
