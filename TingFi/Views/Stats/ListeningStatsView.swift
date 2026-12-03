@@ -18,17 +18,6 @@ struct ListeningStatsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DesignTokens.space24) {
-                Picker(selection: $model.section) {
-                    Text("stats_overview".localized)
-                        .tag(ListeningStatsModel.Section.overview)
-                    Text("stats_history".localized)
-                        .tag(ListeningStatsModel.Section.history)
-                } label: {
-                    Text("stats_title".localized)
-                }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-
                 switch model.section {
                 case .overview:
                     overviewContent
@@ -39,6 +28,9 @@ struct ListeningStatsView: View {
             .padding(DesignTokens.space16)
             .frame(maxWidth: 960, alignment: .leading)
             .frame(maxWidth: .infinity)
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            sectionPickerHeader
         }
         .navigationTitle("stats_title".localized)
         .task {
@@ -57,6 +49,29 @@ struct ListeningStatsView: View {
         .onChange(of: model.ordering) { _, _ in
             Task { await model.reloadRanking() }
         }
+    }
+
+    /// 分段切换固定在页头，避免上卷内容钻到 macOS 叠加标题下方。
+    private var sectionPickerHeader: some View {
+        HStack(spacing: 0) {
+            Picker(selection: $model.section) {
+                Text("stats_overview".localized)
+                    .tag(ListeningStatsModel.Section.overview)
+                Text("stats_history".localized)
+                    .tag(ListeningStatsModel.Section.history)
+            } label: {
+                Text("stats_title".localized)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(maxWidth: 320, alignment: .leading)
+
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, DesignTokens.space16)
+        .padding(.vertical, DesignTokens.space8)
+        .background(.bar)
+        .overlay(alignment: .bottom) { Divider() }
     }
 
     // MARK: - 概览
@@ -140,25 +155,28 @@ struct ListeningStatsView: View {
             Text("stats_ranking_title".localized)
                 .font(.headline)
 
-            Picker(selection: $model.ranking) {
-                Text("stats_top_tracks".localized).tag(ListeningStatsRanking.tracks)
-                Text("stats_top_artists".localized).tag(ListeningStatsRanking.artists)
-                Text("stats_top_albums".localized).tag(ListeningStatsRanking.albums)
-            } label: {
-                Text("stats_ranking_title".localized)
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
+            HStack(alignment: .center, spacing: DesignTokens.space12) {
+                Picker(selection: $model.ranking) {
+                    Text("stats_top_tracks".localized).tag(ListeningStatsRanking.tracks)
+                    Text("stats_top_artists".localized).tag(ListeningStatsRanking.artists)
+                    Text("stats_top_albums".localized).tag(ListeningStatsRanking.albums)
+                } label: {
+                    Text("stats_ranking_title".localized)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(maxWidth: .infinity)
 
-            Picker(selection: $model.ordering) {
-                Text("stats_sort_play_count".localized).tag(ListeningStatsOrdering.playCount)
-                Text("stats_sort_listening_time".localized).tag(ListeningStatsOrdering.listeningTime)
-            } label: {
-                Text("stats_sort_play_count".localized)
+                Picker(selection: $model.ordering) {
+                    Text("stats_sort_play_count".localized).tag(ListeningStatsOrdering.playCount)
+                    Text("stats_sort_listening_time".localized).tag(ListeningStatsOrdering.listeningTime)
+                } label: {
+                    Text("stats_sort_play_count".localized)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .frame(maxWidth: 240)
 
             if model.topItems.isEmpty {
                 if model.isLoadingRanking {
