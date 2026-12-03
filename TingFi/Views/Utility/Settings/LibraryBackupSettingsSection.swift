@@ -71,10 +71,10 @@ struct LibraryBackupSettingsSection: View {
         } header: {
             Text("data_backup_section_title".localized)
         } footer: {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: DesignTokens.space4) {
                 Text("data_backup_description".localized)
                 if isBusy {
-                    HStack(spacing: 8) {
+                    HStack(spacing: DesignTokens.space8) {
                         ProgressView()
                         Text(busyLabel)
                     }
