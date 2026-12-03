@@ -142,6 +142,8 @@ struct MacLibrarySettingsView: View {
 
             // 回收区（2026-09-29 回收区管理批）：查看 / 恢复 / 彻底删除
             // （生产回收区 `<曲库根>/.Trash`；业务逻辑全在 Services，本页只做入口）。
+            MacDataBackupSettingsSection()
+
             Section {
                 Button {
                     showReclaimArea = true

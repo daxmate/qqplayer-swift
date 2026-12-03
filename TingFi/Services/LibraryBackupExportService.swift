@@ -9,17 +9,18 @@
 //
 
 import Foundation
+@preconcurrency import GRDB
 
 enum LibraryBackupExportService {
     // MARK: - 文件名
 
-    /// TingFi-Backup-YYYY-MM-DD.json（用户本地时区）。
+    /// TingFi-Library-YYYYMMDD.json（用户本地时区）。
     static func defaultFileName(now: Date = Date()) -> String {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.timeZone = .current
-        formatter.dateFormat = "yyyy-MM-dd"
-        return "TingFi-Backup-\(formatter.string(from: now)).json"
+        formatter.dateFormat = "yyyyMMdd"
+        return "TingFi-Library-\(formatter.string(from: now)).json"
     }
 
     // MARK: - 设置快照（安全子集）
@@ -62,7 +63,11 @@ enum LibraryBackupExportService {
     // MARK: - 导出
 
     /// 导出到指定 URL（NSSavePanel 选中的位置）。返回摘要供 UI 展示。
-    static func export(to url: URL, exportedAt: Date = Date()) async throws -> LibraryBackupSummary {
+    static func export(
+        to url: URL,
+        includePlayHistory: Bool = false,
+        exportedAt: Date = Date()
+    ) async throws -> LibraryBackupSummary {
         let settings = await captureSettings()
         let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "unknown"
         let libraryRoot = LibraryRoot.musicRootURL().path
@@ -72,6 +77,7 @@ enum LibraryBackupExportService {
                 settings: settings,
                 appVersion: appVersion,
                 libraryRoot: libraryRoot,
+                includePlayHistory: includePlayHistory,
                 exportedAt: exportedAt
             )
             try data.write(to: url, options: .atomic)
@@ -86,13 +92,16 @@ enum LibraryBackupExportService {
     }
 
     /// iOS：写入临时目录（每次独立子目录，重复导出不互相覆盖），返回分享用 URL。
-    static func makeTemporaryBackup(exportedAt: Date = Date()) async throws -> (url: URL, summary: LibraryBackupSummary) {
+    static func makeTemporaryBackup(
+        includePlayHistory: Bool = false,
+        exportedAt: Date = Date()
+    ) async throws -> (url: URL, summary: LibraryBackupSummary) {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("tingfi-backup-export", isDirectory: true)
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let url = directory.appendingPathComponent(defaultFileName(now: exportedAt))
-        let summary = try await export(to: url, exportedAt: exportedAt)
+        let summary = try await export(to: url, includePlayHistory: includePlayHistory, exportedAt: exportedAt)
         return (url, summary)
     }
 
@@ -103,6 +112,7 @@ enum LibraryBackupExportService {
         settings: LibraryBackupSettings,
         appVersion: String,
         libraryRoot: String,
+        includePlayHistory: Bool,
         exportedAt: Date
     ) throws -> Data {
         let database = DatabaseManager.shared
@@ -111,6 +121,10 @@ enum LibraryBackupExportService {
         let favorites = Set(try database.getFavorites())
         let artistNames = try database.getArtistDisplayNames(forTrackStableIds: tracks.map(\.stableId))
         let playlists = try database.getAllPlaylists()
+        let smartRules = SmartPlaylistRuleStore.load(from: SmartPlaylistRuleStore.defaultURL())
+        let history = includePlayHistory ? try database.read { db in
+            try PlayHistoryEntry.order(Column("played_at")).fetchAll(db)
+        } : []
 
         var itemsByPlaylistID: [Int64: [PlaylistItem]] = [:]
         for playlist in playlists {
@@ -127,7 +141,17 @@ enum LibraryBackupExportService {
             playlistItemsByPlaylistID: itemsByPlaylistID,
             settings: settings,
             appVersion: appVersion,
-            libraryRoot: libraryRoot
+            libraryRoot: libraryRoot,
+            smartPlaylistRules: smartRules,
+            playHistory: includePlayHistory
+                ? history.map {
+                    LibraryBackupPlayHistory(
+                        stableId: $0.trackStableId,
+                        playedAt: $0.playedAt,
+                        playDurationMs: $0.playDurationMs
+                    )
+                }
+                : nil
         )
         let backup = LibraryBackupBuilder.build(source: source, exportedAt: exportedAt)
         return try LibraryBackupCodec.encode(backup)

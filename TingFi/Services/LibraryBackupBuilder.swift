@@ -19,6 +19,10 @@ struct LibraryBackupSource {
     var settings: LibraryBackupSettings
     var appVersion: String
     var libraryRoot: String
+    /// 用户自定义智能歌单规则；导出时原样写入文件。
+    var smartPlaylistRules: [SmartPlaylistRule] = []
+    /// 可选播放历史；nil = 不导出。
+    var playHistory: [LibraryBackupPlayHistory]?
 }
 
 enum LibraryBackupBuilder {
@@ -47,7 +51,7 @@ enum LibraryBackupBuilder {
             }
 
         return LibraryBackup(
-            formatVersion: LibraryBackupFormat.currentVersion,
+            schemaVersion: LibraryBackupFormat.currentVersion,
             exportedAt: LibraryBackupCodec.iso8601String(from: exportedAt),
             appVersion: source.appVersion,
             libraryRoot: source.libraryRoot,
@@ -56,6 +60,9 @@ enum LibraryBackupBuilder {
             notes: LibraryBackupFormat.notes,
             tracks: tracks,
             playlists: playlists,
+            favorites: tracks.filter(\.favorite).map(\.stableId).sorted(),
+            smartPlaylistRules: source.smartPlaylistRules,
+            playHistory: source.playHistory,
             settings: source.settings
         )
     }
@@ -83,6 +90,7 @@ enum LibraryBackupBuilder {
             stableId: track.stableId,
             path: LibraryRoot.storedPath(forAbsolutePath: track.path),
             title: track.title,
+            genre: normalized(track.genre),
             artist: normalized(artist),
             album: normalized(album?.title),
             albumArtist: normalized(album?.albumArtist),

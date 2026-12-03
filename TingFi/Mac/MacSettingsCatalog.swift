@@ -233,6 +233,16 @@ enum MacSettingsCatalog {
         aliases: ["文件类型", "格式", "扩展名", "format", "extension", "file type"]
     )
 
+    static let libraryDataBackup = Item(
+        id: "settings.library.dataBackup",
+        category: .library,
+        titleKey: "data_backup_section_title",
+        aliases: [
+            "数据备份", "备份", "导入", "导出", "恢复", "曲库备份",
+            "backup", "export", "import", "restore", "data",
+        ]
+    )
+
     static let downloadQuality = Item(
         id: "settings.download.quality",
         category: .download,
@@ -474,6 +484,7 @@ enum MacSettingsCatalog {
         desktopWindowsLyricFontSize,
         libraryLocation,
         libraryFileTypes,
+        libraryDataBackup,
         downloadQuality,
         downloadQuarkQuality,
         downloadEngine,

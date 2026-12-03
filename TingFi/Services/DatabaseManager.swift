@@ -105,19 +105,6 @@ class DatabaseManager: @unchecked Sendable {
         return digest.compactMap { String(format: "%02x", $0) }.joined()
     }
 
-    static func standardizedPath(_ path: String) -> String {
-        URL(fileURLWithPath: path).standardizedFileURL.path
-    }
-
-    /// **存储形态**（`track.path`）的标准化：相对路径不做 fileURL 标准化——
-    /// 那会按 cwd 把 `A.flac` 拼成 `<cwd>/A.flac` 这种垃圾绝对路径。
-    /// 凡拿 `track.path` 当键比对（查重 / 查曲目 / 迁移）都走本函数。
-    static func standardizedStoredPath(_ path: String) -> String {
-        LibraryRoot.isRelativeStoredPath(path)
-            ? (LibraryRoot.normalizedRelativePath(path) ?? path)
-            : standardizedPath(path)
-    }
-
     // MARK: - stableId 相对化迁移（iOS 一次性；含 sync_outbox）
 
     /// 迁移完成门（UserDefaults）：成功才置位，失败下次启动重试（迁移幂等）。
@@ -535,6 +522,11 @@ class DatabaseManager: @unchecked Sendable {
 
     func write<T>(_ operation: @escaping (Database) throws -> T) throws -> T {
         return try dbWriter.write(operation)
+    }
+
+    /// 备份恢复专用：SQLite backup API 自管事务，不能再被 GRDB 包一层写事务。
+    func writeWithoutTransaction<T>(_ operation: @escaping (Database) throws -> T) throws -> T {
+        return try dbWriter.writeWithoutTransaction(operation)
     }
 
     // SwiftUI rows call getArtistDisplayName on every render - cache the

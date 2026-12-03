@@ -3,7 +3,7 @@
 //  TingFiTests
 //
 //  B10 曲库备份（v1 单文件 JSON）的纯逻辑防回归：
-//    · 空库 / 无歌单 / 收藏 / 相对与绝对路径 / 排序稳定 / formatVersion
+//    · 空库 / 无歌单 / 收藏 / 相对与绝对路径 / 排序稳定 / schemaVersion
 //    · 歌单条目顺序与 title/artist 快照
 //    · 敏感字段（token / 密码 / 同步密钥 / 设备标识 / 书签）不出现在导出结果
 //    · 固定 exportedAt 时重复编码字节级一致
@@ -17,14 +17,14 @@ import Testing
 struct LibraryBackupTests {
     // MARK: - 基本形状
 
-    @Test("空库导出：计数为 0、数组为空、formatVersion = 1")
+    @Test("空库导出：计数为 0、数组为空、schemaVersion = 2")
     func emptyLibrary() {
         let backup = LibraryBackupBuilder.build(
             source: makeSource(tracks: [], playlists: []),
             exportedAt: fixedDate
         )
 
-        #expect(backup.formatVersion == 1)
+        #expect(backup.schemaVersion == 2)
         #expect(backup.trackCount == 0)
         #expect(backup.playlistCount == 0)
         #expect(backup.tracks.isEmpty)
