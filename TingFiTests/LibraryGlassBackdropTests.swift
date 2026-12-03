@@ -9,7 +9,8 @@
 //       且必须是「背景修饰器」接法（`.background { … }`）—— 2026-11-23 真机回归：
 //       把它当 ZStack 子节点会让 `scaledToFill` 的超额布局尺寸把整页撑宽后居中裁切；
 //    3. 唯一实现契约：模糊层 `ArtworkBlurBackground` 只允许出现在共享组件与 Mac 窗口玻璃里
-//       （页面不得自己拼第二份）；雾面 / 暗角数值只在共享组件里出现一次。
+//       （页面不得自己拼第二份）；雾面数值只在共享组件里出现一次。
+//    4. 暗角已移除（2026-12-04 对齐 macOS）：iOS 玻璃 = 模糊 + 单层雾面，任何文件都不得再画暗角遮罩。
 //
 //  fail-closed：文件读不到 = 红，绝不静默通过。
 //
@@ -23,7 +24,7 @@ private enum GlassBackdropContract {
         .deletingLastPathComponent()
         .deletingLastPathComponent()
 
-    /// 唯一视觉实现（雾面 / 暗角数值唯一来源）
+    /// 唯一视觉实现（雾面数值唯一来源）
     static let sharedComponentPath = "TingFi/Views/Utility/ArtworkGlassBackdrop.swift"
 
     /// 模糊层（`scaledToFill` 所在层）：必须自带布局钳制
@@ -43,7 +44,7 @@ private enum GlassBackdropContract {
         ("TingFi/Views/Playlists/PlaylistsScreen.swift", ".playlists"),
     ]
 
-    /// 播放页（纯抽取：内联的雾面 / 暗角已迁到共享组件）
+    /// 播放页（纯抽取：内联的雾面已迁到共享组件）
     static let playerPagePath = "TingFi/Views/Player/PlayerView.swift"
 
     static func read(_ relativePath: String) -> String? {
@@ -191,7 +192,7 @@ struct LibraryGlassPageContractTests {
         }
     }
 
-    @Test("页面不得自己拼玻璃层（雾面 / 暗角 / 模糊都只在共享组件里）")
+    @Test("页面不得自己拼玻璃层（雾面 / 模糊都只在共享组件里；不得画暗角）")
     func pagesDoNotComposeGlassLayer() {
         for page in GlassBackdropContract.libraryPages {
             guard let source = GlassBackdropContract.read(page.path) else {
@@ -200,12 +201,12 @@ struct LibraryGlassPageContractTests {
             }
             let stripped = GlassBackdropContract.stripped(source)
             #expect(!stripped.contains("ArtworkBlurBackground("), "\(page.path) 直接构造了模糊层")
-            #expect(!stripped.contains("startRadius: 180"), "\(page.path) 自己画了暗角")
+            #expect(!stripped.contains("startRadius: 180"), "\(page.path) 自己画了暗角（iOS 玻璃不叠暗角）")
             #expect(!stripped.contains("opacity(0.36)"), "\(page.path) 自己加了雾面")
         }
     }
 
-    @Test("播放页改为调用共享组件（纯抽取，不再内联雾面 / 暗角）")
+    @Test("播放页改为调用共享组件（纯抽取，不再内联雾面）")
     func playerPageUsesSharedBackdrop() {
         guard let source = GlassBackdropContract.read(GlassBackdropContract.playerPagePath) else {
             Issue.record("播放页读不到（fail-closed）：\(GlassBackdropContract.playerPagePath)")
@@ -213,7 +214,7 @@ struct LibraryGlassPageContractTests {
         }
         let stripped = GlassBackdropContract.stripped(source)
         #expect(stripped.contains("ArtworkGlassBackdrop(artwork:"), "播放页未复用共享玻璃底")
-        #expect(!stripped.contains("startRadius: 180"), "播放页仍内联暗角（应只在共享组件里）")
+        #expect(!stripped.contains("startRadius: 180"), "播放页仍内联暗角（iOS 不叠暗角）")
         #expect(!stripped.contains("opacity(0.36)"), "播放页仍内联雾面（应只在共享组件里）")
     }
 }
@@ -256,9 +257,10 @@ struct GlassBackdropSingleImplementationTests {
         #expect(offenders.isEmpty, "以下文件绕过了共享玻璃底直接构造模糊层：\(offenders)")
     }
 
-    @Test("雾面 / 暗角数值只在共享组件出现一次（macOS 整窗玻璃数值独立）")
-    func scrimAndVignetteLiveInOneFile() {
+    @Test("iOS 玻璃不再叠暗角（暗角遮罩已移除，与 MacWindowGlass 同构）")
+    func vignetteRemovedFromSharedBackdrop() {
         var vignetteOwners: [String] = []
+        var scrimMissing = false
         for relative in GlassBackdropContract.swiftFiles() {
             guard let source = GlassBackdropContract.read(relative) else {
                 Issue.record("源码读不到（fail-closed）：\(relative)")
@@ -268,8 +270,15 @@ struct GlassBackdropSingleImplementationTests {
             if stripped.contains("startRadius: 180"), stripped.contains("endRadius: 760") {
                 vignetteOwners.append(relative)
             }
+            if relative == GlassBackdropContract.sharedComponentPath {
+                // 单层雾面数值不动（浅 0.30 / 深 0.36；0.62 是 macOS 口径，iOS 不采用）
+                #expect(stripped.contains("Color.black.opacity(0.36)"), "深色雾面数值被改动")
+                #expect(stripped.contains("Color.white.opacity(0.30)"), "浅色雾面数值被改动")
+                scrimMissing = !stripped.contains("private var scrim: Color")
+            }
         }
-        #expect(vignetteOwners == [GlassBackdropContract.sharedComponentPath], "暗角数值应只在共享组件里：\(vignetteOwners)")
+        #expect(vignetteOwners.isEmpty, "iOS 玻璃不应再叠暗角：\(vignetteOwners)")
+        #expect(!scrimMissing, "共享组件缺少雾面层")
     }
 
     @Test("共享组件仍在位（删掉 = 契约失效）")

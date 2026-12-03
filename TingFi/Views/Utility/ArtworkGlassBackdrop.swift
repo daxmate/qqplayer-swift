@@ -6,8 +6,10 @@
 //  macOS 目前不消费 —— 窗口玻璃仍是 `MacWindowGlass`，数值不动）。
 //
 //  分层（自下而上）：`ArtworkBlurBackground`（预渲染模糊封面，唯一模糊/缓存实现）
-//  → 均匀雾面（浅 white 0.30 / 深 black 0.36，按外观自适应）→ 暗角（压住四角）。
-//  雾面 / 暗角数值**只在本文件出现一次**；播放页与库列表页都从这里取。
+//  → 均匀雾面（浅 white 0.30 / 深 black 0.36，按外观自适应）。
+//  与 `MacWindowGlass` **同构**（模糊 + 单层雾面）：iOS 不再叠暗角（2026-12-04 用户反馈
+//  「颜色过深、按 macOS 来」；原 RadialGradient 暗角叠加后底部最高约 73% 黑，已移除）。
+//  雾面数值**只在本文件出现一次**；播放页与库列表页都从这里取。
 //
 //  用法：
 //    · 播放页：`ArtworkGlassBackdrop(artwork:cacheKey:)` —— 封面由调用方解码好，直接铺；
@@ -19,7 +21,7 @@
 
 import SwiftUI
 
-// MARK: - 视觉层（模糊 + 雾面 + 暗角）
+// MARK: - 视觉层（模糊 + 雾面）
 
 /// 封面毛玻璃底内容。只作为背景层内容使用（不进页面布局层级）。
 struct ArtworkGlassBackdrop: View {
@@ -35,7 +37,6 @@ struct ArtworkGlassBackdrop: View {
         ZStack {
             ArtworkBlurBackground(artwork: artwork, cacheKey: cacheKey)
             scrim
-            vignette
         }
         // 布局钳制（2026-11-23 真机回归）：内层 ArtworkBlurBackground 的 scaledToFill
         // 会报告超额布局尺寸（≈844pt 见方）；这里同样取父级提议尺寸，保证本组件即使被误放成
@@ -47,18 +48,9 @@ struct ArtworkGlassBackdrop: View {
     }
 
     /// 均匀雾面：浅色 white 0.30（2026-11-23 真机反馈：0.62 把封面色洗掉，减淡让封面色透出来）/ 深色 black 0.36
+    /// 只有这一层 —— 与 `MacWindowGlass` 同构，不再叠暗角（2026-12-04）
     private var scrim: Color {
         colorScheme == .dark ? Color.black.opacity(0.36) : Color.white.opacity(0.30)
-    }
-
-    /// 暗角：压住四角，避免封面边缘过亮
-    private var vignette: RadialGradient {
-        RadialGradient(
-            colors: [Color.black.opacity(0), Color.black.opacity(colorScheme == .dark ? 0.28 : 0.10)],
-            center: .center,
-            startRadius: 180,
-            endRadius: 760
-        )
     }
 }
 

@@ -245,7 +245,7 @@ struct PlayerView: View {
     }
 
     /// 封面毛玻璃底内容：唯一视觉实现在 `ArtworkGlassBackdrop`
-    /// （`ArtworkBlurBackground` 模糊/缓存 + 雾面 + 暗角；库列表页共用同一份）。
+    /// （`ArtworkBlurBackground` 模糊/缓存 + 均匀雾面，与 macOS 窗口玻璃同构；库列表页共用同一份）。
     /// 只作为 `.background` 的内容出现；`.ignoresSafeArea()` 仅作用于这一背景内容。
     @ViewBuilder
     private var glassBackdrop: some View {
