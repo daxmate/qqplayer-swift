@@ -25,7 +25,7 @@ struct Lyrics: Codable {
     let source: LyricsSource
     /// 生成 aligned 歌词时所用「未对齐源文本」的 SHA256（仅 aligned 产物有值）。
     /// 可选字段：旧文件 / LAN 同步对端无此键（decodeIfPresent 得 nil），向后兼容。
-    var alignedSourceTextHash: String? = nil
+    var alignedSourceTextHash: String?
 
     enum LyricsSource: String, Codable {
         case embedded
