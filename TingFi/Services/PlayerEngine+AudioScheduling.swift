@@ -66,6 +66,104 @@
             return true
         }
 
+        // MARK: - Decoded Source Scheduling（B1a）
+
+        /// 把 `DecodedTrackSource` 的输出按块链式排到当前 deck。
+        ///
+        /// 与 `scheduleSegment(file:)` 并列，**不改旧路径**；B1a 尚未接入路由。
+        /// 每块都等上一块 `.dataPlayedBack` 之后才继续排，队列里最多「1 块在播 + 1 块待播」，
+        /// 内存上限由 `DecodedTrackSource` 自身的有界缓冲约束。
+        ///
+        /// - Parameters:
+        ///   - start: 起始播放时间（秒）。
+        ///   - source: 解码源；调用方持有其生命周期。
+        ///   - completion: 全部排完为 `true`；引擎停止 / 代次失效 / 解码失败为 `false`。
+        @discardableResult
+        func scheduleDecoded(
+            start: TimeInterval,
+            source: DecodedTrackSource,
+            completion: (@Sendable (Bool) -> Void)? = nil
+        ) -> Bool {
+            guard audioEngine.isRunning else {
+                AppLog.error(.general, "❌ Cannot schedule decoded source: audio engine is not running")
+                completion?(false)
+                return false
+            }
+
+            let node = crossfadeActivePlayerNode
+            let generation = scheduleGeneration.current
+
+            Task { @MainActor [weak self] in
+                guard let self else {
+                    completion?(false)
+                    return
+                }
+                do {
+                    try await source.seek(to: start)
+                } catch {
+                    AppLog.error(.general, "❌ Decoded source seek failed: \(error.localizedDescription)")
+                    completion?(false)
+                    return
+                }
+                await self.pumpDecodedSource(source, onto: node, generation: generation, completion: completion)
+            }
+
+            startBackgroundMonitoring()
+            return true
+        }
+
+        /// 逐块拉取并等播放完成；代次变化 / 引擎停止时立即收手。
+        private func pumpDecodedSource(
+            _ source: DecodedTrackSource,
+            onto node: AVAudioPlayerNode,
+            generation: UInt64,
+            completion: (@Sendable (Bool) -> Void)?
+        ) async {
+            while true {
+                guard scheduleGeneration.canCommit(generation, isCancelled: false), audioEngine.isRunning else {
+                    completion?(false)
+                    return
+                }
+
+                let decoded: DecodedTrackSource.DecodedBuffer?
+                do {
+                    decoded = try await source.nextBuffer()
+                } catch {
+                    AppLog.error(.general, "❌ Decoded source read failed: \(error.localizedDescription)")
+                    completion?(false)
+                    return
+                }
+
+                guard let decoded else {
+                    completion?(true)
+                    return
+                }
+
+                let playedBack = await Self.scheduleBufferAndWait(decoded.buffer, on: node)
+                guard playedBack else {
+                    completion?(false)
+                    return
+                }
+            }
+        }
+
+        /// 排一块缓冲并等它真正播完（`.dataPlayedBack`）；player 停止时也会 resume。
+        private static func scheduleBufferAndWait(
+            _ buffer: AVAudioPCMBuffer,
+            on node: AVAudioPlayerNode
+        ) async -> Bool {
+            await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
+                node.scheduleBuffer(
+                    buffer,
+                    at: nil,
+                    options: [],
+                    completionCallbackType: .dataPlayedBack
+                ) { _ in
+                    continuation.resume(returning: true)
+                }
+            }
+        }
+
         private func nextPlayableIndexForPreload() -> Int? {
             // 决策上收纯函数（GaplessNextIndex，有单测）：iOS 与 macOS/SFB 共用同一套队列语义。
             GaplessNextIndex.next(
