@@ -20,6 +20,7 @@ enum ScreenType {
     case playlistDetail
     case allSongs
     case likedSongs
+    case stats
     case player
     case miniPlayer
 }
@@ -49,6 +50,8 @@ struct ScreenSpecificBackgroundView: View {
                 BackgroundTextureView(design: .topRightToCenterLeft) // Different from library
             case .likedSongs:
                 BackgroundTextureView(design: .bottomRightToCenterLeft) // Different from library
+            case .stats:
+                BackgroundTextureView(design: .softBlur) // Calm wash for the data-heavy stats page
             case .player:
                 BackgroundTextureView(design: .subtleRadialGradient) // Minimalist player design
             case .miniPlayer:

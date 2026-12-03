@@ -32,6 +32,14 @@ struct ListeningStatsView: View {
         .safeAreaInset(edge: .top, spacing: 0) {
             sectionPickerHeader
         }
+        #if os(iOS)
+        // 封面毛玻璃底：走「背景修饰器」接法，避免作为 ZStack 子节点参与布局撑宽页面。
+        .background {
+            ArtworkGlassScreenBackground {
+                ScreenSpecificBackgroundView(screen: .stats)
+            }
+        }
+        #endif
         .navigationTitle("stats_title".localized)
         .task {
             await model.loadOverviewIfNeeded()
