@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T15:14:34Z",
+  "updated_at": "2026-12-03T22:17:30Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -10112,9 +10112,9 @@
     },
     "TingFi/Views/Player/PlayerView.swift": {
       "role": "index",
-      "sha256": "3e6cd8e56e9cc888805b9eddffb51e5c668adefd0f249b2cf84327c4fb2639ee",
-      "size": 21804,
-      "normalized_sha256": "3e6cd8e56e9cc888805b9eddffb51e5c668adefd0f249b2cf84327c4fb2639ee"
+      "sha256": "1927d3daf8eac98292a54c2afd3032a8d0368e6ed98466271e2964b66009264c",
+      "size": 21832,
+      "normalized_sha256": "1927d3daf8eac98292a54c2afd3032a8d0368e6ed98466271e2964b66009264c"
     },
     "TingFi/Views/Player/QueueManagementView.swift": {
       "role": "index",
@@ -10268,9 +10268,9 @@
     },
     "TingFi/Views/Utility/ArtworkGlassBackdrop.swift": {
       "role": "index",
-      "sha256": "22a9360a89712b3ce0f2c87f4ffe214e597e62fccf1bbe30fa11b876e95f138d",
-      "size": 15141,
-      "normalized_sha256": "22a9360a89712b3ce0f2c87f4ffe214e597e62fccf1bbe30fa11b876e95f138d"
+      "sha256": "c4d4bfc15a94307a0ca2f8b0ae71a2c4edddcaf6786a21d32f24e68eefcf8327",
+      "size": 15065,
+      "normalized_sha256": "c4d4bfc15a94307a0ca2f8b0ae71a2c4edddcaf6786a21d32f24e68eefcf8327"
     },
     "TingFi/Views/Utility/BackgroundTextureView.swift": {
       "role": "index",
@@ -10922,9 +10922,9 @@
     },
     "TingFiTests/LibraryGlassBackdropTests.swift": {
       "role": "index",
-      "sha256": "157504bf8a81b9d4e72a0c3609653325f2b8c82f163d19d66c97fb62b51e423c",
-      "size": 12684,
-      "normalized_sha256": "157504bf8a81b9d4e72a0c3609653325f2b8c82f163d19d66c97fb62b51e423c"
+      "sha256": "e30140244f52aba2a5014fe047eb21ea3ec379a4639ae43db152fb9efe9c0125",
+      "size": 13336,
+      "normalized_sha256": "e30140244f52aba2a5014fe047eb21ea3ec379a4639ae43db152fb9efe9c0125"
     },
     "TingFiTests/LibraryHiddenLayoutMigrationTests.swift": {
       "role": "index",
@@ -12140,9 +12140,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "5d05e19e3c65e448c94e52dabe8753d75d37e0117448c8b4161ed70274d7c1f8",
-      "size": 541702,
-      "normalized_sha256": "5d05e19e3c65e448c94e52dabe8753d75d37e0117448c8b4161ed70274d7c1f8"
+      "sha256": "9b9f6810f456b6323a5ea9c26eeb04bae5b6013e6480d825bd408371850ee582",
+      "size": 541808,
+      "normalized_sha256": "9b9f6810f456b6323a5ea9c26eeb04bae5b6013e6480d825bd408371850ee582"
     },
     "aoci.meta.txt": {
       "role": "index",
