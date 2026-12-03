@@ -68,33 +68,25 @@ struct MacTableRowHighlight: NSViewRepresentable {
 
 /// 只接管行选中态、不参与命中测试的探针视图。
 final class MacTableRowHighlightProbe: NSView {
-    /// 一次表级样式接管的记录（同一张表可能被多行探针同时引用）
-    private struct StyleRecord {
-        weak var table: NSTableView?
-        let original: NSTableView.SelectionHighlightStyle
-        /// 引用者数量（命名避开 count，免触 swiftlint empty_count）
-        var references: Int
-    }
-
-    /// 表级 `selectionHighlightStyle` 的引用计数（主线程独占，SwiftUI Table 由主线程驱动）
-    private static var styleRecords: [ObjectIdentifier: StyleRecord] = [:]
+    /// 已经关掉系统选中实色块的表（弱引用：表销毁后自动移除）。
+    ///
+    /// 必须记住「设过」：`selectionHighlightStyle` 的 setter 会触发
+    /// `_reloadTableForStyleDataChange`，清空并重建全部行视图；行视图重建又会重挂探针，
+    /// 若每次 claim 都无条件赋值，就形成「赋值 → 重建行 → 再赋值」的无限循环
+    /// （xhome 真机实测：98% CPU、列表空白、界面卡死）。
+    /// 记忆必须是**表级**的：探针会随行复用被回收重建，用它记状态挡不住循环。
+    private static let styledTables = NSHashTable<NSTableView>.weakObjects()
 
     /// 当前所在的行视图（superview 链向上找到的第一个）
     private var rowView: NSTableRowView?
-    /// 行视图所在的表（用于关掉系统选中实色块）
-    private var tableView: NSTableView?
     /// 行内自绘选中块（挂在行视图 index 0，位于单元格内容之下）
     private var overlay: MacRowSelectionOverlay?
     /// 选中态变化要立刻重画，否则系统没画（.none）而自绘层还是旧状态
     private var selectionObservation: NSKeyValueObservation?
-    /// SwiftUI 重配表时若把 `selectionHighlightStyle` 改回去，立即再声明一次
-    private var styleObservation: NSKeyValueObservation?
     private var isPlaying = false
     private var accentColor: NSColor = .clear
     /// 行视图自己的底色（`NSTableRowView.backgroundColor` 非可选），撤销时原样还回去
     private var rowBaseColor: NSColor = .clear
-    /// 是否已对当前表声明 `selectionHighlightStyle = .none`（避免重复计数）
-    private var hasStyleClaim = false
     /// 首次挂载时层级可能还没搭好，只补一次延迟解析，避免反复调度
     private var hasScheduledResolve = false
 
@@ -139,7 +131,7 @@ final class MacTableRowHighlightProbe: NSView {
         scheduleResolveIfNeeded()
     }
 
-    /// 放弃对行视图的所有权（卸载 / 复用前调用）：移除自绘层、还原行底色与表样式。
+    /// 放弃对行视图的所有权（卸载 / 复用前调用）：移除自绘层、还原行底色。
     func reset() {
         detachRow()
     }
@@ -185,51 +177,17 @@ final class MacTableRowHighlightProbe: NSView {
             }
             candidate = view.superview
         }
-        guard found !== tableView else { return }
-        releaseStyleClaim()
-        tableView = found
-        claimStyleIfNeeded()
+        guard let found else { return }
+        claimStyleIfNeeded(for: found)
     }
 
-    /// 引用计数式声明 `selectionHighlightStyle = .none`（记录原值，最后一个使用者还原）。
-    private func claimStyleIfNeeded() {
-        guard let tableView, !hasStyleClaim else { return }
-        hasStyleClaim = true
-        let key = ObjectIdentifier(tableView)
-        if var record = Self.styleRecords[key] {
-            record.references += 1
-            record.table = tableView
-            Self.styleRecords[key] = record
-        } else {
-            Self.styleRecords[key] = StyleRecord(
-                table: tableView,
-                original: tableView.selectionHighlightStyle,
-                references: 1
-            )
-        }
-        tableView.selectionHighlightStyle = .none
-        styleObservation = tableView.observe(\.selectionHighlightStyle, options: [.new]) { [weak self] table, _ in
-            MainActor.assumeIsolated {
-                guard let self, self.hasStyleClaim, table.selectionHighlightStyle != .none else { return }
-                table.selectionHighlightStyle = .none
-            }
-        }
-    }
-
-    private func releaseStyleClaim() {
-        guard hasStyleClaim else { return }
-        hasStyleClaim = false
-        styleObservation = nil
-        guard let tableView else { return }
-        let key = ObjectIdentifier(tableView)
-        guard var record = Self.styleRecords[key] else { return }
-        record.references -= 1
-        if record.references > 0 {
-            Self.styleRecords[key] = record
-        } else {
-            // 最后一个使用者退出：还原表原有选中样式（系统重绘随后接管）
-            tableView.selectionHighlightStyle = record.original
-            Self.styleRecords.removeValue(forKey: key)
+    /// 每张表只关一次系统选中实色块；赋值异步执行，避开当前行挂载/布局回调。
+    private func claimStyleIfNeeded(for table: NSTableView) {
+        guard !Self.styledTables.contains(table) else { return }
+        Self.styledTables.add(table)
+        Task { @MainActor [weak table] in
+            guard let table, table.selectionHighlightStyle != .none else { return }
+            table.selectionHighlightStyle = .none
         }
     }
 
@@ -242,8 +200,6 @@ final class MacTableRowHighlightProbe: NSView {
             rowView.backgroundColor = rowBaseColor
         }
         rowView = nil
-        releaseStyleClaim()
-        tableView = nil
     }
 
     // MARK: - 自绘层
@@ -263,14 +219,10 @@ final class MacTableRowHighlightProbe: NSView {
         row.addSubview(overlay, positioned: .below, relativeTo: nil)
     }
 
-    /// 同步一次：行底色恒为基线色；选中块由自绘层负责；表样式每次复查。
+    /// 同步一次：行底色恒为基线色；选中块由自绘层负责（表样式只在表首次出现时关一次）。
     private func refresh() {
         guard let rowView else { return }
         rowView.backgroundColor = rowBaseColor
-        // SwiftUI 重配 Table 时可能把样式改回去，每次刷新都重新声明（幂等）
-        if let tableView, tableView.selectionHighlightStyle != .none {
-            tableView.selectionHighlightStyle = .none
-        }
         // 播放态本身不改行内绘制（角标在 SwiftUI 层，见 MacPlayingBadge）：
         // 这里只在 active 变化时补一次行重绘，保证行级状态与自绘层同步。
         if isPlaying {
