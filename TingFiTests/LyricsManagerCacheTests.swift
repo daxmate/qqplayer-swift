@@ -160,6 +160,8 @@ struct LyricsManagerCacheTests {
     }
 
     /// 注入临时目录（不污染 App 沙盒），返回恢复闭包。
+    /// 注意：不在此注入 LyricsManager.manualLyricsDirectoryOverride——该缝全局共享，
+    /// 本套件并不使用手动歌词，注入会污染并行套件 LyricsSearchTests。
     private func makeDirs() throws -> (root: URL, restore: () -> Void) {
         let root = FileManager.default.temporaryDirectory
             .appendingPathComponent("lyrics-aligned-tests-\(UUID().uuidString)", isDirectory: true)
@@ -167,14 +169,11 @@ struct LyricsManagerCacheTests {
             at: root.appendingPathComponent("cache", isDirectory: true),
             withIntermediateDirectories: true
         )
-        let oldManual = LyricsManager.manualLyricsDirectoryOverride
         let oldCache = LyricsManager.lyricsCacheDirectoryOverride
         let oldAligned = AlignedLyricsStore.directoryOverride
-        LyricsManager.manualLyricsDirectoryOverride = root.appendingPathComponent("manual", isDirectory: true)
         LyricsManager.lyricsCacheDirectoryOverride = root.appendingPathComponent("cache", isDirectory: true)
         AlignedLyricsStore.directoryOverride = root.appendingPathComponent("aligned", isDirectory: true)
         return (root, {
-            LyricsManager.manualLyricsDirectoryOverride = oldManual
             LyricsManager.lyricsCacheDirectoryOverride = oldCache
             AlignedLyricsStore.directoryOverride = oldAligned
             try? FileManager.default.removeItem(at: root)

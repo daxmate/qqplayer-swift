@@ -58,6 +58,16 @@ struct LyricsSearchTests {
         tempDir.appendingPathComponent("\(stableId).json")
     }
 
+    /// 有界轮询等待磁盘文件状态变为期望值（写入/删除是 fire-and-forget 的异步 Task）。
+    private func waitForFile(_ url: URL, exists expected: Bool, timeout: TimeInterval = 2) async -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if FileManager.default.fileExists(atPath: url.path) == expected { return true }
+            try? await Task.sleep(nanoseconds: 20_000_000)
+        }
+        return FileManager.default.fileExists(atPath: url.path) == expected
+    }
+
     // MARK: - 应用候选
 
     @Test("netease 候选应用：手动指定 + 翻译按时间戳合并 + getLyrics 优先返回")
@@ -111,8 +121,9 @@ struct LyricsSearchTests {
         let track = makeTrack("test-track-persist")
 
         await LyricsManager.shared.apply(candidate: neteaseCandidate(), for: track)
-        // 排空 actor 内的磁盘写 Task（await 一次 actor 调用保证写完成）
+        // 磁盘写是 actor 内 fire-and-forget Task，需有界轮询等它落盘
         _ = await LyricsManager.shared.hasManualLyrics(for: track)
+        #expect(await waitForFile(manualFileURL(for: track.stableId), exists: true))
 
         let data = try Data(contentsOf: manualFileURL(for: track.stableId))
         let decoded = try JSONDecoder().decode(Lyrics.self, from: data)
@@ -128,12 +139,12 @@ struct LyricsSearchTests {
         let track = makeTrack("test-track-clear")
 
         await LyricsManager.shared.apply(candidate: neteaseCandidate(), for: track)
-        _ = await LyricsManager.shared.hasManualLyrics(for: track) // 排空磁盘写
-        #expect(FileManager.default.fileExists(atPath: manualFileURL(for: track.stableId).path) == true)
+        _ = await LyricsManager.shared.hasManualLyrics(for: track) // 触发 actor hop
+        #expect(await waitForFile(manualFileURL(for: track.stableId), exists: true))
 
         await LyricsManager.shared.clearManualLyrics(for: track)
         #expect(await LyricsManager.shared.hasManualLyrics(for: track) == false)
-        #expect(FileManager.default.fileExists(atPath: manualFileURL(for: track.stableId).path) == false)
+        #expect(await waitForFile(manualFileURL(for: track.stableId), exists: false))
     }
 
     @Test("未设置手动指定：hasManualLyrics 为 false")
