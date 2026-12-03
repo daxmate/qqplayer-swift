@@ -1359,7 +1359,7 @@
 "lyrics.align.close" = "閉じる";
 "lyrics.align.result.success" = "認識カバー率 %d%%（%d / %d行を整列）";
 "lyrics.align.result.lowMatch" = "使用可能な歌詞が少なすぎます（認識カバー率 %d%%）。適用しました。メニューから元の歌詞に戻せます。";
-"lyrics.align.result.keptOriginal" = "歌詞の認識が不足しているため、元のタイムラインを保持しました。";
+"lyrics.align.result.keptOriginal" = "認識カバー率不足（%d%%、%d / %d行が一致、基準 %d%%）のため、元のタイムラインを保持しました。";
 "lyrics.align.result.revert" = "元のタイムラインに戻す";
 "lyrics.align.error.unsupported" = "自動歌詞整列にはiOS/macOS 26以降が必要です";
 "lyrics.align.error.audio" = "音声ファイルを読み取れません";

@@ -1359,7 +1359,7 @@
 "lyrics.align.close" = "Cerrar";
 "lyrics.align.result.success" = "Cobertura de reconocimiento %d%% (%d de %d líneas alineadas)";
 "lyrics.align.result.lowMatch" = "Muy pocas letras utilizables (cobertura de reconocimiento %d%%); se aplicó. Puedes restaurar las letras originales desde el menú.";
-"lyrics.align.result.keptOriginal" = "No se reconoció suficiente letra; se conservó la línea de tiempo original.";
+"lyrics.align.result.keptOriginal" = "No se reconoció suficiente letra: cobertura %d%% (%d de %d líneas coincidentes, mínimo %d%%); se conservó la línea de tiempo original.";
 "lyrics.align.result.revert" = "Restaurar la línea de tiempo original";
 "lyrics.align.error.unsupported" = "La alineación automática de letras requiere iOS/macOS 26 o posterior";
 "lyrics.align.error.audio" = "No se puede leer el archivo de audio";

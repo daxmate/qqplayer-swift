@@ -66,10 +66,18 @@ struct LyricAlignmentProgressSheet: View {
         VStack(alignment: .leading, spacing: DesignTokens.space12) {
             if !report.didWrite {
                 // 质量门未通过：没有落库，提示原时间轴已保留（无「恢复」按钮）。
-                Text("lyrics.align.result.keptOriginal".localized)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                // 口径与成功文案一致：覆盖率 / 命中行数 / 总行数 / 门槛，让用户看出差多少。
+                Text(
+                    "lyrics.align.result.keptOriginal".localized(
+                        with: percent(for: report),
+                        report.matchedCount,
+                        report.lineCount,
+                        Self.percent(forCoverage: LyricAlignmentService.minimumAlignmentCoverage)
+                    )
+                )
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             } else if LyricAlignmentController.isLowMatch(report) {
                 // 低质不自动回退（已写入）：给一行说明 + 一键恢复原时间轴。
                 Text("lyrics.align.result.lowMatch".localized(with: percent(for: report)))
@@ -153,7 +161,12 @@ struct LyricAlignmentProgressSheet: View {
     }
 
     private func percent(for report: LyricAlignmentReport) -> Int {
-        Int((report.coverage * 100).rounded())
+        Self.percent(forCoverage: report.coverage)
+    }
+
+    /// 覆盖率（0…1）→ 整数百分比（四舍五入）。报告覆盖率与质量门门槛共用同一换算口径。
+    private static func percent(forCoverage coverage: Double) -> Int {
+        Int((coverage * 100).rounded())
     }
 }
 
