@@ -13,7 +13,6 @@ import SwiftUI
 struct ListeningStatsView: View {
     @Environment(\.appAccentColor) private var accentColor
 
-    let database: DatabaseManager
     @State private var model = ListeningStatsModel()
 
     var body: some View {
@@ -43,7 +42,7 @@ struct ListeningStatsView: View {
         }
         .navigationTitle("stats_title".localized)
         .task {
-            await model.loadOverviewIfNeeded(database: database)
+            await model.loadOverviewIfNeeded()
             if model.section == .overview {
                 await model.reloadRanking()
             }

@@ -46,15 +46,16 @@ final class ListeningStatsModel {
 
     // MARK: - 生命周期
 
-    /// 由视图在 `.task` 里注入数据库连接（视图不直接持有 SQL / 服务）。
-    func prepare(using database: DatabaseManager) {
+    /// 由本层解析数据库连接：视图层契约禁止出现 `DatabaseManager`，
+    /// 所以 connection 解析留在 Services（`DatabaseManager.shared` 与 AppCoordinator 同一实例）。
+    func prepare() {
         if service == nil {
-            service = ListeningStatsService(database: database)
+            service = ListeningStatsService(database: DatabaseManager.shared)
         }
     }
 
-    func loadOverviewIfNeeded(database: DatabaseManager) async {
-        prepare(using: database)
+    func loadOverviewIfNeeded() async {
+        prepare()
         guard !hasLoadedOverview else { return }
         hasLoadedOverview = true
         await reloadOverview()

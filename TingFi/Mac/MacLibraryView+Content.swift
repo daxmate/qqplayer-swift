@@ -105,7 +105,7 @@ extension MacLibraryView {
                 showArtistSheet: $showArtistSheet
             )
         case .stats:
-            ListeningStatsView(database: appCoordinator.databaseManager)
+            ListeningStatsView()
         }
     }
 

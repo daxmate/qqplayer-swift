@@ -312,7 +312,7 @@ struct LibraryView: View {
                 AllSongsScreen(tracks: tracks, locateTrackId: locateTrackId)
             }
             .navigationDestination(isPresented: $showStats) {
-                ListeningStatsView(database: appCoordinator.databaseManager)
+                ListeningStatsView()
             }
             // 封面毛玻璃底：走「背景修饰器」接法 —— 作为 ZStack 子节点会参与布局尺寸，
             // `scaledToFill` 的超额理想尺寸会把整页撑宽后居中裁切（2026-11-23 真机回归，见 f21a109）。
