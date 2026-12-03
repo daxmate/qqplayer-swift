@@ -52,11 +52,10 @@ class AppCoordinator {
         player.sleepTimerTrackEndInterceptor = { [weak timer] in
             timer?.shouldInterceptTrackEnd() ?? false
         }
-        #if os(iOS)
-            player.sleepTimerEndOfTrackArmedObserver = { [weak timer] in
-                timer?.mode == .endOfTrack
-            }
-        #endif
+        // 双端共享：交叉淡化需要知道「播完当前曲停」是否已武装（macOS 批 3 起同样生效）。
+        player.sleepTimerEndOfTrackArmedObserver = { [weak timer] in
+            timer?.mode == .endOfTrack
+        }
         player.externalTrackSelectionObserver = { [weak timer] in
             timer?.handleExternalTrackChange()
         }

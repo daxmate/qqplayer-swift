@@ -42,11 +42,8 @@ extension PlayerEngine {
         if usingSFBEngine {
             sfbAudioManager.stop()
         } else {
-            #if os(iOS)
-                stopAllCrossfadeDecks()
-            #else
-                playerNode.stop()
-            #endif
+            // 双端一致：active deck 可能是 B（淡化 commit 后），只停 playerNode 会漏停。
+            stopAllCrossfadeDecks()
         }
         pause()
         AppLog.info(.general, "🌙 睡眠定时：停在曲尾（不续播）")
