@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T04:06:50Z",
+  "updated_at": "2026-12-03T04:09:15Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -10976,9 +10976,9 @@
     },
     "TingFiTests/LyricAlignmentServiceTests.swift": {
       "role": "index",
-      "sha256": "36901f454cfedd02a8c27fc69f04576bf0d98f050a519e6f1c46d5edd120d40e",
-      "size": 14865,
-      "normalized_sha256": "36901f454cfedd02a8c27fc69f04576bf0d98f050a519e6f1c46d5edd120d40e"
+      "sha256": "914068397ebd08189f3bf3859331db9a57722de4d09b6d546307590ca9cf19a8",
+      "size": 14868,
+      "normalized_sha256": "914068397ebd08189f3bf3859331db9a57722de4d09b6d546307590ca9cf19a8"
     },
     "TingFiTests/LyricAlignmentTextNormalizerTests.swift": {
       "role": "index",

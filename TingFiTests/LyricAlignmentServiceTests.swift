@@ -241,9 +241,9 @@ struct LyricAlignmentServiceTests {
             syncedLyrics: [
                 LyricsLine(timestamp: 0.5, text: "作词: 张三", translation: nil, roman: nil),
                 LyricsLine(timestamp: 0.8, text: "   ", translation: nil, roman: nil),
-                LyricsLine(timestamp: 1, text: "第一句歌词", translation: nil, roman: nil),
-                LyricsLine(timestamp: 2, text: "第二句歌词", translation: nil, roman: nil),
-                LyricsLine(timestamp: 3, text: "第三句歌词", translation: nil, roman: nil),
+                LyricsLine(timestamp: 10, text: "第一句歌词", translation: nil, roman: nil),
+                LyricsLine(timestamp: 12, text: "第二句歌词", translation: nil, roman: nil),
+                LyricsLine(timestamp: 14, text: "第三句歌词", translation: nil, roman: nil),
             ],
             isInstrumental: false,
             source: .netease
