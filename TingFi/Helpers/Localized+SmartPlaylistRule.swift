@@ -30,4 +30,9 @@ extension Localized {
     static var smartRuleLowerPlaceholder: String { "smart_rule_lower_placeholder".localized }
     static var smartRuleUpperPlaceholder: String { "smart_rule_upper_placeholder".localized }
     static var smartRuleEditorTitle: String { "smart_rule_editor_title".localized }
+
+    // MARK: - 歌单页分区（智能歌单 / 我的歌单）
+
+    static var playlistsSectionSmart: String { "playlists_section_smart".localized }
+    static var playlistsSectionMine: String { "playlists_section_mine".localized }
 }

@@ -37,74 +37,82 @@ struct PlaylistsScreen: View {
         ZStack {
             VStack {
                 ScrollView {
-                    LazyVGrid(columns: [
-                        GridItem(.flexible(), spacing: DesignTokens.space8),
-                        GridItem(.flexible(), spacing: DesignTokens.space8),
-                    ], spacing: DesignTokens.space16) {
-                        // Pinned automatic playlists — always visible (even with
-                        // an empty library), never editable.
-                        ForEach(smartCardInfos, id: \.kind) { info in
-                            NavigationLink {
-                                SmartPlaylistDetailScreen(kind: info.kind)
-                            } label: {
-                                SmartPlaylistCardView(info: info)
-                            }
-                            .buttonStyle(PlainButtonStyle())
-                        }
+                    VStack(alignment: .leading, spacing: DesignTokens.space24) {
+                        // 智能歌单：内置列表 + 自定义规则 + 新建入口
+                        VStack(alignment: .leading, spacing: DesignTokens.space12) {
+                            Text(Localized.playlistsSectionSmart)
+                                .font(.title3.weight(.semibold))
 
-                        ForEach(smartRules, id: \.id) { rule in
-                            NavigationLink {
-                                SmartPlaylistRuleDetailScreen(rule: rule)
-                            } label: {
-                                SmartPlaylistRuleCardView(rule: rule, count: smartRuleCounts[rule.id] ?? 0)
-                            }
-                            .buttonStyle(PlainButtonStyle())
-                            .contextMenu {
-                                Button {
-                                    ruleEditorTarget = rule
-                                    ruleEditorPresented = true
-                                } label: {
-                                    Label(Localized.smartRuleEdit, systemImage: "pencil")
-                                }
-                                Button(role: .destructive) {
-                                    rulePendingDelete = rule
-                                    showRuleDeleteConfirm = true
-                                } label: {
-                                    Label(Localized.smartRuleDelete, systemImage: "trash")
-                                }
-                            }
-                        }
-                        Button {
-                            ruleEditorTarget = nil
-                            ruleEditorPresented = true
-                        } label: {
-                            NewSmartPlaylistRuleCardView()
-                        }
-                        .buttonStyle(PlainButtonStyle())
-
-                        if !playlists.isEmpty {
-                            ForEach(playlists, id: \.id) { playlist in
-                                if isEditMode {
-                                    PlaylistCardView(playlist: playlist, allTracks: playlistTracksCache[playlist.id ?? 0] ?? [], isEditMode: true, onEdit: {
-                                        playlistToEdit = playlist
-                                        editPlaylistName = playlist.title
-                                        showEditDialog = true
-                                    }, onDelete: {
-                                        playlistToDelete = playlist
-                                        showDeleteConfirmation = true
-                                    })
-                                } else {
+                            LazyVGrid(columns: playlistGridColumns, spacing: DesignTokens.space16) {
+                                // Pinned automatic playlists — always visible (even with
+                                // an empty library), never editable.
+                                ForEach(smartCardInfos, id: \.kind) { info in
                                     NavigationLink {
-                                        PlaylistDetailScreen(playlist: playlist)
+                                        SmartPlaylistDetailScreen(kind: info.kind)
                                     } label: {
-                                        PlaylistCardView(playlist: playlist, allTracks: playlistTracksCache[playlist.id ?? 0] ?? [])
+                                        SmartPlaylistCardView(info: info)
                                     }
                                     .buttonStyle(PlainButtonStyle())
                                 }
-                            }
 
-                            // Trailing "new playlist" tile, only while editing.
-                            if isEditMode {
+                                ForEach(smartRules, id: \.id) { rule in
+                                    NavigationLink {
+                                        SmartPlaylistRuleDetailScreen(rule: rule)
+                                    } label: {
+                                        SmartPlaylistRuleCardView(rule: rule, count: smartRuleCounts[rule.id] ?? 0)
+                                    }
+                                    .buttonStyle(PlainButtonStyle())
+                                    .contextMenu {
+                                        Button {
+                                            ruleEditorTarget = rule
+                                            ruleEditorPresented = true
+                                        } label: {
+                                            Label(Localized.smartRuleEdit, systemImage: "pencil")
+                                        }
+                                        Button(role: .destructive) {
+                                            rulePendingDelete = rule
+                                            showRuleDeleteConfirm = true
+                                        } label: {
+                                            Label(Localized.smartRuleDelete, systemImage: "trash")
+                                        }
+                                    }
+                                }
+                                Button {
+                                    ruleEditorTarget = nil
+                                    ruleEditorPresented = true
+                                } label: {
+                                    NewSmartPlaylistRuleCardView()
+                                }
+                                .buttonStyle(PlainButtonStyle())
+                            }
+                        }
+
+                        // 我的歌单：新建入口恒显（0 个歌单时也能建）
+                        VStack(alignment: .leading, spacing: DesignTokens.space12) {
+                            Text(Localized.playlistsSectionMine)
+                                .font(.title3.weight(.semibold))
+
+                            LazyVGrid(columns: playlistGridColumns, spacing: DesignTokens.space16) {
+                                ForEach(playlists, id: \.id) { playlist in
+                                    if isEditMode {
+                                        PlaylistCardView(playlist: playlist, allTracks: playlistTracksCache[playlist.id ?? 0] ?? [], isEditMode: true, onEdit: {
+                                            playlistToEdit = playlist
+                                            editPlaylistName = playlist.title
+                                            showEditDialog = true
+                                        }, onDelete: {
+                                            playlistToDelete = playlist
+                                            showDeleteConfirmation = true
+                                        })
+                                    } else {
+                                        NavigationLink {
+                                            PlaylistDetailScreen(playlist: playlist)
+                                        } label: {
+                                            PlaylistCardView(playlist: playlist, allTracks: playlistTracksCache[playlist.id ?? 0] ?? [])
+                                        }
+                                        .buttonStyle(PlainButtonStyle())
+                                    }
+                                }
+
                                 Button {
                                     newPlaylistName = ""
                                     showCreatePlaylist = true
@@ -113,31 +121,29 @@ struct PlaylistsScreen: View {
                                 }
                                 .buttonStyle(PlainButtonStyle())
                             }
+
+                            if playlists.isEmpty {
+                                VStack(spacing: DesignTokens.space16) {
+                                    Image(systemName: "music.note.list")
+                                        .font(.system(size: DesignTokens.font40))
+                                        .foregroundColor(.secondary)
+
+                                    Text(Localized.noPlaylistsYet)
+                                        .font(.headline)
+
+                                    Text(Localized.createPlaylistsInstruction)
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                        .multilineTextAlignment(.center)
+                                        .padding(.horizontal)
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding(.top, DesignTokens.space12)
+                            }
                         }
                     }
                     .padding(DesignTokens.space16)
                     .padding(.bottom, DesignTokens.space100) // Add padding for mini player
-
-                    // Empty-library hint below the pinned smart cards.
-                    if playlists.isEmpty {
-                        VStack(spacing: DesignTokens.space16) {
-                            Image(systemName: "music.note.list")
-                                .font(.system(size: DesignTokens.font40))
-                                .foregroundColor(.secondary)
-
-                            Text(Localized.noPlaylistsYet)
-                                .font(.headline)
-
-                            Text(Localized.createPlaylistsInstruction)
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                                .multilineTextAlignment(.center)
-                                .padding(.horizontal)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, DesignTokens.space24)
-                        .padding(.bottom, DesignTokens.space100) // Add padding for mini player
-                    }
                 }
             }
             // 封面毛玻璃底：必须走「背景修饰器」接法 —— 作为 ZStack 子节点会参与布局尺寸，
@@ -272,6 +278,14 @@ struct PlaylistsScreen: View {
                 }
             #endif
         }
+    }
+
+    /// 歌单网格：两列等宽（「智能歌单」与「我的歌单」两段共用）。
+    private var playlistGridColumns: [GridItem] {
+        [
+            GridItem(.flexible(), spacing: DesignTokens.space8),
+            GridItem(.flexible(), spacing: DesignTokens.space8),
+        ]
     }
 
     /// Only offer the AI playlist button when Apple Intelligence is actually

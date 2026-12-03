@@ -1624,3 +1624,5 @@
 "library_backup_import_unreadable" = "The selected file could not be read: %@";
 "library_backup_import_failed_message" = "The import could not be completed: %@";
 "library_playlist_copy_suffix" = " (Imported)";
+"playlists_section_smart" = "Smart Playlists";
+"playlists_section_mine" = "My Playlists";

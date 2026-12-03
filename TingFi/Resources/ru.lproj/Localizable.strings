@@ -1619,3 +1619,5 @@
 "library_backup_import_unreadable" = "Не удалось прочитать выбранный файл: %@";
 "library_backup_import_failed_message" = "Не удалось завершить импорт: %@";
 "library_playlist_copy_suffix" = " (импорт)";
+"playlists_section_smart" = "Умные плейлисты";
+"playlists_section_mine" = "Мои плейлисты";

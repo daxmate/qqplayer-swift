@@ -1624,3 +1624,5 @@
 "library_backup_import_unreadable" = "選択したファイルを読み込めません: %@";
 "library_backup_import_failed_message" = "読み込みを完了できませんでした: %@";
 "library_playlist_copy_suffix" = "（読み込み）";
+"playlists_section_smart" = "スマートプレイリスト";
+"playlists_section_mine" = "マイプレイリスト";
