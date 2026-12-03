@@ -109,7 +109,7 @@ struct LastFMScrobblePolicyTests {
     @Test("累计不到 50% 不 scrobble")
     func belowThreshold() {
         let start = Date(timeIntervalSince1970: 1_700_000_000)
-        var session = LastFMScrobbleSession(
+        let session = LastFMScrobbleSession(
             trackKey: "t1",
             artist: "A",
             title: "T",
