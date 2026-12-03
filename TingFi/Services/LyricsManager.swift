@@ -371,15 +371,11 @@ actor LyricsManager {
     }
 
     /// 网络/手动歌词变更后作废文本不一致的 aligned 产物（防旧对齐压新歌词）。
-    /// 旧产物（hash=nil）保持兼容，只记日志。
+    /// 判定统一走 `LyricAlignmentService.isStaleAligned`（含 hash=nil 旧产物）。
     private func invalidateStaleAlignedLyrics(for lyrics: Lyrics, stableId: String) {
         let store = AlignedLyricsStore.shared
-        guard let aligned = try? store.read(forStableId: stableId) else { return }
-        guard let storedHash = aligned.alignedSourceTextHash else {
-            AppLog.info(.general, "🎯 aligned 歌词缺少源文本指纹，保持兼容: \(stableId)")
-            return
-        }
-        guard storedHash != LyricAlignmentService.sourceTextHash(of: lyrics) else { return }
+        guard let aligned = try? store.read(forStableId: stableId),
+              LyricAlignmentService.isStaleAligned(aligned, for: lyrics) else { return }
         do {
             try store.delete(forStableId: stableId)
             AppLog.info(.general, "🎯 歌词文本已变化，作废 aligned 产物: \(stableId)")

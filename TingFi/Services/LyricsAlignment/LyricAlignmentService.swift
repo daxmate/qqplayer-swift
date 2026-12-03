@@ -200,10 +200,11 @@ actor LyricAlignmentService {
         LyricAlignmentTextNormalizer.sourceTextHash(ofLines: alignmentInput(from: lyrics).lines.map(\.text))
     }
 
-    /// aligned 产物是否已过期：源文本变化即失效。旧产物（hash=nil）保持兼容（返回 false）。
+    /// aligned 产物是否已过期：源文本变化即失效。
+    /// 旧产物（hash=nil）没有记录指纹，用 aligned 自身文本现算指纹再比较（同样只取可对齐行）。
     static func isStaleAligned(_ aligned: Lyrics, for currentLyrics: Lyrics) -> Bool {
-        guard let storedHash = aligned.alignedSourceTextHash else { return false }
-        return storedHash != sourceTextHash(of: currentLyrics)
+        let referenceHash = aligned.alignedSourceTextHash ?? sourceTextHash(of: aligned)
+        return referenceHash != sourceTextHash(of: currentLyrics)
     }
 
     static func plainLines(from lyrics: Lyrics) -> [String] {

@@ -344,7 +344,15 @@ struct LyricAlignmentServiceTests {
             source: .netease
         )
         #expect(legacy.alignedSourceTextHash == nil)
+        // 旧产物：同文 → 仍有效；异文 → 判 stale（a280 场景）。
         #expect(!LyricAlignmentService.isStaleAligned(legacy, for: source))
+        let legacyChanged = Lyrics(
+            plainLyrics: changed.plainLyrics,
+            syncedLyrics: changed.syncedLyrics,
+            isInstrumental: false,
+            source: .netease
+        )
+        #expect(LyricAlignmentService.isStaleAligned(legacyChanged, for: source))
     }
 
     private func syncedLyrics(_ texts: [String]) -> Lyrics {
