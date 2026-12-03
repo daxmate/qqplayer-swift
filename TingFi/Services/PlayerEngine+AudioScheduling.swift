@@ -470,10 +470,7 @@
     import Foundation
 
     extension PlayerEngine {
-        // macOS native scheduling: no background execution limits, so no
-        // background monitoring and no UIKit background task.
-        // SFB 路径的无缝预排见 PlayerEngine+SFBGapless+Mac.swift（2026-12-01 A3）：
-        // 同格式相邻曲目由引擎接续；格式不一致保留普通切歌间隙（判定见 SFBAudioEngineManager+Mac）。
+        // macOS 无后台限制：不做后台监控/后台任务；SFB 无缝预排另见 PlayerEngine+SFBGapless+Mac.swift。
 
         @discardableResult
         func scheduleSegment(from startFrame: AVAudioFramePosition, file: AVAudioFile, track: Track? = nil, trackIndex: Int? = nil) -> Bool {
@@ -490,8 +487,9 @@
 
             let scheduledGeneration = scheduleGeneration.current
             let scheduledTrackId = track?.stableId
+            let scheduledDeck = crossfadeActiveDeck
 
-            playerNode.scheduleSegment(
+            crossfadeActivePlayerNode.scheduleSegment(
                 file,
                 startingFrame: startFrame,
                 frameCount: AVAudioFrameCount(remaining),
@@ -502,17 +500,18 @@
                 Task { @MainActor [weak self] in
                     await self?.handleMacSegmentFinished(
                         generation: scheduledGeneration,
-                        trackStableId: scheduledTrackId
+                        trackStableId: scheduledTrackId,
+                        deck: scheduledDeck
                     )
                 }
             }
             return true
         }
 
-        private func handleMacSegmentFinished(generation: UInt64, trackStableId: String?) async {
-            // 判定上收纯函数（MacPlaybackGate.shouldHandleSegmentFinished，有防回归测试）：
-            // 旧代 completion（seek/play 前 cancelPendingCompletions 已 +1）/ 非播放中 /
-            // 非当前曲目 → 不触发。2026-09-01 修复：macOS seek 漏 cancel 导致误触发停播。
+        func handleMacSegmentFinished(generation: UInt64, trackStableId: String?, deck: CrossfadeDeck) async {
+            guard crossfadePhase == .idle, deck == crossfadeActiveDeck else { return }
+            // 判定上收 MacPlaybackGate.shouldHandleSegmentFinished（有防回归测试）：旧代/非播放中/
+            // 非当前曲目不触发。2026-09-01 修复：macOS seek 漏 cancel 导致误触发停播。
             guard MacPlaybackGate.shouldHandleSegmentFinished(
                 generation: generation,
                 scheduleGeneration: scheduleGeneration.current,
@@ -524,10 +523,11 @@
         }
 
         func currentNodeSampleTime() -> AVAudioFramePosition? {
-            guard audioEngine.attachedNodes.contains(playerNode),
+            let activeNode = crossfadeActivePlayerNode
+            guard audioEngine.attachedNodes.contains(activeNode),
                   audioEngine.isRunning,
-                  let nodeTime = playerNode.lastRenderTime,
-                  let playerTime = playerNode.playerTime(forNodeTime: nodeTime) else {
+                  let nodeTime = activeNode.lastRenderTime,
+                  let playerTime = activeNode.playerTime(forNodeTime: nodeTime) else {
                 return nil
             }
             return playerTime.sampleTime
@@ -592,7 +592,7 @@
             if usingSFBEngine {
                 sfbAudioManager.stop()
             } else {
-                playerNode.stop()
+                stopAllCrossfadeDecks()
             }
             updateNowPlayingInfoEnhanced()
         }

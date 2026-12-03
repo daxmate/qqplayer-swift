@@ -68,7 +68,11 @@
             sfbGaplessWatchdogDeadline = nil
 
             // Stop current playback and clean up.
-            playerNode.stop()
+            // 换曲先收掉交叉淡化（含两个 deck），随后统一按 active deck 重新调度。
+            stopAllCrossfadeDecks()
+            nextAudioFile = nil
+            nextTrack = nil
+            nextTrackIndex = nil
             if audioEngine.isRunning {
                 audioEngine.pause()
             }
@@ -257,7 +261,7 @@
             // 对齐 iOS play（暂停恢复路径）：cancel + stop 再重新 schedule，避免队列残留旧 segment
             // 与旧 completion 误触发 handleTrackEnd（与 seek 同根因，2026-09-01）
             cancelPendingCompletions()
-            playerNode.stop()
+            stopAllCrossfadeDecks()
             guard scheduleSegment(from: startFrame, file: audioFile, track: currentTrack, trackIndex: currentIndex) else {
                 // 调度失败（引擎未运行 / 帧范围非法）：绝不进入「显示在播但无声」——
                 // 那条路径没有自愈机制（无调度 → 无 completion → 不会走到 handleTrackEnd），
@@ -270,12 +274,14 @@
                 return
             }
 
-            playerNode.play()
+            crossfadeActivePlayerNode.play()
             isPlaying = true
             playbackState = .playing
             startPlaybackTimer()
             PlayHistoryRecorder.shared.playbackBegan(track: currentTrack, at: playbackTime)
             updateNowPlayingInfoEnhanced()
+            // 起播后武装自动交叉淡化（macOS 无预载链，武装时就地解析下一首）。
+            armCrossfadeIfPossible()
             AppLog.info(.general, "✅ macOS playback started: \(currentTrack?.title ?? "")")
         }
 
@@ -300,13 +306,16 @@
             playbackTime = currentPosition
             seekTimeOffset = currentPosition
 
+            // 淡化中暂停：按状态机回 armed 并恢复出曲 deck 增益；已提交则收尾出曲 deck。
+            handlePauseDuringCrossfade()
+
             if audioEngine.isRunning {
                 // 桌面端无 iOS 省电/后台挂起约束：只暂停播放节点，保留引擎运行。
                 // 引擎级 pause() 停掉整个渲染线程，恢复 play() 必须重新 start + 轮询
                 // 等 isRunning（音频硬件重启，外接声卡/蓝牙可达数百 ms）→ 用户感知
                 // "暂停再播放卡顿"（2026-09-05）。playerNode.pause() 保留引擎与已调度
                 // 缓冲，恢复走下方轻量重排路径，几乎无感。
-                playerNode.pause()
+                crossfadeActivePlayerNode.pause()
             }
             isPlaying = false
             playbackState = .paused
@@ -334,6 +343,8 @@
         }
 
         func seek(to time: TimeInterval) async {
+            // seek 直接取消淡化（与 iOS 同口径），再按新位置重排当前曲。
+            cancelCrossfade(restoreGain: true)
             if usingSFBEngine {
                 let clamped = min(max(time, 0), duration)
                 do {
@@ -359,7 +370,7 @@
             // 误判「播完」→ handleTrackEnd 停播/切歌（2026-09-01 日志实锤：播放中点歌词后
             // isPlaying 变 false，第二次点击才真正播放）
             cancelPendingCompletions()
-            playerNode.stop()
+            crossfadeActivePlayerNode.stop()
             seekTimeOffset = clamped
             playbackTime = clamped
             nodeTimelineStartSampleTime = 0
@@ -386,7 +397,7 @@
                 }
                 let startFrame = AVAudioFramePosition(clamped * audioFile.processingFormat.sampleRate)
                 scheduleSegment(from: startFrame, file: audioFile, track: currentTrack, trackIndex: currentIndex)
-                playerNode.play()
+                crossfadeActivePlayerNode.play()
             }
             // 暂停态 seek：仅更新位置，不调度不启动引擎——由后续 play() 统一
             // schedule（避免 seekAndPlay 链路双重 schedule 同位置 segment，
@@ -399,6 +410,50 @@
 
         func cancelPendingCompletions() {
             _ = scheduleGeneration.begin()
+        }
+
+        // MARK: - 交叉淡化（批 3）
+
+        /// macOS 无预载链：武装时解析「自动播放的下一首」并就地打开文件。
+        func macCrossfadeCandidate(settings: DeleteSettings) -> (track: Track, index: Int, file: AVAudioFile, plan: CrossfadePlan)? {
+            guard let index = GaplessNextIndex.next(
+                queueCount: playbackQueue.count,
+                currentIndex: currentIndex,
+                isRepeating: isRepeating,
+                isLoopingSong: isLoopingSong
+            ), playbackQueue.indices.contains(index) else {
+                return nil
+            }
+            let track = playbackQueue[index]
+            let url = LibraryRoot.absoluteURL(forStoredPath: track.path)
+            guard !SFBAudioEngineManager.canHandle(url: url),
+                  let file = try? AVAudioFile(forReading: url) else {
+                return nil
+            }
+            let remaining = max(0, duration - currentTimeForCurrentNativeFile())
+            let plan = CrossfadePlan(
+                configuredSeconds: CrossfadePolicy.clamp(settings.crossfadeSeconds),
+                remainingSeconds: remaining
+            )
+            nextTrack = track
+            nextTrackIndex = index
+            nextAudioFile = file
+            return (track, index, file, plan)
+        }
+
+        /// 触发时刻按当前剩余重算计划；队列已变（入曲目标失效）返回 nil。
+        func macRefreshCrossfadeTrigger(plan: CrossfadePlan, pending: Track) -> CrossfadePlan? {
+            guard let index = crossfadePendingIndex,
+                  playbackQueue.indices.contains(index),
+                  playbackQueue[index].stableId == pending.stableId else {
+                return nil
+            }
+            let remaining = max(0, duration - currentTimeForCurrentNativeFile())
+            let refreshed = CrossfadePlan(
+                configuredSeconds: plan.configuredSeconds,
+                remainingSeconds: remaining
+            )
+            return refreshed.actualFadeSeconds > 0 ? refreshed : nil
         }
 
         // MARK: - macOS Engine Graph
@@ -419,6 +474,9 @@
             }
             if !audioEngine.attachedNodes.contains(timePitchNode) {
                 audioEngine.attach(timePitchNode)
+            }
+            for node in [deckBNode as AVAudioNode, deckAGainNode, deckBGainNode, crossfadeMixerNode] where !audioEngine.attachedNodes.contains(node) {
+                audioEngine.attach(node)
             }
             // EQ 节点：首次创建并 attach（EQManager.setupEQNode 内部 attach 到 engine）。
             // 只在节点不存在时调用——重复调用会新建 AVAudioUnitEQ 重复 attach（引擎图脏）。
@@ -452,15 +510,25 @@
             // 无爆音是构造上保证的：停引擎前先确认播放节点已停 → 停掉的是一个**没有任何
             // 音频在渲染**的引擎，不会在波形中途截断（那个才是爆音的来源）。调用方
             // loadTrack 已经 playerNode.stop()，这里再兜一次以防其它调用路径。
+            // 重建引擎图：进行中的淡化作废，两个 deck 一起收掉。
+            cancelCrossfade(restoreGain: true)
             if playerNode.isPlaying {
                 playerNode.stop()
+            }
+            if deckBNode.isPlaying {
+                deckBNode.stop()
             }
             audioEngine.stop()
 
             // playerNode → timePitch（倍速）→ EQ → mainMixer（EQ 节点存在时；
             // 对齐 iOS connectPlaybackChain）。AVAudioEngine owns the mainMixer →
             // outputNode connection and negotiates the hardware format.
-            audioEngine.connect(playerNode, to: timePitchNode, format: format)
+            // 双 deck：A(playerNode)/B(deckBNode) → 各自淡化增益 → fadeMixer → timePitch → EQ → mainMixer
+            audioEngine.connect(playerNode, to: deckAGainNode, format: format)
+            audioEngine.connect(deckBNode, to: deckBGainNode, format: format)
+            audioEngine.connect(deckAGainNode, to: crossfadeMixerNode, format: format)
+            audioEngine.connect(deckBGainNode, to: crossfadeMixerNode, format: format)
+            audioEngine.connect(crossfadeMixerNode, to: timePitchNode, format: format)
             if let eqNode = eqManager.currentEQNode {
                 audioEngine.connect(timePitchNode, to: eqNode, format: format)
                 audioEngine.connect(eqNode, to: audioEngine.mainMixerNode, format: format)

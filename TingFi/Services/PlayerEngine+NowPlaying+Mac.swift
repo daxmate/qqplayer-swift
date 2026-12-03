@@ -149,10 +149,11 @@
                 return
             }
 
+            let activeNode = crossfadeActivePlayerNode
             guard audioFile != nil,
-                  audioEngine.attachedNodes.contains(playerNode),
+                  audioEngine.attachedNodes.contains(activeNode),
                   audioEngine.isRunning,
-                  playerNode.lastRenderTime != nil else {
+                  activeNode.lastRenderTime != nil else {
                 return
             }
 

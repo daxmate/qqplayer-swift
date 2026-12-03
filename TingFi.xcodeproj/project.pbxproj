@@ -1148,6 +1148,7 @@
 				"Services/PlayerEngine+AudioEngineRecovery.swift",
 				"Services/PlayerEngine+AudioEngineSetup.swift",
 				"Services/PlayerEngine+AudioSessionEvents.swift",
+				"Services/PlayerEngine+Crossfade.swift",
 				"Services/PlayerEngine+NowPlaying+Artwork.swift",
 				"Services/PlayerEngine+NowPlaying+ArtworkID3.swift",
 				"Services/PlayerEngine+NowPlaying+Mac.swift",

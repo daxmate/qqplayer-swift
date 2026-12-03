@@ -115,11 +115,9 @@ extension PlayerEngine {
         let shouldAutoplay = autoplay ?? isPlaying
 
         // 手动 next：能淡化就走固定 0.4s 短淡化；任何条件不满足都回退原路径。
-        #if os(iOS)
-            if shouldAutoplay, await attemptManualCrossfade(targetIndex: (currentIndex + 1) % playbackQueue.count) {
-                return
-            }
-        #endif
+        if shouldAutoplay, await attemptManualCrossfade(targetIndex: (currentIndex + 1) % playbackQueue.count) {
+            return
+        }
 
         currentIndex = (currentIndex + 1) % playbackQueue.count
         let next = playbackQueue[currentIndex]
@@ -137,11 +135,7 @@ extension PlayerEngine {
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
                 self.cancelPendingCompletions()
-                #if os(iOS)
-                    self.stopAllCrossfadeDecks()
-                #else
-                    self.playerNode.stop()
-                #endif
+                self.stopAllCrossfadeDecks()
                 self.isPlaying = false
                 self.playbackState = .paused
                 self.seekTimeOffset = 0
@@ -175,11 +169,9 @@ extension PlayerEngine {
         // 回到上一首 = 用户换曲：取消「播完当前曲停」（>3s 回开头不算换曲，见上面的提前返回）。
         externalTrackSelectionObserver?()
         let targetIndex = currentIndex > 0 ? currentIndex - 1 : playbackQueue.count - 1
-        #if os(iOS)
-            if wasPlaying, await attemptManualCrossfade(targetIndex: targetIndex) {
-                return
-            }
-        #endif
+        if wasPlaying, await attemptManualCrossfade(targetIndex: targetIndex) {
+            return
+        }
         currentIndex = targetIndex
         let prev = playbackQueue[currentIndex]
         let loaded = await loadTrack(prev, preservePlaybackTime: false)
@@ -197,11 +189,7 @@ extension PlayerEngine {
         } else {
             await MainActor.run {
                 cancelPendingCompletions()
-                #if os(iOS)
-                    stopAllCrossfadeDecks()
-                #else
-                    playerNode.stop()
-                #endif
+                stopAllCrossfadeDecks()
                 isPlaying = false
                 playbackState = .paused
                 seekTimeOffset = 0
@@ -238,6 +226,9 @@ extension PlayerEngine {
             sfbAudioManager.clearQueuedGaplessNext()
             sfbPendingGaplessNext = nil
             sfbGaplessWatchdogDeadline = nil
+            // 队列变了：已武装的淡化目标可能已不是「下一首」，撤掉后按新队列重算。
+            cancelArmedCrossfade()
+            _ = armCrossfadeIfPossible()
         #endif
     }
 
