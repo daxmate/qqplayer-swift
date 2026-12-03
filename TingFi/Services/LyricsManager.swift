@@ -136,10 +136,32 @@ actor LyricsManager {
         // aligned 歌词（时间轴自动对齐结果）优先于普通缓存/网络，低于手动指定：
         // 对齐后即使内存里还躺着旧歌词也必须换新，故放在内存缓存之前。
         // 磁盘读失败不致命（记日志后继续走原链路），不删任何既有优先级。
+        // aligned 可能对应旧歌词文本：先用「当前歌词」（磁盘缓存优先，其次内存缓存）
+        // 校验源文本指纹，过期就删除产物并继续走原链路；无可比来源时保留。
+        var diskCachedForAlignedCheck: Lyrics?
         if let aligned = loadAlignedLyrics(forStableId: track.stableId) {
-            cacheLyrics(aligned, for: track.stableId)
-            AppLog.info(.general, "📝 Using aligned lyrics for: \(track.title)")
-            return aligned
+            var comparable: Lyrics?
+            if let disk = await loadLyricsFromDisk(trackId: track.stableId) {
+                diskCachedForAlignedCheck = disk
+                comparable = disk
+            } else if let memory = cache[track.stableId],
+                      memory.syncedLyrics.map(\.text) != aligned.syncedLyrics.map(\.text) {
+                comparable = memory
+            }
+            let isStale = comparable.map {
+                LyricAlignmentService.isStaleAligned(aligned, for: $0)
+            } ?? false
+            if isStale {
+                try? AlignedLyricsStore.shared.delete(forStableId: track.stableId)
+                // 内存里可能还躺着同一份 aligned，一并丢掉，避免下一次又命中。
+                cache.removeValue(forKey: track.stableId)
+                cacheRecency.removeAll { $0 == track.stableId }
+                AppLog.info(.general, "🎯 歌词文本已变化，作废 aligned 产物: \(track.stableId)")
+            } else {
+                cacheLyrics(aligned, for: track.stableId)
+                AppLog.info(.general, "📝 Using aligned lyrics for: \(track.title)")
+                return aligned
+            }
         }
 
         // Check memory cache first
@@ -149,8 +171,12 @@ actor LyricsManager {
             return cached
         }
 
-        // Check disk cache
-        if let diskCached = await loadLyricsFromDisk(trackId: track.stableId) {
+        // Check disk cache（aligned 校验时已读过就复用，避免重复读盘）
+        var diskCachedCandidate = diskCachedForAlignedCheck
+        if diskCachedCandidate == nil {
+            diskCachedCandidate = await loadLyricsFromDisk(trackId: track.stableId)
+        }
+        if let diskCached = diskCachedCandidate {
             AppLog.info(.general, "📝 Loaded lyrics from disk for: \(track.title)")
             cacheLyrics(diskCached, for: track.stableId)
             return diskCached
