@@ -278,7 +278,7 @@ final class MacTableRowHighlightProbe: NSView {
         }
         let isSelected = rowView.isSelected
         overlay?.isHidden = !isSelected
-        overlay?.accentColor = accentColor
+        overlay?.rowAccent = accentColor
         overlay?.isDarkAppearance = isDarkAppearance
         overlay?.needsDisplay = true
     }
@@ -303,7 +303,7 @@ final class MacTableRowHighlightProbe: NSView {
 /// 全部在 `draw(_:)` 里按 `bounds` 现算 —— 窗口缩放 / 列宽拖动 / 行高变化自动跟随，
 /// 不依赖任何 frame 缓存；深色判断用视图自己的 `effectiveAppearance`。
 final class MacRowSelectionOverlay: NSView {
-    var accentColor: NSColor = .clear
+    var rowAccent: NSColor = .clear
     var isDarkAppearance = false
 
     /// 与行视图同为 flipped 坐标系（上下内缩对称，仍保持一致以防后续改动踩坑）
@@ -325,7 +325,7 @@ final class MacRowSelectionOverlay: NSView {
         let opacity = isDarkAppearance
             ? MacRowSelectionMetrics.selectedOpacityDark
             : MacRowSelectionMetrics.selectedOpacityLight
-        accentColor.withAlphaComponent(opacity).setFill()
+        rowAccent.withAlphaComponent(opacity).setFill()
         NSBezierPath(roundedRect: blockRect, xRadius: radius, yRadius: radius).fill()
 
         let barHeight = blockRect.height - MacRowSelectionMetrics.barInsetY * 2
@@ -336,7 +336,7 @@ final class MacRowSelectionOverlay: NSView {
             width: MacRowSelectionMetrics.barWidth,
             height: barHeight
         )
-        accentColor.withAlphaComponent(MacRowSelectionMetrics.barOpacity).setFill()
+        rowAccent.withAlphaComponent(MacRowSelectionMetrics.barOpacity).setFill()
         NSBezierPath(
             roundedRect: barRect,
             xRadius: MacRowSelectionMetrics.barWidth / 2,
