@@ -1288,6 +1288,29 @@
 "recommendation_itunes_lookup_footer" = "Effectue une recherche iTunes pour les meilleurs candidats afin de compléter le titre, l'album, l'année et la durée ; 0 désactive. Résultats en cache 7 jours, débit limité à ~20 req/min ; les échecs sont ignorés.";
 "recommendation_lastfm_enable" = "Activer le renfort Last.fm (accès à last.fm requis)";
 
+"lastfm_settings_title" = "Last.fm";
+"lastfm_scrobble_section_title" = "Scrobbling";
+"lastfm_scrobble_enable" = "Scrobbler mes écoutes sur Last.fm";
+"lastfm_nowplaying_enable" = "Afficher En cours de lecture sur Last.fm";
+"lastfm_not_connected" = "Non connecté";
+"lastfm_connected_as" = "Connecté en tant que %@";
+"lastfm_credentials_footer" = "La clé API et le secret sont stockés dans le trousseau et n'apparaissent jamais dans les journaux.";
+"lastfm_api_key_placeholder" = "Clé API";
+"lastfm_api_secret_placeholder" = "Secret API";
+"lastfm_save" = "Enregistrer";
+"lastfm_clear" = "Supprimer les identifiants";
+"lastfm_connect" = "Connecter Last.fm";
+"lastfm_authorize_hint" = "Autorisez l'accès dans le navigateur, puis choisissez J'ai autorisé.";
+"lastfm_authorized" = "J'ai autorisé";
+"lastfm_disconnect" = "Déconnecter";
+"lastfm_status_scrobbled" = "Scrobblé.";
+"lastfm_status_pending" = "En file d'attente pour réessayer.";
+"lastfm_status_failed" = "La requête Last.fm a échoué.";
+"lastfm_status_auth_ok" = "Connecté.";
+"lastfm_status_saved" = "Enregistré.";
+"lastfm_requires_connection" = "Connectez Last.fm pour activer le scrobbling.";
+"lastfm_credentials_missing" = "Saisissez la clé API et le secret.";
+
 // 2026-11-16 P1a : entrée « Appareils » déplacée / carte de direction / guide d'état vide
 "sync_devices_button" = "Appareils…";
 "sync_empty_title" = "Rien à synchroniser pour l'instant";

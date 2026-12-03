@@ -1285,6 +1285,29 @@
 "recommendation_itunes_lookup_footer" = "Один запрос к iTunes для лучших кандидатов: каноническое название, альбом, год, длительность; 0 — выключено. Результаты кэшируются на 7 дней, ограничение ~20 запросов/мин, ошибки пропускаются.";
 "recommendation_lastfm_enable" = "Включить дополнение Last.fm (нужен доступ к last.fm)";
 
+"lastfm_settings_title" = "Last.fm";
+"lastfm_scrobble_section_title" = "Скробблинг";
+"lastfm_scrobble_enable" = "Отправлять прослушивания в Last.fm";
+"lastfm_nowplaying_enable" = "Показывать «Сейчас играет» в Last.fm";
+"lastfm_not_connected" = "Не подключено";
+"lastfm_connected_as" = "Подключено как %@";
+"lastfm_credentials_footer" = "Ключ API и секрет хранятся в связке ключей и не попадают в журналы.";
+"lastfm_api_key_placeholder" = "Ключ API";
+"lastfm_api_secret_placeholder" = "Секрет API";
+"lastfm_save" = "Сохранить";
+"lastfm_clear" = "Удалить учётные данные";
+"lastfm_connect" = "Подключить Last.fm";
+"lastfm_authorize_hint" = "Подтвердите доступ в браузере и выберите «Я разрешил».";
+"lastfm_authorized" = "Я разрешил";
+"lastfm_disconnect" = "Отключить";
+"lastfm_status_scrobbled" = "Скроббл отправлен.";
+"lastfm_status_pending" = "В очереди на повтор.";
+"lastfm_status_failed" = "Запрос к Last.fm не удался.";
+"lastfm_status_auth_ok" = "Подключено.";
+"lastfm_status_saved" = "Сохранено.";
+"lastfm_requires_connection" = "Подключите Last.fm, чтобы включить скробблинг.";
+"lastfm_credentials_missing" = "Введите ключ API и секрет.";
+
 // 2026-11-16 P1a: вход «Устройства» вынесен / карточка направления / подсказка пустого состояния
 "sync_devices_button" = "Устройства…";
 "sync_empty_title" = "Пока ничего не выбрано для синхронизации";

@@ -19,11 +19,13 @@ struct MacRecommendationSettingsView: View {
     @State private var lastFMKeySaved = KeychainLastFMKeyStore().apiKey() != nil
     @State private var lastFMKeyDraft = ""
     @State private var lastFMKeyStatus: String?
+    @State private var lastFMModel = LastFMSettingsModel()
 
     var body: some View {
         Form {
             profileWeightsSection
             lastFMSection
+            lastFMScrobbleSection
             iTunesSection
             artistRelationSection
         }
@@ -32,6 +34,7 @@ struct MacRecommendationSettingsView: View {
         .onAppear {
             settings = DeleteSettings.load()
             lastFMKeySaved = KeychainLastFMKeyStore().apiKey() != nil
+            lastFMModel.refresh()
         }
     }
 
@@ -71,7 +74,95 @@ struct MacRecommendationSettingsView: View {
         }
     }
 
-    // MARK: - Last.fm
+    // MARK: - Last.fm scrobbling
+
+    private var lastFMScrobbleSection: some View {
+        Section {
+            Toggle(isOn: $lastFMModel.scrobblingEnabled) {
+                Text("lastfm_scrobble_enable".localized)
+            }
+            .settingsAnchor(MacSettingsCatalog.recommendationLastFMScrobbleToggle)
+            .disabled(!lastFMModel.isConnected)
+
+            Toggle(isOn: $lastFMModel.nowPlayingEnabled) {
+                Text("lastfm_nowplaying_enable".localized)
+            }
+            .settingsAnchor(MacSettingsCatalog.recommendationLastFMNowPlayingToggle)
+            .disabled(!lastFMModel.isConnected)
+
+            if lastFMModel.isConnected {
+                LabeledContent("lastfm_settings_title".localized) {
+                    Text(
+                        lastFMModel.username.map { "lastfm_connected_as".localized(with: $0) }
+                            ?? "lastfm_not_connected".localized
+                    )
+                }
+                Button("lastfm_disconnect".localized) {
+                    lastFMModel.disconnect()
+                }
+                .buttonStyle(.borderless)
+            } else {
+                Text("lastfm_requires_connection".localized)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            if !lastFMModel.isConnected {
+                HStack {
+                    SecureField(
+                        "lastfm_api_secret_placeholder".localized,
+                        text: $lastFMModel.apiSecretDraft
+                    )
+                    .macSettingsGlassField()
+                    Button("lastfm_save".localized) {
+                        lastFMModel.saveSecret()
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(
+                        lastFMModel.apiSecretDraft
+                            .trimmingCharacters(in: .whitespacesAndNewlines)
+                            .isEmpty
+                    )
+                }
+                if lastFMModel.pendingToken != nil {
+                    Text("lastfm_authorize_hint".localized)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    HStack {
+                        Button("lastfm_connect".localized) {
+                            Task { await lastFMModel.beginAuthorization() }
+                        }
+                        .disabled(!lastFMModel.hasAPIKey || !lastFMModel.hasAPISecret || lastFMModel.isBusy)
+                        Button("lastfm_authorized".localized) {
+                            Task { await lastFMModel.completeAuthorization() }
+                        }
+                        .disabled(lastFMModel.isBusy)
+                    }
+                } else {
+                    Button("lastfm_connect".localized) {
+                        Task { await lastFMModel.beginAuthorization() }
+                    }
+                    .settingsAnchor(MacSettingsCatalog.recommendationLastFMConnect)
+                    .disabled(!lastFMModel.hasAPIKey || !lastFMModel.hasAPISecret || lastFMModel.isBusy)
+                }
+            }
+
+            if let status = lastFMModel.statusMessage
+                ?? lastFMModel.lastStatusKey.map({ $0.localized }) {
+                Text(status)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("lastfm_scrobble_section_title".localized)
+        } footer: {
+            Text("lastfm_credentials_footer".localized)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    // MARK: - Last.fm 推荐增强
 
     private var lastFMSection: some View {
         Section {

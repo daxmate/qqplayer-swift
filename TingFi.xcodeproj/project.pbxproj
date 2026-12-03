@@ -293,6 +293,7 @@
 		403D2C67FB5647BA9C52D511 /* CrossfadeStateMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */; };
 		DFC50A637BDE42B99B9C6929 /* NotificationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */; };
 		9BCC508888F54A28BC779EC4 /* ListeningStatsServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05CCD65CE864659BE465756 /* ListeningStatsServiceTests.swift */; };
+		C55D1C90E54F444E87C24B8B /* LastFMScrobbleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -635,6 +636,7 @@
 		F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadeStateMachineTests.swift; sourceTree = "<group>"; };
 		EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationServiceTests.swift; sourceTree = "<group>"; };
 		C05CCD65CE864659BE465756 /* ListeningStatsServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ListeningStatsServiceTests.swift; sourceTree = "<group>"; };
+		AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LastFMScrobbleTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1346,6 +1348,13 @@
 				Services/RecommendationV3Engine.swift,
 				Services/RecommendationV3DataSource.swift,
 				Services/LastFMClient.swift,
+				Services/LastFMCredentialStore.swift,
+				Services/LastFMScrobbleClient.swift,
+				Services/LastFMScrobbleModels.swift,
+				Services/LastFMScrobbleQueue.swift,
+				Services/LastFMScrobbleService.swift,
+				Services/LastFMSettingsModel.swift,
+				Services/LastFMSignature.swift,
 				"Mac/MacRecommendationModel+Downloaded.swift",
 				Mac/MacTrackDetailSheet.swift,
 				Services/MacTrackDetailModel.swift,
@@ -1794,6 +1803,7 @@
 				F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */,
 				EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */,
 				C05CCD65CE864659BE465756 /* ListeningStatsServiceTests.swift */,
+				AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2388,6 +2398,7 @@
 				403D2C67FB5647BA9C52D511 /* CrossfadeStateMachineTests.swift in Sources */,
 				DFC50A637BDE42B99B9C6929 /* NotificationServiceTests.swift in Sources */,
 				9BCC508888F54A28BC779EC4 /* ListeningStatsServiceTests.swift in Sources */,
+				C55D1C90E54F444E87C24B8B /* LastFMScrobbleTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

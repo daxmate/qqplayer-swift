@@ -1290,6 +1290,29 @@
 "recommendation_itunes_lookup_footer" = "上位候補にiTunesの照会を1回実行し、正式なタイトル／アルバム／年／再生時間を補完します。0で無効。結果は7日間キャッシュされ、iTunesの約20リクエスト/分の制限に合わせてキュー処理されます。失敗はスキップされます。";
 "recommendation_lastfm_enable" = "Last.fmブーストを有効にする（last.fmへのアクセスが必要）";
 
+"lastfm_settings_title" = "Last.fm";
+"lastfm_scrobble_section_title" = "再生記録";
+"lastfm_scrobble_enable" = "再生を Last.fm に記録する";
+"lastfm_nowplaying_enable" = "Last.fm に再生中を表示する";
+"lastfm_not_connected" = "未接続";
+"lastfm_connected_as" = "接続中: %@";
+"lastfm_credentials_footer" = "API key と secret はキーチェーンにのみ保存され、ログには出力されません。";
+"lastfm_api_key_placeholder" = "API key";
+"lastfm_api_secret_placeholder" = "API secret";
+"lastfm_save" = "保存";
+"lastfm_clear" = "認証情報を削除";
+"lastfm_connect" = "Last.fm に接続";
+"lastfm_authorize_hint" = "ブラウザでアクセスを承認してから「承認しました」を選択してください。";
+"lastfm_authorized" = "承認しました";
+"lastfm_disconnect" = "切断";
+"lastfm_status_scrobbled" = "記録しました。";
+"lastfm_status_pending" = "再試行待ちです。";
+"lastfm_status_failed" = "Last.fm へのリクエストに失敗しました。";
+"lastfm_status_auth_ok" = "接続しました。";
+"lastfm_status_saved" = "保存しました。";
+"lastfm_requires_connection" = "記録を有効にするには Last.fm に接続してください。";
+"lastfm_credentials_missing" = "API key と secret を入力してください。";
+
 // 2026-11-16 P1a: devices entry moved out / direction capsule card / empty-state guide
 "sync_devices_button" = "デバイス…";
 "sync_empty_title" = "同期するものがまだ選択されていません";

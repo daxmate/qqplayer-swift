@@ -49,6 +49,16 @@ struct SettingsView: View {
                             tint: .orange
                         )
                     }
+
+                    #if os(iOS)
+                        NavigationLink(destination: SettingsLastFMView()) {
+                            SettingsCategoryRow(
+                                title: "lastfm_settings_title".localized,
+                                systemImage: "music.note.list",
+                                tint: .red
+                            )
+                        }
+                    #endif
                 }
                 .glassClearRowBackground()
 

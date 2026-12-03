@@ -1290,6 +1290,29 @@
 "recommendation_itunes_lookup_footer" = "Runs one iTunes lookup for top-scoring candidates to fill canonical title / album / year / duration; 0 disables. Results are cached for 7 days and queued at iTunes' ~20 req/min limit; failures are skipped.";
 "recommendation_lastfm_enable" = "Enable Last.fm boost (requires access to last.fm)";
 
+"lastfm_settings_title" = "Last.fm";
+"lastfm_scrobble_section_title" = "Scrobbling";
+"lastfm_scrobble_enable" = "Scrobble my plays to Last.fm";
+"lastfm_nowplaying_enable" = "Show Now Playing on Last.fm";
+"lastfm_not_connected" = "Not connected";
+"lastfm_connected_as" = "Connected as %@";
+"lastfm_credentials_footer" = "API key and secret are stored in the keychain and never appear in logs.";
+"lastfm_api_key_placeholder" = "API key";
+"lastfm_api_secret_placeholder" = "API secret";
+"lastfm_save" = "Save";
+"lastfm_clear" = "Remove credentials";
+"lastfm_connect" = "Connect Last.fm";
+"lastfm_authorize_hint" = "Approve access in the browser, then choose I have authorized.";
+"lastfm_authorized" = "I have authorized";
+"lastfm_disconnect" = "Disconnect";
+"lastfm_status_scrobbled" = "Scrobbled.";
+"lastfm_status_pending" = "Queued for retry.";
+"lastfm_status_failed" = "Last.fm request failed.";
+"lastfm_status_auth_ok" = "Connected.";
+"lastfm_status_saved" = "Saved.";
+"lastfm_requires_connection" = "Connect Last.fm to enable scrobbling.";
+"lastfm_credentials_missing" = "Enter both the API key and secret.";
+
 // 2026-11-16 P1a: devices entry moved out / direction capsule card / empty-state guide
 "sync_devices_button" = "Devices…";
 "sync_empty_title" = "Nothing selected to sync yet";

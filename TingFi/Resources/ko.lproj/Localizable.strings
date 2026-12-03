@@ -1290,6 +1290,29 @@
 "recommendation_itunes_lookup_footer" = "상위 후보에 iTunes 조회를 1회 실행해 정식 제목 / 앨범 / 연도 / 재생 시간을 채웁니다. 0이면 비활성화. 결과는 7일간 캐시되며 iTunes의 분당 약 20회 제한에 맞춰 대기열로 처리됩니다. 실패는 건너뜁니다.";
 "recommendation_lastfm_enable" = "Last.fm 부스트 활성화(last.fm 접근 필요)";
 
+"lastfm_settings_title" = "Last.fm";
+"lastfm_scrobble_section_title" = "스크로블";
+"lastfm_scrobble_enable" = "재생을 Last.fm에 스크로블";
+"lastfm_nowplaying_enable" = "Last.fm에 현재 재생 표시";
+"lastfm_not_connected" = "연결되지 않음";
+"lastfm_connected_as" = "%@(으)로 연결됨";
+"lastfm_credentials_footer" = "API key와 secret은 키체인에만 저장되며 로그에 남지 않습니다.";
+"lastfm_api_key_placeholder" = "API key";
+"lastfm_api_secret_placeholder" = "API secret";
+"lastfm_save" = "저장";
+"lastfm_clear" = "자격 증명 제거";
+"lastfm_connect" = "Last.fm 연결";
+"lastfm_authorize_hint" = "브라우저에서 액세스를 승인한 뒤 '승인했습니다'를 선택하세요.";
+"lastfm_authorized" = "승인했습니다";
+"lastfm_disconnect" = "연결 해제";
+"lastfm_status_scrobbled" = "스크로블했습니다.";
+"lastfm_status_pending" = "재시도 대기 중입니다.";
+"lastfm_status_failed" = "Last.fm 요청에 실패했습니다.";
+"lastfm_status_auth_ok" = "연결되었습니다.";
+"lastfm_status_saved" = "저장되었습니다.";
+"lastfm_requires_connection" = "스크로블을 사용하려면 Last.fm에 연결하세요.";
+"lastfm_credentials_missing" = "API key와 secret을 입력하세요.";
+
 // 2026-11-16 P1a: devices entry moved out / direction capsule card / empty-state guide
 "sync_devices_button" = "기기…";
 "sync_empty_title" = "아직 동기화할 항목을 선택하지 않았습니다";

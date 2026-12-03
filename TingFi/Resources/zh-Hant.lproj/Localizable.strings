@@ -1615,6 +1615,29 @@
 "recommendation_itunes_lookup_footer" = "對高分候選做一次 iTunes 查詢，補齊標準曲名 / 專輯 / 年份 / 長度；0 = 關閉。同曲結果快取 7 天，依 iTunes 限速約 20 次/分鐘排隊，失敗自動跳過。";
 "recommendation_lastfm_enable" = "啟用 Last.fm 增強（需要能連線 last.fm）";
 
+"lastfm_settings_title" = "Last.fm";
+"lastfm_scrobble_section_title" = "記錄播放";
+"lastfm_scrobble_enable" = "將播放記錄到 Last.fm";
+"lastfm_nowplaying_enable" = "在 Last.fm 顯示正在播放";
+"lastfm_not_connected" = "未連線";
+"lastfm_connected_as" = "已連線：%@";
+"lastfm_credentials_footer" = "API key 與 secret 僅儲存在鑰匙圈，不會寫入日誌。";
+"lastfm_api_key_placeholder" = "API key";
+"lastfm_api_secret_placeholder" = "API secret";
+"lastfm_save" = "儲存";
+"lastfm_clear" = "移除憑證";
+"lastfm_connect" = "連線 Last.fm";
+"lastfm_authorize_hint" = "在瀏覽器中確認授權後，點選「我已授權」。";
+"lastfm_authorized" = "我已授權";
+"lastfm_disconnect" = "中斷連線";
+"lastfm_status_scrobbled" = "已記錄。";
+"lastfm_status_pending" = "已加入重試佇列。";
+"lastfm_status_failed" = "Last.fm 請求失敗。";
+"lastfm_status_auth_ok" = "已連線。";
+"lastfm_status_saved" = "已儲存。";
+"lastfm_requires_connection" = "請先連線 Last.fm 才能啟用記錄。";
+"lastfm_credentials_missing" = "請填寫 API key 和 secret。";
+
 // 2026-11-16 P1a：裝置入口外移 / 方向膠囊卡 / 空狀態引導
 "sync_devices_button" = "裝置…";
 "sync_empty_title" = "尚未選擇要同步的內容";

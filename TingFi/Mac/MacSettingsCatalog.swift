@@ -373,6 +373,27 @@ enum MacSettingsCatalog {
         aliases: ["Last.fm", "lastfm", "API key", "密钥"]
     )
 
+    static let recommendationLastFMScrobbleToggle = Item(
+        id: "settings.recommendation.lastfmScrobble",
+        category: .recommendations,
+        titleKey: "lastfm_scrobble_enable",
+        aliases: ["Last.fm", "lastfm", "scrobble", "记录播放", "播放记录"]
+    )
+
+    static let recommendationLastFMNowPlayingToggle = Item(
+        id: "settings.recommendation.lastfmNowPlaying",
+        category: .recommendations,
+        titleKey: "lastfm_nowplaying_enable",
+        aliases: ["Last.fm", "lastfm", "now playing", "正在播放"]
+    )
+
+    static let recommendationLastFMConnect = Item(
+        id: "settings.recommendation.lastfmConnect",
+        category: .recommendations,
+        titleKey: "lastfm_connect",
+        aliases: ["Last.fm", "lastfm", "connect", "授权", "连接"]
+    )
+
     static let recommendationArtistRelation = Item(
         id: "settings.recommendation.artistRelation",
         category: .recommendations,
@@ -471,6 +492,9 @@ enum MacSettingsCatalog {
         recommendationWeightRecency,
         recommendationLastFMToggle,
         recommendationLastFMKey,
+        recommendationLastFMScrobbleToggle,
+        recommendationLastFMNowPlayingToggle,
+        recommendationLastFMConnect,
         recommendationITunesLookup,
         recommendationArtistRelation,
         notificationSleepTimer,

@@ -64,8 +64,10 @@ final class PlayHistoryRecorder {
         guard activeSessionTrackStableId != track.stableId else {
             // 同曲恢复：重置墙钟检查点（暂停间隔不计入时长）
             sessionStartWallTime = Date()
+            LastFMScrobbleService.shared.playbackResumed()
             return
         }
+        LastFMScrobbleService.shared.trackStarted(track)
 
         // Defensive: a different track started while a session is still open
         // (should not happen - PlayerEngine settles before switching).
@@ -116,6 +118,7 @@ final class PlayHistoryRecorder {
         guard let track else { return }
         guard activeSessionTrackStableId == track.stableId else { return }
         accumulateDuration(until: playbackTime)
+        LastFMScrobbleService.shared.playbackPaused()
     }
 
     /// Playback ended (track switched / stopped / finished). Accumulates the
@@ -128,6 +131,7 @@ final class PlayHistoryRecorder {
         guard let track, !track.stableId.isEmpty else { return }
         guard activeSessionTrackStableId == track.stableId else { return }
         settleSession(endingAt: playbackTime)
+        LastFMScrobbleService.shared.trackEnded()
     }
 
     // MARK: - Session accounting
