@@ -66,17 +66,44 @@ struct MacTableRowHighlight: NSViewRepresentable {
     }
 }
 
-/// 只接管行选中态、不参与命中测试的探针视图。
-final class MacTableRowHighlightProbe: NSView {
-    /// 已经关掉系统选中实色块的表（弱引用：表销毁后自动移除）。
-    ///
-    /// 必须记住「设过」：`selectionHighlightStyle` 的 setter 会触发
-    /// `_reloadTableForStyleDataChange`，清空并重建全部行视图；行视图重建又会重挂探针，
-    /// 若每次 claim 都无条件赋值，就形成「赋值 → 重建行 → 再赋值」的无限循环
-    /// （xhome 真机实测：98% CPU、列表空白、界面卡死）。
-    /// 记忆必须是**表级**的：探针会随行复用被回收重建，用它记状态挡不住循环。
+/// 「关掉表系统选中实色块」的共享入口（主列表 + 侧栏共用；全仓唯一实现）。
+///
+/// ⚠️ 血坑（2026-12-03 真机：98% CPU、列表空白、界面卡死）：`selectionHighlightStyle`
+/// 的 setter 会触发 `_reloadTableForStyleDataChange`，清空并重建整表行视图；行视图重建
+/// 又会重挂探针，若每次都无条件赋值，就形成「赋值 → 重建行 → 再赋值」的无限循环。
+/// 因此必须：① 记忆是**表级**的（探针会随行复用被回收重建，用探针记状态挡不住循环）；
+/// ② 赋值**异步**执行，避开当前行挂载 / 布局回调；③ 每张表只设一次。
+@MainActor
+enum MacTableSelectionStyle {
+    /// 已经关掉系统选中实色块的表（弱引用：表销毁后自动移除）
     private static let styledTables = NSHashTable<NSTableView>.weakObjects()
 
+    /// 沿 superview 链找到承载 `view` 的表（`NSOutlineView` 是 `NSTableView` 子类）并声明关样式。
+    /// 找不到表时静默返回 —— 降级为「系统选中样式保留」，绝不崩、也不重试。
+    static func disableSystemSelection(above view: NSView) {
+        var candidate: NSView? = view.superview
+        while let current = candidate {
+            if let table = current as? NSTableView {
+                claim(table)
+                return
+            }
+            candidate = current.superview
+        }
+    }
+
+    /// 每张表只关一次；赋值异步执行，避开当前行挂载 / 布局回调。
+    private static func claim(_ table: NSTableView) {
+        guard !styledTables.contains(table) else { return }
+        styledTables.add(table)
+        Task { @MainActor [weak table] in
+            guard let table, table.selectionHighlightStyle != .none else { return }
+            table.selectionHighlightStyle = .none
+        }
+    }
+}
+
+/// 只接管行选中态、不参与命中测试的探针视图。
+final class MacTableRowHighlightProbe: NSView {
     /// 当前所在的行视图（superview 链向上找到的第一个）
     private var rowView: NSTableRowView?
     /// 行内自绘选中块（挂在行视图 index 0，位于单元格内容之下）
@@ -166,29 +193,9 @@ final class MacTableRowHighlightProbe: NSView {
         installOverlayIfNeeded(in: row)
     }
 
-    /// 沿行视图的 superview 链找到承载它的表，并声明关掉系统选中实色块。
+    /// 声明关掉系统选中实色块（唯一实现见 `MacTableSelectionStyle`，侧栏共用）。
     private func adoptTableView(from row: NSTableRowView) {
-        var candidate: NSView? = row.superview
-        var found: NSTableView?
-        while let view = candidate {
-            if let table = view as? NSTableView {
-                found = table
-                break
-            }
-            candidate = view.superview
-        }
-        guard let found else { return }
-        claimStyleIfNeeded(for: found)
-    }
-
-    /// 每张表只关一次系统选中实色块；赋值异步执行，避开当前行挂载/布局回调。
-    private func claimStyleIfNeeded(for table: NSTableView) {
-        guard !Self.styledTables.contains(table) else { return }
-        Self.styledTables.add(table)
-        Task { @MainActor [weak table] in
-            guard let table, table.selectionHighlightStyle != .none else { return }
-            table.selectionHighlightStyle = .none
-        }
+        MacTableSelectionStyle.disableSystemSelection(above: row)
     }
 
     /// 拆掉当前行的自绘层、恢复行底色与表样式；可重复调用。

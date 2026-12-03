@@ -15,19 +15,60 @@ import SwiftUI
 extension MacLibraryView {
     // MARK: - Sidebar
 
-    /// 侧栏行：图标显式跟 App 强调色（`Label(_:systemImage:)` 的图标不吃 `.tint`），
-    /// 文字保持系统前景色。选中行整行交给系统高亮 —— 不给它覆盖前景色，
-    /// 否则选中态的对比色会被强调色顶掉。不引入 `.listRowBackground` 自绘。
+    /// 侧栏行：选中态自绘，与主列表同一套视觉语言（2026-12-03 方案 C）。
+    ///
+    /// 系统 `selectionHighlightStyle` 由 `MacSidebarSelectionStyleNone` 探针关掉，
+    /// 这里用 `.listRowBackground` 画内缩圆角 accent 块、`.overlay` 画左侧胶囊竖条
+    /// （量值全部读 `MacRowSelectionMetrics`，与列表 / 分组同源）。
     private func sidebarRow(_ title: String, systemImage: String, isSelected: Bool) -> some View {
-        Label {
-            Text(title)
-        } icon: {
-            if isSelected {
+        SidebarRow(
+            title: title,
+            systemImage: systemImage,
+            isSelected: isSelected,
+            accent: appAccentColor
+        )
+    }
+
+    /// 单行视图：只为自带 `colorScheme` 而独立成小结构
+    /// （`MacLibraryView.swift` 有 <600 行结构预算，不往里加新成员）。
+    /// 图标统一跟 App 强调色：自绘块的浅色底上不再需要反白，也保留原先的强调色表达。
+    private struct SidebarRow: View {
+        let title: String
+        let systemImage: String
+        let isSelected: Bool
+        let accent: Color
+
+        @Environment(\.colorScheme) private var colorScheme
+
+        var body: some View {
+            Label {
+                Text(title)
+            } icon: {
                 Image(systemName: systemImage)
-            } else {
-                Image(systemName: systemImage)
-                    .foregroundStyle(appAccentColor)
+                    .foregroundStyle(accent)
             }
+            .listRowBackground(
+                RoundedRectangle(cornerRadius: DesignTokens.radius6, style: .continuous)
+                    .fill(
+                        isSelected
+                            ? accent.opacity(MacRowSelectionMetrics.selectedOpacity(for: colorScheme))
+                            : Color.clear
+                    )
+                    .padding(.horizontal, MacRowSelectionMetrics.pillInsetX)
+                    .padding(.vertical, MacRowSelectionMetrics.pillInsetY)
+            )
+            .overlay(alignment: .leading) {
+                if isSelected {
+                    Capsule()
+                        .fill(accent.opacity(MacRowSelectionMetrics.barOpacity))
+                        .frame(width: MacRowSelectionMetrics.barWidth)
+                        .padding(.leading, 8)
+                        .padding(.vertical, 7)
+                        .allowsHitTesting(false)
+                }
+            }
+            // 关掉系统选中实色块（表级、异步只设一次；见 MacTableSelectionStyle）
+            .background(MacSidebarSelectionStyleNone())
         }
     }
 
