@@ -29,6 +29,15 @@ struct ListeningStatsView: View {
             .frame(maxWidth: 960, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        // 顶部渐隐：上卷内容接近吸顶页头时淡出，避免页头与内容之间出现一条分界带。
+        // mask 必须在 safeAreaInset 之前，否则页头本身也会被淡掉。
+        .mask(alignment: .top) {
+            VStack(spacing: DesignTokens.space0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                    .frame(height: DesignTokens.space48)
+                Color.black
+            }
+        }
         .safeAreaInset(edge: .top, spacing: DesignTokens.space0) {
             sectionPickerHeader
         }
@@ -84,7 +93,6 @@ struct ListeningStatsView: View {
         }
         .padding(.horizontal, DesignTokens.space16)
         .padding(.vertical, DesignTokens.space8)
-        .background(.ultraThinMaterial)
     }
 
     // MARK: - 概览
