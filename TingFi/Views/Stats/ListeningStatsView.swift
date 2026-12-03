@@ -32,15 +32,21 @@ struct ListeningStatsView: View {
         .safeAreaInset(edge: .top, spacing: DesignTokens.space0) {
             sectionPickerHeader
         }
-        #if os(iOS)
         // 封面毛玻璃底：走「背景修饰器」接法，避免作为 ZStack 子节点参与布局撑宽页面。
+        // 两端都挂：macOS 中栏不铺就会露出分栏的不透明底色，与右栏玻璃割裂。
+        // 装饰底只在 iOS 存在（`ScreenSpecificBackgroundView` 不在 TingFiMac target），
+        // macOS 的回落态由窗口底兜底，这里用透明占位。
         .background {
             ArtworkGlassScreenBackground {
-                ScreenSpecificBackgroundView(screen: .stats)
+                #if os(iOS)
+                    ScreenSpecificBackgroundView(screen: .stats)
+                #else
+                    Color.clear
+                #endif
             }
         }
-        #endif
         .navigationTitle("stats_title".localized)
+        .statsInlineNavigationTitle()
         .task {
             await model.loadOverviewIfNeeded()
             if model.section == .overview {
@@ -78,8 +84,7 @@ struct ListeningStatsView: View {
         }
         .padding(.horizontal, DesignTokens.space16)
         .padding(.vertical, DesignTokens.space8)
-        .background(.bar)
-        .overlay(alignment: .bottom) { Divider() }
+        .background(.ultraThinMaterial)
     }
 
     // MARK: - 概览
@@ -315,5 +320,20 @@ enum ListeningStatsFormat {
             return "stats_duration_minutes".localized(with: minutes)
         }
         return "stats_duration_seconds".localized(with: totalSeconds % 60)
+    }
+}
+
+// MARK: - 平台差异
+
+private extension View {
+    /// iOS 统计页收紧大标题：inline 后大标题区消失，分段控件紧贴导航栏下方。
+    /// macOS 没有 `navigationBarTitleDisplayMode`，原样返回。
+    @ViewBuilder
+    func statsInlineNavigationTitle() -> some View {
+        #if os(iOS)
+            navigationBarTitleDisplayMode(.inline)
+        #else
+            self
+        #endif
     }
 }
