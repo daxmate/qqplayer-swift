@@ -169,6 +169,11 @@ for _ in $(seq 1 40); do
 done
 [[ -d "$MOUNT_POINT" ]] || die "挂载点未出现：$MOUNT_POINT"
 
+# -nobrowse 挂载的卷短时间不在 Finder 的 disk 列表里，直接 tell disk 会报 -1728；
+# 先让 Finder 打开该卷，等它登记后再写布局。
+open "$MOUNT_POINT" >/dev/null 2>&1 || true
+sleep 1
+
 # 4) Finder 窗口布局（失败必须报错，禁止静默产出白底包）
 log "设置 Finder 窗口布局"
 cat > "$APPLESCRIPT" <<APPLESCRIPT_EOF
@@ -195,7 +200,16 @@ with timeout of 60 seconds
 end timeout
 APPLESCRIPT_EOF
 
-if ! osascript "$APPLESCRIPT" > "$TMP_BASE/osascript.log" 2>&1; then
+LAYOUT_OK=0
+for attempt in 1 2 3; do
+  if osascript "$APPLESCRIPT" > "$TMP_BASE/osascript.log" 2>&1; then
+    LAYOUT_OK=1
+    break
+  fi
+  echo "布局第 ${attempt} 次失败，1 秒后重试" >&2
+  sleep 1
+done
+if [[ "$LAYOUT_OK" != "1" ]]; then
   echo "--- osascript 输出 ---" >&2
   cat "$TMP_BASE/osascript.log" >&2
   die "Finder 窗口布局设置失败（见上）"
