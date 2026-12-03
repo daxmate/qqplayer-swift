@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T06:46:03Z",
+  "updated_at": "2026-12-03T06:52:15Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -6350,9 +6350,9 @@
     },
     "TingFi/Mac/MacActionButton.swift": {
       "role": "index",
-      "sha256": "aa93822e03217df0b1a17142ac87b80929a46482b3b60952c7a1a18e5ec5d147",
-      "size": 2662,
-      "normalized_sha256": "aa93822e03217df0b1a17142ac87b80929a46482b3b60952c7a1a18e5ec5d147"
+      "sha256": "0d6449a57674ca1c77b52d0a0f872bb29b84a332cbae5d081c869bdcb2750b94",
+      "size": 3487,
+      "normalized_sha256": "0d6449a57674ca1c77b52d0a0f872bb29b84a332cbae5d081c869bdcb2750b94"
     },
     "TingFi/Mac/MacAlbumArtistViews.swift": {
       "role": "index",
@@ -6542,9 +6542,9 @@
     },
     "TingFi/Mac/MacLibraryView+Sidebar.swift": {
       "role": "index",
-      "sha256": "bb116afc050085790a59b9ab209e8ff18ac2b961e3d56308fa785f8708ae2acb",
-      "size": 13610,
-      "normalized_sha256": "bb116afc050085790a59b9ab209e8ff18ac2b961e3d56308fa785f8708ae2acb"
+      "sha256": "0e9b086436f98c0582b82b0092a9e26f339e69c40134770a9faa8abbd06f4ead",
+      "size": 13750,
+      "normalized_sha256": "0e9b086436f98c0582b82b0092a9e26f339e69c40134770a9faa8abbd06f4ead"
     },
     "TingFi/Mac/MacLibraryView+SyncPanel.swift": {
       "role": "index",
@@ -6596,9 +6596,9 @@
     },
     "TingFi/Mac/MacLyricsView.swift": {
       "role": "index",
-      "sha256": "126f12905dd158d3733c1f8e95d5f9b087e67f8592490084ca5f550945c4b32a",
-      "size": 16874,
-      "normalized_sha256": "126f12905dd158d3733c1f8e95d5f9b087e67f8592490084ca5f550945c4b32a"
+      "sha256": "0942b57da56566041cb5130da62b36dc4eec18b80956ec4d52743a0059cf0097",
+      "size": 17184,
+      "normalized_sha256": "0942b57da56566041cb5130da62b36dc4eec18b80956ec4d52743a0059cf0097"
     },
     "TingFi/Mac/MacM3UActions.swift": {
       "role": "index",
@@ -7028,9 +7028,9 @@
     },
     "TingFi/Mac/MacTrackFilterMenu.swift": {
       "role": "index",
-      "sha256": "c47dc3ab72012f490d167da4f6b9baee6b58f6c35e1f7b74bcd140ee2d1f8c83",
-      "size": 2927,
-      "normalized_sha256": "c47dc3ab72012f490d167da4f6b9baee6b58f6c35e1f7b74bcd140ee2d1f8c83"
+      "sha256": "ed012c189a3332951997986947f6c83a594f74d70f3d1e098ad163714bb92594",
+      "size": 2943,
+      "normalized_sha256": "ed012c189a3332951997986947f6c83a594f74d70f3d1e098ad163714bb92594"
     },
     "TingFi/Mac/MacTrackGroupedView.swift": {
       "role": "index",
@@ -7040,9 +7040,9 @@
     },
     "TingFi/Mac/MacTrackListToolbarLabel.swift": {
       "role": "index",
-      "sha256": "84845278dbf8267a32a3d41a5a56616eda69f4749339846e1bcbf2c8e7a6b0f9",
-      "size": 1659,
-      "normalized_sha256": "84845278dbf8267a32a3d41a5a56616eda69f4749339846e1bcbf2c8e7a6b0f9"
+      "sha256": "43b6db2af091484979600cc31035482853d0a9d59863efa66a4d0b26a82f4a4b",
+      "size": 2282,
+      "normalized_sha256": "43b6db2af091484979600cc31035482853d0a9d59863efa66a4d0b26a82f4a4b"
     },
     "TingFi/Mac/MacTrackListView+Filter.swift": {
       "role": "index",
@@ -7064,9 +7064,9 @@
     },
     "TingFi/Mac/MacTrackSortMenu.swift": {
       "role": "index",
-      "sha256": "d3e25bafa9ee907e0ef5fd819b279b5207b4df22dbee5d3fa5abfec0b9258de2",
-      "size": 5300,
-      "normalized_sha256": "d3e25bafa9ee907e0ef5fd819b279b5207b4df22dbee5d3fa5abfec0b9258de2"
+      "sha256": "9b2528c130df5538b1d247b206b2c44ab9d16170027a51ec81f9d8e0fd4d9b4d",
+      "size": 5316,
+      "normalized_sha256": "9b2528c130df5538b1d247b206b2c44ab9d16170027a51ec81f9d8e0fd4d9b4d"
     },
     "TingFi/Mac/MacTrackTableRow.swift": {
       "role": "index",
@@ -11192,9 +11192,9 @@
     },
     "TingFiTests/MacTrackListChromeContractTests.swift": {
       "role": "index",
-      "sha256": "ca9ca68498c507ea64abffb9ba8de9116239d581136d4681b833fd10bdc70783",
-      "size": 8947,
-      "normalized_sha256": "ca9ca68498c507ea64abffb9ba8de9116239d581136d4681b833fd10bdc70783"
+      "sha256": "44e97a5732771fc52a1448fb246701f5fa2280c1e93473bf8943e0c572f6d8c9",
+      "size": 10290,
+      "normalized_sha256": "44e97a5732771fc52a1448fb246701f5fa2280c1e93473bf8943e0c572f6d8c9"
     },
     "TingFiTests/MacTrackListViewLocateScrollTests.swift": {
       "role": "index",
@@ -12122,9 +12122,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "cdd22f7fde862bc2ceae3610161a7d15def139c067a327496c7afb0b8a6d8b07",
-      "size": 538224,
-      "normalized_sha256": "cdd22f7fde862bc2ceae3610161a7d15def139c067a327496c7afb0b8a6d8b07"
+      "sha256": "14207a98af41634bb82a674fa0870b96658a858508d882dda6bc2db3cf97655e",
+      "size": 538737,
+      "normalized_sha256": "14207a98af41634bb82a674fa0870b96658a858508d882dda6bc2db3cf97655e"
     },
     "aoci.meta.txt": {
       "role": "index",
