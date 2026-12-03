@@ -66,6 +66,7 @@
 		61ADA96C0EB749499052A4CF /* MacFolderWatchPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEF8F882540A40F3A0F3DCC4 /* MacFolderWatchPolicyTests.swift */; };
 		654104936B8F474D860A0A53 /* MusicFolderResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 748A6C7A05F14D14BD5CFDF3 /* MusicFolderResolverTests.swift */; };
 		664B6BEF05384F2098030629 /* SmartPlaylistDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B51C1329002F4C3E963D14AC /* SmartPlaylistDataTests.swift */; };
+		B6A000000000000000000012 /* SmartPlaylistRuleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6A000000000000000000011 /* SmartPlaylistRuleTests.swift */; };
 		667F37CD3A564FC66FC620E4 /* PlaybackOrderModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE00850E1369590B0BB09C7 /* PlaybackOrderModeTests.swift */; };
 		687FCF0AA8A94705ABB8EAFB /* SyncWiringContractTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0E487960544382B6B0C456 /* SyncWiringContractTests.swift */; };
 		6CC3183EEB974716AC10BD10 /* ModelsRoundTripTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9706677182164C8987546D81 /* ModelsRoundTripTests.swift */; };
@@ -472,6 +473,7 @@
 		B3D6AB77FF37407094D82C17 /* SyncDeviceListModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncDeviceListModelTests.swift; sourceTree = "<group>"; };
 		B4AB5CC22AC440D1A35D6E4F /* SyncPeerSessionTestSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncPeerSessionTestSupport.swift; sourceTree = "<group>"; };
 		B51C1329002F4C3E963D14AC /* SmartPlaylistDataTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SmartPlaylistDataTests.swift; sourceTree = "<group>"; };
+		B6A000000000000000000011 /* SmartPlaylistRuleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SmartPlaylistRuleTests.swift; sourceTree = "<group>"; };
 		B708099358914775F10BAE5F /* TingFiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TingFiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7B70769B69D4FA3BD8ACBA0 /* MockURLProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MockURLProtocol.swift; sourceTree = "<group>"; };
 		BC53A264188B4B6E8C47806D /* CarPlayLyricsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CarPlayLyricsTests.swift; sourceTree = "<group>"; };
@@ -720,6 +722,7 @@
 				Mac/MacSheetGlass.swift,
 				Mac/MacShortcutsSettingsView.swift,
 				Mac/MacSmartPlaylistViews.swift,
+				Mac/MacSmartPlaylistRuleViews.swift,
 				Mac/MacSpectrumAnalyzer.swift,
 				Mac/MacSyncCenterView.swift,
 				"Mac/MacSyncContentModel+SmartSnapshot.swift",
@@ -838,6 +841,7 @@
 				"Helpers/Localized+Crossfade.swift",
 				"Helpers/Localized+Notifications.swift",
 				"Helpers/Localized+SkipSilence.swift",
+				"Helpers/Localized+SmartPlaylistRule.swift",
 				Helpers/ObjCExceptionCatcher.m,
 				Mac/AccentInjector.swift,
 				Mac/MacActionButton.swift,
@@ -939,6 +943,7 @@
 				Mac/MacSheetGlass.swift,
 				Mac/MacShortcutsSettingsView.swift,
 				Mac/MacSmartPlaylistViews.swift,
+				Mac/MacSmartPlaylistRuleViews.swift,
 				Mac/MacSpectrumAnalyzer.swift,
 				Mac/MacSyncCenterView.swift,
 				"Mac/MacSyncContentModel+SmartSnapshot.swift",
@@ -1004,6 +1009,7 @@
 				Models/NotificationSettings.swift,
 				Models/PlayerGlassSetting.swift,
 				Models/SettingsModels.swift,
+				Models/SmartPlaylistRule.swift,
 				Models/SFBTrack.swift,
 				Models/StateModels.swift,
 				Models/WidgetData.swift,
@@ -1205,6 +1211,7 @@
 				Services/SmartPlaylistSourceResolver.swift,
 				Services/SmartPlaylistSections.swift,
 				Services/SmartPlaylistStore.swift,
+				Services/SmartPlaylistRuleStore.swift,
 				Services/SleepTimerController.swift,
 				Services/SpotifyAPI.swift,
 				Services/StateManager.swift,
@@ -1545,6 +1552,7 @@
 				7BACA99F9A82CD834AFABADD /* LyricsSearchTests.swift */,
 				C8CA665B2F1644A58CD4A39B /* ArtistNameNormalizerTests.swift */,
 				B51C1329002F4C3E963D14AC /* SmartPlaylistDataTests.swift */,
+				B6A000000000000000000011 /* SmartPlaylistRuleTests.swift */,
 				B2AE1DBB52BD462D8FAA704D /* SmartPlaylistUILogicTests.swift */,
 				478898B985884E89AA416C7F /* LyricsSearchCacheTests.swift */,
 				21702C2548494B02886D5344 /* KaraokeControllerTests.swift */,
@@ -2138,6 +2146,7 @@
 				F1BB63FBDDBA0BCECD86FF7F /* LyricsSearchTests.swift in Sources */,
 				8002132EC97144E5830D01AA /* ArtistNameNormalizerTests.swift in Sources */,
 				664B6BEF05384F2098030629 /* SmartPlaylistDataTests.swift in Sources */,
+				B6A000000000000000000012 /* SmartPlaylistRuleTests.swift in Sources */,
 				A1D0117D952345D1B1D9D76F /* SmartPlaylistUILogicTests.swift in Sources */,
 				CA3755439F62402997608072 /* LyricsSearchCacheTests.swift in Sources */,
 				43259368C3DB42DCB3BAA37A /* KaraokeControllerTests.swift in Sources */,

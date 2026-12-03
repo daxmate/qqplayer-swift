@@ -21,6 +21,12 @@ struct PlaylistsScreen: View {
     @State private var showCreatePlaylist = false
     @State private var newPlaylistName = ""
     @State private var smartCardInfos: [SmartPlaylistCardInfo] = []
+    @State private var smartRules: [SmartPlaylistRule] = []
+    @State private var smartRuleCounts: [UUID: Int] = [:]
+    @State private var ruleEditorPresented = false
+    @State private var ruleEditorTarget: SmartPlaylistRule?
+    @State private var rulePendingDelete: SmartPlaylistRule?
+    @State private var showRuleDeleteConfirm = false
     // M3U 歌单导入（2026-12-01 B3）
     @State private var showM3UImporter = false
     @State private var showM3UAlert = false
@@ -45,6 +51,36 @@ struct PlaylistsScreen: View {
                             }
                             .buttonStyle(PlainButtonStyle())
                         }
+
+                        ForEach(smartRules, id: \.id) { rule in
+                            NavigationLink {
+                                SmartPlaylistRuleDetailScreen(rule: rule)
+                            } label: {
+                                SmartPlaylistRuleCardView(rule: rule, count: smartRuleCounts[rule.id] ?? 0)
+                            }
+                            .buttonStyle(PlainButtonStyle())
+                            .contextMenu {
+                                Button {
+                                    ruleEditorTarget = rule
+                                    ruleEditorPresented = true
+                                } label: {
+                                    Label(Localized.smartRuleEdit, systemImage: "pencil")
+                                }
+                                Button(role: .destructive) {
+                                    rulePendingDelete = rule
+                                    showRuleDeleteConfirm = true
+                                } label: {
+                                    Label(Localized.smartRuleDelete, systemImage: "trash")
+                                }
+                            }
+                        }
+                        Button {
+                            ruleEditorTarget = nil
+                            ruleEditorPresented = true
+                        } label: {
+                            NewSmartPlaylistRuleCardView()
+                        }
+                        .buttonStyle(PlainButtonStyle())
 
                         if !playlists.isEmpty {
                             ForEach(playlists, id: \.id) { playlist in
@@ -210,6 +246,22 @@ struct PlaylistsScreen: View {
                 }
             #endif
         }
+        .sheet(isPresented: $ruleEditorPresented) {
+            SmartPlaylistRuleEditorSheet(rule: ruleEditorTarget) { saved in
+                saveSmartRule(saved)
+            }
+        }
+        .alert(Localized.smartRuleDeleteConfirmTitle, isPresented: $showRuleDeleteConfirm) {
+            Button(Localized.smartRuleDelete, role: .destructive) {
+                if let rule = rulePendingDelete {
+                    deleteSmartRule(rule)
+                }
+                rulePendingDelete = nil
+            }
+            Button(Localized.smartRuleCancel, role: .cancel) {
+                rulePendingDelete = nil
+            }
+        }
         .sheet(isPresented: $showAIPlaylistSheet) {
             #if canImport(FoundationModels)
                 if #available(iOS 26.0, *) {
@@ -267,6 +319,26 @@ struct PlaylistsScreen: View {
         smartCardInfos = (try? SmartPlaylistStore.cardInfos()) ?? SmartPlaylistKind.allCases.map {
             SmartPlaylistCardInfo(kind: $0, title: $0.rawValue, count: 0)
         }
+        loadSmartRules()
+    }
+
+    private func loadSmartRules() {
+        smartRules = SmartPlaylistRuleStore.load(from: SmartPlaylistRuleStore.defaultURL())
+        smartRuleCounts = (try? SmartPlaylistRuleEngine.counts(for: smartRules)) ?? [:]
+    }
+
+    private func saveSmartRule(_ rule: SmartPlaylistRule) {
+        let url = SmartPlaylistRuleStore.defaultURL()
+        let updated = SmartPlaylistRuleStore.upserting(rule, into: SmartPlaylistRuleStore.load(from: url))
+        _ = SmartPlaylistRuleStore.save(updated, to: url)
+        loadSmartRules()
+    }
+
+    private func deleteSmartRule(_ rule: SmartPlaylistRule) {
+        let url = SmartPlaylistRuleStore.defaultURL()
+        let updated = SmartPlaylistRuleStore.removing(id: rule.id, from: SmartPlaylistRuleStore.load(from: url))
+        _ = SmartPlaylistRuleStore.save(updated, to: url)
+        loadSmartRules()
     }
 
     private func createPlaylist() {

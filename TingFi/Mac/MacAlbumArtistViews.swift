@@ -338,6 +338,7 @@ struct MacArtistDetailSheet: View {
 private enum MacPlaylistDetailTarget {
     case smart(SmartPlaylistKind)
     case manual(Playlist)
+    case customRule(SmartPlaylistRule)
 }
 
 struct MacPlaylistListView: View {
@@ -347,6 +348,12 @@ struct MacPlaylistListView: View {
     let onPlay: (Playlist) -> Void
 
     @State private var smartCards: [SmartPlaylistCardInfo] = []
+    @State private var smartRules: [SmartPlaylistRule] = []
+    @State private var smartRuleCounts: [UUID: Int] = [:]
+    @State private var ruleEditorPresented = false
+    @State private var ruleEditorTarget: SmartPlaylistRule?
+    @State private var rulePendingDelete: SmartPlaylistRule?
+    @State private var showRuleDeleteConfirm = false
     @State private var smartCoverTracks: [SmartPlaylistKind: [Track]] = [:]
     @State private var detailTarget: MacPlaylistDetailTarget?
     @State private var showNewPlaylistAlert = false
@@ -376,6 +383,23 @@ struct MacPlaylistListView: View {
         .onReceive(NotificationCenter.default.publisher(for: .libraryNeedsRefresh)) { _ in
             reloadSmartCards()
         }
+        .onAppear { reloadSmartRules() }
+        .sheet(isPresented: $ruleEditorPresented) {
+            MacSmartPlaylistRuleEditorSheet(rule: ruleEditorTarget) { saved in
+                saveSmartRule(saved)
+            }
+        }
+        .alert(Localized.smartRuleDeleteConfirmTitle, isPresented: $showRuleDeleteConfirm) {
+            Button(Localized.smartRuleDelete, role: .destructive) {
+                if let rule = rulePendingDelete {
+                    deleteSmartRule(rule)
+                }
+                rulePendingDelete = nil
+            }
+            Button(Localized.smartRuleCancel, role: .cancel) {
+                rulePendingDelete = nil
+            }
+        }
     }
 
     // MARK: 主页（自动歌单卡片 + 普通歌单列表）
@@ -391,6 +415,30 @@ struct MacPlaylistListView: View {
                 MacSmartPlaylistCardStrip(cards: smartCards, coverTracks: smartCoverTracks) { kind in
                     detailTarget = .smart(kind)
                 }
+                .listRowInsets(EdgeInsets())
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+            }
+            Section {
+                MacSmartPlaylistRuleSection(
+                    rules: smartRules,
+                    counts: smartRuleCounts,
+                    onOpen: { rule in
+                        detailTarget = .customRule(rule)
+                    },
+                    onEdit: { rule in
+                        ruleEditorTarget = rule
+                        ruleEditorPresented = true
+                    },
+                    onDelete: { rule in
+                        rulePendingDelete = rule
+                        showRuleDeleteConfirm = true
+                    },
+                    onNew: {
+                        ruleEditorTarget = nil
+                        ruleEditorPresented = true
+                    }
+                )
                 .listRowInsets(EdgeInsets())
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
@@ -475,6 +523,8 @@ struct MacPlaylistListView: View {
                 onPlayAll: { onPlay(playlist) },
                 onExit: { detailTarget = nil }
             )
+        case .customRule(let rule):
+            MacSmartPlaylistRuleDetailView(rule: rule, onExit: { detailTarget = nil })
         }
     }
 
@@ -524,5 +574,24 @@ struct MacPlaylistListView: View {
             smartCards = payload.cards
             smartCoverTracks = payload.covers
         }
+    }
+
+    private func reloadSmartRules() {
+        smartRules = SmartPlaylistRuleStore.load(from: SmartPlaylistRuleStore.defaultURL())
+        smartRuleCounts = (try? SmartPlaylistRuleEngine.counts(for: smartRules)) ?? [:]
+    }
+
+    private func saveSmartRule(_ rule: SmartPlaylistRule) {
+        let url = SmartPlaylistRuleStore.defaultURL()
+        let updated = SmartPlaylistRuleStore.upserting(rule, into: SmartPlaylistRuleStore.load(from: url))
+        _ = SmartPlaylistRuleStore.save(updated, to: url)
+        reloadSmartRules()
+    }
+
+    private func deleteSmartRule(_ rule: SmartPlaylistRule) {
+        let url = SmartPlaylistRuleStore.defaultURL()
+        let updated = SmartPlaylistRuleStore.removing(id: rule.id, from: SmartPlaylistRuleStore.load(from: url))
+        _ = SmartPlaylistRuleStore.save(updated, to: url)
+        reloadSmartRules()
     }
 }
