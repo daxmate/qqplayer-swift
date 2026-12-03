@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T10:17:29Z",
+  "updated_at": "2026-12-03T11:04:44Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -6962,9 +6962,9 @@
     },
     "TingFi/Mac/MacTableRowHighlight.swift": {
       "role": "index",
-      "sha256": "ed78346122ce7bbe51a5d4fe82d2387843d1c514edd8d1689e7fc8d13f67703f",
-      "size": 14308,
-      "normalized_sha256": "ed78346122ce7bbe51a5d4fe82d2387843d1c514edd8d1689e7fc8d13f67703f"
+      "sha256": "0364dbd015777dba24d89f595f13eca248207c09295cb73b3e7ec2c7110686f4",
+      "size": 12464,
+      "normalized_sha256": "0364dbd015777dba24d89f595f13eca248207c09295cb73b3e7ec2c7110686f4"
     },
     "TingFi/Mac/MacTagEditorCandidateRow.swift": {
       "role": "index",
@@ -12128,9 +12128,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "b08d09d53f0b10f2ff1e21ecc10803958ae963d913cbc667cdeb2e9aba3cf061",
-      "size": 540364,
-      "normalized_sha256": "b08d09d53f0b10f2ff1e21ecc10803958ae963d913cbc667cdeb2e9aba3cf061"
+      "sha256": "611125f39a644acb17a664aa1209d49cc2865ad9f7e5d6f4b0180c3aad32ccd9",
+      "size": 540402,
+      "normalized_sha256": "611125f39a644acb17a664aa1209d49cc2865ad9f7e5d6f4b0180c3aad32ccd9"
     },
     "aoci.meta.txt": {
       "role": "index",
