@@ -107,6 +107,8 @@ enum LibraryBackupImportService {
         }
 
         for archivedTrack in archive.tracks {
+            let absolutePath = LibraryRoot.absolutePath(forStoredPath: archivedTrack.path)
+            let fileMissing = !FileManager.default.fileExists(atPath: absolutePath)
             let existing = tracksByStableID[archivedTrack.stableId]
             let artistID = try resolveArtistID(
                 name: archivedTrack.artist,
@@ -132,6 +134,7 @@ enum LibraryBackupImportService {
                 track.sampleRate = archivedTrack.sampleRate ?? track.sampleRate
                 track.bitDepth = archivedTrack.bitDepth ?? track.bitDepth
                 track.contentHash = archivedTrack.contentHash ?? track.contentHash
+                track.isOffline = fileMissing
                 try database.upsertTrack(track)
                 tracksByStableID[track.stableId] = track
                 summary.updatedTracks += 1
@@ -161,15 +164,15 @@ enum LibraryBackupImportService {
                     replaygainSource: nil,
                     replaygainAnalysisState: nil,
                     replaygainAnalyzedAt: nil,
-                    replaygainAlbumAnalysisAt: nil
+                    replaygainAlbumAnalysisAt: nil,
+                    isOffline: fileMissing
                 )
                 try database.upsertTrack(track)
                 tracksByStableID[track.stableId] = track
                 summary.createdTracks += 1
             }
 
-            let absolutePath = LibraryRoot.absolutePath(forStoredPath: archivedTrack.path)
-            if !FileManager.default.fileExists(atPath: absolutePath) {
+            if fileMissing {
                 summary.missingFiles += 1
             }
         }

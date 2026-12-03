@@ -54,6 +54,7 @@ extension DatabaseManager {
                     replaygain_track_peak REAL,
                     replaygain_album_peak REAL,
                     has_embedded_art INTEGER DEFAULT 0,
+                    is_offline INTEGER DEFAULT 0,
                     replaygain_source TEXT,
                     replaygain_analysis_state TEXT,
                     replaygain_analyzed_at INTEGER,
@@ -324,6 +325,14 @@ extension DatabaseManager {
     /// 幂等：列已存在直接跳过。
     /// 独立成 internal：生产迁移（migrateDatabaseIfNeeded）与测试
     /// （TrackContentHashTests 老 schema → 补列 → 往返）共用同一实现，避免两处漂移。
+    /// 老库 track 表补 is_offline 列（P1-B10 导入缺文件曲目标记）。幂等。
+    static func addTrackOfflineColumnIfNeeded(_ db: Database) throws {
+        if try !db.columns(in: "track").contains(where: { $0.name == "is_offline" }) {
+            try db.execute(sql: "ALTER TABLE track ADD COLUMN is_offline INTEGER DEFAULT 0")
+            AppLog.info(.db, "✅ Database: Added is_offline column to track table")
+        }
+    }
+
     static func addTrackContentHashColumnIfNeeded(_ db: Database) throws {
         if try !db.columns(in: "track").contains(where: { $0.name == "content_hash" }) {
             try db.execute(sql: "ALTER TABLE track ADD COLUMN content_hash TEXT")

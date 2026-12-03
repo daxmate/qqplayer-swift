@@ -76,6 +76,7 @@ extension DatabaseManager {
             // 老库此处补列。幂等：列已存在即跳过。独立成 internal 方法：生产迁移
             // 与 TrackContentHashTests 老库补列测试共用同一实现。
             try Self.addTrackContentHashColumnIfNeeded(db)
+            try Self.addTrackOfflineColumnIfNeeded(db)
 
             // ReplayGain 后台补算元数据列（来源 / 状态 / 时间戳）。新库 createTables
             // 已含；老库在此补列。幂等：列已存在即跳过。

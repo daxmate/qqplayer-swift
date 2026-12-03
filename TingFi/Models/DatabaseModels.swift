@@ -75,6 +75,8 @@ struct Track: Codable, FetchableRecord, PersistableRecord, Equatable, Sendable {
     var replaygainAnalyzedAt: Int?
     /// 专辑 gain 分析尝试时间（epoch seconds）；NULL = 未跑过（成功失败都记，避免反复重试）。
     var replaygainAlbumAnalysisAt: Int?
+    /// 导入时文件缺失 = true（离线曲目）；文件重新出现后由导入 / 扫描清除。
+    var isOffline: Bool = false
 
     static let databaseTableName = "track"
 
@@ -103,6 +105,7 @@ struct Track: Codable, FetchableRecord, PersistableRecord, Equatable, Sendable {
         case replaygainAnalysisState = "replaygain_analysis_state"
         case replaygainAnalyzedAt = "replaygain_analyzed_at"
         case replaygainAlbumAnalysisAt = "replaygain_album_analysis_at"
+        case isOffline = "is_offline"
     }
 }
 

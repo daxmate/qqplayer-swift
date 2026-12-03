@@ -108,6 +108,7 @@ struct LibraryBackupImportTests {
         let tracks = try database.getAllTracks()
         #expect(tracks.count == 1)
         #expect(tracks.first?.title == "New Title")
+        #expect(tracks.first?.isOffline == true)
     }
 
     @Test("同名歌单冲突：保留原歌单并新建副本")
