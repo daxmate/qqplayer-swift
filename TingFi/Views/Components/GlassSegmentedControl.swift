@@ -3,9 +3,9 @@
 //  TingFi
 //
 //  液态玻璃分段控件（iOS / macOS 共用，2026-12-03 新增）：
-//    · iOS 26 / macOS 26 起走系统液态玻璃 `.glassEffect(.regular, in:)`；
-//    · 低版本回落 `.ultraThinMaterial` + 1px 低透明度描边，观感尽量接近。
-//    · 选中指示器由 `matchedGeometryEffect` 驱动，切换动画 `.snappy(duration: 0.22)`。
+//    · 形状按平台分支：iOS 用 `Capsule()`（贴合系统 segmented 的胶囊观感），macOS 用 `RoundedRectangle(radius6)`。
+//    · iOS 26 / macOS 26 起走系统液态玻璃 `.glassEffect(.regular, in:)`；低版本回落 `.ultraThinMaterial`（无描边）。
+//    · 选中指示器同形状、低透明度填充，无描边无投影；由 `matchedGeometryEffect` 驱动，切换动画 `.smooth(duration: 0.26)`。
 //
 //  用途：少量选项（2–3 段）的页头切换，如播放统计页「概览 / 历史」。
 //  只替换调用点，不改变其余原生 `.segmented` Picker。
@@ -46,8 +46,13 @@ struct GlassSegmentedControl<Value: Hashable>: View {
         controlHeight - DesignTokens.space2 * 2
     }
 
-    private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: DesignTokens.radius8, style: .continuous)
+    /// 容器与指示器共用形状：iOS 胶囊（圆角 = 高度一半），macOS 沿用系统 segmented 的圆角矩形。
+    private var shape: AnyShape {
+        #if os(iOS)
+            AnyShape(Capsule())
+        #else
+            AnyShape(RoundedRectangle(cornerRadius: DesignTokens.radius6, style: .continuous))
+        #endif
     }
 
     var body: some View {
@@ -56,7 +61,7 @@ struct GlassSegmentedControl<Value: Hashable>: View {
             .accessibilityElement(children: .contain)
     }
 
-    /// 容器背景：新系统走液态玻璃，旧系统用超薄材质 + 细描边兜底。
+    /// 容器背景：新系统走液态玻璃，旧系统用超薄材质 + 极淡底色兜底（无描边）。
     @ViewBuilder
     private var container: some View {
         if #available(iOS 26.0, macOS 26.0, *) {
@@ -64,8 +69,12 @@ struct GlassSegmentedControl<Value: Hashable>: View {
                 .glassEffect(.regular, in: shape)
         } else {
             segmentsStack
-                .background { shape.fill(.ultraThinMaterial) }
-                .overlay { shape.strokeBorder(Color.primary.opacity(0.08), lineWidth: 1) }
+                .background {
+                    ZStack {
+                        shape.fill(.ultraThinMaterial)
+                        shape.fill(Color.primary.opacity(0.05))
+                    }
+                }
         }
     }
 
@@ -100,15 +109,13 @@ struct GlassSegmentedControl<Value: Hashable>: View {
             }
         }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .animation(.snappy(duration: 0.22), value: selection)
+        .animation(.smooth(duration: 0.26), value: selection)
     }
 
-    /// 选中指示器：与容器同形状，浅色填充 + 细描边 + 轻微投影。
+    /// 选中指示器：与容器同形状的柔和亮块（无描边、无投影）。
     private var indicator: some View {
         shape
-            .fill(Color.primary.opacity(0.14))
-            .overlay { shape.strokeBorder(Color.primary.opacity(0.10), lineWidth: 1) }
-            .shadow(color: Color.black.opacity(0.10), radius: DesignTokens.radius2, x: 0, y: 1)
+            .fill(Color.primary.opacity(0.16))
             .matchedGeometryEffect(id: "glassSegmentIndicator", in: indicatorNamespace)
     }
 
