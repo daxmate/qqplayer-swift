@@ -281,6 +281,7 @@
 		7A7952D948824D1F83E50598 /* DuplicateDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */; };
 		AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */; };
 		ABA5FE04E30F43178E01ABE2 /* LibraryBackupImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327A0230319743849B8B4BC6 /* LibraryBackupImportTests.swift */; };
+		B10E2E0000000000000000A1 /* LibraryBackupE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10E2E0000000000000000F1 /* LibraryBackupE2ETests.swift */; };
 		8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */; };
 		E059A04EF39948C2ACAF1D11 /* MacLibrarySelectionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */; };
 		052C0E484EAC42C4B5ECC8CD /* TrackSortingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFB5034FE054993871FF716 /* TrackSortingTests.swift */; };
@@ -627,6 +628,7 @@
 		A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DuplicateDetectorTests.swift; sourceTree = "<group>"; };
 		1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryBackupTests.swift; sourceTree = "<group>"; };
 		327A0230319743849B8B4BC6 /* LibraryBackupImportTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryBackupImportTests.swift; sourceTree = "<group>"; };
+		B10E2E0000000000000000F1 /* LibraryBackupE2ETests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryBackupE2ETests.swift; sourceTree = "<group>"; };
 		160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SleepTimerControllerTests.swift; sourceTree = "<group>"; };
 		E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MacLibrarySelectionStoreTests.swift; sourceTree = "<group>"; };
 		5EFB5034FE054993871FF716 /* TrackSortingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrackSortingTests.swift; sourceTree = "<group>"; };
@@ -1803,6 +1805,7 @@
 				A49639DEDFEE47318FF5AE39 /* DuplicateDetectorTests.swift */,
 				1C6B1610BA7C4AF496D18232 /* LibraryBackupTests.swift */,
 				327A0230319743849B8B4BC6 /* LibraryBackupImportTests.swift */,
+				B10E2E0000000000000000F1 /* LibraryBackupE2ETests.swift */,
 				160CEF2B73B445CEB154CCBE /* SleepTimerControllerTests.swift */,
 				E432525ADB5246AE8AEFFCBF /* MacLibrarySelectionStoreTests.swift */,
 				A7B1C2D3E4F5A6B7C8D9E0F1 /* ActionButtonStyleTests.swift */,
@@ -2401,6 +2404,7 @@
 				7A7952D948824D1F83E50598 /* DuplicateDetectorTests.swift in Sources */,
 				AF010D2DED984FA2811D4FCF /* LibraryBackupTests.swift in Sources */,
 				ABA5FE04E30F43178E01ABE2 /* LibraryBackupImportTests.swift in Sources */,
+				B10E2E0000000000000000A1 /* LibraryBackupE2ETests.swift in Sources */,
 				8A7CFEB91C5E4353AED73886 /* SleepTimerControllerTests.swift in Sources */,
 				E059A04EF39948C2ACAF1D11 /* MacLibrarySelectionStoreTests.swift in Sources */,
 				A7B1C2D3E4F5A6B7C8D9E0F2 /* ActionButtonStyleTests.swift in Sources */,
