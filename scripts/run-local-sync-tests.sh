@@ -77,13 +77,21 @@ fi
 echo "✅ 漂移守卫通过：SmartPlaylistKind 桩与生产声明一致"
 
 echo "▶︎ 编译 GRDB 模块桩（生产源码 PairingModels 仅用到两个 Record 协议）"
-swiftc -swift-version 5 -emit-module -emit-library -module-name GRDB \
-  -emit-module-path "$OUT_DIR/GRDB.swiftmodule" -o "$OUT_DIR/libGRDB.dylib" \
-  scripts/sync-harness/GRDBShim.swift 2>&1 | tee "$OUT_DIR/shim.log"
-shim_status="${PIPESTATUS[0]}"
-if [ "$shim_status" -ne 0 ]; then
-  echo "❌ GRDB 模块桩编译失败（详见 $OUT_DIR/shim.log）"
-  exit 1
+# GRDB 桩缓存：shim 内容 + swiftc 版本不变就复用既有 dylib（每次重编纯属浪费）。
+SHIM_KEY="$( { echo "$(swiftc --version | head -1)"; shasum -a 256 scripts/sync-harness/GRDBShim.swift; } | shasum -a 256 | awk '{print $1}' )"
+SHIM_KEY_FILE="$OUT_DIR/grdb-shim-key"
+if [ -f "$OUT_DIR/libGRDB.dylib" ] && [ -f "$OUT_DIR/GRDB.swiftmodule" ] && [ -f "$SHIM_KEY_FILE" ] && [ "$(cat "$SHIM_KEY_FILE")" = "$SHIM_KEY" ]; then
+  echo "✅ GRDB 桩命中缓存"
+else
+  swiftc -swift-version 5 -emit-module -emit-library -module-name GRDB \
+    -emit-module-path "$OUT_DIR/GRDB.swiftmodule" -o "$OUT_DIR/libGRDB.dylib" \
+    scripts/sync-harness/GRDBShim.swift 2>&1 | tee "$OUT_DIR/shim.log"
+  shim_status="${PIPESTATUS[0]}"
+  if [ "$shim_status" -ne 0 ]; then
+    echo "❌ GRDB 模块桩编译失败（详见 $OUT_DIR/shim.log）"
+    exit 1
+  fi
+  printf '%s' "$SHIM_KEY" > "$SHIM_KEY_FILE"
 fi
 
 # ── 编译集：自动发现 + 依赖闭包（不再手工枚举）───────────────────────────────
@@ -110,14 +118,23 @@ for file in "${SOURCES[@]}"; do
 done
 PROD_COUNT=$((${#SOURCES[@]} - FIXTURE_COUNT))
 
-echo "▶︎ swiftc 编译 harness（生产源码 $PROD_COUNT 个 + 夹具 $FIXTURE_COUNT 个）"
-swiftc -swift-version 5 -I "$OUT_DIR" -L "$OUT_DIR" -lGRDB -o "$BIN" "${SOURCES[@]}" 2>&1 | tee "$OUT_DIR/compile.log"
-compile_status="${PIPESTATUS[0]}"
-if [ "$compile_status" -ne 0 ]; then
-  echo "❌ harness 编译失败（详见 $OUT_DIR/compile.log）"
-  exit 1
+# 编译缓存：key = swiftc 版本 + 完整编译集内容摘要。源码集不变直接复跑上次产物。
+# --refresh 可强制重编（与闭包缓存同语义）。
+CACHE_KEY="$( { echo "$(swiftc --version | head -1)"; for f in "${SOURCES[@]}"; do shasum -a 256 "$f"; done; } | shasum -a 256 | awk '{print $1}' )"
+CACHE_KEY_FILE="$OUT_DIR/harness-cache-key"
+if [ "$REFRESH" -eq 0 ] && [ -x "$BIN" ] && [ -f "$CACHE_KEY_FILE" ] && [ "$(cat "$CACHE_KEY_FILE")" = "$CACHE_KEY" ]; then
+  echo "✅ harness 命中编译缓存（源码集未变，跳过 swiftc）"
+else
+  echo "▶︎ swiftc 编译 harness（生产源码 $PROD_COUNT 个 + 夹具 $FIXTURE_COUNT 个）"
+  swiftc -swift-version 5 -I "$OUT_DIR" -L "$OUT_DIR" -lGRDB -o "$BIN" "${SOURCES[@]}" 2>&1 | tee "$OUT_DIR/compile.log"
+  compile_status="${PIPESTATUS[0]}"
+  if [ "$compile_status" -ne 0 ]; then
+    echo "❌ harness 编译失败（详见 $OUT_DIR/compile.log）"
+    exit 1
+  fi
+  printf '%s' "$CACHE_KEY" > "$CACHE_KEY_FILE"
+  echo "✅ harness 编译通过 → $BIN"
 fi
-echo "✅ harness 编译通过 → $BIN"
 
 echo "▶︎ 运行 harness"
 DYLD_LIBRARY_PATH="$OUT_DIR" "$BIN"

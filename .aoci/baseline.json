@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T03:28:58Z",
+  "updated_at": "2026-12-03T03:35:01Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -12074,9 +12074,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "c8ec244f1fc477502d3eeb87a19c79c8fa7bfd4575a4e31c9c04ac7ab642024d",
-      "size": 532884,
-      "normalized_sha256": "c8ec244f1fc477502d3eeb87a19c79c8fa7bfd4575a4e31c9c04ac7ab642024d"
+      "sha256": "c909d5da5c7bfa69b0484384ef06348e354b164baf20a2504e8261b2833adddf",
+      "size": 533020,
+      "normalized_sha256": "c909d5da5c7bfa69b0484384ef06348e354b164baf20a2504e8261b2833adddf"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12398,9 +12398,9 @@
     },
     "scripts/run-local-sync-tests.sh": {
       "role": "index",
-      "sha256": "346b1142925d76cdb2cc1441ea37ad83e2132c47a4951eefbdc5d4e537ac9a58",
-      "size": 6481,
-      "normalized_sha256": "346b1142925d76cdb2cc1441ea37ad83e2132c47a4951eefbdc5d4e537ac9a58"
+      "sha256": "6dc4d9cdb1a0bb0a144fef84719cb50695642ac0c495723ebeaa5b4cd73b1173",
+      "size": 7665,
+      "normalized_sha256": "6dc4d9cdb1a0bb0a144fef84719cb50695642ac0c495723ebeaa5b4cd73b1173"
     },
     "scripts/run-mac-column-width-tests.sh": {
       "role": "index",
