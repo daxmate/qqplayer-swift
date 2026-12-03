@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T14:12:05Z",
+  "updated_at": "2026-12-03T14:13:56Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -53,9 +53,9 @@
     },
     "CHANGELOG.md": {
       "role": "index",
-      "sha256": "651575e03292e33fb81c5acd7f37a30466b81ed6976557e36694763dd0b2cd86",
-      "size": 38634,
-      "normalized_sha256": "651575e03292e33fb81c5acd7f37a30466b81ed6976557e36694763dd0b2cd86"
+      "sha256": "9f84d8fc213e01668b0971d97b648765c9d9ffcfe6252bfef071e947ac23db84",
+      "size": 38951,
+      "normalized_sha256": "9f84d8fc213e01668b0971d97b648765c9d9ffcfe6252bfef071e947ac23db84"
     },
     "LICENSE": {
       "role": "index",
@@ -5978,9 +5978,9 @@
     },
     "TingFi.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "7c1c20f655b68ffde5e1413749edb8fbcb72302c3126c7afea07fc054e2a2959",
+      "sha256": "855a728c14104f06d46eed4f37b66c48cf9133c594becdc0cbb47b7fb71eb7ea",
       "size": 222583,
-      "normalized_sha256": "7c1c20f655b68ffde5e1413749edb8fbcb72302c3126c7afea07fc054e2a2959"
+      "normalized_sha256": "855a728c14104f06d46eed4f37b66c48cf9133c594becdc0cbb47b7fb71eb7ea"
     },
     "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -12140,9 +12140,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "278d868b698b7c12a7970dec20d71fe7babdb19ed70526be9034e575cf121d65",
-      "size": 541566,
-      "normalized_sha256": "278d868b698b7c12a7970dec20d71fe7babdb19ed70526be9034e575cf121d65"
+      "sha256": "80b71bae34aec3a4d8413b6d6feabee276a5325831130d25b707b59ab07458e0",
+      "size": 541543,
+      "normalized_sha256": "80b71bae34aec3a4d8413b6d6feabee276a5325831130d25b707b59ab07458e0"
     },
     "aoci.meta.txt": {
       "role": "index",
