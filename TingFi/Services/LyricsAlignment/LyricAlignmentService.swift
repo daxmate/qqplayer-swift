@@ -25,6 +25,9 @@ actor LyricAlignmentService {
 
     static let shared = LyricAlignmentService()
 
+    /// 质量门：对齐覆盖率下限（低于此值不写 aligned，保留原时间轴）。
+    static let minimumAlignmentCoverage = 0.55
+
     private let engineFactory: EngineFactory
     private let store: any AlignedLyricsWriting
 
@@ -77,7 +80,8 @@ actor LyricAlignmentService {
         currentLyrics: Lyrics,
         progress: @escaping @Sendable (Double) -> Void
     ) async throws -> LyricAlignmentReport {
-        let lines = Self.alignmentLines(from: currentLyrics)
+        let input = Self.alignmentInput(from: currentLyrics)
+        let lines = input.lines
         guard !lines.isEmpty else { throw LyricAlignmentError.lyricsEmpty }
 
         let lyricsText = lines.map(\.text).joined(separator: "\n")
@@ -115,9 +119,38 @@ actor LyricAlignmentService {
         )
         progress(0.95)
 
-        let alignedLyrics = Self.applying(outcome.lines, to: currentLyrics)
-        try store.write(alignedLyrics, forStableId: track.stableId)
+        let coverage = outcome.characterCount > 0
+            ? Double(outcome.matchedCharacters) / Double(outcome.characterCount)
+            : 0
+        let minimumMatches = max(3, Int(ceil(0.5 * Double(lines.count))))
+        let passesQualityGate = coverage >= Self.minimumAlignmentCoverage
+            && outcome.matchedCount >= minimumMatches
+        var warnings = outcome.warnings
+        if !passesQualityGate {
+            warnings.append(
+                "质量门未通过（coverage \(String(format: "%.3f", coverage))，命中 \(outcome.matchedCount)/\(minimumMatches)）：未写入 aligned，保留原时间轴"
+            )
+        }
+
+        if passesQualityGate {
+            let remapped = outcome.lines.map { line in
+                AlignedLyricLine(
+                    index: input.indexMap[line.index],
+                    start: line.start,
+                    end: line.end,
+                    similarity: line.similarity,
+                    isInterpolated: line.isInterpolated
+                )
+            }
+            var alignedLyrics = Self.applying(remapped, to: currentLyrics)
+            alignedLyrics.alignedSourceTextHash = Self.sourceTextHash(of: currentLyrics)
+            try store.write(alignedLyrics, forStableId: track.stableId)
+        }
         progress(1)
+        AppLog.info(
+            .general,
+            "🎯 歌词对齐 locale=\(locale.identifier) lines=\(lines.count) matched=\(outcome.matchedCount) coverage=\(String(format: "%.3f", coverage)) medianOffset=\(String(format: "%.3f", outcome.medianOffset)) didWrite=\(passesQualityGate)"
+        )
 
         return LyricAlignmentReport(
             lineCount: lines.count,
@@ -126,7 +159,8 @@ actor LyricAlignmentService {
             characterCount: outcome.characterCount,
             medianOffset: outcome.medianOffset,
             localeIdentifier: locale.identifier,
-            warnings: outcome.warnings
+            warnings: warnings,
+            didWrite: passesQualityGate
         )
     }
 
@@ -134,17 +168,44 @@ actor LyricAlignmentService {
 
     /// 对齐输入：有 synced 歌词就保留原时间当先验；只有 plain 就按行切、先验为 nil。
     static func alignmentLines(from lyrics: Lyrics) -> [LyricAlignmentAligner.LineInput] {
+        alignmentInput(from: lyrics).lines
+    }
+
+    /// 对齐输入 + 原下标映射：过滤空行/credits 后，filteredIndex → 原 syncedLyrics 下标。
+    /// plain 路径的下标是过滤后 plain 行数组的下标（`applying` 用同一过滤规则）。
+    static func alignmentInput(
+        from lyrics: Lyrics
+    ) -> (lines: [LyricAlignmentAligner.LineInput], indexMap: [Int]) {
         if !lyrics.syncedLyrics.isEmpty {
-            return lyrics.syncedLyrics.map {
-                LyricAlignmentAligner.LineInput(text: $0.text, priorStart: $0.timestamp)
+            var lines: [LyricAlignmentAligner.LineInput] = []
+            var indexMap: [Int] = []
+            for (index, line) in lyrics.syncedLyrics.enumerated()
+                where !LyricAlignmentTextNormalizer.isNonLyricLine(line.text) {
+                lines.append(LyricAlignmentAligner.LineInput(text: line.text, priorStart: line.timestamp))
+                indexMap.append(index)
             }
+            return (lines, indexMap)
         }
-        return plainLines(from: lyrics).map {
-            LyricAlignmentAligner.LineInput(text: $0, priorStart: nil)
-        }
+        let plain = plainLines(from: lyrics)
+            .filter { !LyricAlignmentTextNormalizer.isNonLyricLine($0) }
+        return (
+            plain.map { LyricAlignmentAligner.LineInput(text: $0, priorStart: nil) },
+            Array(plain.indices)
+        )
     }
 
     /// plain 歌词切行：去首尾空行（中间空行保留，作为分隔行）。
+    /// 源歌词文本指纹（参与对齐的行）：用于 aligned 产物绑定源文本版本。
+    static func sourceTextHash(of lyrics: Lyrics) -> String {
+        LyricAlignmentTextNormalizer.sourceTextHash(ofLines: alignmentInput(from: lyrics).lines.map(\.text))
+    }
+
+    /// aligned 产物是否已过期：源文本变化即失效。旧产物（hash=nil）保持兼容（返回 false）。
+    static func isStaleAligned(_ aligned: Lyrics, for currentLyrics: Lyrics) -> Bool {
+        guard let storedHash = aligned.alignedSourceTextHash else { return false }
+        return storedHash != sourceTextHash(of: currentLyrics)
+    }
+
     static func plainLines(from lyrics: Lyrics) -> [String] {
         var lines = lyrics.plainLyrics
             .components(separatedBy: .newlines)
@@ -156,14 +217,14 @@ actor LyricAlignmentService {
 
     /// 把对齐时间写回 Lyrics：文本/翻译/罗马音原样保留，只换 timestamp。
     static func applying(_ aligned: [AlignedLyricLine], to lyrics: Lyrics) -> Lyrics {
-        let timestamps = aligned
-            .sorted { $0.index < $1.index }
-            .map(\.start)
-
         if !lyrics.syncedLyrics.isEmpty {
+            var timestamps = lyrics.syncedLyrics.map(\.timestamp)
+            for line in aligned where timestamps.indices.contains(line.index) {
+                timestamps[line.index] = line.start
+            }
             let updated = lyrics.syncedLyrics.enumerated().map { index, line in
                 LyricsLine(
-                    timestamp: index < timestamps.count ? timestamps[index] : line.timestamp,
+                    timestamp: timestamps[index],
                     text: line.text,
                     translation: line.translation,
                     roman: line.roman
@@ -178,9 +239,14 @@ actor LyricAlignmentService {
         }
 
         let plain = plainLines(from: lyrics)
+            .filter { !LyricAlignmentTextNormalizer.isNonLyricLine($0) }
+        var timestamps = [TimeInterval?](repeating: nil, count: plain.count)
+        for line in aligned where timestamps.indices.contains(line.index) {
+            timestamps[line.index] = line.start
+        }
         let rebuilt = plain.enumerated().map { index, text in
             LyricsLine(
-                timestamp: index < timestamps.count ? timestamps[index] : nil,
+                timestamp: timestamps[index],
                 text: text,
                 translation: nil,
                 roman: nil

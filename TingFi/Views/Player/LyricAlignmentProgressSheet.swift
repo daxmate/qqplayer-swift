@@ -64,7 +64,13 @@ struct LyricAlignmentProgressSheet: View {
 
     private func finishedContent(_ report: LyricAlignmentReport) -> some View {
         VStack(alignment: .leading, spacing: DesignTokens.space12) {
-            if LyricAlignmentController.isLowMatch(report) {
+            if !report.didWrite {
+                // 质量门未通过：没有落库，提示原时间轴已保留（无「恢复」按钮）。
+                Text("lyrics.align.result.keptOriginal".localized)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if LyricAlignmentController.isLowMatch(report) {
                 // 低质不自动回退（已写入）：给一行说明 + 一键恢复原时间轴。
                 Text("lyrics.align.result.lowMatch".localized(with: percent(for: report)))
                     .font(.subheadline)
@@ -90,7 +96,7 @@ struct LyricAlignmentProgressSheet: View {
             }
 
             HStack(spacing: DesignTokens.space12) {
-                if LyricAlignmentController.isLowMatch(report) {
+                if report.didWrite, LyricAlignmentController.isLowMatch(report) {
                     Button("lyrics.align.result.revert".localized) {
                         revertAlignment()
                     }

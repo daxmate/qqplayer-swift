@@ -1358,6 +1358,7 @@
 "lyrics.align.close" = "닫기";
 "lyrics.align.result.success" = "인식 범위 %d%%(줄 %d / %d개 정렬)";
 "lyrics.align.result.lowMatch" = "사용할 수 있는 가사가 너무 적습니다(인식 범위 %d%%). 적용했습니다. 메뉴에서 원래 가사로 되돌릴 수 있습니다.";
+"lyrics.align.result.keptOriginal" = "가사 인식이 부족하여 원래 타임라인을 유지했습니다.";
 "lyrics.align.result.revert" = "원래 타임라인 복원";
 "lyrics.align.error.unsupported" = "자동 가사 정렬에는 iOS/macOS 26 이상이 필요합니다";
 "lyrics.align.error.audio" = "오디오 파일을 읽을 수 없습니다";

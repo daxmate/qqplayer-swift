@@ -6,6 +6,7 @@
 //  只用于「比较」；落库永远是原始歌词文本。
 //
 
+import CryptoKit
 import Foundation
 
 enum LyricAlignmentTextNormalizer {
@@ -55,5 +56,42 @@ enum LyricAlignmentTextNormalizer {
     /// 而且 iOS 18 上 ICU 繁简 transform 的可用性没有工程内保证。
     static func simplified(_ text: String) -> String {
         DisplayScriptNormalizer.toSimplified(text)
+    }
+
+    // MARK: - 非歌词行
+
+    /// credits 行行首关键词（中英双语，含繁简两体）。
+    static let creditsPrefixes: [String] = [
+        "作词", "作詞", "作曲", "编曲", "編曲", "制作人", "製作人", "配唱",
+        "制作协力", "製作協力", "键盘", "鍵盤", "吉他", "贝斯", "貝斯", "鼓",
+        "和声", "和聲", "录音", "錄音", "混音", "母带", "母帶", "出品",
+        "监制", "監製", "发行", "發行", "统筹", "統籌", "策划", "策劃",
+        "op", "sp",
+        "producer", "composer", "lyricist", "arranger", "mixing", "mastering",
+    ]
+
+    /// 对齐产物的源文本指纹：逐行归一化（繁→简、小写、去标点空白）后按换行拼接的 SHA256。
+    /// 时间戳不参与，因此「对齐前后」同一份文本的指纹相同。
+    static func sourceTextHash(ofLines texts: [String]) -> String {
+        let joined = texts
+            .map { normalizedText(of: $0, simplifyChinese: true) }
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n")
+        let digest = SHA256.hash(data: Data(joined.utf8))
+        return digest.map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// 该行不参与对齐：空行，或「关键词 + 冒号」的 credits 短行。
+    /// 只匹配行首且限制长度（≤60 字符），避免误杀正文。
+    static func isNonLyricLine(_ text: String) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return true }
+        guard trimmed.count <= 60 else { return false }
+        let lowered = trimmed.lowercased()
+        for prefix in creditsPrefixes where lowered.hasPrefix(prefix) {
+            let rest = lowered.dropFirst(prefix.count).drop(while: { $0 == " " || $0 == "\t" })
+            if rest.first == ":" || rest.first == "：" { return true }
+        }
+        return false
     }
 }

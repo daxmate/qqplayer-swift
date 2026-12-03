@@ -167,6 +167,7 @@ actor LyricsManager {
         if let embedded = await getEmbeddedLyrics(for: track) {
             AppLog.info(.general, "📝 Found embedded lyrics for: \(track.title)")
             cacheLyrics(embedded, for: track.stableId)
+            invalidateStaleAlignedLyrics(for: embedded, stableId: track.stableId)
             await saveLyricsToDisk(lyrics: embedded, trackId: track.stableId)
             return embedded
         }
@@ -180,6 +181,7 @@ actor LyricsManager {
             } else {
                 AppLog.info(.general, "📝 Fetched lyrics from Netease for: \(track.title)")
                 cacheLyrics(fetched, for: track.stableId)
+                invalidateStaleAlignedLyrics(for: fetched, stableId: track.stableId)
                 await saveLyricsToDisk(lyrics: fetched, trackId: track.stableId)
                 return fetched
             }
@@ -194,6 +196,7 @@ actor LyricsManager {
             }
             AppLog.info(.general, "📝 Fetched lyrics from lrclib.net for: \(track.title)")
             cacheLyrics(fetched, for: track.stableId)
+            invalidateStaleAlignedLyrics(for: fetched, stableId: track.stableId)
             await saveLyricsToDisk(lyrics: fetched, trackId: track.stableId)
             return fetched
         }
@@ -247,6 +250,7 @@ actor LyricsManager {
     /// 手动指定歌词（内存 + 磁盘持久化；同时写入内存缓存，getLyrics 直接命中）
     func setManualLyrics(_ lyrics: Lyrics, for track: Track) {
         manualOverrides[track.stableId] = lyrics
+        invalidateStaleAlignedLyrics(for: lyrics, stableId: track.stableId)
         cacheLyrics(lyrics, for: track.stableId)
         Task {
             await saveManualLyricsToDisk(lyrics: lyrics, trackId: track.stableId)
@@ -363,6 +367,24 @@ actor LyricsManager {
         } catch {
             AppLog.warn(.general, "⚠️ aligned lyrics read failed for \(stableId): \(error)")
             return nil
+        }
+    }
+
+    /// 网络/手动歌词变更后作废文本不一致的 aligned 产物（防旧对齐压新歌词）。
+    /// 旧产物（hash=nil）保持兼容，只记日志。
+    private func invalidateStaleAlignedLyrics(for lyrics: Lyrics, stableId: String) {
+        let store = AlignedLyricsStore.shared
+        guard let aligned = try? store.read(forStableId: stableId) else { return }
+        guard let storedHash = aligned.alignedSourceTextHash else {
+            AppLog.info(.general, "🎯 aligned 歌词缺少源文本指纹，保持兼容: \(stableId)")
+            return
+        }
+        guard storedHash != LyricAlignmentService.sourceTextHash(of: lyrics) else { return }
+        do {
+            try store.delete(forStableId: stableId)
+            AppLog.info(.general, "🎯 歌词文本已变化，作废 aligned 产物: \(stableId)")
+        } catch {
+            AppLog.warn(.general, "⚠️ 作废 aligned 产物失败: \(stableId): \(error)")
         }
     }
 

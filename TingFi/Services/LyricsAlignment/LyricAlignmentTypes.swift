@@ -45,6 +45,8 @@ struct LyricAlignmentReport: Equatable, Sendable {
     let localeIdentifier: String
     /// 需要提示调用方的告警（覆盖率偏低、先验样本不足等）。
     let warnings: [String]
+    /// 是否已写入 aligned 歌词库；质量门不达标时为 false（原时间轴保留）。
+    var didWrite: Bool = true
 
     /// 识别覆盖率（0…1）：命中字符数 / 歌词有效字符总数；无字符时为 0。
     var coverage: Double {

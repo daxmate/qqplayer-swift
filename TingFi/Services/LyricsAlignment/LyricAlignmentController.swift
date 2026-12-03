@@ -144,8 +144,11 @@ final class LyricAlignmentController {
                 }
                 guard self.runGeneration == generation else { return }
                 self.state = .finished(report)
-                self.onLyricsChanged(track.stableId)
-                self.onFinished?(track)
+                // 质量门未通过时没有落库，不刷新歌词、也不触发成功钩子（B11）。
+                if report.didWrite {
+                    self.onLyricsChanged(track.stableId)
+                    self.onFinished?(track)
+                }
             } catch {
                 guard self.runGeneration == generation else { return }
                 self.state = Self.state(for: error)
