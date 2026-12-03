@@ -193,7 +193,7 @@ struct ListeningStatsView: View {
                 .foregroundStyle(.secondary)
                 .frame(width: 22, alignment: .trailing)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DesignTokens.space2) {
                 Text(displayTitle(for: item))
                     .font(.subheadline.weight(.medium))
                     .lineLimit(1)
@@ -207,7 +207,7 @@ struct ListeningStatsView: View {
 
             Spacer(minLength: DesignTokens.space8)
 
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: DesignTokens.space2) {
                 Text("stats_plays_count".localized(with: item.playCount))
                     .font(.subheadline.monospacedDigit())
                 Text(ListeningStatsFormat.shortDuration(item.listeningDurationMs))

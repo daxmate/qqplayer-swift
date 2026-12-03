@@ -86,7 +86,7 @@ struct ListeningStatsHistorySection: View {
 
     private func historyRow(_ entry: ListeningHistoryEntry) -> some View {
         HStack(alignment: .top, spacing: DesignTokens.space12) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DesignTokens.space2) {
                 Text(entry.title ?? "stats_deleted_track".localized)
                     .font(.subheadline.weight(.medium))
                     .lineLimit(1)
@@ -98,7 +98,7 @@ struct ListeningStatsHistorySection: View {
 
             Spacer(minLength: DesignTokens.space8)
 
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: DesignTokens.space2) {
                 Text(entry.playedAt.formatted(date: .omitted, time: .shortened))
                     .font(.caption.monospacedDigit())
                 Text(ListeningStatsFormat.shortDuration(entry.playDurationMs))
