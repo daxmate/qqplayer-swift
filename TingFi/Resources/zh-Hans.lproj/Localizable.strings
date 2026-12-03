@@ -1502,3 +1502,35 @@
 "notif_lyrics_title" = "歌词对齐完成";
 "notif_lyrics_body" = "「%@」的时间轴已更新";
 "notif_lyrics_body_generic" = "歌词时间轴已更新";
+
+/* 播放统计（P1-B8） */
+"stats" = "统计";
+"stats_title" = "播放统计";
+"stats_overview" = "概览";
+"stats_history" = "历史";
+"stats_total_plays" = "总播放次数";
+"stats_unique_tracks" = "曲目数";
+"stats_total_listening" = "总收听时长";
+"stats_last_7_days" = "最近 7 天";
+"stats_last_30_days" = "最近 30 天";
+"stats_ranking_title" = "排行榜";
+"stats_top_tracks" = "曲目";
+"stats_top_artists" = "艺人";
+"stats_top_albums" = "专辑";
+"stats_sort_play_count" = "播放次数";
+"stats_sort_listening_time" = "播放时长";
+"stats_trend_title" = "最近 30 天播放次数";
+"stats_empty" = "暂无播放数据";
+"stats_history_empty" = "还没有播放记录";
+"stats_deleted_track" = "已删除曲目";
+"stats_unknown_artist" = "未知艺人";
+"stats_unknown_album" = "未知专辑";
+"stats_loading_failed" = "统计加载失败";
+"stats_plays_count" = "%d 次";
+"stats_duration_hours_minutes" = "%1$d 小时 %2$d 分";
+"stats_duration_minutes" = "%d 分";
+"stats_duration_seconds" = "%d 秒";
+"stats_today" = "今天";
+"stats_yesterday" = "昨天";
+"stats_chart_day" = "日期";
+"stats_chart_plays" = "播放次数";

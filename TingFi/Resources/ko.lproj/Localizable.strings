@@ -1498,3 +1498,35 @@
 "notif_lyrics_title" = "가사 정렬 완료";
 "notif_lyrics_body" = "\"%@\"의 타임라인이 업데이트되었습니다";
 "notif_lyrics_body_generic" = "가사 타임라인이 업데이트되었습니다";
+
+/* 재생 통계 (P1-B8) */
+"stats" = "통계";
+"stats_title" = "재생 통계";
+"stats_overview" = "개요";
+"stats_history" = "기록";
+"stats_total_plays" = "총 재생 횟수";
+"stats_unique_tracks" = "곡 수";
+"stats_total_listening" = "총 청취 시간";
+"stats_last_7_days" = "최근 7일";
+"stats_last_30_days" = "최근 30일";
+"stats_ranking_title" = "랭킹";
+"stats_top_tracks" = "곡";
+"stats_top_artists" = "아티스트";
+"stats_top_albums" = "앨범";
+"stats_sort_play_count" = "재생 횟수";
+"stats_sort_listening_time" = "재생 시간";
+"stats_trend_title" = "최근 30일 재생 횟수";
+"stats_empty" = "재생 데이터가 없습니다";
+"stats_history_empty" = "재생 기록이 아직 없습니다";
+"stats_deleted_track" = "삭제된 곡";
+"stats_unknown_artist" = "알 수 없는 아티스트";
+"stats_unknown_album" = "알 수 없는 앨범";
+"stats_loading_failed" = "통계를 불러오지 못했습니다";
+"stats_plays_count" = "%d회";
+"stats_duration_hours_minutes" = "%1$d시간 %2$d분";
+"stats_duration_minutes" = "%d분";
+"stats_duration_seconds" = "%d초";
+"stats_today" = "오늘";
+"stats_yesterday" = "어제";
+"stats_chart_day" = "날짜";
+"stats_chart_plays" = "재생 횟수";

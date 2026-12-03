@@ -1496,3 +1496,35 @@
 "notif_lyrics_title" = "Alignement des paroles terminé";
 "notif_lyrics_body" = "Chronologie mise à jour pour « %@ »";
 "notif_lyrics_body_generic" = "Chronologie des paroles mise à jour";
+
+/* Statistiques d'écoute (P1-B8) */
+"stats" = "Statistiques";
+"stats_title" = "Statistiques d'écoute";
+"stats_overview" = "Aperçu";
+"stats_history" = "Historique";
+"stats_total_plays" = "Écoutes totales";
+"stats_unique_tracks" = "Titres uniques";
+"stats_total_listening" = "Temps d'écoute";
+"stats_last_7_days" = "7 derniers jours";
+"stats_last_30_days" = "30 derniers jours";
+"stats_ranking_title" = "Classements";
+"stats_top_tracks" = "Titres";
+"stats_top_artists" = "Artistes";
+"stats_top_albums" = "Albums";
+"stats_sort_play_count" = "Écoutes";
+"stats_sort_listening_time" = "Durée";
+"stats_trend_title" = "Écoutes des 30 derniers jours";
+"stats_empty" = "Aucune donnée d'écoute";
+"stats_history_empty" = "Aucun historique d'écoute";
+"stats_deleted_track" = "Titre supprimé";
+"stats_unknown_artist" = "Artiste inconnu";
+"stats_unknown_album" = "Album inconnu";
+"stats_loading_failed" = "Impossible de charger les statistiques";
+"stats_plays_count" = "%d écoutes";
+"stats_duration_hours_minutes" = "%1$d h %2$d min";
+"stats_duration_minutes" = "%d min";
+"stats_duration_seconds" = "%d s";
+"stats_today" = "Aujourd'hui";
+"stats_yesterday" = "Hier";
+"stats_chart_day" = "Jour";
+"stats_chart_plays" = "Écoutes";

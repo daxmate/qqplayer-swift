@@ -21,6 +21,7 @@ enum MacLibrarySection: String, CaseIterable, Identifiable {
     case likedSongs = "liked_songs"
     case albums = "albums"
     case artists = "artists"
+    case stats = "stats"
 
     var id: String { rawValue }
 
@@ -33,6 +34,7 @@ enum MacLibrarySection: String, CaseIterable, Identifiable {
         case .likedSongs: return "heart.fill"
         case .albums: return "square.stack"
         case .artists: return "music.mic"
+        case .stats: return "chart.bar.xaxis"
         }
     }
 }

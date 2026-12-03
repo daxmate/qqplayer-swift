@@ -52,6 +52,7 @@ struct LibraryView: View {
     @State private var searchPlaylistToNavigate: Playlist?
     @State private var playlistToNavigate: Playlist?
     @State private var showSearch = false
+    @State private var showStats = false
     @State private var settings = DeleteSettings.load()
     /// 分片：跨文件可见（原 private）
     @State var isRefreshing = false
@@ -212,6 +213,15 @@ struct LibraryView: View {
                                             .foregroundColor(accentColor)
                                     }
 
+                                    // Statistics button
+                                    Button(action: {
+                                        showStats = true
+                                    }) {
+                                        Image(systemName: "chart.bar.xaxis")
+                                            .font(.system(size: DesignTokens.font26, weight: .medium))
+                                            .foregroundColor(accentColor)
+                                    }
+
                                     // Settings button
                                     Button(action: {
                                         showSettings = true
@@ -300,6 +310,9 @@ struct LibraryView: View {
             // 定位当前播放：mini 播放条长按 → 入「所有歌曲」并滚到当前行
             .navigationDestination(isPresented: $allSongsToNavigate) {
                 AllSongsScreen(tracks: tracks, locateTrackId: locateTrackId)
+            }
+            .navigationDestination(isPresented: $showStats) {
+                ListeningStatsView(database: appCoordinator.databaseManager)
             }
             // 封面毛玻璃底：走「背景修饰器」接法 —— 作为 ZStack 子节点会参与布局尺寸，
             // `scaledToFill` 的超额理想尺寸会把整页撑宽后居中裁切（2026-11-23 真机回归，见 f21a109）。

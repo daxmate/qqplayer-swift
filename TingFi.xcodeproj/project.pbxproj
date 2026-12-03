@@ -291,6 +291,7 @@
 		DC366C12226549F9A45D69C3 /* CrossfadePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */; };
 		403D2C67FB5647BA9C52D511 /* CrossfadeStateMachineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */; };
 		DFC50A637BDE42B99B9C6929 /* NotificationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */; };
+		9BCC508888F54A28BC779EC4 /* ListeningStatsServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05CCD65CE864659BE465756 /* ListeningStatsServiceTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -631,6 +632,7 @@
 		8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadePolicyTests.swift; sourceTree = "<group>"; };
 		F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CrossfadeStateMachineTests.swift; sourceTree = "<group>"; };
 		EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationServiceTests.swift; sourceTree = "<group>"; };
+		C05CCD65CE864659BE465756 /* ListeningStatsServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ListeningStatsServiceTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -872,6 +874,8 @@
 				Services/LibraryBackupBuilder.swift,
 				Services/LibraryBackupExportService.swift,
 				Services/LibraryBackupModels.swift,
+				Services/ListeningStatsModel.swift,
+				Services/ListeningStatsService.swift,
 				Services/M3UCodec.swift,
 				Services/M3UPlaylistMatching.swift,
 				Services/MacIdleLastPlayed.swift,
@@ -1310,6 +1314,8 @@
 				Views/Player/KaraokeControlBar.swift,
 				Views/Player/LyricAlignmentProgressSheet.swift,
 				Views/Player/PlayerGestureLogic.swift,
+				Views/Stats/ListeningStatsHistorySection.swift,
+				Views/Stats/ListeningStatsView.swift,
 				Views/Utility/ArtworkBlurBackground.swift,
 				Views/Utility/ArtworkGlassBackdrop.swift,
 				Views/Utility/HintCardView.swift,
@@ -1779,6 +1785,7 @@
 				8BFE6424D9854372880CCEBA /* CrossfadePolicyTests.swift */,
 				F6BBFAF56E3A459ABE102321 /* CrossfadeStateMachineTests.swift */,
 				EF12FB6D155E46119B3BD69A /* NotificationServiceTests.swift */,
+				C05CCD65CE864659BE465756 /* ListeningStatsServiceTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2371,6 +2378,7 @@
 				DC366C12226549F9A45D69C3 /* CrossfadePolicyTests.swift in Sources */,
 				403D2C67FB5647BA9C52D511 /* CrossfadeStateMachineTests.swift in Sources */,
 				DFC50A637BDE42B99B9C6929 /* NotificationServiceTests.swift in Sources */,
+				9BCC508888F54A28BC779EC4 /* ListeningStatsServiceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1498,3 +1498,35 @@
 "notif_lyrics_title" = "歌詞の同期完了";
 "notif_lyrics_body" = "「%@」のタイムラインを更新しました";
 "notif_lyrics_body_generic" = "歌詞のタイムラインを更新しました";
+
+/* 再生統計（P1-B8） */
+"stats" = "統計";
+"stats_title" = "再生統計";
+"stats_overview" = "概要";
+"stats_history" = "履歴";
+"stats_total_plays" = "総再生回数";
+"stats_unique_tracks" = "曲数";
+"stats_total_listening" = "総再生時間";
+"stats_last_7_days" = "過去 7 日間";
+"stats_last_30_days" = "過去 30 日間";
+"stats_ranking_title" = "ランキング";
+"stats_top_tracks" = "曲";
+"stats_top_artists" = "アーティスト";
+"stats_top_albums" = "アルバム";
+"stats_sort_play_count" = "再生回数";
+"stats_sort_listening_time" = "再生時間";
+"stats_trend_title" = "過去 30 日間の再生回数";
+"stats_empty" = "再生データがありません";
+"stats_history_empty" = "再生履歴はまだありません";
+"stats_deleted_track" = "削除された曲";
+"stats_unknown_artist" = "不明なアーティスト";
+"stats_unknown_album" = "不明なアルバム";
+"stats_loading_failed" = "統計を読み込めませんでした";
+"stats_plays_count" = "%d 回";
+"stats_duration_hours_minutes" = "%1$d 時間 %2$d 分";
+"stats_duration_minutes" = "%d 分";
+"stats_duration_seconds" = "%d 秒";
+"stats_today" = "今日";
+"stats_yesterday" = "昨日";
+"stats_chart_day" = "日付";
+"stats_chart_plays" = "再生回数";

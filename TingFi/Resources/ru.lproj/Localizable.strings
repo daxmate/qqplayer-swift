@@ -1493,3 +1493,35 @@
 "notif_lyrics_title" = "Выравнивание текста завершено";
 "notif_lyrics_body" = "Временная шкала обновлена для «%@»";
 "notif_lyrics_body_generic" = "Временная шкала текста обновлена";
+
+/* Статистика прослушиваний (P1-B8) */
+"stats" = "Статистика";
+"stats_title" = "Статистика прослушиваний";
+"stats_overview" = "Обзор";
+"stats_history" = "История";
+"stats_total_plays" = "Всего прослушиваний";
+"stats_unique_tracks" = "Уникальных треков";
+"stats_total_listening" = "Время прослушивания";
+"stats_last_7_days" = "Последние 7 дней";
+"stats_last_30_days" = "Последние 30 дней";
+"stats_ranking_title" = "Чарты";
+"stats_top_tracks" = "Треки";
+"stats_top_artists" = "Исполнители";
+"stats_top_albums" = "Альбомы";
+"stats_sort_play_count" = "Прослушивания";
+"stats_sort_listening_time" = "Время";
+"stats_trend_title" = "Прослушивания за последние 30 дней";
+"stats_empty" = "Пока нет данных о прослушиваниях";
+"stats_history_empty" = "История прослушиваний пуста";
+"stats_deleted_track" = "Удалённый трек";
+"stats_unknown_artist" = "Неизвестный исполнитель";
+"stats_unknown_album" = "Неизвестный альбом";
+"stats_loading_failed" = "Не удалось загрузить статистику";
+"stats_plays_count" = "%d прослушиваний";
+"stats_duration_hours_minutes" = "%1$d ч %2$d мин";
+"stats_duration_minutes" = "%d мин";
+"stats_duration_seconds" = "%d с";
+"stats_today" = "Сегодня";
+"stats_yesterday" = "Вчера";
+"stats_chart_day" = "День";
+"stats_chart_plays" = "Прослушивания";

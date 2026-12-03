@@ -104,6 +104,8 @@ extension MacLibraryView {
                 onPlayArtist: playArtist,
                 showArtistSheet: $showArtistSheet
             )
+        case .stats:
+            ListeningStatsView(database: appCoordinator.databaseManager)
         }
     }
 
