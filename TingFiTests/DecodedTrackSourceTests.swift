@@ -332,19 +332,26 @@ final class DecodedSchedulePipelineTests: XCTestCase {
             self.remainingChunks = remainingChunks
         }
 
-        /// 对应 `DecodedPlaybackPump.run()` 的一轮：先排待命块，再补解下一块。
+        /// 对应 `DecodedPlaybackPump.run()` 的一轮：先排待命块，再补解下一块；
+        /// 两边交替直到状态稳定（`shouldStartFetch` 为假时也要把待命块补排出去）。
         func fill() {
-            while pipeline.shouldStartFetch {
-                pipeline.beginFetch()
-                if remainingChunks > 0 {
-                    remainingChunks -= 1
-                    pipeline.finishFetch(hasBuffer: true)
-                } else {
-                    pipeline.finishFetch(hasBuffer: false)
-                }
-                if pipeline.shouldSchedulePrefetched {
+            var progressed = true
+            while progressed {
+                progressed = false
+                while pipeline.shouldSchedulePrefetched {
                     pipeline.commitPrefetch()
                     scheduler.schedule()
+                    progressed = true
+                }
+                while pipeline.shouldStartFetch {
+                    pipeline.beginFetch()
+                    if remainingChunks > 0 {
+                        remainingChunks -= 1
+                        pipeline.finishFetch(hasBuffer: true)
+                    } else {
+                        pipeline.finishFetch(hasBuffer: false)
+                    }
+                    progressed = true
                 }
             }
             if pipeline.canFinishNaturally {
@@ -424,6 +431,11 @@ final class DecodedSchedulePipelineTests: XCTestCase {
             XCTAssertGreaterThan(driver.scheduler.queuedCount, 0, "播放期间队列不应空")
             driver.playBackOne()
             playbacks += 1
+
+            // 源未耗尽时，每播完一块都必须立即补排回目标深度。
+            if !driver.isFinished, !driver.pipeline.reachedEnd {
+                XCTAssertEqual(driver.scheduler.queuedCount, 2, "播完一块后队列深度应立刻回到 2")
+            }
         }
 
         XCTAssertTrue(driver.isFinished, "源播完且队列排空后应正常结束")
