@@ -263,6 +263,9 @@ install_mac_app() { # $1=源 .app 路径
   # 3) 拷贝新 bundle
   mkdir -p "${MAC_INSTALL_DIR}" || { echo "❌ 无法创建安装目录：${MAC_INSTALL_DIR}"; return 1; }
   ditto "${SRC}" "${DEST}" || { echo "❌ ditto 拷贝失败：${SRC} → ${DEST}"; return 1; }
+  # 刷新 bundle 目录 mtime：macOS iconservices 按 bundle mtime 命中图标缓存，
+  # 不刷新会导致换图标后仍显示旧图标（ditto 会保留源目录 mtime）
+  touch "${DEST}"
   echo "✅ 已安装：${DEST}"
   # 4) 启动（QQPLAYER_SKIP_LAUNCH=1 时跳过）
   if [ "${QQPLAYER_SKIP_LAUNCH:-0}" = "1" ]; then
