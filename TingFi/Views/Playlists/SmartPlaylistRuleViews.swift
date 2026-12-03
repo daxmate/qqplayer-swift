@@ -8,7 +8,7 @@
 //  - 规则编辑器（条件行 + all/any + 名称 + 保存/取消）
 //  - 规则详情（曲目列表 + 播放入口，复用 SmartPlaylistTrackList）
 //
-//  视图只调用 Services 的静态入口，不直连 DatabaseManager。
+//  视图只调用 Services 的静态入口，不直连数据库连接。
 //
 
 import SwiftUI
