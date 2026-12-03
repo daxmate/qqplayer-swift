@@ -1475,6 +1475,7 @@
 "crossfade_duration_seconds" = "%d초";
 
 /* Local notifications (B11) */
+"settings_category_notifications" = "알림";
 "notif_category" = "알림";
 "notif_events_header" = "알림 이벤트";
 "notif_event_sleep_timer" = "수면 타이머 종료";

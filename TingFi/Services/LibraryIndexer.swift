@@ -28,8 +28,7 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
     var tracksFound = 0
     var currentlyProcessing: String = ""
     var queuedFiles: [String] = []
-    /// 一轮扫描**成功**结束后的通知钩子（B11；组合根接线）。取消 / 失败不调用。
-    var onScanCompleted: (@MainActor () -> Void)?
+    var onScanCompleted: (@MainActor () -> Void)? // B11：扫描成功结束后（组合根接线；取消/失败不调用）
     private var hasPendingLibraryRefresh = false
     /// 排队补扫标记：唯一读写入口 = requestScan() / markScanEnded()（stop() 先清位）。
     private(set) var pendingRescanRequested = false

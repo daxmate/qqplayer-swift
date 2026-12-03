@@ -9,12 +9,13 @@
 //  - 视图层不直连 UNUserNotificationCenter：读写全走 NotificationService。
 //
 
-import AppKit
 import SwiftUI
 
 struct MacNotificationSettingsView: View {
-    @State private var service = NotificationService.shared
+    @Environment(AppCoordinator.self) private var coordinator
     @State private var enabled: [NotificationEvent: Bool] = [:]
+
+    private var service: NotificationService { coordinator.notificationService }
 
     var body: some View {
         Form {
@@ -46,13 +47,12 @@ struct MacNotificationSettingsView: View {
     }
 
     private var permissionDeniedFooter: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: DesignTokens.space8) {
             Text(Localized.notifPermissionHint)
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Button(Localized.notifOpenSystemSettings) {
-                guard let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") else { return }
-                NSWorkspace.shared.open(url)
+                service.openSystemSettings()
             }
             .font(.footnote)
         }
@@ -60,7 +60,7 @@ struct MacNotificationSettingsView: View {
 
     private func toggleRow(_ event: NotificationEvent) -> some View {
         Toggle(isOn: binding(for: event)) {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: DesignTokens.space2) {
                 Text(title(for: event))
                 Text(description(for: event))
                     .font(.caption)

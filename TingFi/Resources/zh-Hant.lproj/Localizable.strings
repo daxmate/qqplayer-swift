@@ -1799,6 +1799,7 @@
 "crossfade_duration" = "淡化時長";
 "crossfade_duration_seconds" = "%d 秒";
 /* Local notifications (B11) */
+"settings_category_notifications" = "通知";
 "notif_category" = "通知";
 "notif_events_header" = "通知事件";
 "notif_event_sleep_timer" = "睡眠定時結束";

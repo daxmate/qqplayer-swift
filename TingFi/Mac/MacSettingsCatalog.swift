@@ -19,7 +19,7 @@
 //  ③ 设置页里不得出现目录之外的裸字符串锚点 id；④ 扫描 fail-closed。
 //  ——改了目录不改设置页（或反之）会直接红，不靠人记得。
 //
-//  文案：**一律复用设置页现有本地化 key，不新造文案**（无新 .strings 条目）。
+//  文案：复用设置页现有本地化 key；仅补 `settings_category_notifications` 一条（8 个 lproj 同步）。
 //
 //  TingFiMac target only。
 //
@@ -63,7 +63,7 @@ enum MacSettingsCatalog {
             case .sync: return "settings_category_sync"
             case .recommendations: return "settings_category_recommendation"
             case .appearance: return "settings_category_appearance"
-            case .notifications: return "notif_category"
+            case .notifications: return "settings_category_notifications"
             case .about: return "settings_category_about"
             }
         }
@@ -485,152 +485,5 @@ enum MacSettingsCatalog {
 
     static func item(withID id: String) -> Item? {
         items.first { $0.id == id }
-    }
-
-    // MARK: - ⌘K 命中行
-
-    /// ⌘K「设置」分组的一行：分类行（`itemID == nil`）或设置项行。
-    struct Match: Hashable, Identifiable {
-        /// 行标识（分类行 = 分类 rawValue；项行 = 锚点 id）
-        let id: String
-        let category: Category
-        let titleKey: String
-        /// 设置项锚点 id；nil = 只切分类不滚动
-        let itemID: String?
-
-        var title: String { titleKey.localized }
-        var isCategory: Bool { itemID == nil }
-        var icon: String { isCategory ? "folder" : "gearshape" }
-    }
-
-    // MARK: - 匹配
-
-    /// 归一：大小写/变音符/全半角折叠 + 简繁统一到简体。
-    /// 字形归一复用 `DisplayScriptNormalizer`（唯一字形入口），不另建映射。
-    static func normalized(_ text: String) -> String {
-        let folded = text.folding(
-            options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
-            locale: Locale(identifier: "zh_Hans_CN")
-        )
-        return DisplayScriptNormalizer.toSimplified(folded)
-    }
-
-    /// 分类名 + 项标题 + 别名任一包含 query（归一后子串匹配）即命中。
-    /// 空 query → 空结果（⌘K 空查询显示提示，不铺设置列表）。
-    /// 顺序：按分类顺序，分类行在其条目行之前（用户输入「刮削」时分类行先出）。
-    static func matches(for query: String) -> [Match] {
-        let q = normalized(query.trimmingCharacters(in: .whitespacesAndNewlines))
-        guard !q.isEmpty else { return [] }
-        var result: [Match] = []
-        for category in Category.allCases {
-            let categoryHaystack = ([category.title] + category.aliases).map(normalized)
-            if categoryHaystack.contains(where: { $0.contains(q) }) {
-                result.append(
-                    Match(id: category.rawValue, category: category, titleKey: category.titleKey, itemID: nil)
-                )
-            }
-            for item in items where item.category == category {
-                let haystack = ([item.title] + item.aliases).map(normalized)
-                if haystack.contains(where: { $0.contains(q) }) {
-                    result.append(
-                        Match(id: item.id, category: category, titleKey: item.titleKey, itemID: item.id)
-                    )
-                }
-            }
-        }
-        return result
-    }
-}
-
-// MARK: - 定位请求（唯一入口）
-
-/// 设置窗口定位请求的**唯一入口**：⌘K 浮层 → 主窗 → 设置窗口。
-///
-/// 两条投递路径缺一不可：
-///  - 通知 `.macSettingsOpenCategory`：设置窗口**已经打开**时，设置页视图已在订阅。
-///  - `pending`：设置窗口**尚未创建**时通知没有订阅者（会静默丢失，这正是原 bug 的一部分：
-///    先 post 通知、再（用私有 selector）尝试开窗，而窗根本没开）。设置页 `onAppear`
-///    消费一次兜底。
-@MainActor
-enum MacSettingsRouter {
-    struct Request: Equatable {
-        let category: MacSettingsCatalog.Category
-        /// 需要滚动 + 高亮的设置项锚点 id
-        let itemID: String?
-    }
-
-    private static var pending: Request?
-
-    /// 发起定位：落 pending（兜底）+ 发通知（已开窗路径）。
-    /// userInfo 保留 `"category"`（向后兼容），新增 `"item"`。
-    static func open(_ request: Request) {
-        pending = request
-        var userInfo: [String: String] = ["category": request.category.rawValue]
-        if let itemID = request.itemID {
-            userInfo["item"] = itemID
-        }
-        NotificationCenter.default.post(
-            name: .macSettingsOpenCategory,
-            object: nil,
-            userInfo: userInfo
-        )
-    }
-
-    /// 通知 → 请求（订阅方收到即清 pending，避免下次 onAppear 重复定位）。
-    static func request(from notification: Notification) -> Request? {
-        guard let raw = notification.userInfo?["category"] as? String,
-              let category = MacSettingsCatalog.Category(rawValue: raw) else { return nil }
-        pending = nil
-        let itemID = notification.userInfo?["item"] as? String
-        return Request(category: category, itemID: itemID)
-    }
-
-    /// 设置页 onAppear 兜底：窗口后建时把最后一次请求补上（一次性）。
-    static func consumePending() -> Request? {
-        defer { pending = nil }
-        return pending
-    }
-}
-
-// MARK: - 锚点（唯一入口）
-
-/// 锚点高亮值的环境入口：`MacSettingsView` 注入，`.settingsAnchor` 修饰器读取。
-/// 不引入第二个单例——视图层直连 `<Type>.shared` 被棘轮契约禁止
-/// （TingFiTests/ViewSharedSingletonContractTests.swift）。
-private struct MacSettingsHighlightedIDKey: EnvironmentKey {
-    static let defaultValue: String? = nil
-}
-
-extension EnvironmentValues {
-    /// 当前短暂高亮的设置项锚点 id（nil = 无高亮）
-    var macSettingsHighlightedID: String? {
-        get { self[MacSettingsHighlightedIDKey.self] }
-        set { self[MacSettingsHighlightedIDKey.self] = newValue }
-    }
-}
-
-/// 锚点标记（**标记式扫描的目标**：契约测试在设置页源码里找 `.settingsAnchor(MacSettingsCatalog.<常量>)`）。
-private struct MacSettingsAnchorModifier: ViewModifier {
-    let item: MacSettingsCatalog.Item
-    @Environment(\.appAccentColor) private var appAccentColor
-    @Environment(\.macSettingsHighlightedID) private var highlightedID
-
-    func body(content: Content) -> some View {
-        content
-            .id(item.id)
-            .overlay {
-                RoundedRectangle(cornerRadius: DesignTokens.radius6)
-                    .fill(appAccentColor.opacity(highlightedID == item.id ? 0.18 : 0))
-                    .allowsHitTesting(false)
-                    .animation(.easeInOut(duration: 0.2), value: highlightedID)
-            }
-    }
-}
-
-extension View {
-    /// 给设置页的一行/一组标锚点。id 只能来自 `MacSettingsCatalog` 的条目常量
-    /// （禁止手写等价字符串：同一语义一个入口，形状契约会红）。
-    func settingsAnchor(_ item: MacSettingsCatalog.Item) -> some View {
-        modifier(MacSettingsAnchorModifier(item: item))
     }
 }

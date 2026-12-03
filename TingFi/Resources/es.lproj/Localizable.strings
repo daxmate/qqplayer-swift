@@ -1475,6 +1475,7 @@
 "crossfade_duration_seconds" = "%d s";
 
 /* Local notifications (B11) */
+"settings_category_notifications" = "Notificaciones";
 "notif_category" = "Notificaciones";
 "notif_events_header" = "Eventos de notificación";
 "notif_event_sleep_timer" = "Temporizador de sueño finalizado";

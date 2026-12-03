@@ -15,6 +15,11 @@
 import Foundation
 import Observation
 import UserNotifications
+#if os(macOS)
+    import AppKit
+#else
+    import UIKit
+#endif
 
 /// 通知中心的窄接口（真实实现 = `SystemUserNotificationCenter`；单测注入假实现）。
 @MainActor
@@ -182,6 +187,20 @@ final class NotificationService {
             body: body,
             dedupeKey: "lyrics:\(track?.stableId ?? "-")"
         )
+    }
+
+    // MARK: - 系统设置入口
+
+    /// 打开系统「通知」设置页（权限被拒时的恢复入口）。
+    /// 视图层不直连 NSWorkspace / UIApplication，URL 与打开方式统一收在服务里。
+    func openSystemSettings() {
+        #if os(macOS)
+            guard let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") else { return }
+            NSWorkspace.shared.open(url)
+        #else
+            guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+            UIApplication.shared.open(url)
+        #endif
     }
 
     // MARK: - 发送

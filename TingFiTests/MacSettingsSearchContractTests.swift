@@ -53,6 +53,7 @@ enum MacSettingsSearchContract {
         "TingFi/Mac/MacShortcutsSettingsView.swift",
         "TingFi/Mac/MacSyncSettingsView.swift",
         "TingFi/Mac/MacRecommendationSettingsView.swift",
+        "TingFi/Mac/MacNotificationSettingsView.swift",
     ]
 
     /// ⌘K 浮层（设置分组数据源必须来自目录）

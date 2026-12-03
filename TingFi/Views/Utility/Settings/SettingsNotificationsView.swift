@@ -8,18 +8,19 @@
 //
 
 import SwiftUI
-import UIKit
 
 struct SettingsNotificationsView: View {
-    @State private var service = NotificationService.shared
+    @Environment(AppCoordinator.self) private var coordinator
     @State private var enabled: [NotificationEvent: Bool] = [:]
+
+    private var service: NotificationService { coordinator.notificationService }
 
     var body: some View {
         Form {
             Section {
                 ForEach(NotificationEvent.allCases) { event in
                     Toggle(isOn: binding(for: event)) {
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: DesignTokens.space2) {
                             Text(title(for: event))
                             Text(description(for: event))
                                 .font(.caption)
@@ -43,11 +44,10 @@ struct SettingsNotificationsView: View {
     }
 
     private var permissionDeniedFooter: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: DesignTokens.space8) {
             Text(Localized.notifPermissionHint)
             Button(Localized.notifOpenSystemSettings) {
-                guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
-                UIApplication.shared.open(url)
+                service.openSystemSettings()
             }
             .font(.footnote)
         }
