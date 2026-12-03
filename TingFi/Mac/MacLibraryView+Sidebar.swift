@@ -149,10 +149,12 @@ extension MacLibraryView {
                         // （唯一入口：空闲开扫、扫描中排队补扫；视图不再维护第二份排队状态）。
                         indexer.requestScan()
                     } label: {
-                        Label("refresh_library".localized, systemImage: "arrow.clockwise")
+                        MacActionLabel(title: "refresh_library".localized, systemImage: "arrow.clockwise")
                     }
                     .buttonStyle(.borderless)
                     .font(.caption)
+                    .help("refresh_library".localized)
+                    .accessibilityLabel("refresh_library".localized)
                 }
             }
             .padding(DesignTokens.space8)

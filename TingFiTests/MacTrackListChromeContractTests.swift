@@ -124,6 +124,35 @@ struct MacTrackListChromeContractTests {
         #expect(label.contains("Image(systemName: \"location\")"), "退化分支应是纯图标（同一 SF Symbol）")
     }
 
+    @Test("动作条 4 处控件统一走 MacActionLabel（外观档位）")
+    func actionBarsUseSharedLabel() throws {
+        let paths = [
+            Self.toolbarLabelPath,
+            "TingFi/Mac/MacTrackFilterMenu.swift",
+            "TingFi/Mac/MacTrackSortMenu.swift",
+            "TingFi/Mac/MacLibraryView+Sidebar.swift",
+        ]
+        for path in paths {
+            let source = try Self.source(at: path)
+            #expect(
+                source.contains("MacActionLabel"),
+                "(path) 的动作条控件必须走 MacActionLabel（图标 / 文字 / 图标+文字外观档位）"
+            )
+        }
+    }
+
+    @Test("歌词对齐 Menu 默认中性色（不带强调色）")
+    func lyricsAlignMenuIsNeutral() throws {
+        let source = try Self.source(at: "TingFi/Mac/MacLyricsView.swift")
+        let menu = try #require(
+            Self.region(startingWith: "if onAlignTimeline != nil", in: source),
+            "找不到歌词时间轴对齐 Menu"
+        )
+        #expect(menu.contains(".foregroundStyle(.secondary)"), "对齐 Menu 的图标需显式中性色")
+        #expect(menu.contains(".tint(Color.secondary)"), "对齐 Menu 需把控件的 tint 显式压回中性色")
+        #expect(!menu.contains("appAccentColor"), "对齐 Menu 不应使用强调色表达可点 / 已同步")
+    }
+
     // MARK: - 检测器自证
 
     @Test("检测器自证：旧写法命中、合规写法放过")

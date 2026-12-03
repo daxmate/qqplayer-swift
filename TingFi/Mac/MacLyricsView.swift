@@ -253,11 +253,15 @@ struct MacLyricsView: View {
                 } label: {
                     Image(systemName: "ellipsis.circle")
                         .font(.system(size: DesignTokens.font14, weight: .semibold))
+                        // 显式中性色：borderless Menu 的 label 会被系统按 tint（默认强调色）重染，
+                        // 只在 Menu 上盖 .foregroundColor 不生效 → 两处都要给。
+                        .foregroundStyle(.secondary)
                 }
                 .menuStyle(.borderlessButton)
                 .menuIndicator(.hidden)
                 .fixedSize()
                 .foregroundColor(.secondary)
+                .tint(Color.secondary)
                 .help("lyrics.align.action".localized)
             }
             // 无关闭按钮：歌词常驻显示（2026-09-02 用户拍板：歌词是本 APP 第一重要功能）

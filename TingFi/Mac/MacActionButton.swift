@@ -59,6 +59,28 @@ struct MacActionButton: View {
     }
 }
 
+/// 动作条控件（Menu / Button）的共享标题视图：图标 / 文字 / 图标+文字随外观设置切换。
+///
+/// 与 `MacActionButton` 的区别：本视图只产出 label，不包 Button，供 `Menu` 的 label 位置使用
+/// （Menu 不能套 Button）。语义（.help / .accessibilityLabel）仍由调用方挂在控件上。
+struct MacActionLabel: View {
+    @AppStorage(ActionButtonStyle.storageKey) private var styleRaw = ActionButtonStyle.defaultStyle.rawValue
+
+    let title: String
+    let systemImage: String
+
+    var body: some View {
+        switch ActionButtonStyle.resolved(from: styleRaw) {
+        case .icon:
+            Image(systemName: systemImage)
+        case .text:
+            Text(title)
+        case .iconAndText:
+            Label(title, systemImage: systemImage)
+        }
+    }
+}
+
 // MARK: - 文案访问器（Mac 专属；不放进 LocalizationHelper 以免顶破 600 行棘轮）
 
 extension ActionButtonStyle {

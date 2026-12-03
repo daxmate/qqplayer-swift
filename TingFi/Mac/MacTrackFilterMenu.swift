@@ -56,8 +56,8 @@ struct MacTrackFilterMenu: View {
             }
             .onAppear { onPrepare() }
         } label: {
-            Label(
-                "filter".localized,
+            MacActionLabel(
+                title: "filter".localized,
                 systemImage: filter == nil
                     ? "line.3.horizontal.decrease.circle"
                     : "line.3.horizontal.decrease.circle.fill"

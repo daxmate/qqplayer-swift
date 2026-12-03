@@ -103,7 +103,7 @@ struct MacTrackSortMenu: View {
                 }
             }
         } label: {
-            Label("sort".localized, systemImage: "arrow.up.arrow.down")
+            MacActionLabel(title: "sort".localized, systemImage: "arrow.up.arrow.down")
                 .font(.callout)
         }
         .menuStyle(.borderlessButton)

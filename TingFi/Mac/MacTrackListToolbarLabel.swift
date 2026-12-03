@@ -22,14 +22,28 @@ import SwiftUI
 /// 「定位当前播放」按钮标题：整句单行；空间不足退化为纯图标。
 /// 调用方负责按钮样式、禁用态与 `.help`（见 MacTrackListView.toolbarRow）。
 struct MacTrackListToolbarLabel: View {
+    /// 外观持久值：与设置页 Picker 同一个键，改完即时刷新。
+    @AppStorage(ActionButtonStyle.storageKey) private var styleRaw = ActionButtonStyle.defaultStyle.rawValue
+
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            Label(Localized.locatePlayingTrack, systemImage: "location")
+        switch ActionButtonStyle.resolved(from: styleRaw) {
+        case .icon:
+            Image(systemName: "location")
+                .font(.callout)
+        case .text:
+            Text(Localized.locatePlayingTrack)
                 .font(.callout)
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
-            Image(systemName: "location")
-                .font(.callout)
+        case .iconAndText:
+            ViewThatFits(in: .horizontal) {
+                MacActionLabel(title: Localized.locatePlayingTrack, systemImage: "location")
+                    .font(.callout)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                Image(systemName: "location")
+                    .font(.callout)
+            }
         }
     }
 }
