@@ -1,3 +1,4 @@
+//  ⚠️ 2.8 起更新入口由 Sparkle 接管（见 SparkleUpdater.swift），本文件保留待真机验证后移除。
 //
 //  UpdateDownloadPolicy.swift
 //  TingFi

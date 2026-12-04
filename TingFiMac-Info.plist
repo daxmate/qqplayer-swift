@@ -18,6 +18,15 @@
     TingFi/Sync/SyncListener.swift:128  static let serviceType = "_tingfi-sync._tcp"
     TingFi/Sync/SyncBrowser.swift:28    static let serviceType = "_tingfi-sync._tcp"
   改了服务类型请同步改这三处。
+
+  Sparkle 自动更新（2026-12-04 试验批，2.10.1）：
+    SUFeedURL              appcast 地址（官网 /downloads/tingfi/appcast.xml）
+    SUPublicEDKey          Sparkle EdDSA 公钥（私钥只在发版机 Keychain：service
+                           "https://sparkle-project.org" / account "ed25519"）
+    SUEnableAutomaticChecks 启动后由 Sparkle 自行排期检查
+    SUAutomaticallyUpdate    false = 发现新版本先提示，不静默安装
+  更新入口与控制器见 TingFi/Mac/Update/SparkleUpdater.swift；旧的 2.3.0 自研更新器
+  代码保留但入口已停用，真机验证通过后移除。
 -->
 <plist version="1.0">
 <dict>
@@ -25,5 +34,13 @@
 	<array>
 		<string>_tingfi-sync._tcp</string>
 	</array>
+	<key>SUFeedURL</key>
+	<string>https://www.daxmate.cn/downloads/tingfi/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>3zMpZmrLiDj8BodBUZX0VrtXcWJoEO8ibmCOA7E6hvE=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
 </dict>
 </plist>

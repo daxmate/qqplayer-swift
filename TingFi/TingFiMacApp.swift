@@ -42,8 +42,10 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
         // 主窗帧变化诊断（只读观察器，全生命周期只注册一次）：复现「关掉设置窗后主窗上跳」时，
         // 由它把携带调用栈的那一行打进日志 —— 谁 post 的通知一目了然（详见 MacMainWindowFrameWatch）。
         MacMainWindowFrameWatch.shared.start()
-        // 更新：启动后延迟约 5s 静默检查（24h 一次；失败只记日志，不打扰用户）
-        MacUpdateController.shared.scheduleAutomaticCheckIfNeeded()
+        // 更新：Sparkle 标准更新器（2026-12-04 起接管；后台检查由 Sparkle 自己排期）。
+        // 旧的 MacUpdateController.scheduleAutomaticCheckIfNeeded() 已停用 —— 两套自动检查
+        // 同时跑会重复提示，故启动只确保 Sparkle 控制器就绪。
+        _ = SparkleUpdater.shared
 
         // 启动瞬间 SwiftUI 常常还没把主窗建出来（WindowGroup 异步装配），直接取窗口会落空；
         // 所以主路径是「窗口成为 key」时再兜一次 —— 幂等：尺寸够大就直接返回。
@@ -392,10 +394,10 @@ struct TingFiMacApp: App {
                 }
                 .keyboardShortcut("f", modifiers: .command)
             }
-            // 更新：App 菜单 → 检查更新…（手动检查忽略 24h 与跳过记录）
+            // 更新：App 菜单 → 检查更新…（交 Sparkle 标准更新窗）
             CommandGroup(after: .appInfo) {
                 Button {
-                    MacUpdateController.shared.checkManually()
+                    SparkleUpdater.shared.checkForUpdates()
                 } label: {
                     Text("update.check_now".localized)
                 }
