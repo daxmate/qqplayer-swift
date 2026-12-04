@@ -14,8 +14,8 @@
 //
 //  ⚠️ 2026-12-04（用户拍板）：面板**不再重复底栏**的状态文字与结论数字——阶段 /
 //  等待提示 / 失败文案 / 「还没有同步过播放数据」/ 结论行全部撤掉（底栏统一显示）；
-//  本 Pane 只留动作按钮、动作解释（不可用原因 / 占门竞态 / 目标状态 / 装配自检 /
-//  重新对账结果）与「详情」（已收尾且有明细时才出现，内容取 `displayReport`）。
+//  本 Pane 只留动作按钮、前置条件解释（未连接 / 曲库不可用）、目标状态 / 装配自检 /
+//  重新对账结果与「详情」（已收尾且有明细时才出现，内容取 `displayReport`）。
 //
 //  ⚠️ 批 B2（2026-09-26）：本流的两个动作都盯**所选设备**（选中设备 = 唯一合法同步目标）——
 //  「同步数据」按钮过 `SyncUIStartGate.dataSyncAvailability`（目标离线即禁用）；
@@ -110,16 +110,10 @@ struct SyncDataPane: View {
                     .progressViewStyle(.linear)
             }
 
-            if !dataModel.isRunning, let reason = dataModel.unavailableReason(for: syncTargetStatus) {
-                // 禁用按钮永远有解释（与执行区同一纪律）。
-                Text(reason)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            // 竞态兜底（2026-12-04）：可用性判定刚 ready、动作点却被自动轮抢先占门。
-            // 不许静默丢弃——与上面禁用原因同一位置可见。
-            if let blocked = dataModel.externalRunBlockedMessage {
-                Text(blocked)
+            // 只出**前置条件**解释（未连接 / 曲库不可用）；运行态（同步中 / 另一轮在跑）
+            // 与目标离线归底栏与目标状态行，面板不重复（2026-12-04 用户拍板）。
+            if !dataModel.isRunning, let explanation = dataModel.blockExplanation(for: syncTargetStatus) {
+                Text(explanation)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -87,6 +87,28 @@ enum SyncUIStartGate {
     }
 }
 
+/// 数据同步面板里「为什么现在不能点」的**前置条件**解释（2026-12-04 用户拍板）。
+///
+/// 面板**不再输出任何运行态叙述**（阶段 / 等待 / 失败 / 「另一轮正在同步」/ 目标离线
+/// 全部归底栏与目标状态行）：这里只回答「用户还缺哪个前置条件」——未连接 / 曲库不可用。
+/// 返回 nil = 面板不显示任何解释。唯一实现，View 与 ViewModel 都不得再自拼文案。
+enum SyncDataSyncBlockExplanation {
+    /// 可用性 → 解释 key（nil = 面板不出行）。
+    static func key(for availability: SyncUIStartAvailability) -> String? {
+        switch availability {
+        // 可开始 / 目标离线 / 正在跑 / 另一轮占门 = 运行态或目标态：底栏与目标行负责。
+        case .ready, .targetOffline, .alreadyRunning, .anotherDataRunInProgress:
+            return nil
+        // 连上了但本机曲库不可用 ≠ 没连上：不能再说「请先连接 iPhone」。
+        case .libraryUnavailable:
+            return "sync_run_reason_library_unavailable"
+        // 未配对 / 未连接 / 未选方向 / 空选择：都是「还连不上」的前置条件。
+        case .notPaired, .notConnected, .noDirection, .emptySelection:
+            return "sync_run_data_reason_not_connected"
+        }
+    }
+}
+
 // MARK: - 界面阶段
 
 /// 同步页的阶段（协调器状态 + 会话状态的合成结果）。

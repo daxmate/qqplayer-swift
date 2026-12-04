@@ -758,3 +758,42 @@ struct SyncUISelectionModeBundleTests {
         )
     }
 }
+
+// MARK: - 数据同步面板的前置条件解释（2026-12-04）
+
+/// 面板只留「为什么现在不能点」的**前置条件**：运行态 / 目标态一律归底栏与目标行
+/// 用户 2026-12-04 15:09：数据同步区内部不得再出现任何状态性表述文字。
+struct SyncDataSyncBlockExplanationTests {
+    @Test("穷举：只有曲库不可用与连接类前置条件有 key，运行态 / 目标态全 nil")
+    func exhaustiveMapping() {
+        let expectations: [(SyncUIStartAvailability, String?)] = [
+            (.ready, nil),
+            (.targetOffline, nil),
+            (.alreadyRunning, nil),
+            (.anotherDataRunInProgress, nil),
+            (.libraryUnavailable, "sync_run_reason_library_unavailable"),
+            (.notPaired, "sync_run_data_reason_not_connected"),
+            (.notConnected, "sync_run_data_reason_not_connected"),
+            (.noDirection, "sync_run_data_reason_not_connected"),
+            (.emptySelection, "sync_run_data_reason_not_connected"),
+        ]
+        for (availability, key) in expectations {
+            #expect(
+                SyncDataSyncBlockExplanation.key(for: availability) == key,
+                "\\(availability) 的解释 key 不符"
+            )
+        }
+    }
+
+    @Test("曲库不可用单独成档：不得退回「未连接」文案")
+    func libraryUnavailableIsItsOwnKey() {
+        let key = SyncDataSyncBlockExplanation.key(for: .libraryUnavailable)
+        #expect(key == "sync_run_reason_library_unavailable")
+        #expect(key != "sync_run_data_reason_not_connected")
+    }
+
+    @Test("「另一轮在跑」不再由面板解释（底栏已有状态句）")
+    func anotherRunHasNoPanelExplanation() {
+        #expect(SyncDataSyncBlockExplanation.key(for: .anotherDataRunInProgress) == nil)
+    }
+}

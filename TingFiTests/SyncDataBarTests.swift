@@ -131,6 +131,32 @@ struct SyncDataBarShapeTests {
         #expect(record.lowerBound < finish.lowerBound, "自动轮必须先记结果再释门")
     }
 
+    @Test("形状：面板只出前置条件解释，旧的运行态解释行已移除（注释不算）")
+    func paneHasNoRunStateExplanation() throws {
+        let paneURL = Self.repoRoot.appendingPathComponent("TingFi/Mac/SyncDataPane.swift")
+        let pane = strippingLineComments(try String(contentsOf: paneURL, encoding: .utf8))
+        #expect(!pane.contains("unavailableReason"), "旧「不可用原因」行必须移除")
+        #expect(
+            !pane.contains("externalRunBlockedMessage"),
+            "竞态兜底行必须移除（门一被占底栏立即显示状态）"
+        )
+        #expect(
+            pane.contains("dataModel.blockExplanation(for: syncTargetStatus)"),
+            "面板必须只调前置条件解释（blockExplanation）"
+        )
+
+        let vmURL = Self.repoRoot.appendingPathComponent("TingFi/Mac/MacSyncDataViewModel.swift")
+        let vm = strippingLineComments(try String(contentsOf: vmURL, encoding: .utf8))
+        #expect(
+            !vm.contains("externalRunBlockedMessage"),
+            "VM 不得再声明 / 赋值竞态兜底文案"
+        )
+        #expect(
+            vm.contains("SyncDataSyncBlockExplanation.key(for:"),
+            "VM 的解释映射必须走共享纯逻辑（唯一事实源）"
+        )
+    }
+
     @Test("形状：数据底栏读 displayReport（自动轮结果也能回到面板）")
     func dataBarUsesDisplayReport() throws {
         let url = Self.repoRoot.appendingPathComponent("TingFi/Mac/MacSyncView+Run.swift")

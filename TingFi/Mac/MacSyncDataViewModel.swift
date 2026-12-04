@@ -65,9 +65,6 @@ final class MacSyncDataViewModel: ObservableObject {
     /// 共用 `SyncDataRunGate` 正被**另一轮**数据同步（自动或手动）占着（2026-12-04）。
     /// 真值来自运行门的可观察持有状态，本类型不另建状态机。
     @Published private(set) var isOtherRunInProgress = false
-    /// 竞态兜底提示：可用性判定还是 ready，但动作点 `acquire()` 已被占（自动轮刚好开跑）。
-    /// 不能只打日志静默丢弃——必须在按钮下方可见。门释放 / 下一轮开始时清空。
-    @Published private(set) var externalRunBlockedMessage: String?
 
     // MARK: 内部状态
 
@@ -147,18 +144,12 @@ final class MacSyncDataViewModel: ObservableObject {
         dataAvailability(for: targetStatus).canStart
     }
 
-    /// 不能开始的原因（可开始 / 运行中 = nil）。目标离线时返回 nil —— 「等待 <名字> 上线」
-    /// 需要设备名，由视图层的目标状态行（唯一渲染）给出，不在这里拼字符串。
-    /// ⚠️ `.libraryUnavailable`（连上了但本机曲库不可用）单独成档：不能说成「请先连接 iPhone」。
-    func unavailableReason(for targetStatus: SyncDeviceTargetStatus) -> String? {
-        switch dataAvailability(for: targetStatus) {
-        case .ready, .targetOffline: return nil
-        case .alreadyRunning: return "sync_run_data_reason_already_running".localized
-        case .anotherDataRunInProgress: return "sync_run_data_reason_auto_running".localized
-        // 连上了但本机曲库不可用 ≠ 没连上：不能再说「请先连接 iPhone」。
-        case .libraryUnavailable: return "sync_run_reason_library_unavailable".localized
-        default: return "sync_run_data_reason_not_connected".localized
-        }
+    /// 面板里「为什么现在不能点」的**前置条件**解释（nil = 面板不出行）。
+    /// ⚠️ 2026-12-04 用户拍板：面板只留前置条件（未连接 / 曲库不可用），
+    /// 运行态（同步中 / 另一轮在跑）与目标离线一律归底栏与目标状态行，这里不再重复。
+    /// 映射唯一实现 = `SyncDataSyncBlockExplanation`（本类型只做本地化）。
+    func blockExplanation(for targetStatus: SyncDeviceTargetStatus) -> String? {
+        SyncDataSyncBlockExplanation.key(for: dataAvailability(for: targetStatus))?.localized
     }
 
     /// 等待对端的提示（nil = 无）：对端整理曲库（notReady 退避中）/ 本端无应答重发中。
@@ -219,10 +210,9 @@ final class MacSyncDataViewModel: ObservableObject {
         guard canStart(for: targetStatus), let session = hostCenter.activeSession else { return }
         // 与「连接后自动」共用同一个在飞门：同一会话只允许一轮（手动 / 自动互斥），
         // 取不到门 = 直接放弃本轮（不排队）。
-        externalRunBlockedMessage = nil
         guard SyncDataRunGate.shared.acquire() else {
-            // 竞态：可用性刚判 ready，自动轮抢先占了门。禁止静默丢弃——按钮下方可见。
-            externalRunBlockedMessage = "sync_run_data_reason_auto_running".localized
+            // 竞态：可用性刚判 ready，自动轮抢先占了门。不静默丢弃（打日志）；
+            // 面板不再出说明行——门一被占 `isOtherRunInProgress` 就为真，底栏立即显示状态。
             AppLog.info(.ui, "ℹ️ MacSyncDataViewModel: 已有一轮同步数据在跑（自动或手动），本轮跳过")
             return
         }
@@ -359,11 +349,8 @@ final class MacSyncDataViewModel: ObservableObject {
         refreshFromCoordinator(coordinator)
     }
 
-    /// 运行门持有状态变化 → 「另一轮在跑」事实；门释放时清竞态提示。
+    /// 运行门持有状态变化 → 「另一轮在跑」事实。
     private func gateHeldDidChange(_ isHeld: Bool) {
-        if !isHeld {
-            externalRunBlockedMessage = nil
-        }
         refreshOtherRunState(isHeld: isHeld)
     }
 
