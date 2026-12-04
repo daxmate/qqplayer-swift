@@ -606,6 +606,38 @@ struct IOSPassiveSyncCenterTests {
         #expect(center.dataSyncPeerID == fixture.hostIdentity.deviceID)
     }
 
+    @MainActor
+    @Test("回归：重扫中 attach、重扫结束（终态未变）→ 同一会话补装数据同步端")
+    func dataSyncAttachedWhenRescanEndsWithoutTerminalFlip() async throws {
+        // 真机形状（2026-12-04）：本次启动的首次主扫早已完成 → 终态 latch 已 true；
+        // 用户点「同步数据」触发重扫时 attach，门控只卡在 isIndexing。
+        // 终态信号只在首次主扫完成时发一次，重扫结束**不会**再发 → 只订阅终态永不补装。
+        let fixture = SessionFixture.pairedHandshake()
+        let manager = try makeManager()
+        let source = FakeIndexingState(isIndexing: true, hasReachedIndexingTerminalState: true)
+        let center = makeCenter(manager, root: try makeTempRoot("rescan"), indexingState: source)
+        center.start()
+        center.attachPassiveHost(to: fixture.clientSession)
+        #expect(
+            center.isDataSyncAttached == false,
+            "重扫中门控必须关：此时装配会拿半成品曲库当本端真值"
+        )
+
+        // 只翻 isIndexing（终态保持 true，模拟重扫结束）→ isIndexing 信号必须补装。
+        source.isIndexing = false
+        // 有界轮询（形状同上一条：被测语义是「重扫结束 → 同会话必须补装」，等待不是被测语义）
+        let deadline = Date().addingTimeInterval(10)
+        while !center.isDataSyncAttached, Date() < deadline {
+            try await Task.sleep(nanoseconds: 20_000_000)
+        }
+
+        #expect(
+            center.isDataSyncAttached,
+            "重扫结束却没补装 → notReady 应答端永不替换，本轮同步永远 notReady"
+        )
+        #expect(center.dataSyncPeerID == fixture.hostIdentity.deviceID)
+    }
+
     // MARK: - 展示映射
 
     @Test("失败原因码 → 文案 key 映射（含兜底）")

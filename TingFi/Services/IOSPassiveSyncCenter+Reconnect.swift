@@ -8,9 +8,18 @@
     extension IOSPassiveSyncCenter {
         /// 订阅「曲库索引终态」事实：终态一到，把此前被前置门挡住的数据同步端补上
         /// （会话仍在时才动；判定只有一处 = `IndexingGate.isReadyForChangeLogSync`）。
+        ///
+        /// 订阅两路信号（口径同 Mac `SyncHostCenter.observeIndexingReadiness`）：
+        /// - `indexingTerminalStatePublisher`：终态**翻转**（首次主扫完成建库）
+        /// - `isIndexingPublisher`：索引开始/结束
+        ///
+        /// 只订阅终态会漏掉「重扫」：终态信号每次启动只发一次（首次主扫完成即 latch 为 true）；
+        /// 会话在「重扫中」attach 时 latch 已 true、终态不再翻转 → 门控关过，重扫结束也没有任何
+        /// 信号来补装 → notReady 应答端永不替换，本轮同步永远 notReady（2026-12-04 真机实证）。
         func observeIndexingTerminalState() {
             guard indexingTerminalStateCancellable == nil else { return }
             indexingTerminalStateCancellable = indexingState.indexingTerminalStatePublisher
+                .merge(with: indexingState.isIndexingPublisher.map { _ in () })
                 .sink { [weak self] in
                     Task { @MainActor in self?.refreshDataSyncAttachment() }
                 }
