@@ -5,10 +5,11 @@
 //  封面毛玻璃底的**唯一视觉实现**（iOS 播放页 + 库列表页共用；文件编进双端 target，
 //  macOS 目前不消费 —— 窗口玻璃仍是 `MacWindowGlass`，数值不动）。
 //
-//  分层（自下而上）：`ArtworkBlurBackground`（预渲染模糊封面，唯一模糊/缓存实现）
-//  → 均匀雾面（浅 white 0.30 / 深 black 0.36，按外观自适应）。
-//  与 `MacWindowGlass` **同构**（模糊 + 单层雾面）：iOS 不再叠暗角（2026-12-04 用户反馈
-//  「颜色过深、按 macOS 来」；原 RadialGradient 暗角叠加后底部最高约 73% 黑，已移除）。
+//  分层（自下而上）：`ArtworkBlurBackground`（预渲染模糊封面，纯模糊、无遮罩；唯一模糊/缓存实现）
+//  → 单层均匀雾面（浅 white 0.30 / 深 black 0.36，按外观自适应）。
+//  模糊层内部已无渐变压暗；整页叠加黑度 = 单层雾面，与 `MacWindowGlass` 逐项一致
+//  （2026-12-04 用户反馈「颜色过深、按 macOS 来」：先移除 RadialGradient 暗角，
+//  再删掉模糊层遗留的 LinearGradient 顶部 0.28 / 底部 0.42）。
 //  雾面数值**只在本文件出现一次**；播放页与库列表页都从这里取。
 //
 //  用法：
@@ -48,7 +49,7 @@ struct ArtworkGlassBackdrop: View {
     }
 
     /// 均匀雾面：浅色 white 0.30（2026-11-23 真机反馈：0.62 把封面色洗掉，减淡让封面色透出来）/ 深色 black 0.36
-    /// 只有这一层 —— 与 `MacWindowGlass` 同构，不再叠暗角（2026-12-04）
+    /// 只有这一层：模糊层内部已无渐变压暗，与 `MacWindowGlass` 逐项一致（2026-12-04 去遗留渐变）
     private var scrim: Color {
         colorScheme == .dark ? Color.black.opacity(0.36) : Color.white.opacity(0.30)
     }

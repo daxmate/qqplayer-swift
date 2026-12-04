@@ -2,9 +2,12 @@
 //  ArtworkBlurBackground.swift
 //  TingFi
 //
-//  播放页封面毛玻璃背景（Apple Music 式）：当前封面铺满 → 强模糊 → 暗色渐变遮罩。
+//  播放页封面毛玻璃背景（Apple Music 式）：当前封面铺满 → 强模糊。
 //
-//  分层：背景色（黑）→ 模糊封面（预渲染位图，见 ArtworkBlurCache）→ 渐变遮罩。
+//  分层：背景色（黑）→ 模糊封面（预渲染位图，见 ArtworkBlurCache）。
+//  ⚠️ 本层**只做模糊**，不含任何遮罩 / 渐变；雾面由调用方（`ArtworkGlassBackdrop`
+//  / `MacWindowGlass`）以**单层均匀**雾面叠加 —— 2026-12-04 用户反馈深色下过深，
+//  删掉遗留的 LinearGradient（顶部 0.28 / 底部 0.42）。
 //  切歌：新图就绪后与旧图做 0.45s 交叉淡入，避免闪白。
 //  `scaleEffect(1.15)` 用于盖住模糊边缘（缩图模糊后四边容易露缝）。
 //
@@ -56,8 +59,6 @@ struct ArtworkBlurBackground: View {
                 layer(current)
                     .opacity(currentOpacity)
             }
-
-            mask
         }
         // 布局钳制（2026-11-23 真机回归）：Image.resizable().scaledToFill() 按「填满提议尺寸」计算，
         // 会把封面报成约 844pt 见方的**布局尺寸**（远超 390pt 屏宽）。
@@ -92,19 +93,6 @@ struct ArtworkBlurBackground: View {
                 .scaledToFill()
                 .scaleEffect(1.15)
         #endif
-    }
-
-    /// 暗色遮罩：顶部略压暗、35% 处最亮（让封面颜色透出来）、底部再压暗托住控件
-    private var mask: some View {
-        LinearGradient(
-            stops: [
-                .init(color: Color.black.opacity(0.28), location: 0),
-                .init(color: Color.black.opacity(0.02), location: 0.35),
-                .init(color: Color.black.opacity(0.42), location: 1),
-            ],
-            startPoint: .top,
-            endPoint: .bottom
-        )
     }
 
     // MARK: - 加载 / 过渡

@@ -10,7 +10,8 @@
 //       把它当 ZStack 子节点会让 `scaledToFill` 的超额布局尺寸把整页撑宽后居中裁切；
 //    3. 唯一实现契约：模糊层 `ArtworkBlurBackground` 只允许出现在共享组件与 Mac 窗口玻璃里
 //       （页面不得自己拼第二份）；雾面数值只在共享组件里出现一次。
-//    4. 暗角已移除（2026-12-04 对齐 macOS）：iOS 玻璃 = 模糊 + 单层雾面，任何文件都不得再画暗角遮罩。
+//    4. iOS 玻璃 = 纯模糊 + 单层均匀雾面（2026-12-04 对齐 macOS）：模糊层内不得再有渐变/遮罩，
+//       任何文件都不得再画暗角遮罩。
 //
 //  fail-closed：文件读不到 = 红，绝不静默通过。
 //
@@ -284,5 +285,22 @@ struct GlassBackdropSingleImplementationTests {
     @Test("共享组件仍在位（删掉 = 契约失效）")
     func sharedComponentExists() {
         #expect(GlassBackdropContract.read(GlassBackdropContract.sharedComponentPath) != nil)
+    }
+}
+
+// MARK: - 模糊层纯度契约（2026-12-04：删掉遗留 LinearGradient）
+
+struct GlassBlurLayerPurityTests {
+    @Test("模糊层只做模糊：内部不得再出现任何渐变 / 遮罩层")
+    func blurLayerHasNoMask() {
+        guard let source = GlassBackdropContract.read(GlassBackdropContract.blurLayerPath) else {
+            Issue.record("模糊层读不到（fail-closed）：\(GlassBackdropContract.blurLayerPath)")
+            return
+        }
+        let stripped = GlassBackdropContract.stripped(source)
+        #expect(!stripped.contains("LinearGradient"), "模糊层又叠了线性渐变遮罩")
+        #expect(!stripped.contains("RadialGradient"), "模糊层又叠了径向渐变遮罩")
+        #expect(!stripped.contains("private var mask"), "模糊层又出现遮罩属性")
+        #expect(!stripped.contains("opacity(0.42)") && !stripped.contains("opacity(0.28)"), "模糊层又出现旧的压暗数值")
     }
 }
