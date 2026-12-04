@@ -256,8 +256,8 @@ struct MacLyricsView: View {
                         }
                     }
                 } label: {
-                    // 图标与 iOS 同款：已对齐带勾，否则波形 + 放大镜。
-                    Image(systemName: hasAlignedTimeline ? "waveform.badge.checkmark" : "waveform.badge.magnifyingglass")
+                    // 图标与 iOS 同款：已对齐带勾，否则波形 + 放大镜（符号可用性回退见 alignIconName）。
+                    Image(systemName: alignIconName)
                         .font(.system(size: DesignTokens.font14, weight: .semibold))
                         // 显式中性色：borderless Menu 的 label 会被系统按 tint（默认强调色）重染，
                         // 只在 Menu 上盖 .foregroundColor 不生效 → 两处都要给。
@@ -275,6 +275,14 @@ struct MacLyricsView: View {
         }
         .padding(.horizontal, DesignTokens.space16)
         .padding(.vertical, DesignTokens.space8)
+    }
+
+    /// 对齐入口图标名：已对齐时带勾符号，但 `waveform.badge.checkmark` 需要 macOS 15.1+，
+    /// 部署目标 14.0 的老系统会渲染成空图标 → 14.x 回退到基础 waveform。
+    private var alignIconName: String {
+        guard hasAlignedTimeline else { return "waveform.badge.magnifyingglass" }
+        if #available(macOS 15.1, *) { return "waveform.badge.checkmark" }
+        return "waveform"
     }
 
     /// 对齐入口图标色：可用 = secondary；不可用 = secondary 的 40%（明显置灰）。
