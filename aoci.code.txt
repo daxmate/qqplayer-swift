@@ -17,7 +17,7 @@ TingFiMac-Info.plist[FN5T]: F:macOS target 的 Info.plist 补充片段：用显�
 TingFiMac.entitlements[FS8T]: F:macOS 授权：App Group B6FA37AYT5.dsqcommon（共享资源根）＋ network.client；未声明 App Sandbox（非沙盒，便于共享根与旧路径 symlink） | R:code:TingFi/Services/DSQSharedPaths.swift, code:TingFi/TingFi.entitlements | A:com.apple.security.application-groups | S:App Group 必须与 DSQSharedPaths 的共享根一致
 
 ===/<repository>/.github/workflows/===
-ci.yml[OQ7L]: F:CI 六 job：AOCI 结构/覆盖度守卫、Swift 单测/lint/零警告、local-harness（持久缓存）、macOS 构建+资源断言、Siri；checkout 前清锁并核本机源 commit；同 ref 排队不取消 | R:code:scripts/xcbuild.sh,code:scripts/check-aoci-abs-paths.sh,code:scripts/check-aoci-aligned.sh,code:scripts/ci-ensure-local-source.sh,code:scripts/run-local-sync-tests.sh | A:jobs aoci-index-hygiene,aoci-coverage,Swift,local-harness,macOS,Siri | S:模拟器 job→tingfi-sim，构建→tingfi-build；公开仓库 PR 禁走自托管；取消在跑 run 会留半截工作区致后续 Set up job 失败
+ci.yml[OQ7L]: F:CI 六 job：AOCI 结构/覆盖度守卫、Swift 单测/lint/零警告、local-harness（持久缓存）、macOS 构建+资源断言、Siri；checkout 前清锁并核本机源 commit；同 ref 排队不取消 | R:code:scripts/xcbuild.sh,code:scripts/check-aoci-abs-paths.sh,code:scripts/check-aoci-aligned.sh,code:scripts/ci-ensure-local-source.sh,code:scripts/run-local-sync-tests.sh | A:jobs aoci-index-hygiene,aoci-coverage,Swift,local-harness,macOS,Siri | S:模拟器 job→tingfi-sim，构建→tingfi-build；公开仓库 PR 禁走自托管；取消在跑 run 会留半截工作区致后续 Set up job 失败；lint 工具按版本锁安装（swiftlint 0.65.1 / swiftformat 0.64.7），自托管 runner 须预装同版本
 
 ===/<repository>/PlayerWidget/===
 Info.plist[FV4T]: F:Widget 扩展 Info.plist，声明 NSExtensionPointIdentifier 为 com.apple.widgetkit-extension | R:- | A:- | S:-
