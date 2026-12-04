@@ -91,7 +91,7 @@ extension PlayerEngine {
 
         let settings = DeleteSettings.load()
         guard settings.crossfadeEnabled,
-              !usingSFBEngine,
+              !usingSFBEngine, decodedSource == nil, // B1b：解码路由不武装淡化
               isPlaying,
               audioEngine.isRunning,
               let currentFile = audioFile else {
@@ -125,7 +125,7 @@ extension PlayerEngine {
             currentFile: currentFile,
             enabled: true
         )
-        let eligibility = CrossfadeEligibility.evaluate(input)
+        let eligibility = DecodedCrossfadeGate.evaluate(isDecodedSource: decodedSource != nil, input: input)
         guard eligibility.isEligible else {
             AppLog.info(.general, "ℹ️ 交叉淡化资格不足（\(eligibility.reason?.rawValue ?? "unknown")），走原切换")
             return false

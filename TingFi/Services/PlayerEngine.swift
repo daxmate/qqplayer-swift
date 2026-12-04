@@ -111,6 +111,8 @@ class PlayerEngine: NSObject {
     /// 倍速音频节点（跟唱模式变速不变调：rate 档位，pitch 保持 0）
     @ObservationIgnored lazy var timePitchNode = AVAudioUnitTimePitch()
     @ObservationIgnored var audioFile: AVAudioFile?
+    @ObservationIgnored var decodedSource: DecodedTrackSource? // B1b：非 nil 且 audioFile == nil = 解码路由
+    @ObservationIgnored var decodedTargetFormat: AVAudioFormat? // 解码路由的引擎目标格式（位置换算/引擎图）
     @ObservationIgnored var playbackTimer: Timer?
 
     // MARK: - 交叉淡化双 deck（批 2 iOS / 批 3 macOS，两端共享）

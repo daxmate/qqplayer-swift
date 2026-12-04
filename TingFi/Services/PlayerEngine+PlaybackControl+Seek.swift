@@ -42,6 +42,12 @@
                 }
             }
 
+            // 解码路由：没有 audioFile，按解码源重排（playing）或只挪源内位置（paused）。
+            if decodedSource != nil, audioFile == nil {
+                await seekDecoded(to: time)
+                return
+            }
+
             // If no audio file is loaded but we have a current track, load it first
             if audioFile == nil && currentTrack != nil && !isLoadingTrack {
                 await ensurePlayerStateRestored()

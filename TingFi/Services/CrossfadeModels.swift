@@ -138,6 +138,24 @@ enum CrossfadeEligibility: Equatable, Sendable {
     }
 }
 
+// MARK: - 解码路由门禁（批 4 · B1b）
+
+/// 解码路由的交叉淡化门禁（纯函数，可单测；两端共享）。
+///
+/// B1b 只接线、不改淡化资格语义：decoded 曲目**一律不淡化**，也不预排 gapless
+/// （两件事都要等 B2 把解码源纳入淡化状态机）。这里不新增
+/// `CrossfadeIneligibilityReason`，复用既有 `engineUnavailable`
+/// —— 对淡化机制而言，解码曲目本来就没有可排的 `AVAudioFile` 引擎图。
+enum DecodedCrossfadeGate {
+    static func evaluate(
+        isDecodedSource: Bool,
+        input: CrossfadeEligibilityInput
+    ) -> CrossfadeEligibility {
+        if isDecodedSource { return .ineligible(.engineUnavailable) }
+        return CrossfadeEligibility.evaluate(input)
+    }
+}
+
 // MARK: - 计划换算
 
 /// 一次交叉淡化的时长与采样帧换算。

@@ -95,7 +95,9 @@
         }
 
         func preloadAndScheduleNextIfNeeded() {
+            // 解码路由（B1b）不预排、不 gapless：等 B2 把解码源纳入淡化状态机。
             guard !usingSFBEngine,
+                  decodedSource == nil,
                   isPlaying,
                   audioFile != nil,
                   let nextIndex = nextPlayableIndexForPreload(),
@@ -288,30 +290,8 @@
             return playerTime.sampleTime
         }
 
-        func currentTimeForCurrentNativeFile() -> TimeInterval {
-            guard let audioFile = audioFile,
-                  let currentSampleTime = currentNodeSampleTime() else {
-                // 中断诊断（2026-08-29）：此处是可疑 fallback——引擎已停/节点无效时退回
-                // 冻结的 playbackTime（后台 UI timer 不跑，锁屏早于播放开始则其值为 0）
-                let fallbackDiag = "🔍 [intr] currentTime fallback to playbackTime=\(playbackTime)s "
-                    + "(audioFile=\(audioFile != nil) sampleTime=nil engineRunning=\(audioEngine.isRunning))"
-                AppLog.warn(.general, fallbackDiag)
-                InterruptionDiagnostics.log(fallbackDiag)
-                return playbackTime
-            }
-
-            let relativeSampleTime = max(0, currentSampleTime - nodeTimelineStartSampleTime)
-            let time = seekTimeOffset + Double(relativeSampleTime) / audioFile.processingFormat.sampleRate
-            let clamped = min(max(time, 0), duration)
-            // 中断诊断（2026-08-30）：引擎存活、sampleTime 有效时刷新实时位置缓存，
-            // 供中断 .began 保存位置 / .ended 恢复起点兜底。⚠️ 仅成功路径更新——
-            // fallback（sampleTime 为 nil）分支绝不更新，避免把冻结值污染进缓存。
-            // 此函数被前台 timer / 后台 0.5s checkIfTrackEnded / pause / seek 等多处调用，
-            // 都会自然刷新。
-            lastKnownPlaybackPosition = clamped
-            lastKnownPlaybackPositionUpdatedAt = Date()
-            return clamped
-        }
+        // currentTimeForCurrentNativeFile（iOS）已随 B1b 迁到
+        // PlayerEngine+DecodedPlayback.swift：decoded 路由需要同一公式、不同分母。
 
         func handleScheduledSegmentFinished(generation: UInt64, trackStableId: String?, trackIndex: Int?, deck: CrossfadeDeck) async {
             // 淡化中/已提交：出曲段的完成回调一律忽略；入曲段走 crossfade 专用收尾。

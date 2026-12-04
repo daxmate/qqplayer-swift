@@ -257,7 +257,8 @@
             // 前台 0.25s tick 也是淡化触发点（后台由 checkIfTrackEnded 的 0.5s 兜底）。
             checkCrossfadeTrigger()
             let activeNode = crossfadeActivePlayerNode
-            guard audioFile != nil,
+            // 解码路由（B1b）没有 audioFile，位置照常按节点采样时间更新。
+            guard audioFile != nil || decodedSource != nil,
                   audioEngine.attachedNodes.contains(activeNode),
                   audioEngine.isRunning,
                   activeNode.lastRenderTime != nil else {

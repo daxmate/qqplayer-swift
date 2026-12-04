@@ -72,6 +72,12 @@
                 }
             }
 
+            // 解码路由（ogg / opus / vorbis …）：没有 audioFile，按解码源起播 / 恢复。
+            if decodedSource != nil, audioFile == nil {
+                playDecoded()
+                return
+            }
+
             // If no audio file is loaded but we have a current track, load it first
             if audioFile == nil && currentTrack != nil && !isLoadingTrack {
                 Task {
@@ -289,8 +295,8 @@
                 usingSFBEngine = false
             }
 
-            // Capture current playback position before pausing
-            if audioFile != nil {
+            // Capture current playback position before pausing（解码路由同样按实时位置采样）
+            if audioFile != nil || decodedSource != nil {
                 let currentPosition = currentTimeForCurrentNativeFile()
 
                 AppLog.info(.general, "🔄 Pausing at position: \(currentPosition)s (from Control Center: \(fromControlCenter))")
@@ -298,6 +304,13 @@
                 // Store the exact pause position
                 playbackTime = currentPosition
                 seekTimeOffset = currentPosition
+            }
+
+            // 解码路由：作废代次并停节点，让 pump 退出（完成回调 false 不推进队列）；
+            // 恢复播放时 play() 会从 playbackTime 重新排。
+            if decodedSource != nil {
+                cancelPendingCompletions()
+                stopAllCrossfadeDecks()
             }
 
             // 淡化中暂停：按状态机回 armed 并恢复 A 增益；已提交则立即收尾出曲 deck。
@@ -345,6 +358,7 @@
             PlayHistoryRecorder.shared.playbackEnded(track: currentTrack, at: isPlaying ? nowPlayingElapsedTime() : playbackTime)
             cancelEngineConfigurationRecovery()
             cancelPendingCompletions()
+            clearDecodedPlayback()
             clearPreloadedNext()
             stopAllCrossfadeDecks()
             isPlaying = false

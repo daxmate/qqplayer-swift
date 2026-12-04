@@ -158,13 +158,14 @@
                 // the session/engine reset below is only needed for that switch
                 let wasUsingSFBEngine = usingSFBEngine
 
-                // Check if SFBAudioEngine can handle this format
-                if SFBAudioEngineManager.canHandle(url: url) {
+                // 单一路由判据（B1b）：native / 解码源 / DSD-SFB。
+                switch PlaybackSourceRoute.route(for: url) {
+                case .sfbDSD:
                     AppLog.info(.general, "🚀 PlayerEngine delegating to SFBAudioEngine: \(url.lastPathComponent)")
 
                     do {
                         try Task.checkCancellation()
-                        // Delegate to SFBAudioEngine for Opus, Vorbis, DSD
+                        // Delegate to SFBAudioEngine（B1b 起只剩 DSD：dsf/dff）
                         try await sfbAudioManager.loadAndPlay(url: url)
                         guard isCurrentLoad(generation) else {
                             sfbAudioManager.stop()
@@ -198,7 +199,7 @@
                         usingSFBEngine = false
                         throw error
                     }
-                } else {
+                case .nativeFile:
                     // Use your existing native implementation for FLAC, MP3, WAV, AAC
                     usingSFBEngine = false
 
@@ -216,6 +217,19 @@
                     }
 
                     duration = Double(audioFile.length) / audioFile.processingFormat.sampleRate
+                case .decodedSFB:
+                    usingSFBEngine = false
+                    // 解码路由不写 audioFile（它与 decodedSource 互斥）：清掉上一首的残留，
+                    // 否则 play() 会误以为还在 native 文件上。
+                    audioFile = nil
+                    // 只准备、不落地：旧载入被取消时不能把解码源留在属性上。
+                    let prepared = try await prepareDecodedSource(
+                        at: url, track: track, wasUsingSFBEngine: wasUsingSFBEngine
+                    )
+                    guard isCurrentLoad(generation) else { return false }
+                    decodedSource = prepared.source
+                    decodedTargetFormat = prepared.format
+                    duration = prepared.duration
                 }
 
                 guard isCurrentLoad(generation) else { return false }
@@ -227,7 +241,7 @@
                     }
                     // Audio session already configured in SFBAudioEngineManager.loadAndPlay()
                     // Don't call configureAudioSession() again to avoid overriding DoP settings
-                } else {
+                } else if decodedSource == nil {
                     // Native setup (already handled above)
                     // audioFile 是属性（optional）：上方 if/else 加载块内的 guard 绑定
                     // 作用域到不了这里，重新绑定避免强解包（2026-08-29 审计 #2）。
@@ -278,7 +292,8 @@
                 await awaitFirstArtworkForCurrentTrack()
                 guard isCurrentLoad(generation) else { return false }
                 // 切曲跳静音（默认关）：只调本曲起播位置；SFB 引擎在 loadAndPlay 内已起播，跳过。
-                if !preservePlaybackTime, !usingSFBEngine {
+                if !preservePlaybackTime, !usingSFBEngine, decodedSource == nil {
+                    // 解码路由与迁移前的 SFB 行为对齐：不走 native 的跳静音起播调整。
                     await applySkipSilenceStartIfNeeded(track: track, url: url)
                     guard isCurrentLoad(generation) else { return false }
                 }
@@ -298,6 +313,7 @@
                     playbackState = .stopped
                     isLoadingTrack = false
                     audioFile = nil
+                    clearDecodedPlayback()
                 }
                 return false
             } catch {
@@ -306,6 +322,7 @@
                     playbackState = .stopped
                     isLoadingTrack = false
                     audioFile = nil
+                    clearDecodedPlayback()
                     // 用户可见错误（2026-09-12 审计 P8）：原来只 print，playTrack 拿到 false
                     // 直接 return → 用户侧只有“点了不播”。
                     reportPlaybackFailure(
@@ -385,6 +402,8 @@
             // Invalidate them first so an old phone/CarPlay selection cannot be
             // mistaken for a natural track end while the replacement loads.
             cancelPendingCompletions()
+            // 解码路由：释放上一首的解码源（流水线已随代次作废）。
+            clearDecodedPlayback()
 
             // Stop accessing security-scoped resource if any
             if let securedURL = currentSecurityScopedURL {
