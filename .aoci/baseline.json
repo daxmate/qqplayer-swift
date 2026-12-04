@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-04T08:07:50Z",
+  "updated_at": "2026-12-04T08:09:11Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -7160,39 +7160,39 @@
     },
     "TingFi/Mac/Update/MacUpdateCache.swift": {
       "role": "index",
-      "sha256": "c939877ef8633393f9e94bcda85e0295092cfc19bdf9d3d5d57ea64b5e7cfba6",
-      "size": 2113,
-      "normalized_sha256": "c939877ef8633393f9e94bcda85e0295092cfc19bdf9d3d5d57ea64b5e7cfba6"
+      "sha256": "5eec717c124a89f68f43cb155dc69c3ef071fd22f9a777e4066a8f99690818f4",
+      "size": 2120,
+      "normalized_sha256": "5eec717c124a89f68f43cb155dc69c3ef071fd22f9a777e4066a8f99690818f4"
     },
     "TingFi/Mac/Update/MacUpdateController.swift": {
       "role": "index",
-      "sha256": "56298df09b21ea54a54b22987d8aa92b8bc05970412ab5e0f43b6a0de99cd2b9",
-      "size": 11575,
-      "normalized_sha256": "56298df09b21ea54a54b22987d8aa92b8bc05970412ab5e0f43b6a0de99cd2b9"
+      "sha256": "5d5a43351654750fd504b33a22e7440525a4d2f64acc8c49eaace3b3f72fd171",
+      "size": 11582,
+      "normalized_sha256": "5d5a43351654750fd504b33a22e7440525a4d2f64acc8c49eaace3b3f72fd171"
     },
     "TingFi/Mac/Update/MacUpdateDownloader.swift": {
       "role": "index",
-      "sha256": "ed1d11c18ac2ae880210aa58cd8c45fc1a984779f932fed4ebdaeb71c5df99fb",
-      "size": 7712,
-      "normalized_sha256": "ed1d11c18ac2ae880210aa58cd8c45fc1a984779f932fed4ebdaeb71c5df99fb"
+      "sha256": "d72d705d4f793ed7cd281d952609167435afe6c3936cef8689119c2cea7286bc",
+      "size": 7719,
+      "normalized_sha256": "d72d705d4f793ed7cd281d952609167435afe6c3936cef8689119c2cea7286bc"
     },
     "TingFi/Mac/Update/MacUpdateVerifier.swift": {
       "role": "index",
-      "sha256": "d339668b08527c3992aa0ea928ad44fdd6fcb4271f30cf4dda2cd09b0c174678",
-      "size": 2118,
-      "normalized_sha256": "d339668b08527c3992aa0ea928ad44fdd6fcb4271f30cf4dda2cd09b0c174678"
+      "sha256": "1a9682b49090d74ac5bc6704d2ff9e7835f459c1124c62e3a3cd100448467898",
+      "size": 2125,
+      "normalized_sha256": "1a9682b49090d74ac5bc6704d2ff9e7835f459c1124c62e3a3cd100448467898"
     },
     "TingFi/Mac/Update/MacUpdateView.swift": {
       "role": "index",
-      "sha256": "8977301ccc6f59702b45f4e75e69e83cfc001d2b4ac700afbd880cebe03132e8",
-      "size": 15425,
-      "normalized_sha256": "8977301ccc6f59702b45f4e75e69e83cfc001d2b4ac700afbd880cebe03132e8"
+      "sha256": "125b3b42e7635735b91506d5f86b44790944763fbd8a86de4e18112fd479a3e2",
+      "size": 15432,
+      "normalized_sha256": "125b3b42e7635735b91506d5f86b44790944763fbd8a86de4e18112fd479a3e2"
     },
     "TingFi/Mac/Update/MacUpdateWindowController.swift": {
       "role": "index",
-      "sha256": "55caef8d7bbb0b7e3940f049c00f7cd1722ccfd907c07e5cb2eee43619557497",
-      "size": 1738,
-      "normalized_sha256": "55caef8d7bbb0b7e3940f049c00f7cd1722ccfd907c07e5cb2eee43619557497"
+      "sha256": "fb063514df56674f6e1ed1f633af09a0b4a3b628c875da56dd5b6f7aa8782638",
+      "size": 1745,
+      "normalized_sha256": "fb063514df56674f6e1ed1f633af09a0b4a3b628c875da56dd5b6f7aa8782638"
     },
     "TingFi/Mac/Update/SparkleUpdater.swift": {
       "role": "index",
@@ -7202,51 +7202,51 @@
     },
     "TingFi/Mac/Update/UpdateDownloadPolicy.swift": {
       "role": "index",
-      "sha256": "11ce6a168e95c7c4e41cc937350bd500face8de843985a878dd22116fafd6ce8",
-      "size": 1821,
-      "normalized_sha256": "11ce6a168e95c7c4e41cc937350bd500face8de843985a878dd22116fafd6ce8"
+      "sha256": "fddcd39cb8130ad28933a86c976cf7a55c3cc4dde2cbcad49fe51cd5cfcdb96b",
+      "size": 1828,
+      "normalized_sha256": "fddcd39cb8130ad28933a86c976cf7a55c3cc4dde2cbcad49fe51cd5cfcdb96b"
     },
     "TingFi/Mac/Update/UpdateFeedClient.swift": {
       "role": "index",
-      "sha256": "1e784183a5046e0a445ecac4bc820b48d665d931c8f2e3720c59ee0709eb4841",
-      "size": 4181,
-      "normalized_sha256": "1e784183a5046e0a445ecac4bc820b48d665d931c8f2e3720c59ee0709eb4841"
+      "sha256": "1c76058d8da38383d16cbe9268f2472a55baaec3b7f50ea5733bdf9f25dbaf70",
+      "size": 4188,
+      "normalized_sha256": "1c76058d8da38383d16cbe9268f2472a55baaec3b7f50ea5733bdf9f25dbaf70"
     },
     "TingFi/Mac/Update/UpdateFeedModels.swift": {
       "role": "index",
-      "sha256": "e7b319624bcc1ce76b3316b599527a018a51aaffa18be8adcdbcd47bdeaf1c99",
-      "size": 2455,
-      "normalized_sha256": "e7b319624bcc1ce76b3316b599527a018a51aaffa18be8adcdbcd47bdeaf1c99"
+      "sha256": "48cdca1dbeea9001571c5dd8a6b93f88280e2b79e922187287de4f44870c3fee",
+      "size": 2462,
+      "normalized_sha256": "48cdca1dbeea9001571c5dd8a6b93f88280e2b79e922187287de4f44870c3fee"
     },
     "TingFi/Mac/Update/UpdateFeedParser.swift": {
       "role": "index",
-      "sha256": "a2df5ecabd42079ea193b54c90aa39848b1c9ed08e020ae1eb9eeb4df5484782",
-      "size": 8574,
-      "normalized_sha256": "a2df5ecabd42079ea193b54c90aa39848b1c9ed08e020ae1eb9eeb4df5484782"
+      "sha256": "017cba715b05f630ba4ac0ad40c5dd28a44bb3461ef78d20b4fbe93edc62d481",
+      "size": 8581,
+      "normalized_sha256": "017cba715b05f630ba4ac0ad40c5dd28a44bb3461ef78d20b4fbe93edc62d481"
     },
     "TingFi/Mac/Update/UpdatePreferences.swift": {
       "role": "index",
-      "sha256": "0374fbe5bfb658b7dfa54bc814e6565ca05d169ce69f27d34b00fa587049d144",
-      "size": 1047,
-      "normalized_sha256": "0374fbe5bfb658b7dfa54bc814e6565ca05d169ce69f27d34b00fa587049d144"
+      "sha256": "642c4cd72bb9a707e0d8cd585bbbf03dfc1a6c021395194c188b0d89f2c9edb4",
+      "size": 1054,
+      "normalized_sha256": "642c4cd72bb9a707e0d8cd585bbbf03dfc1a6c021395194c188b0d89f2c9edb4"
     },
     "TingFi/Mac/Update/UpdateSHA256.swift": {
       "role": "index",
-      "sha256": "8a52ed3236eb4569bccf7f8dfe30e00814746cadaf823ff2a8b0a711d820b9d0",
-      "size": 853,
-      "normalized_sha256": "8a52ed3236eb4569bccf7f8dfe30e00814746cadaf823ff2a8b0a711d820b9d0"
+      "sha256": "0b8f86608a15d949cececb9b5d1e74fe7d9d34d185d9d98c4e3a1e18174f705d",
+      "size": 860,
+      "normalized_sha256": "0b8f86608a15d949cececb9b5d1e74fe7d9d34d185d9d98c4e3a1e18174f705d"
     },
     "TingFi/Mac/Update/UpdateSchedulePolicy.swift": {
       "role": "index",
-      "sha256": "de2278e5bfc070393c0b1a67ff715bd5b1f8b9b56dca53aaf72c736747c5ba0d",
-      "size": 1120,
-      "normalized_sha256": "de2278e5bfc070393c0b1a67ff715bd5b1f8b9b56dca53aaf72c736747c5ba0d"
+      "sha256": "2abdda354615e9f2a15fe935130cb73dfa6d9cabef242ee6fe7605dcf698cfd3",
+      "size": 1127,
+      "normalized_sha256": "2abdda354615e9f2a15fe935130cb73dfa6d9cabef242ee6fe7605dcf698cfd3"
     },
     "TingFi/Mac/Update/UpdateVersion.swift": {
       "role": "index",
-      "sha256": "688c9e55be4f2cf81371623c00bf1ab08165041f944e28328549567cb08b022e",
-      "size": 2518,
-      "normalized_sha256": "688c9e55be4f2cf81371623c00bf1ab08165041f944e28328549567cb08b022e"
+      "sha256": "08872a9bbb9686e83c65c78c51963b5a8f70d1e5646aef2a5156560963742ba4",
+      "size": 2525,
+      "normalized_sha256": "08872a9bbb9686e83c65c78c51963b5a8f70d1e5646aef2a5156560963742ba4"
     },
     "TingFi/Models/AccentStore.swift": {
       "role": "index",
