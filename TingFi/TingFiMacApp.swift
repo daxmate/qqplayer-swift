@@ -304,7 +304,8 @@ struct TingFiMacApp: App {
         Settings {
             // 强调色同主窗：走 `AccentInjector`（在可观察 body 内注入，换色即时生效）。
             AccentInjector {
-                MacSettingsView()
+                // 检查更新动作在此注入（视图文件不直连 `SparkleUpdater.shared`，守视图单例棘轮）。
+                MacSettingsView(checkForUpdates: { SparkleUpdater.shared.checkForUpdates() })
                     // 设置窗独立场景：同样按语言重建（分类选中态在 MacSettingsView 内部保留，见其 .id 位置）
                     .environment(\.locale, AppLanguage.locale(forStoredCode: appLanguageRaw))
             }

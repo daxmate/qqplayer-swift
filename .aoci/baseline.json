@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-04T08:09:11Z",
+  "updated_at": "2026-12-04T09:39:03Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -6830,9 +6830,9 @@
     },
     "TingFi/Mac/MacSettingsView.swift": {
       "role": "index",
-      "sha256": "990bba47e8d05c14c66958d02a496cb6095830ec82929d0a2337e3514f10baa5",
-      "size": 23885,
-      "normalized_sha256": "990bba47e8d05c14c66958d02a496cb6095830ec82929d0a2337e3514f10baa5"
+      "sha256": "45e970b9e592451edff6bb3d1b0c37b5b887588358c41d381e9f5ac21903f31c",
+      "size": 24206,
+      "normalized_sha256": "45e970b9e592451edff6bb3d1b0c37b5b887588358c41d381e9f5ac21903f31c"
     },
     "TingFi/Mac/MacSettingsWindowGlass.swift": {
       "role": "index",
@@ -9872,9 +9872,9 @@
     },
     "TingFi/TingFiMacApp.swift": {
       "role": "index",
-      "sha256": "017b6620ce6587dd1a86875e8fa994c44ae95c5df647a66de7d6f0540ecad090",
-      "size": 29050,
-      "normalized_sha256": "017b6620ce6587dd1a86875e8fa994c44ae95c5df647a66de7d6f0540ecad090"
+      "sha256": "93026fb07ede21de268e12d019382fc62217112d4c5a521dc322d640b6cd4d9f",
+      "size": 29238,
+      "normalized_sha256": "93026fb07ede21de268e12d019382fc62217112d4c5a521dc322d640b6cd4d9f"
     },
     "TingFi/ViewModels/TutorialViewModel.swift": {
       "role": "index",

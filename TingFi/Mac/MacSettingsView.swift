@@ -27,6 +27,8 @@ struct MacSettingsView: View {
     /// 当前短暂高亮的锚点 id（约 1.5s 后自动熄灭；环境值注入给 .settingsAnchor）
     @State private var highlightedID: String?
     @State private var highlightTask: Task<Void, Never>?
+    /// 检查更新入口：组合根注入，视图不直连 `SparkleUpdater.shared`（视图单例棘轮只减不增）。
+    var checkForUpdates: () -> Void = {}
 
     var body: some View {
         // 左侧分类导航 + 右侧内容区（web 版布局；分类多了比顶部 tab 更合理）
@@ -83,7 +85,7 @@ struct MacSettingsView: View {
                     case .notifications:
                         MacNotificationSettingsView()
                     case .about:
-                        MacAboutSettingsView()
+                        MacAboutSettingsView(checkForUpdates: checkForUpdates)
                     }
                 }
                 // 语言热切换：只重建右侧内容区（左侧分类选中态保留），并同步日期/数字 Locale
@@ -470,6 +472,9 @@ private struct MacAppearanceSettingsView: View {
 
 /// 关于分类：版本 / 检查更新 / 应用名 / GitHub。
 private struct MacAboutSettingsView: View {
+    /// 同 `MacSettingsView`：检查更新动作由上层透传，不在视图文件直连单例。
+    var checkForUpdates: () -> Void = {}
+
     var body: some View {
         Form {
             Section(Localized.information) {
@@ -484,7 +489,7 @@ private struct MacAboutSettingsView: View {
                 HStack(spacing: DesignTokens.space8) {
                     // 更新入口交 Sparkle 标准更新窗（进度/结果都在它自己的窗口里）。
                     Button("update.check_now".localized) {
-                        SparkleUpdater.shared.checkForUpdates()
+                        checkForUpdates()
                     }
                     .controlSize(.small)
                     Spacer(minLength: DesignTokens.space8)
