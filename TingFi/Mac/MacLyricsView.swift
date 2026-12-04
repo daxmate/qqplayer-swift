@@ -261,14 +261,15 @@ struct MacLyricsView: View {
                         .font(.system(size: DesignTokens.font14, weight: .semibold))
                         // 显式中性色：borderless Menu 的 label 会被系统按 tint（默认强调色）重染，
                         // 只在 Menu 上盖 .foregroundColor 不生效 → 两处都要给。
-                        // 不可用时两处都降到 40% 不透明度（明显置灰）。
-                        .foregroundStyle(alignIconColor)
+                        .foregroundStyle(.secondary)
                 }
                 .menuStyle(.borderlessButton)
                 .menuIndicator(.hidden)
                 .fixedSize()
                 .foregroundColor(.secondary)
-                .tint(alignIconColor)
+                .tint(Color.secondary)
+                // 不可用时整个 Menu 40% 不透明度，但仍保持中性色，不使用强调色。
+                .opacity(alignTimelineUnavailableReason == nil ? 1 : 0.4)
                 .help(alignTimelineUnavailableReason ?? "lyrics.align.action".localized)
             }
             // 无关闭按钮：歌词常驻显示（2026-09-02 用户拍板：歌词是本 APP 第一重要功能）
@@ -283,11 +284,6 @@ struct MacLyricsView: View {
         guard hasAlignedTimeline else { return "waveform.badge.magnifyingglass" }
         if #available(macOS 15.1, *) { return "waveform.badge.checkmark" }
         return "waveform"
-    }
-
-    /// 对齐入口图标色：可用 = secondary；不可用 = secondary 的 40%（明显置灰）。
-    private var alignIconColor: Color {
-        alignTimelineUnavailableReason == nil ? .secondary : .secondary.opacity(0.4)
     }
 
     // MARK: - Content
