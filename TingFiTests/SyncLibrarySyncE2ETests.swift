@@ -19,6 +19,12 @@ import GRDB
 import Testing
 
 @testable import TingFi
+/// 下载方向「纯快照」夹具：本端（Mac）一首都没有（显式路径一律查不到）。
+private struct EmptySnapshotFacts: SyncCollectionFactsProviding {
+    func tracks(inPlaylist playlistID: String) -> [SyncCollectionTrackFact]? { nil }
+    func track(atRelativePath relativePath: String) -> SyncCollectionTrackFact? { nil }
+    func hasLyrics(atWirePath wirePath: String) -> Bool { false }
+}
 // MARK: - 落盘 spy（入库入口断言用）
 
 private final class SyncSinkSpy: SyncLibrarySyncSink, @unchecked Sendable {
@@ -470,6 +476,102 @@ struct SyncLibrarySyncE2ETests {
         #expect(FileManager.default.fileExists(atPath: landed.path))
         #expect(sink.indexed == [landed.path])
         _ = responder
+    }
+
+    // MARK: ⑥ 下载方向「智能歌单快照」整组（2026-12-04）
+
+    /// 有界轮询（宽松上限；断言的是契约，不是耗时）。
+    private func waitUntil(limit: TimeInterval = 60, _ condition: () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(limit)
+        while Date() < deadline {
+            if condition() { return true }
+            Thread.sleep(forTimeInterval: 0.05)
+        }
+        return condition()
+    }
+
+    @Test("★端到端（下载）：选择集只有智能歌单快照 → 对端 2 首全部拉回、unresolvedCount = 0")
+    func downloadsSmartSnapshotOnlySelection() throws {
+        let fixture = SessionFixture.pairedHandshake()
+        let deviceRoot = try makeTempRoot("snap-src")
+        let macRoot = try makeTempRoot("snap-dst")
+        // 用户实测的两首（设备侧真实存在；Mac 侧一首都没有）
+        let pathA = "郑中基 - 无赖.mp3"
+        let pathB = "瓦依那 & 任素汐 - 大梦(live).mp3"
+        let payloadA = silentData(0xD1, count: 120_000)
+        let payloadB = silentData(0xD2, count: 90_000)
+        try writeFile(pathA, in: deviceRoot, data: payloadA)
+        try writeFile(pathB, in: deviceRoot, data: payloadB)
+        // 对端还有其他文件（不在快照里）→ 只记 remoteOnlyIgnored，不得拉
+        try writeFile("Other/无关.mp3", in: deviceRoot, data: silentData(0xD3, count: 1_000))
+
+        let deviceManager = DatabaseManager(dbWriter: try DatabaseQueue())
+        try deviceManager.createTables()
+        // 设备侧 DB 行/哈希与磁盘字节自洽（manifest 身份键 × 传输校验）
+        for (path, data) in [(pathA, payloadA), (pathB, payloadB)] {
+            try deviceManager.upsertTrack(
+                Track(
+                    stableId: "dev-\(path.hashValue)",
+                    title: path,
+                    path: deviceRoot.appendingPathComponent(path).path,
+                    contentHash: SyncFileChecksum.sha256Hex(of: data)
+                )
+            )
+        }
+        let deviceHost = SyncLibraryPassiveHost(
+            libraryRoot: deviceRoot,
+            sink: SyncSinkSpy(),
+            database: deviceManager,
+            lyricsStore: AlignedLyricsStore(directory: try makeTempRoot("snap-device-lyrics")),
+            lyricsMapping: .unresolved
+        )
+        #expect(deviceHost.attach(to: fixture.clientSession))
+
+        let macManager = DatabaseManager(dbWriter: try DatabaseQueue())
+        try macManager.createTables()
+        let macLyrics = AlignedLyricsStore(directory: try makeTempRoot("snap-mac-lyrics"))
+        let descriptor = SyncLocalLibraryDescriptor.live(
+            libraryRoot: macRoot,
+            rootName: "测试 Mac 曲库",
+            database: macManager,
+            lyricsStore: macLyrics,
+            lyricsMapping: .unresolved
+        )
+        let sink = SyncSinkSpy()
+        var configuration = SyncCollectionSyncConfiguration()
+        configuration.peerManifestTimeout = 10
+        let coordinator = SyncCollectionSyncCoordinator(
+            session: fixture.hostSession,
+            descriptor: descriptor,
+            selection: .playlistBundle(
+                playlists: [],
+                smartSnapshots: ["@smart:recentAdded": [pathA, pathB]]
+            ),
+            facts: EmptySnapshotFacts(),
+            configuration: configuration,
+            sink: sink,
+            lyricsStore: macLyrics,
+            lyricsMapping: .unresolved
+        )
+        try coordinator.start(direction: .download)
+
+        #expect(waitUntil { SyncCollectionSyncState.isTerminal(coordinator.state) })
+        #expect(coordinator.state == .done, "期望 done，实际 \(coordinator.state)")
+        let report = coordinator.report
+        // 账目：本端缺的两首 = 真正要拉的两首（不是「尚未指纹，本次跳过」）
+        #expect(report.unresolvedCount == 0)
+        #expect(report.plannedPull == [pathA, pathB].sorted())
+        #expect(Set(report.pulled) == Set([pathA, pathB]))
+        #expect(report.pullFailed.isEmpty)
+        // 对端其他条目只在 remoteOnlyIgnored（不拉、不删）
+        #expect(report.remoteOnlyIgnored == ["Other/无关.mp3"])
+        // 文件确实落在 Mac 曲库根，字节与设备一致
+        for (path, data) in [(pathA, payloadA), (pathB, payloadB)] {
+            let landed = macRoot.appendingPathComponent(path)
+            #expect(FileManager.default.fileExists(atPath: landed.path), "未落位：\(path)")
+            #expect(try SyncFileChecksum.sha256Hex(ofFile: landed) == SyncFileChecksum.sha256Hex(of: data))
+        }
+        #expect(sink.indexed.count == 2)
     }
 
     // MARK: 推送方向夹具

@@ -80,6 +80,16 @@ extension SyncCollectionSelection {
         return SyncFetchRequest.normalize(raw)
     }
 
+    /// 是否「只勾了智能源快照」（bundle 真实歌单为空、快照规范化后非空）。
+    ///
+    /// 下载方向下快照路径即期望集合：对端表达不了 `@smart:*`，只能取全量清单、
+    /// 由本端按这些路径收口（混选 bundle 不适用，保持按真实歌单收口的既有语义）。
+    var isSnapshotOnlyBundle: Bool {
+        guard case let .playlistBundle(playlists, snapshots) = self else { return false }
+        return SyncCollectionSelection.normalizeBundlePlaylistIDs(playlists).isEmpty
+            && !SyncCollectionSelection.normalizeSmartSnapshots(snapshots).isEmpty
+    }
+
     /// **空选择集语义 = 不推不拉**（决策 9：同步集合 = 用户显式选择）。
     /// 注意与 `.all`（全库）**语义相反**，任何调用方都不许把两者混用。
     var isEmptySelection: Bool {

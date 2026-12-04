@@ -1017,7 +1017,7 @@
 "sync_run_result_skipped" = "Al día";
 "sync_run_result_failed" = "Error";
 "sync_run_result_failures_header" = "Elementos fallidos (%d)";
-"sync_run_result_unresolved" = "%d canciones aún no tienen huella y se omitieron.";
+"sync_run_result_unresolved" = "%d canciones no se pudieron identificar y se omitieron.";
 "sync_run_result_empty_selection" = "No se seleccionó nada, así que no se transfirió nada.";
 "sync_run_result_peer_identical" = "Ya todo es idéntico en el otro dispositivo: nada que transferir (%d omitidos):";
 "sync_run_result_no_deletion" = "La sincronización nunca elimina canciones en ninguno de los dispositivos.";

@@ -1021,7 +1021,7 @@
 "sync_run_result_skipped" = "已一致";
 "sync_run_result_failed" = "失败";
 "sync_run_result_failures_header" = "失败项（%d）";
-"sync_run_result_unresolved" = "%d 首尚未指纹，本次跳过。";
+"sync_run_result_unresolved" = "%d 首无法解析，本次跳过。";
 "sync_run_result_empty_selection" = "没有选择任何内容，因此没有传输。";
 "sync_run_result_peer_identical" = "对端已一致，无需传输（跳过 %d 项）：";
 "sync_run_result_no_deletion" = "同步不会删除任何一端的歌曲。";

@@ -701,7 +701,7 @@ struct SyncCollectionBundleTests {
         #expect(emptied.isEmptySelection)
     }
 
-    @Test("方向映射：bundle 上传走本端展开；下载只按真实歌单收口（快照不放大成对端全库）")
+    @Test("方向映射：bundle 上传走本端展开；下载混选按真实歌单收口、纯快照走全库 + 本端展开")
     func bundleDirectionMapping() {
         let bundle = SyncCollectionSelection.playlistBundle(
             playlists: ["rock"],
@@ -709,15 +709,103 @@ struct SyncCollectionBundleTests {
         )
         #expect(SyncExpectedPlanner.source(selection: bundle, direction: .upload) == .expansion)
         #expect(bundle.remoteRequestCollection(for: .upload) == .all)
+        // 混选（真实歌单 + 智能快照）：保持现状——仍按真实歌单收口、期望取对端清单；
+        // 智能快照在混选下载场景后续单独处理（本次不改）。
         #expect(bundle.remoteRequestCollection(for: .download) == .playlists(["rock"]))
-        // 只有快照、没有歌单：下载方向回空歌单集合（fail-closed，绝不放大成全库）
+        #expect(SyncExpectedPlanner.source(selection: bundle, direction: .download) == .remoteManifest)
+        // 只有快照、没有歌单：快照路径就是下载范围（2026-12-04 修复）。
+        // 对端表达不了 @smart:* ，只能取全量清单 + 本端按快照路径收口；
+        // 若仍回空歌单集合 → manifest entries=0 → 一首都不拉（用户实测现象）。
         let snapshotOnly = SyncCollectionSelection.playlistBundle(
             playlists: [],
             smartSnapshots: ["@smart:recentAdded": ["A.flac"]]
         )
-        #expect(snapshotOnly.remoteRequestCollection(for: .download) == .playlists([]))
+        #expect(snapshotOnly.remoteRequestCollection(for: .download) == .all)
         #expect(
-            SyncExpectedPlanner.source(selection: snapshotOnly, direction: .download) == .remoteManifest
+            SyncExpectedPlanner.source(selection: snapshotOnly, direction: .download) == .expansion
         )
+    }
+
+    @Test("下载展开：纯快照 bundle 本端查不到 → path-only 期望条目 + 不记 unresolved")
+    func expandDownloadBundleSnapshotOnlyKeepsUnknownPaths() {
+        // 本端（Mac）没有这两首：下载方向必须把它们当「要拉回来的」，
+        // 而不是按上传方向的「尚未指纹」账目跳过（那正是 0 文件的根因）。
+        let selection = SyncCollectionSelection.playlistBundle(
+            playlists: [],
+            smartSnapshots: [
+                "@smart:recentAdded": ["瓦依那 & 任素汐 - 大梦(live).mp3", "郑中基 - 无赖.mp3"],
+            ]
+        )
+        let expansion = SyncCollectionExpander.expand(
+            selection: selection,
+            facts: MemoryFacts(),
+            direction: .download
+        )
+        #expect(!expansion.isEmptySelection)
+        #expect(expansion.unresolvedCount == 0)
+        #expect(
+            expansion.relativePaths
+                == ["瓦依那 & 任素汐 - 大梦(live).mp3", "郑中基 - 无赖.mp3"].sorted()
+        )
+        // 本端无事实 → 指纹未知，不得伪造（path-only 条目）
+        #expect(expansion.entries.allSatisfy { $0.contentHash == nil })
+        #expect(expansion.songEntryCount == 2)
+    }
+
+    @Test("下载展开：本端已有快照路径 → 仍按曲目事实纳入（含指纹）")
+    func expandDownloadBundleSnapshotOnlyUsesLocalFactsWhenPresent() {
+        var facts = MemoryFacts()
+        facts.trackByPath["Album/one.flac"] = SyncCollectionTrackFact(
+            stableId: "s1",
+            relativePath: "Album/one.flac",
+            contentHash: hashA
+        )
+        let selection = SyncCollectionSelection.playlistBundle(
+            playlists: [],
+            smartSnapshots: ["@smart:recentAdded": ["Album/one.flac", "Album/two.flac"]]
+        )
+        let expansion = SyncCollectionExpander.expand(
+            selection: selection,
+            facts: facts,
+            direction: .download
+        )
+        #expect(expansion.unresolvedCount == 0)
+        #expect(expansion.relativePaths == ["Album/one.flac", "Album/two.flac"])
+        #expect(expansion.entries.first { $0.relativePath == "Album/one.flac" }?.contentHash == hashA)
+        #expect(expansion.entries.first { $0.relativePath == "Album/two.flac" }?.contentHash == nil)
+    }
+
+    @Test("上传展开（回归守卫）：同一纯快照输入本端查不到 → 仍记 unresolved，不产 path-only 条目")
+    func expandUploadBundleSnapshotOnlyStillReportsUnresolved() {
+        let selection = SyncCollectionSelection.playlistBundle(
+            playlists: [],
+            smartSnapshots: ["@smart:recentAdded": ["Album/gone.flac"]]
+        )
+        let expansion = SyncCollectionExpander.expand(
+            selection: selection,
+            facts: MemoryFacts(),
+            direction: .upload
+        )
+        #expect(expansion.unresolvedCount == 1)
+        #expect(expansion.relativePaths.isEmpty)
+        #expect(expansion.unresolved.first?.reason == SyncCollectionUnresolvedReason.unknownPath)
+    }
+
+    @Test("下载展开：显式相对路径本端查不到 → 不再记 unresolved（账目口径修正）")
+    func expandDownloadRelativePathsDoesNotReportUnresolved() {
+        let selection = SyncCollectionSelection.relativePaths(["Album/a.flac", "Album/gone.flac"])
+        let download = SyncCollectionExpander.expand(
+            selection: selection,
+            facts: MemoryFacts(),
+            direction: .download
+        )
+        #expect(download.unresolvedCount == 0)
+        // 上传方向口径不变
+        let upload = SyncCollectionExpander.expand(
+            selection: selection,
+            facts: MemoryFacts(),
+            direction: .upload
+        )
+        #expect(upload.unresolvedCount == 2)
     }
 }

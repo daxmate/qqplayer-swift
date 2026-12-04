@@ -217,11 +217,18 @@ enum SyncCollectionExpander {
     /// - 空选择集 → `isEmptySelection`（不推不拉）
     /// - `.playlists(ids)` → 逐歌单取曲目事实；未知歌单忽略并计入 `unknownPlaylistIDs`
     /// - `.playlistBundle` → 歌单展开 ∪ 智能源快照（同一 `relativePath` 去重，
-    ///   **歌单展开优先**；未知歌单 / 查不到的路径照旧记账）
-    /// - `.relativePaths(paths)` → 逐路径取曲目事实；查不到计入 `unresolved`
+    ///   **歌单展开优先**；未知歌单 / 查不到的路径按方向记账，见 `direction`）
+    /// - `.relativePaths(paths)` → 逐路径取曲目事实；查不到按方向记账（见 `direction`）
+    ///
+    /// - Parameter direction: 传输方向（默认 `.upload` = 改造前行为，逐字不变）。
+    ///   **download 下「本端查不到」不等于「未解析」**——本端没有的路径正是要从对端
+    ///   拉回来的（2026-12-04 修复：纯智能快照下载 manifest entries=0 / 0 文件的根因）。
+    ///   下载下这些路径插入 **path-only 期望条目**（`contentHash = nil`，不伪造指纹），
+    ///   不记 `unresolved`；上传方向查不到仍照旧记 `unresolved`（回归守卫）。
     static func expand(
         selection: SyncCollectionSelection,
-        facts: SyncCollectionFactsProviding
+        facts: SyncCollectionFactsProviding,
+        direction: SyncTransferDirection = .upload
     ) -> SyncCollectionExpansion {
         switch selection {
         case .all:
@@ -277,18 +284,31 @@ enum SyncCollectionExpander {
                     builder.add(track: track, playlistID: playlistID, facts: facts)
                 }
             }
-            // ② 快照路径：按 path 取事实（查不到 = 本端已无此文件 → unresolved，不伪造）
+            // ② 快照路径：按 path 取事实。
+            //    upload：查不到 = 本端已无此文件 → unresolved，不伪造（改造前语义逐字不变）。
+            //    download：本端没有正是**要拉回来的**（快照路径即下载范围）→ 插 path-only
+            //    期望条目（contentHash = nil），不记 unresolved。
+            let isDownload = direction == .download
             for sourceID in snapshots.keys.sorted() {
                 for path in snapshots[sourceID] ?? [] {
                     guard let track = facts.track(atRelativePath: path) else {
-                        builder.unresolved.append(
-                            SyncCollectionUnresolvedTrack(
-                                stableId: "",
-                                relativePath: path,
-                                playlistID: sourceID,
-                                reason: SyncCollectionUnresolvedReason.unknownPath
+                        if isDownload {
+                            builder.insertPathOnly(path: path)
+                        } else {
+                            builder.unresolved.append(
+                                SyncCollectionUnresolvedTrack(
+                                    stableId: "",
+                                    relativePath: path,
+                                    playlistID: sourceID,
+                                    reason: SyncCollectionUnresolvedReason.unknownPath
+                                )
                             )
-                        )
+                        }
+                        continue
+                    }
+                    // 本端有行但缺路径/指纹（download）：仍按快照路径拉，指纹以对端清单为准
+                    if isDownload, !Self.hasUsableIdentity(track) {
+                        builder.insertPathOnly(path: path)
                         continue
                     }
                     builder.add(track: track, playlistID: sourceID, facts: facts)
@@ -301,6 +321,9 @@ enum SyncCollectionExpander {
             guard !paths.isEmpty else {
                 return SyncCollectionExpansion(isEmptySelection: true)
             }
+            // download：显式路径本端查不到 = 本次要拉的（期望集合走 `selectionPaths`），
+            // 只修正账目口径——不再把它们计成「未解析/尚未指纹」。
+            let isDownload = direction == .download
             var builder = Builder()
             for path in paths {
                 // 显式歌词路径：直接作为歌词条目纳入（不经歌曲映射）
@@ -313,7 +336,7 @@ enum SyncCollectionExpander {
                                 isLyrics: true
                             )
                         )
-                    } else {
+                    } else if !isDownload {
                         builder.unresolved.append(
                             SyncCollectionUnresolvedTrack(
                                 stableId: "",
@@ -326,20 +349,33 @@ enum SyncCollectionExpander {
                     continue
                 }
                 guard let track = facts.track(atRelativePath: path) else {
-                    builder.unresolved.append(
-                        SyncCollectionUnresolvedTrack(
-                            stableId: "",
-                            relativePath: path,
-                            playlistID: "",
-                            reason: SyncCollectionUnresolvedReason.unknownPath
+                    if !isDownload {
+                        builder.unresolved.append(
+                            SyncCollectionUnresolvedTrack(
+                                stableId: "",
+                                relativePath: path,
+                                playlistID: "",
+                                reason: SyncCollectionUnresolvedReason.unknownPath
+                            )
                         )
-                    )
+                    }
                     continue
                 }
                 builder.add(track: track, playlistID: "", facts: facts)
             }
             return builder.build()
         }
+    }
+
+    /// 曲目事实是否具备可用身份（相对路径可规范化 + 指纹合法）。
+    /// 不具备时 download 走 path-only 条目（本端行不可用，但快照路径仍要拉）。
+    private static func hasUsableIdentity(_ track: SyncCollectionTrackFact) -> Bool {
+        guard let rawPath = track.relativePath,
+              SyncManifestGenerator.normalizeRelativePath(rawPath) != nil,
+              let hash = track.contentHash,
+              SyncLyricsNamespace.isValidContentHash(hash)
+        else { return false }
+        return true
     }
 
     // MARK: 内部累加器
@@ -395,6 +431,22 @@ enum SyncCollectionExpander {
                     )
                 )
             }
+        }
+
+        /// 插入一条 **path-only** 期望条目（`contentHash = nil`）：download 下本端查不到的
+        /// 路径仍要拉（指纹以对端清单为准），不能按上传口径记 unresolved，也不得伪造指纹。
+        mutating func insertPathOnly(path: String) {
+            guard let normalized = SyncManifestGenerator.normalizeRelativePath(path) else { return }
+            let isLyrics = SyncLyricsNamespace.isLyricsPath(normalized)
+            insert(
+                SyncCollectionExpectation(
+                    relativePath: normalized,
+                    contentHash: isLyrics
+                        ? SyncLyricsNamespace.songContentHash(fromWirePath: normalized)
+                        : nil,
+                    isLyrics: isLyrics
+                )
+            )
         }
 
         /// 插入一条期望条目（同路径 first wins）。
@@ -456,8 +508,15 @@ extension SyncCollectionSelection {
         case let (.playlists(raw), .download):
             return .playlists(SyncCollectionSelection.normalizePlaylistIDs(raw))
         case let (.playlistBundle(rawPlaylists, _), .download):
-            // 快照是**本端**（上传侧）口径，对端表达不了 → 只按真实歌单收口；
-            // 歌单为空时回空集合（fail-closed：绝不因为表达不了就放大成全库）。
+            // 只勾了智能源快照（真实歌单为空）：快照路径就是下载范围。对端表达不了
+            // `@smart:*`（manifest 过滤器只认歌单/stableId），只能取全量清单、由本端
+            // 按快照路径收口——否则回空歌单集合 → manifest entries=0 → 一首都不拉
+            // （2026-12-04 用户实测：20 首本机缺的歌全部「尚未指纹」跳过）。
+            if self.isSnapshotOnlyBundle {
+                return .all
+            }
+            // 混选（真实歌单 + 智能快照）保持现状：只按真实歌单收口；智能快照在混选
+            // 下载场景后续单独处理（本次不改，fail-closed，绝不放大成全库）。
             return .playlists(SyncCollectionSelection.normalizeBundlePlaylistIDs(rawPlaylists))
         case (.playlists, .upload), (.playlistBundle, .upload), (.relativePaths, _):
             return .all
@@ -491,8 +550,13 @@ enum SyncExpectedPlanner {
             return .localManifest
         case (.playlists, .upload), (.playlistBundle, .upload), (.relativePaths, .upload):
             return .expansion
-        case (.all, .download), (.playlists, .download), (.playlistBundle, .download):
+        case (.all, .download), (.playlists, .download):
             return .remoteManifest
+        case (.playlistBundle, .download):
+            // 纯快照 bundle：期望集合 = 快照路径并集（本端展开的 path-only 条目），
+            // 不能等对端清单（对端只能回全量，会把范围放大成整库）。
+            // 混选 bundle 保持现状：期望 = 对端已按真实歌单收口的清单。
+            return selection.isSnapshotOnlyBundle ? .expansion : .remoteManifest
         case (.relativePaths, .download):
             return .selectionPaths
         }

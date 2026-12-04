@@ -195,7 +195,13 @@ final class SyncCollectionSyncCoordinator: @unchecked Sendable {
         }
         lock.unlock()
 
-        let expansion = SyncCollectionExpander.expand(selection: selection, facts: facts)
+        // 方向敏感：download 下本端查不到的快照/显式路径 = 要拉的（插 path-only 条目），
+        // 不按上传口径记 unresolved（2026-12-04 修复：纯智能快照下载 0 文件）。
+        let expansion = SyncCollectionExpander.expand(
+            selection: selection,
+            facts: facts,
+            direction: direction
+        )
         lock.lock()
         directionValue = direction
         expansionValue = expansion

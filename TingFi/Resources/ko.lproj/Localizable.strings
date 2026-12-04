@@ -1017,7 +1017,7 @@
 "sync_run_result_skipped" = "최신 상태";
 "sync_run_result_failed" = "실패";
 "sync_run_result_failures_header" = "실패한 항목(%d)";
-"sync_run_result_unresolved" = "%d곡은 아직 지문이 없어 건너뛰었습니다.";
+"sync_run_result_unresolved" = "%d곡을 확인할 수 없어 건너뛰었습니다.";
 "sync_run_result_empty_selection" = "아무것도 선택하지 않아 아무것도 전송되지 않았습니다.";
 "sync_run_result_peer_identical" = "다른 기기와 이미 동일합니다 — 전송할 항목이 없습니다(%d개 건너뜀):";
 "sync_run_result_no_deletion" = "동기화는 어느 기기에서도 곡을 삭제하지 않습니다.";

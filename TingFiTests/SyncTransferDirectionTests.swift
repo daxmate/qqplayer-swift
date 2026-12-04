@@ -49,6 +49,23 @@ struct SyncRemoteRequestCollectionTests {
         )
     }
 
+    @Test("download + 纯智能快照 bundle → .all（对端表达不了快照）；混选 → 仍按真实歌单收口")
+    func downloadSnapshotOnlyBundleRequestsAll() {
+        let snapshotOnly = SyncCollectionSelection.playlistBundle(
+            playlists: [],
+            smartSnapshots: ["@smart:recentAdded": ["Album/a.flac", "Album/b.flac"]]
+        )
+        #expect(snapshotOnly.remoteRequestCollection(for: .download) == .all)
+        #expect(snapshotOnly.remoteRequestCollection(for: .upload) == .all)
+
+        // 混选下载保持现状：真实歌单收口（快照本次不参与混选下载）
+        let mixed = SyncCollectionSelection.playlistBundle(
+            playlists: ["rock"],
+            smartSnapshots: ["@smart:recentAdded": ["Album/a.flac"]]
+        )
+        #expect(mixed.remoteRequestCollection(for: .download) == .playlists(["rock"]))
+    }
+
     @Test("download + 空/非法歌单 → 空集合（绝不把空选择集升成全库）")
     func downloadEmptyPlaylistsStaysEmpty() {
         let empty = SyncCollectionSelection.playlists([]).remoteRequestCollection(for: .download)
@@ -147,13 +164,14 @@ struct SyncExpectedPlannerTests {
 
     @Test("download × .relativePaths：期望 = 选择集本身（本端展开查不到的歌正是要拉的）")
     func downloadRelativePathsUsesSelection() {
-        // 本端展开对这两条都查不到 → expansion.entries 为空（unresolved），但仍要拉
+        // 本端对这两条都查不到 → 不是「未解析跳过」，正是本次要拉的路径（账目不再记 unresolved）
         let expansion = SyncCollectionExpander.expand(
             selection: .relativePaths(["Album/peer-only.flac", "Album/same.flac"]),
-            facts: MemoryNoFacts()
+            facts: MemoryNoFacts(),
+            direction: .download
         )
         #expect(expansion.relativePaths.isEmpty)
-        #expect(expansion.unresolvedCount == 2)
+        #expect(expansion.unresolvedCount == 0)
 
         let expected = SyncExpectedPlanner.expected(
             selection: .relativePaths(["Album/peer-only.flac", "Album/same.flac"]),
@@ -169,6 +187,38 @@ struct SyncExpectedPlannerTests {
         )
         #expect(diff.toPull == ["Album/peer-only.flac"])
         #expect(diff.unchanged == ["Album/same.flac"])
+    }
+
+    @Test("download × 纯快照 bundle：期望 = 快照路径并集（去重/升序），本端缺的全部 toPull")
+    func downloadSnapshotOnlyUsesExpansion() {
+        let selection = SyncCollectionSelection.playlistBundle(
+            playlists: [],
+            smartSnapshots: [
+                "@smart:recentAdded": ["Album/b.flac", "Album/a.flac"],
+                "@smart:recentlyPlayed": ["Album/a.flac", "Album/c.flac"],
+            ]
+        )
+        #expect(SyncExpectedPlanner.source(selection: selection, direction: .download) == .expansion)
+
+        let expansion = SyncCollectionExpander.expand(
+            selection: selection,
+            facts: MemoryNoFacts(),
+            direction: .download
+        )
+        #expect(expansion.unresolvedCount == 0, "下载下本端查不到 = 要拉的，不是未解析")
+
+        let remote = [entry("Album/a.flac", hash: hashB), entry("Album/b.flac", hash: hashA), entry("Album/c.flac", hash: hashLocal)]
+        let expected = SyncExpectedPlanner.expected(
+            selection: selection,
+            direction: .download,
+            expansion: expansion,
+            localManifest: [],
+            remoteManifest: remote
+        )
+        #expect(expected == ["Album/a.flac", "Album/b.flac", "Album/c.flac"])
+
+        let diff = SyncCollectionDiffPlanner.plan(expected: expected, local: [], remote: remote, direction: .download)
+        #expect(diff.toPull == ["Album/a.flac", "Album/b.flac", "Album/c.flac"])
     }
 
     @Test("expected 去重 + 升序（确定性）")

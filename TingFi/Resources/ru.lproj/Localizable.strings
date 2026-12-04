@@ -1012,7 +1012,7 @@
 "sync_run_result_skipped" = "Актуально";
 "sync_run_result_failed" = "Ошибки";
 "sync_run_result_failures_header" = "Неудачные элементы (%d)";
-"sync_run_result_unresolved" = "%d песен ещё без отпечатка — пропущены.";
+"sync_run_result_unresolved" = "%d песен не удалось определить — пропущены.";
 "sync_run_result_empty_selection" = "Ничего не выбрано, передача не выполнялась.";
 "sync_run_result_peer_identical" = "На другом устройстве уже всё совпадает — передавать нечего (пропущено: %d):";
 "sync_run_result_no_deletion" = "Синхронизация никогда не удаляет песни ни на одном устройстве.";

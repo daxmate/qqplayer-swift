@@ -1017,7 +1017,7 @@
 "sync_run_result_skipped" = "最新の状態です";
 "sync_run_result_failed" = "失敗";
 "sync_run_result_failures_header" = "失敗した項目（%d）";
-"sync_run_result_unresolved" = "%d曲はまだフィンガープリントがなく、スキップされました。";
+"sync_run_result_unresolved" = "%d曲を特定できず、スキップしました。";
 "sync_run_result_empty_selection" = "何も選択されていないため、何も転送されませんでした。";
 "sync_run_result_peer_identical" = "他のデバイスとすでに同一です — 転送するものはありません（%d件スキップ）：";
 "sync_run_result_no_deletion" = "同期はどちらのデバイスからも曲を削除しません。";
