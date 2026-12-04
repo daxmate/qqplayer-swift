@@ -43,10 +43,20 @@ struct SyncResultConclusionSegment: Equatable, Sendable {
         case failure
     }
 
-    /// 行文案 key（**复用既有行文案**，不新增汇总文案）。
+    /// 行文案 key（**复用既有行文案**，不新增汇总文案）；保留为语义标识。
     var labelKey: String
     var count: Int
     var severity: Severity
+    /// 可选「带单位」整句格式 key（含 %d）：非 nil 时界面整句渲染，不再拆「标签 + 数字」。
+    /// 目前只有数据同步结论的已应用 / 挂起两段使用（2026-12-04）；其余保持 nil。
+    var formatKey: String?
+
+    init(labelKey: String, count: Int, severity: Severity, formatKey: String? = nil) {
+        self.labelKey = labelKey
+        self.count = count
+        self.severity = severity
+        self.formatKey = formatKey
+    }
 }
 
 /// 结果区的**结论行**（2026-09-25「结果区默认折叠」）：折叠态下**唯一常显**的内容。
@@ -68,6 +78,8 @@ struct SyncResultConclusionLine: Equatable, Sendable {
     var lastRunAt: Date?
     /// 跨设备回显时的设备名（同设备分桶 / 本次运行 = nil）。
     var lastRunPeerName: String?
+    /// 段与段之间是否插入「·」分隔（只有数据同步结论行开启；文件同步保持原样）。
+    var usesDotSeparator: Bool = false
 }
 
 /// 账目 → 面板行的**唯一投影**（两端面板共用；纯逻辑、零 IO、可单测）。
@@ -381,19 +393,38 @@ enum SyncEntityOutcomeDisclosure {
         return line
     }
 
+    /// 数据同步结论的「带单位」整句 key（2026-12-04）：只有已应用 / 挂起两段使用，
+    /// 其余结果类别保持「标签 + 数字」。例：`已应用 23 条 · 10 条等待歌曲到位`。
+    static let dataAppliedFormatKey = "sync_run_data_conclusion_applied"
+    static let dataPendingFormatKey = "sync_run_data_conclusion_pending"
+
+    /// 结果类别 → 数据结论的整句格式 key（无 = 保持「标签 + 数字」）。
+    /// `switch` 无 `default`：新增结果类别必须在这里表态。
+    static func dataConclusionFormatKey(_ outcome: SyncRowOutcome) -> String? {
+        switch outcome {
+        case .applied: return dataAppliedFormatKey
+        case .suspended: return dataPendingFormatKey
+        case .unresolved, .applyFailed, .ambiguousIdentity, .skippedMissingParent,
+             .futureTimestamp, .unsupported, .missingIdentity, .outbound, .ignoredDelete:
+            return nil
+        }
+    }
+
     /// 数据同步（Mac F 结果区）结论行。
     static func dataConclusion(_ report: SyncDataSyncReport) -> SyncResultConclusionLine {
         var line = SyncResultConclusionLine()
         // 未收尾 = 没有结论（界面显示「还没有同步过播放数据」）。
         guard report.isFinished else { return line }
         line.hasDetail = true
+        line.usesDotSeparator = true
         line.segments = conclusionOrder.compactMap { outcome in
             let count = report.tally.count(for: outcome)
             guard count > 0 else { return nil }
             return SyncResultConclusionSegment(
                 labelKey: outcomeLabelKey(outcome),
                 count: count,
-                severity: conclusionSeverity(outcome)
+                severity: conclusionSeverity(outcome),
+                formatKey: dataConclusionFormatKey(outcome)
             )
         }
         if line.segments.isEmpty {

@@ -274,20 +274,51 @@ struct SyncDeviceListModelTests {
         // 选了离线的 A（连上的却是 B）→ 「同步数据」也不可开始（不能默默打到 B）
         let mismatched = SyncDeviceTargetSelection(peerID: aID).status(in: rows)
         #expect(
-            mismatched.dataSyncAvailability(isConnected: true, hasSession: true, isRunning: false)
-                == .targetOffline
+            mismatched.dataSyncAvailability(
+                isConnected: true, hasSession: true, isRunning: false, isOtherRunInProgress: false
+            ) == .targetOffline
         )
         // 目标在线 + 连接 + 会话 → 可开始；运行中 → alreadyRunning
         let online = SyncDeviceTargetSelection(peerID: bID).status(in: rows)
-        #expect(online.dataSyncAvailability(isConnected: true, hasSession: true, isRunning: false) == .ready)
         #expect(
-            online.dataSyncAvailability(isConnected: true, hasSession: true, isRunning: true)
-                == .alreadyRunning
+            online.dataSyncAvailability(
+                isConnected: true, hasSession: true, isRunning: false, isOtherRunInProgress: false
+            ) == .ready
+        )
+        #expect(
+            online.dataSyncAvailability(
+                isConnected: true, hasSession: true, isRunning: true, isOtherRunInProgress: false
+            ) == .alreadyRunning
         )
         // 未连接/无会话 → 沿用既有「未连接」文案分支
         #expect(
-            online.dataSyncAvailability(isConnected: false, hasSession: false, isRunning: false)
-                == .notConnected
+            online.dataSyncAvailability(
+                isConnected: false, hasSession: false, isRunning: false, isOtherRunInProgress: false
+            ) == .notConnected
+        )
+    }
+
+    /// 2026-12-04：自动同步占门时，手动入口必须返回新档（可见置灰 + 解释），不再静默。
+    @Test("同步数据闸门：另一轮（自动/手动）占门 → anotherDataRunInProgress，canStart = false")
+    func anotherRunBlocksDataSync() {
+        let bID = Self.makeID(32)
+        let rows = SyncDeviceListModel.rows(
+            in: [Self.device(peerID: bID, displayName: "iPhone B")],
+            onlinePeerID: bID
+        )
+        let online = SyncDeviceTargetSelection(peerID: bID).status(in: rows)
+
+        let blocked = online.dataSyncAvailability(
+            isConnected: true, hasSession: true, isRunning: false, isOtherRunInProgress: true
+        )
+        #expect(blocked == .anotherDataRunInProgress)
+        #expect(!blocked.canStart)
+
+        // 本 VM 在跑优先于「其他一轮」：仍是 alreadyRunning（语义不重叠）。
+        #expect(
+            online.dataSyncAvailability(
+                isConnected: true, hasSession: true, isRunning: true, isOtherRunInProgress: true
+            ) == .alreadyRunning
         )
     }
 }

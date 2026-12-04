@@ -1078,6 +1078,10 @@
 "sync_run_data_disconnected" = "The device disconnected, so the data sync stopped.";
 "sync_run_data_reason_not_connected" = "Connect your iPhone first (Settings → Sync).";
 "sync_run_data_reason_already_running" = "A data sync is already running.";
+"sync_run_data_reason_auto_running" = "Playback data is syncing automatically. Try again when it finishes.";
+"sync_run_data_conclusion_applied" = "Applied %d items";
+"sync_run_data_conclusion_pending" = "%d waiting for songs to arrive";
+"sync_run_data_bar_last_run_prefix" = "Last sync:";
 "sync_run_data_reset_button" = "Re-sync from scratch (reset cursors)";
 "sync_run_data_reset_help" = "Reset how far playback data has synced with this device, so the next run starts over";
 "sync_run_data_reset_confirm_title" = "Re-sync from scratch?";

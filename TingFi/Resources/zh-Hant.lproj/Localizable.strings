@@ -1403,6 +1403,10 @@
 "sync_run_data_disconnected" = "裝置已中斷連線，資料同步已停止。";
 "sync_run_data_reason_not_connected" = "請先連接 iPhone（設定 → 同步）。";
 "sync_run_data_reason_already_running" = "正在同步資料，請稍候。";
+"sync_run_data_reason_auto_running" = "正在自動同步播放資料，完成後再試。";
+"sync_run_data_conclusion_applied" = "已套用 %d 條";
+"sync_run_data_conclusion_pending" = "%d 條等待歌曲到位";
+"sync_run_data_bar_last_run_prefix" = "上次同步：";
 "sync_run_data_reset_button" = "重新對帳（重置游標）";
 "sync_run_data_reset_help" = "重置與本機的同步進度，下次「同步資料」從頭重新對齊";
 "sync_run_data_reset_confirm_title" = "確定要重新對帳？";

@@ -37,6 +37,17 @@ extension MacSyncRunSection {
     /// 目标状态行设备页已有），失败原因由本底栏显示。
     @ViewBuilder
     var syncActionBar: some View {
+        switch flow {
+        case .tracks:
+            tracksActionBar
+        case .data:
+            dataActionBar
+        }
+    }
+
+    /// 传歌流底栏（原实现逐字保留：选择摘要 / 进度 / 失败原因 / 开始取消）。
+    @ViewBuilder
+    private var tracksActionBar: some View {
         VStack(spacing: DesignTokens.space0) {
             Divider()
             // 忙时底栏兼作状态栏：进度条只在进行中出现（空闲态底栏与 P0 完全一致）。
@@ -109,6 +120,71 @@ extension MacSyncRunSection {
         .background(glassChromeLetsBackgroundThrough ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.bar))
     }
 
+    /// 播放数据流底栏（2026-12-04，用户拍板）：只显示播放数据同步状态，**不渲染**
+    /// 传歌的选择摘要与「开始同步 / 取消」——数据页自己的动作按钮在 `SyncDataPane` 里。
+    /// 状态优先级 / 文案 key 全在 `SyncDataBarPresenter`（纯逻辑，可单测），本视图只渲染。
+    private var dataActionBar: some View {
+        let status = dataBarStatus
+        return VStack(spacing: DesignTokens.space0) {
+            Divider()
+            HStack(alignment: .center, spacing: DesignTokens.space12) {
+                VStack(alignment: .leading, spacing: DesignTokens.space2) {
+                    dataBarContent(status)
+                }
+                Spacer(minLength: DesignTokens.space8)
+            }
+            .padding(.horizontal, DesignTokens.space20)
+            .padding(.vertical, DesignTokens.space12)
+        }
+        // 与传歌底栏同一让路判据（玻璃生效时不画底，分隔线保留）。
+        .background(glassChromeLetsBackgroundThrough ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.bar))
+    }
+
+    /// 数据页底栏状态（投影 `SyncDataBarPresenter`；结论行与 E 结果区同一投影）。
+    private var dataBarStatus: SyncDataBarStatus {
+        SyncDataBarPresenter.status(SyncDataBarFacts(
+            isOtherRunInProgress: dataModel.isOtherRunInProgress,
+            isRunning: dataModel.isRunning,
+            waitingText: dataModel.waitingText,
+            phase: dataModel.phase,
+            errorMessage: dataModel.errorMessage,
+            isFinished: dataModel.report.isFinished
+        ))
+    }
+
+    /// 数据页底栏内容（一档一渲染；不写优先级判断）。
+    @ViewBuilder
+    private func dataBarContent(_ status: SyncDataBarStatus) -> some View {
+        switch status.kind {
+        case .autoRunning, .never:
+            if let key = status.textKey {
+                Text(key.localized)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        case .running:
+            Text(status.text ?? status.textKey?.localized ?? "")
+                .font(.callout)
+                .fontWeight(.medium)
+                .fixedSize(horizontal: false, vertical: true)
+        case .failed:
+            // 与数据 Pane 同口径：用户取消 / 掉线中断用次要色，其余红色。
+            Text(status.text ?? "")
+                .font(.caption)
+                .foregroundStyle(dataModel.isInterrupted ? Color.secondary : Color.red)
+                .fixedSize(horizontal: false, vertical: true)
+        case .lastRun:
+            // 与 E 结果区**同一投影**（数字不在这里算）。
+            VStack(alignment: .leading, spacing: DesignTokens.space2) {
+                Text("sync_run_data_bar_last_run_prefix".localized)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                SyncConclusionLine(line: SyncEntityOutcomeDisclosure.dataConclusion(dataModel.report))
+            }
+        }
+    }
+
     /// 底栏摘要文案：空选择用既有「请先选择…」键，其余三态复用 `selectionTotalText`
     /// （全曲库 / 歌单 / 单曲），数字与字节格式化均来自 `content.selectionSummary`。
     private var actionBarSummaryText: String {
@@ -164,6 +240,9 @@ extension MacSyncRunSection {
             // 禁用按钮**永远有解释**。正常跑起来时渲染的是取消键（`phase.isBusy`），
             // 该分支只在「非 busy 却被判定为正在运行」的病态态下可见（防御性文案）。
             return "sync_run_reason_already_running".localized
+        case .anotherDataRunInProgress:
+            // 该 case 只由数据同步闸门产生，传歌侧不会命中；给同一句合理文案而不是静默。
+            return "sync_run_data_reason_auto_running".localized
         case .notPaired:
             return "sync_run_reason_not_paired".localized
         case .notConnected:
@@ -378,15 +457,28 @@ struct SyncConclusionLine: View {
                 .fixedSize(horizontal: false, vertical: true)
         } else {
             HStack(alignment: .firstTextBaseline, spacing: DesignTokens.space12) {
-                ForEach(Array(line.segments.enumerated()), id: \.offset) { _, segment in
-                    HStack(alignment: .firstTextBaseline, spacing: DesignTokens.space4) {
-                        Text(segment.labelKey.localized)
+                ForEach(Array(line.segments.enumerated()), id: \.offset) { index, segment in
+                    if index > 0, line.usesDotSeparator {
+                        Text("·")
                             .font(.callout)
                             .foregroundStyle(.secondary)
-                        Text("\(segment.count)")
+                    }
+                    if let formatKey = segment.formatKey {
+                        // 带单位整句（如「已应用 23 条」）：一段一个 Text，仍按 severity 上色。
+                        Text(formatKey.localized(with: segment.count))
                             .font(.callout)
                             .fontWeight(.semibold)
                             .foregroundStyle(conclusionColor(segment.severity))
+                    } else {
+                        HStack(alignment: .firstTextBaseline, spacing: DesignTokens.space4) {
+                            Text(segment.labelKey.localized)
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                            Text("\(segment.count)")
+                                .font(.callout)
+                                .fontWeight(.semibold)
+                                .foregroundStyle(conclusionColor(segment.severity))
+                        }
                     }
                 }
                 Spacer(minLength: DesignTokens.space0)

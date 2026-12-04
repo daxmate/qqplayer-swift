@@ -128,6 +128,13 @@ struct SyncDataPane: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            // 竞态兜底（2026-12-04）：可用性判定刚 ready、动作点却被自动轮抢先占门。
+            // 不许静默丢弃——与上面禁用原因同一位置可见。
+            if let blocked = dataModel.externalRunBlockedMessage {
+                Text(blocked)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
 
             // 装配自检（L5，INV-16 后半句）：缺口 > 0 才显示一行；缺口 = 0 = 空态。
             // 判定全在 `SyncWiringSelfCheckPresenter`（纯逻辑），View 不写判断。

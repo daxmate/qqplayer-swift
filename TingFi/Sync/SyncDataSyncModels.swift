@@ -19,6 +19,7 @@
 //  （并行线 M3-1 正在改 Track 模型）。
 //
 
+import Combine
 import Foundation
 @preconcurrency import GRDB
 
@@ -260,18 +261,27 @@ enum SyncDataAutoRunDecision {
 final class SyncDataRunGate {
     static let shared = SyncDataRunGate()
     private var isBusy = false
+    /// 持有状态的可观察镜像（2026-12-04）：自动轮占门时手动入口必须能**看见**被挡，
+    /// 不能再静默丢弃。语义仍以 `isBusy` 为准，本 subject 只做发布。
+    private let isHeldSubject = CurrentValueSubject<Bool, Never>(false)
 
     private init() {}
+
+    /// 持有状态变化（当前值会立即发出，订阅方无需额外读 `isHeld`）。
+    var isHeldPublisher: AnyPublisher<Bool, Never> { isHeldSubject.eraseToAnyPublisher() }
 
     /// 取门；已被占用 = false。
     func acquire() -> Bool {
         guard !isBusy else { return false }
         isBusy = true
+        isHeldSubject.send(true)
         return true
     }
 
     func release() {
+        guard isBusy else { return }
         isBusy = false
+        isHeldSubject.send(false)
     }
 
     /// 当前是否有一轮在跑（诊断/测试读）。
@@ -280,5 +290,6 @@ final class SyncDataRunGate {
     /// 测试用：清掉（避免用例之间相互影响）。
     func resetForTesting() {
         isBusy = false
+        isHeldSubject.send(false)
     }
 }

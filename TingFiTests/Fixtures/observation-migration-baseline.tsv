@@ -71,7 +71,7 @@
 
 TingFi/Mac/MacSyncContentModel.swift	@Published	14
 TingFi/Mac/MacSyncContentModel.swift	ObservableObject	1
-TingFi/Mac/MacSyncDataViewModel.swift	@Published	5
+TingFi/Mac/MacSyncDataViewModel.swift	@Published	7
 TingFi/Mac/MacSyncDataViewModel.swift	ObservableObject	1
 TingFi/Mac/MacSyncRunViewModel.swift	@Published	8
 TingFi/Mac/MacSyncRunViewModel.swift	ObservableObject	1

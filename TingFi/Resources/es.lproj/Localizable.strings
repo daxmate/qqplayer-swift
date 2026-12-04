@@ -1078,6 +1078,10 @@
 "sync_run_data_disconnected" = "El dispositivo se desconectó, así que la sincronización de datos se detuvo.";
 "sync_run_data_reason_not_connected" = "Conecta tu iPhone primero (Ajustes → Sincronización).";
 "sync_run_data_reason_already_running" = "Ya hay una sincronización de datos en curso.";
+"sync_run_data_reason_auto_running" = "Los datos de reproducción se están sincronizando automáticamente. Inténtalo de nuevo cuando termine.";
+"sync_run_data_conclusion_applied" = "Se aplicaron %d elementos";
+"sync_run_data_conclusion_pending" = "%d esperando a que lleguen las canciones";
+"sync_run_data_bar_last_run_prefix" = "Última sincronización:";
 "sync_run_data_reset_button" = "Volver a sincronizar desde cero (restablecer cursores)";
 "sync_run_data_reset_help" = "Restablece hasta dónde se han sincronizado los datos de reproducción con este dispositivo, para que la próxima ejecución empiece de nuevo";
 "sync_run_data_reset_confirm_title" = "¿Volver a sincronizar desde cero?";

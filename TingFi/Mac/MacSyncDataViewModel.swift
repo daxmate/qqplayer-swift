@@ -62,6 +62,12 @@ final class MacSyncDataViewModel: ObservableObject {
     @Published private(set) var didDisconnectWhileRunning = false
     /// 「重新对账」结果提示（nil = 本次没有可说的；成功 / 失败 / 未连接）。
     @Published private(set) var resetResultMessage: String?
+    /// 共用 `SyncDataRunGate` 正被**另一轮**数据同步（自动或手动）占着（2026-12-04）。
+    /// 真值来自运行门的可观察持有状态，本类型不另建状态机。
+    @Published private(set) var isOtherRunInProgress = false
+    /// 竞态兜底提示：可用性判定还是 ready，但动作点 `acquire()` 已被占（自动轮刚好开跑）。
+    /// 不能只打日志静默丢弃——必须在按钮下方可见。门释放 / 下一轮开始时清空。
+    @Published private(set) var externalRunBlockedMessage: String?
 
     // MARK: 内部状态
 
@@ -97,6 +103,13 @@ final class MacSyncDataViewModel: ObservableObject {
                 Task { @MainActor in self?.hostDidChange() }
             }
             .store(in: &cancellables)
+        // 2026-12-04：共用运行门的持有状态 → 手动入口可见地置灰 + 解释。
+        // 「另一轮」= 门被占且**本类型自己不在跑**（自己占门不算别人）。
+        SyncDataRunGate.shared.isHeldPublisher
+            .sink { [weak self] isHeld in
+                Task { @MainActor in self?.gateHeldDidChange(isHeld) }
+            }
+            .store(in: &cancellables)
     }
 
     // MARK: - 派生（View 只读）
@@ -124,7 +137,8 @@ final class MacSyncDataViewModel: ObservableObject {
         targetStatus.dataSyncAvailability(
             isConnected: isConnected,
             hasSession: hasActiveSession,
-            isRunning: isRunning
+            isRunning: isRunning,
+            isOtherRunInProgress: isOtherRunInProgress
         )
     }
 
@@ -140,6 +154,7 @@ final class MacSyncDataViewModel: ObservableObject {
         switch dataAvailability(for: targetStatus) {
         case .ready, .targetOffline: return nil
         case .alreadyRunning: return "sync_run_data_reason_already_running".localized
+        case .anotherDataRunInProgress: return "sync_run_data_reason_auto_running".localized
         // 连上了但本机曲库不可用 ≠ 没连上：不能再说「请先连接 iPhone」。
         case .libraryUnavailable: return "sync_run_reason_library_unavailable".localized
         default: return "sync_run_data_reason_not_connected".localized
@@ -182,7 +197,10 @@ final class MacSyncDataViewModel: ObservableObject {
         guard canStart(for: targetStatus), let session = hostCenter.activeSession else { return }
         // 与「连接后自动」共用同一个在飞门：同一会话只允许一轮（手动 / 自动互斥），
         // 取不到门 = 直接放弃本轮（不排队）。
+        externalRunBlockedMessage = nil
         guard SyncDataRunGate.shared.acquire() else {
+            // 竞态：可用性刚判 ready，自动轮抢先占了门。禁止静默丢弃——按钮下方可见。
+            externalRunBlockedMessage = "sync_run_data_reason_auto_running".localized
             AppLog.info(.ui, "ℹ️ MacSyncDataViewModel: 已有一轮同步数据在跑（自动或手动），本轮跳过")
             return
         }
@@ -269,9 +287,13 @@ final class MacSyncDataViewModel: ObservableObject {
         phase = source.phase
         errorMessage = failureText(for: source.report)
         if source.phase == .finished {
-            // 收尾 → 释放在飞门（自动轮与手动轮共用；重复释放是幂等的）。
+            // 收尾 → 先释放在飞门（自动轮与手动轮共用；重复释放是幂等的），
+            // 再算「另一轮在跑」——否则收尾瞬间会把自己误报成「正在自动同步」。
             SyncDataRunGate.shared.release()
+            refreshOtherRunState()
             scheduleReportRefresh(for: source)
+        } else {
+            refreshOtherRunState()
         }
     }
 
@@ -308,5 +330,19 @@ final class MacSyncDataViewModel: ObservableObject {
         didDisconnectWhileRunning = true
         coordinator.cancel()
         refreshFromCoordinator(coordinator)
+    }
+
+    /// 运行门持有状态变化 → 「另一轮在跑」事实；门释放时清竞态提示。
+    private func gateHeldDidChange(_ isHeld: Bool) {
+        if !isHeld {
+            externalRunBlockedMessage = nil
+        }
+        refreshOtherRunState(isHeld: isHeld)
+    }
+
+    /// 「另一轮在跑」= 门被占且本类型自己不在跑。自己占门是 `alreadyRunning`，不是「别人」。
+    private func refreshOtherRunState(isHeld: Bool? = nil) {
+        let held = isHeld ?? SyncDataRunGate.shared.isHeld
+        isOtherRunInProgress = held && !isRunning
     }
 }

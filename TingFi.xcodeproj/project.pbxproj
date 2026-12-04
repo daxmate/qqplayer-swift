@@ -298,6 +298,7 @@
 		C55D1C90E54F444E87C24B8B /* LastFMScrobbleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */; };
 		1D9A7B17106D49F399ECD29D /* DecodedTrackSourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D592A58C934466F9EBC81C5 /* DecodedTrackSourceTests.swift */; };
 		5ABA63AC1F584D2A86A9BF43 /* SyncSmartSnapshotPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF8E0B73712944A696A0FA86 /* SyncSmartSnapshotPlanTests.swift */; };
+		37B2F5E243EE4F91A6C5CC21 /* SyncDataBarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C654CEADCF647DBB9349B1E /* SyncDataBarTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -645,6 +646,7 @@
 		AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LastFMScrobbleTests.swift; sourceTree = "<group>"; };
 		7D592A58C934466F9EBC81C5 /* DecodedTrackSourceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DecodedTrackSourceTests.swift; sourceTree = "<group>"; };
 		FF8E0B73712944A696A0FA86 /* SyncSmartSnapshotPlanTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncSmartSnapshotPlanTests.swift; sourceTree = "<group>"; };
+		2C654CEADCF647DBB9349B1E /* SyncDataBarTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncDataBarTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1277,6 +1279,7 @@
 				"Sync/SyncCollectionSyncCoordinator+Models.swift",
 				Sync/SyncCollectionSyncCoordinator.swift,
 				Sync/SyncCrypto.swift,
+				Sync/SyncDataBarPresenter.swift,
 				Sync/SyncDataSnapshots.swift,
 				"Sync/SyncDataSyncCoordinator+Ledger.swift",
 				Sync/SyncDataSyncCoordinator.swift,
@@ -1827,6 +1830,7 @@
 				AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */,
 				7D592A58C934466F9EBC81C5 /* DecodedTrackSourceTests.swift */,
 				FF8E0B73712944A696A0FA86 /* SyncSmartSnapshotPlanTests.swift */,
+				2C654CEADCF647DBB9349B1E /* SyncDataBarTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2426,6 +2430,7 @@
 				C55D1C90E54F444E87C24B8B /* LastFMScrobbleTests.swift in Sources */,
 				1D9A7B17106D49F399ECD29D /* DecodedTrackSourceTests.swift in Sources */,
 				5ABA63AC1F584D2A86A9BF43 /* SyncSmartSnapshotPlanTests.swift in Sources */,
+				37B2F5E243EE4F91A6C5CC21 /* SyncDataBarTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

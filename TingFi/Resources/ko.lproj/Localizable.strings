@@ -1078,6 +1078,10 @@
 "sync_run_data_disconnected" = "기기 연결이 끊어져 데이터 동기화를 중지했습니다.";
 "sync_run_data_reason_not_connected" = "먼저 iPhone을 연결하세요(설정 → 동기화).";
 "sync_run_data_reason_already_running" = "데이터 동기화가 이미 실행 중입니다.";
+"sync_run_data_reason_auto_running" = "재생 데이터를 자동으로 동기화하는 중입니다. 완료 후 다시 시도하세요.";
+"sync_run_data_conclusion_applied" = "%d개 적용됨";
+"sync_run_data_conclusion_pending" = "%d개가 곡 도착을 기다리는 중";
+"sync_run_data_bar_last_run_prefix" = "마지막 동기화:";
 "sync_run_data_reset_button" = "처음부터 다시 동기화(커서 재설정)";
 "sync_run_data_reset_help" = "이 기기와의 재생 데이터 동기화 위치를 재설정하여 다음 실행은 처음부터 시작합니다";
 "sync_run_data_reset_confirm_title" = "처음부터 다시 동기화할까요?";

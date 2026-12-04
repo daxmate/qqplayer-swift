@@ -1073,6 +1073,10 @@
 "sync_run_data_disconnected" = "Устройство отключилось, синхронизация данных остановлена.";
 "sync_run_data_reason_not_connected" = "Сначала подключите iPhone (Настройки → Синхронизация).";
 "sync_run_data_reason_already_running" = "Синхронизация данных уже выполняется.";
+"sync_run_data_reason_auto_running" = "Данные воспроизведения синхронизируются автоматически. Повторите попытку после завершения.";
+"sync_run_data_conclusion_applied" = "Применено: %d";
+"sync_run_data_conclusion_pending" = "%d ожидают появления песен";
+"sync_run_data_bar_last_run_prefix" = "Последняя синхронизация:";
 "sync_run_data_reset_button" = "Синхронизировать заново (сбросить курсоры)";
 "sync_run_data_reset_help" = "Сбросить прогресс синхронизации с этим устройством: следующая синхронизация начнётся заново";
 "sync_run_data_reset_confirm_title" = "Синхронизировать заново?";

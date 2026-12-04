@@ -66,6 +66,9 @@ struct SyncFileResultConclusionTests {
         #expect(line.segments.map(\.count) == [1, 2])
         #expect(line.segments.map(\.severity) == [.normal, .failure])
         #expect(line.messageKey == nil)
+        // 回归保护（2026-12-04）：文件同步结论行保持「标签 + 数字」，不启用点分隔。
+        #expect(line.segments.allSatisfy { $0.formatKey == nil })
+        #expect(!line.usesDotSeparator)
     }
 
     /// 空选择：整句兜底（不显示计数段）；详情的有无由「补发轮是否跑过」决定。
@@ -180,6 +183,49 @@ struct SyncDataResultConclusionTests {
         ])
         #expect(line.segments.map(\.count) == [5, 9, 2, 1, 4, 7])
         #expect(line.segments.map(\.severity) == [.normal, .normal, .gap, .gap, .gap, .normal])
+    }
+
+    /// 2026-12-04 用户可见口径：已应用 / 挂起改成带单位整句，段之间用「·」分隔。
+    @Test("数据结论：已应用 23 + 挂起 10 → 带单位格式 key 各就位、顺序/严重度不变、启用点分隔")
+    func dataConclusionUsesFormattedSegments() {
+        let report = finished {
+            $0.tally.accumulate(.applied, count: 23)
+            $0.tally.accumulate(.suspended, count: 10)
+        }
+
+        let line = SyncEntityOutcomeDisclosure.dataConclusion(report)
+
+        #expect(line.segments.map(\.labelKey) == [
+            "sync_run_data_result_applied",
+            "sync_run_data_result_pending",
+        ])
+        #expect(line.segments.map(\.count) == [23, 10])
+        #expect(line.segments.map(\.severity) == [.normal, .gap])
+        #expect(line.segments.map(\.formatKey) == [
+            "sync_run_data_conclusion_applied",
+            "sync_run_data_conclusion_pending",
+        ])
+        #expect(line.usesDotSeparator)
+        #expect(line.messageKey == nil)
+    }
+
+    /// 其余结果类别保持「标签 + 数字」：formatKey = nil（不为它们臆造整句文案）。
+    @Test("数据结论：只有已应用/挂起带 formatKey，其余类别为 nil")
+    func onlyAppliedAndSuspendedUseFormatKey() {
+        let report = finished { report in
+            for outcome in SyncRowOutcome.allCases {
+                report.tally.accumulate(outcome, count: 1)
+            }
+        }
+        let line = SyncEntityOutcomeDisclosure.dataConclusion(report)
+
+        let formatted = line.segments.filter { $0.formatKey != nil }.map(\.labelKey)
+        #expect(Set(formatted) == Set([
+            "sync_run_data_result_applied",
+            "sync_run_data_result_pending",
+        ]))
+        let nilFormatted = line.segments.filter { $0.formatKey == nil }
+        #expect(nilFormatted.count == SyncRowOutcome.allCases.count - 2)
     }
 
     /// 每个类别都有计数时的段顺序 = `conclusionOrder`（含挂起 / 忽略删除，无遗漏）。

@@ -34,6 +34,9 @@ enum SyncUIStartAvailability: Equatable, Sendable {
     case libraryUnavailable
     /// 正在同步中
     case alreadyRunning
+    /// 另一轮**播放数据**同步（自动或手动）正在跑，占着共用的在飞门（2026-12-04）。
+    /// 只由数据同步闸门产生；传歌侧不会出现，遇时必须给出合理映射。
+    case anotherDataRunInProgress
     /// 还没选同步方向（T10：方向是面板第一屏，未选方向 = 不知道传哪一端的内容）
     case noDirection
     /// 选择集为空（空选择 = 不推不拉）
