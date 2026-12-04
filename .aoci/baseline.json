@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-04T06:57:27Z",
+  "updated_at": "2026-12-04T07:18:33Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -6902,9 +6902,9 @@
     },
     "TingFi/Mac/MacSyncDataViewModel.swift": {
       "role": "index",
-      "sha256": "7d539d28673af4665ef9540385c4f34629257f6736383cde33078ed496e1ec36",
-      "size": 20039,
-      "normalized_sha256": "7d539d28673af4665ef9540385c4f34629257f6736383cde33078ed496e1ec36"
+      "sha256": "4fb88f1a9aeff2012e448fee0269a598395e520f782c4994a7f0a95fe69d215d",
+      "size": 19205,
+      "normalized_sha256": "4fb88f1a9aeff2012e448fee0269a598395e520f782c4994a7f0a95fe69d215d"
     },
     "TingFi/Mac/MacSyncLibraryHost.swift": {
       "role": "index",
@@ -7130,9 +7130,9 @@
     },
     "TingFi/Mac/SyncDataPane.swift": {
       "role": "index",
-      "sha256": "03fa8c4a4f3a06a1b3255acd0099309b8a22c4615ff44c8f89e492347689ce92",
-      "size": 15017,
-      "normalized_sha256": "03fa8c4a4f3a06a1b3255acd0099309b8a22c4615ff44c8f89e492347689ce92"
+      "sha256": "495d56cb2a5d8d4b50240e467a407cde03294d7577cebb667c1006499500d9b2",
+      "size": 14788,
+      "normalized_sha256": "495d56cb2a5d8d4b50240e467a407cde03294d7577cebb667c1006499500d9b2"
     },
     "TingFi/Mac/SyncDevicePane.swift": {
       "role": "index",
@@ -9212,9 +9212,9 @@
     },
     "TingFi/Services/SyncUIState.swift": {
       "role": "index",
-      "sha256": "094f083a96ac29dd0c62e6ca21aabbdf4125942c3931b529a1007769b8c7c960",
-      "size": 20118,
-      "normalized_sha256": "094f083a96ac29dd0c62e6ca21aabbdf4125942c3931b529a1007769b8c7c960"
+      "sha256": "3a89936c0951c7269e2be6d8e445e11965535a16bc82d4e6fba658dbf952059d",
+      "size": 21467,
+      "normalized_sha256": "3a89936c0951c7269e2be6d8e445e11965535a16bc82d4e6fba658dbf952059d"
     },
     "TingFi/Services/TagRenameLogic.swift": {
       "role": "index",
@@ -10748,9 +10748,9 @@
     },
     "TingFiTests/Fixtures/observation-migration-baseline.tsv": {
       "role": "index",
-      "sha256": "6e4cbc672852a2caf2fd40be0ac9051e21cc869b2985358df10a1c6b7dec0234",
+      "sha256": "a9d204fbc02daa0512bc221adeef91dfe9ae5a8c759bf30f154b3a2ea5bade72",
       "size": 7645,
-      "normalized_sha256": "6e4cbc672852a2caf2fd40be0ac9051e21cc869b2985358df10a1c6b7dec0234"
+      "normalized_sha256": "a9d204fbc02daa0512bc221adeef91dfe9ae5a8c759bf30f154b3a2ea5bade72"
     },
     "TingFiTests/Fixtures/reclaim-area-shape.tsv": {
       "role": "index",
@@ -11762,9 +11762,9 @@
     },
     "TingFiTests/SyncDataBarTests.swift": {
       "role": "index",
-      "sha256": "125c398098c0607b8229de09848b4f9ba8cdc09e77ecf1da9ba9112921a9283e",
-      "size": 11186,
-      "normalized_sha256": "125c398098c0607b8229de09848b4f9ba8cdc09e77ecf1da9ba9112921a9283e"
+      "sha256": "e101c08b101077b058e3842635f14573e2807c5717e58c6fe466fabfd3fb934c",
+      "size": 12475,
+      "normalized_sha256": "e101c08b101077b058e3842635f14573e2807c5717e58c6fe466fabfd3fb934c"
     },
     "TingFiTests/SyncDataLastRunStoreTests.swift": {
       "role": "index",
@@ -12038,9 +12038,9 @@
     },
     "TingFiTests/SyncUIStateTests.swift": {
       "role": "index",
-      "sha256": "bc6a6f507e331095e98254226b05288ead824f426d2556e41e68ea617739fee0",
-      "size": 29818,
-      "normalized_sha256": "bc6a6f507e331095e98254226b05288ead824f426d2556e41e68ea617739fee0"
+      "sha256": "b3b0b1ba183b4beddc50a2800bf73fe7982b7f4f173a789cb5a850933804d6fa",
+      "size": 31628,
+      "normalized_sha256": "b3b0b1ba183b4beddc50a2800bf73fe7982b7f4f173a789cb5a850933804d6fa"
     },
     "TingFiTests/SyncWiringContractTests.swift": {
       "role": "index",
@@ -12164,9 +12164,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "120842f25fd139daf7414544198867f271aa40e559d3de993087b1542da372ec",
-      "size": 544129,
-      "normalized_sha256": "120842f25fd139daf7414544198867f271aa40e559d3de993087b1542da372ec"
+      "sha256": "44eebc6fe31ffad9b3969c3fe69cb947f36bde3de62add01b0457be3f549e444",
+      "size": 544453,
+      "normalized_sha256": "44eebc6fe31ffad9b3969c3fe69cb947f36bde3de62add01b0457be3f549e444"
     },
     "aoci.meta.txt": {
       "role": "index",
