@@ -210,9 +210,11 @@ struct MacPlayerView: View {
                         guard let track = player.currentTrack else { return }
                         lyricsSearchTrack = track
                     },
-                    // 歌词时间轴对齐（macOS 26+；能力不足时整项隐藏）
-                    onAlignTimeline: canAlignLyricsTimeline ? { startLyricAlignment() } : nil,
+                    // 歌词时间轴对齐：有当前曲目就显示入口（能力不足时由下面传的原因置灰 + 提示）
+                    onAlignTimeline: track != nil ? { startLyricAlignment() } : nil,
                     onRevertTimeline: hasAlignedLyricsTimeline ? { revertLyricAlignment() } : nil,
+                    alignTimelineUnavailableReason: alignTimelineUnavailableReason,
+                    hasAlignedTimeline: hasAlignedLyricsTimeline,
                     panelGeometry: panelGeometry
                 )
                 // 面板实际高度（实测，日志用；布局只上报可用上限）
@@ -346,14 +348,15 @@ struct MacPlayerView: View {
         }
     }
 
-    // MARK: - 歌词时间轴对齐（macOS 26+）
+    // MARK: - 歌词时间轴对齐
 
-    /// 菜单入口可见性：能力不足时整项隐藏（不是置灰）。
-    private var canAlignLyricsTimeline: Bool {
-        guard let track else { return false }
+    /// 入口不可用原因（nil = 可用）：系统不支持 / 文件缺失 / 时长未知，供视图置灰 + tooltip。
+    /// 无当前曲目 → nil（入口本身不显示）。
+    private var alignTimelineUnavailableReason: String? {
+        guard let track else { return nil }
         let audioExists = !track.path.isEmpty
             && FileManager.default.fileExists(atPath: LibraryRoot.absolutePath(forStoredPath: track.path))
-        return LyricAlignmentFeature.canOfferAlignment(track: track, fileExists: audioExists)
+        return LyricAlignmentFeature.offerUnavailableReason(track: track, fileExists: audioExists)?.message
     }
 
     private var hasAlignedLyricsTimeline: Bool {

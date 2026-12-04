@@ -55,6 +55,11 @@ enum LyricAlignmentActions {
     /// 对齐某首歌：歌词取不到 / 判据不满足 → 记一条可读失败文案（sheet 展示）。
     static func startAlignment(for track: Track) async {
         let fileExists = audioFileExists(for: track)
+        // 先给准确原因（不支持系统 / 文件缺失 / 时长未知），否则会误报「没有可对齐的歌词」。
+        if let reason = LyricAlignmentFeature.offerUnavailableReason(track: track, fileExists: fileExists) {
+            LyricAlignmentController.shared.fail(message: reason.message)
+            return
+        }
         guard let lyrics = await LyricsManager.shared.getLyrics(for: track),
               LyricAlignmentFeature.canAlign(track: track, lyrics: lyrics, fileExists: fileExists)
         else {

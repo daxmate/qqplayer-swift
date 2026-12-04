@@ -24,14 +24,37 @@ enum LyricAlignmentFeature {
         return nonEmptyLineCount(in: lyrics) >= 2
     }
 
+    /// 菜单入口不可用的原因（视图据此置灰 + tooltip + 点击提示；文案复用既有键，不新增字符串）。
+    enum UnavailableReason: Equatable {
+        /// 系统低于 macOS 26 / iOS 26（Apple SpeechAnalyzer 不可用）。
+        case unsupportedSystem
+        /// 本地音频文件不存在。
+        case missingAudioFile
+        /// 时长缺失或为 0（无法切分识别区间）。
+        case unknownDuration
+
+        var message: String {
+            switch self {
+            case .unsupportedSystem: return "lyrics.align.error.unsupported".localized
+            case .missingAudioFile, .unknownDuration: return "lyrics.align.error.audio".localized
+            }
+        }
+    }
+
     /// 菜单入口用的轻量判据：不依赖歌词是否已加载（歌词在点按后才去取）。
     ///
     /// 与 `canAlign` 的差别只在「歌词行数」这一项——它需要异步取歌词，做不到在菜单
     /// 渲染时同步判断；取到歌词后再由 `canAlign` 兜底，不满足就给可读提示。
     static func canOfferAlignment(track: Track, fileExists: Bool) -> Bool {
-        guard isSupported, fileExists else { return false }
-        guard (track.durationMs ?? 0) > 0 else { return false }
-        return true
+        offerUnavailableReason(track: track, fileExists: fileExists) == nil
+    }
+
+    /// 入口不可用的原因；全部满足返回 nil。判定顺序：系统 → 文件 → 时长（与旧判据一致）。
+    static func offerUnavailableReason(track: Track, fileExists: Bool) -> UnavailableReason? {
+        guard isSupported else { return .unsupportedSystem }
+        guard fileExists else { return .missingAudioFile }
+        guard (track.durationMs ?? 0) > 0 else { return .unknownDuration }
+        return nil
     }
 
     /// 播放页 / 跟唱控制条入口的可用性（纯函数）：能提供对齐 + 当前歌词真有同步行。

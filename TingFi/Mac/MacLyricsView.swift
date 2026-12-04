@@ -30,10 +30,14 @@ struct MacLyricsView: View {
     let onToggleExpand: () -> Void
     /// 歌词搜索入口（播放页 sheet 弹出 MacLyricsSearchView）
     let onLyricsSearch: () -> Void
-    /// 歌词时间轴对齐入口（nil = 不显示；可见性由宿主按 canAlign / isAligned 决定）
+    /// 歌词时间轴对齐入口（nil = 不显示；可见性由宿主按「有无当前曲目」决定）
     var onAlignTimeline: (() -> Void)?
     /// 恢复原歌词时间轴（nil = 不显示）
     var onRevertTimeline: (() -> Void)?
+    /// 入口不可用原因（非 nil = 图标置灰 + tooltip 说明；菜单项仍可点，点击后由动作层给出准确提示）
+    var alignTimelineUnavailableReason: String?
+    /// 当前曲目是否已有对齐产物（true = 换带勾图标）
+    var hasAlignedTimeline: Bool = false
     /// 面板布局实测（居中日志核对 panelH / availableH 用；nil = 宿主未提供）
     var panelGeometry: LyricsCenterMetrics.PanelGeometry?
 
@@ -237,7 +241,8 @@ struct MacLyricsView: View {
             .foregroundColor(.secondary)
             .help("lyrics_search_title".localized)
 
-            // 歌词时间轴对齐（macOS 26+）：与搜索入口同排，进度 sheet 由播放页宿主统一弹
+            // 歌词时间轴对齐：与搜索入口同排，进度 sheet 由播放页宿主统一弹。
+            // 能力不足（系统 < macOS 26 / 文件缺失 / 时长未知）时仍显示，只置灰 + tooltip。
             if onAlignTimeline != nil || onRevertTimeline != nil {
                 Menu {
                     if let onAlignTimeline {
@@ -251,23 +256,30 @@ struct MacLyricsView: View {
                         }
                     }
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    // 图标与 iOS 同款：已对齐带勾，否则波形 + 放大镜。
+                    Image(systemName: hasAlignedTimeline ? "waveform.badge.checkmark" : "waveform.badge.magnifyingglass")
                         .font(.system(size: DesignTokens.font14, weight: .semibold))
                         // 显式中性色：borderless Menu 的 label 会被系统按 tint（默认强调色）重染，
                         // 只在 Menu 上盖 .foregroundColor 不生效 → 两处都要给。
-                        .foregroundStyle(.secondary)
+                        // 不可用时两处都降到 40% 不透明度（明显置灰）。
+                        .foregroundStyle(alignIconColor)
                 }
                 .menuStyle(.borderlessButton)
                 .menuIndicator(.hidden)
                 .fixedSize()
                 .foregroundColor(.secondary)
-                .tint(Color.secondary)
-                .help("lyrics.align.action".localized)
+                .tint(alignIconColor)
+                .help(alignTimelineUnavailableReason ?? "lyrics.align.action".localized)
             }
             // 无关闭按钮：歌词常驻显示（2026-09-02 用户拍板：歌词是本 APP 第一重要功能）
         }
         .padding(.horizontal, DesignTokens.space16)
         .padding(.vertical, DesignTokens.space8)
+    }
+
+    /// 对齐入口图标色：可用 = secondary；不可用 = secondary 的 40%（明显置灰）。
+    private var alignIconColor: Color {
+        alignTimelineUnavailableReason == nil ? .secondary : .secondary.opacity(0.4)
     }
 
     // MARK: - Content

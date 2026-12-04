@@ -114,6 +114,33 @@ struct LyricAlignmentFeatureTests {
         #expect(!LyricAlignmentFeature.canOfferAlignment(track: noDuration, fileExists: true))
     }
 
+    // MARK: - 入口不可用原因（2026-12-04：低于 26 保留入口 + 置灰）
+
+    @Test("不可用原因：有效输入 nil；文件缺失 / 时长 0 → 对应原因；系统不支持时一律 unsupportedSystem")
+    func offerUnavailableReasonReportsCause() {
+        let track = makeTrack(durationMs: 20_000, path: "/tmp/a.mp3")
+        let noDuration = makeTrack(durationMs: 0, path: "/tmp/a.mp3")
+
+        if LyricAlignmentFeature.isSupported {
+            #expect(LyricAlignmentFeature.offerUnavailableReason(track: track, fileExists: true) == nil)
+            #expect(LyricAlignmentFeature.offerUnavailableReason(track: track, fileExists: false) == .missingAudioFile)
+            #expect(LyricAlignmentFeature.offerUnavailableReason(track: noDuration, fileExists: true) == .unknownDuration)
+            #expect(LyricAlignmentFeature.offerUnavailableReason(track: noDuration, fileExists: false) == .missingAudioFile)
+        } else {
+            // 系统判定优先于文件 / 时长：三种输入都必须报系统不支持（本系统也要跑）。
+            #expect(LyricAlignmentFeature.offerUnavailableReason(track: track, fileExists: true) == .unsupportedSystem)
+            #expect(LyricAlignmentFeature.offerUnavailableReason(track: track, fileExists: false) == .unsupportedSystem)
+            #expect(LyricAlignmentFeature.offerUnavailableReason(track: noDuration, fileExists: true) == .unsupportedSystem)
+        }
+    }
+
+    @Test("不可用原因都有可读文案（复用既有键，非空）")
+    func unavailableReasonHasMessage() {
+        #expect(!LyricAlignmentFeature.UnavailableReason.unsupportedSystem.message.isEmpty)
+        #expect(!LyricAlignmentFeature.UnavailableReason.missingAudioFile.message.isEmpty)
+        #expect(!LyricAlignmentFeature.UnavailableReason.unknownDuration.message.isEmpty)
+    }
+
     // MARK: - 入口可用性（播放页 / 跟唱控制条，2026-11-19）
 
     @Test("无同步歌词（nil / 空行 / 纯音乐）→ 入口不可用")
