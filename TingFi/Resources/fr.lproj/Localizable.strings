@@ -1079,6 +1079,7 @@
 "sync_run_data_reason_auto_running" = "Les données de lecture sont en cours de synchronisation automatique. Réessayez une fois terminée.";
 "sync_run_data_conclusion_applied" = "%d éléments appliqués";
 "sync_run_data_conclusion_pending" = "%d en attente de l'arrivée des chansons";
+"sync_run_data_bar_auto_running" = "Les données de lecture sont en cours de synchronisation automatique…";
 "sync_run_data_bar_last_run_prefix" = "Dernière synchro :";
 "sync_run_data_reset_button" = "Resynchroniser entièrement (réinitialiser les curseurs)";
 "sync_run_data_reset_help" = "Réinitialise la progression de synchronisation avec cet appareil ; la prochaine fois repart de zéro";

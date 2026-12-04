@@ -1081,6 +1081,7 @@
 "sync_run_data_reason_auto_running" = "Los datos de reproducción se están sincronizando automáticamente. Inténtalo de nuevo cuando termine.";
 "sync_run_data_conclusion_applied" = "Se aplicaron %d elementos";
 "sync_run_data_conclusion_pending" = "%d esperando a que lleguen las canciones";
+"sync_run_data_bar_auto_running" = "Los datos de reproducción se están sincronizando automáticamente…";
 "sync_run_data_bar_last_run_prefix" = "Última sincronización:";
 "sync_run_data_reset_button" = "Volver a sincronizar desde cero (restablecer cursores)";
 "sync_run_data_reset_help" = "Restablece hasta dónde se han sincronizado los datos de reproducción con este dispositivo, para que la próxima ejecución empiece de nuevo";

@@ -11,7 +11,11 @@
 //  驱动与账目全在 `MacSyncDataViewModel` + `SyncDataSyncCoordinator`（共享 Core）。
 //
 //  R6「长期开关归设置」：跨端续播开关（`sync_run_playback_position_toggle`）留在本流内。
-//  R4「不得回退批 A 的折叠行为」：数据同步结果「结论行常显 + 明细进「详情」」逐字保留。
+//
+//  ⚠️ 2026-12-04（用户拍板）：面板**不再重复底栏**的状态文字与结论数字——阶段 /
+//  等待提示 / 失败文案 / 「还没有同步过播放数据」/ 结论行全部撤掉（底栏统一显示）；
+//  本 Pane 只留动作按钮、动作解释（不可用原因 / 占门竞态 / 目标状态 / 装配自检 /
+//  重新对账结果）与「详情」（已收尾且有明细时才出现，内容取 `displayReport`）。
 //
 //  ⚠️ 批 B2（2026-09-26）：本流的两个动作都盯**所选设备**（选中设备 = 唯一合法同步目标）——
 //  「同步数据」按钮过 `SyncUIStartGate.dataSyncAvailability`（目标离线即禁用）；
@@ -95,17 +99,6 @@ struct SyncDataPane: View {
                     .help("sync_run_data_reset_help".localized)
                 }
 
-                if let waitingText = dataModel.waitingText {
-                    // 重试 / 等对端准备期间的实时提示（优先于阶段文案：阶段仍是拉取中）。
-                    Text(waitingText)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                } else if let phaseText = dataPhaseText {
-                    Text(phaseText)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                }
-
                 Spacer()
             }
 
@@ -117,12 +110,7 @@ struct SyncDataPane: View {
                     .progressViewStyle(.linear)
             }
 
-            if let failure = dataModel.errorMessage {
-                Text(failure)
-                    .font(.callout)
-                    .foregroundStyle(dataModel.isInterrupted ? Color.secondary : Color.red)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else if !dataModel.isRunning, let reason = dataModel.unavailableReason(for: syncTargetStatus) {
+            if !dataModel.isRunning, let reason = dataModel.unavailableReason(for: syncTargetStatus) {
                 // 禁用按钮永远有解释（与执行区同一纪律）。
                 Text(reason)
                     .font(.caption)
@@ -154,7 +142,7 @@ struct SyncDataPane: View {
                 }
             }
 
-            dataResult
+            dataResultDetailDisclosure
 
             if let resetMessage = dataModel.resetResultMessage {
                 Text(resetMessage)
@@ -172,36 +160,20 @@ struct SyncDataPane: View {
         }
     }
 
-    /// 运行中阶段文案（非运行中 = nil；终态只说结果，不再报阶段）。
-    private var dataPhaseText: String? {
-        switch dataModel.phase {
-        case .pushing: return "sync_run_data_phase_pushing".localized
-        case .pulling: return "sync_run_data_phase_pulling".localized
-        case .idle, .finished: return nil
-        }
-    }
-
-    /// 账目结论行（2026-09-25）：默认只显示「发送 / 应用 / 缺口」的非零项——判定与文案 key 全来自
-    /// 唯一投影 `SyncEntityOutcomeDisclosure.dataConclusion(_:)`，本视图不写判断；
-    /// 指标墙 / 各缺口解释 / 按实体披露全在「详情」里（默认折叠）。
+    /// 结果「详情」入口（2026-12-04 用户要求）：面板**不再重复底栏**的状态文字与结论数字，
+    /// 只在已收尾、且有可展开明细时保留「详情」；内容一律取 `displayReport`
+    /// （自动轮 / 手动轮同一份最近结果，口径在 `SyncDataDisplayReport.resolve`）。
     @ViewBuilder
-    private var dataResult: some View {
-        let report = dataModel.report
-        if dataModel.phase == .finished {
-            let conclusion = SyncEntityOutcomeDisclosure.dataConclusion(report)
-            SyncConclusionLine(line: conclusion)
-            if conclusion.hasDetail {
-                DisclosureGroup(isExpanded: $showDataResultDetail) {
-                    dataResultDetail(report)
-                } label: {
-                    Text(SyncEntityOutcomeDisclosure.detailLabelKey.localized)
-                        .font(.callout)
-                }
+    private var dataResultDetailDisclosure: some View {
+        let report = dataModel.displayReport
+        if !dataModel.isRunning, report.isFinished,
+           SyncEntityOutcomeDisclosure.dataConclusion(report).hasDetail {
+            DisclosureGroup(isExpanded: $showDataResultDetail) {
+                dataResultDetail(report)
+            } label: {
+                Text(SyncEntityOutcomeDisclosure.detailLabelKey.localized)
+                    .font(.callout)
             }
-        } else if !dataModel.isRunning {
-            Text("sync_run_data_result_none".localized)
-                .font(.callout)
-                .foregroundStyle(.secondary)
         }
     }
 

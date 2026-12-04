@@ -1081,6 +1081,7 @@
 "sync_run_data_reason_auto_running" = "Playback data is syncing automatically. Try again when it finishes.";
 "sync_run_data_conclusion_applied" = "Applied %d items";
 "sync_run_data_conclusion_pending" = "%d waiting for songs to arrive";
+"sync_run_data_bar_auto_running" = "Playback data is syncing automatically…";
 "sync_run_data_bar_last_run_prefix" = "Last sync:";
 "sync_run_data_reset_button" = "Re-sync from scratch (reset cursors)";
 "sync_run_data_reset_help" = "Reset how far playback data has synced with this device, so the next run starts over";

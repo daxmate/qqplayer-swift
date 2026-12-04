@@ -544,6 +544,9 @@ final class MacDataSyncAutoRunner {
                                 + " 未支持=\(report.unsupportedEntries) 忽略删除=\(report.ignoredDeletes)"
                                 + " 失败=\(report.failureMessage ?? "无")）"
                 )
+                // 2026-12-04：自动轮的报告不能只进日志——先落 App 级「最近结果」再释门，
+                // 保证门释放时面板（可能是新建的 VM）已经能读到这一轮的结果。
+                SyncDataLastRunStore.shared.record(report)
                 self.finish()
             }
         }

@@ -182,6 +182,28 @@ final class MacSyncDataViewModel: ObservableObject {
         didDisconnectWhileRunning || report.failureMessage == Self.cancelledReason
     }
 
+    /// 面板 / 底栏该展示的报告（**唯一口径**，判定在 `SyncDataDisplayReport.resolve`）：
+    /// - 本 VM 正在跑 → 实时 `report`（进度用）；
+    /// - 否则 → App 级「最近结果」优先（自动轮 / 手动轮同一份；面板重建后仍显示这次结果）。
+    ///
+    /// 2026-12-04：面板每次打开都是新的 VM（`report` 从空开始），只读本 VM 会把
+    /// 「刚自动同步完」显示成「还没有同步过播放数据」。
+    var displayReport: SyncDataSyncReport {
+        SyncDataDisplayReport.resolve(
+            own: report,
+            isRunning: isRunning,
+            stored: SyncDataLastRunStore.shared.report
+        )
+    }
+
+    /// 与 `displayReport` 配套的失败 / 中断文案（**失败必须一直可见**：自动轮的失败
+    /// 同样要能上屏——否则撤掉面板失败文字后会静默）。映射仍是既有 `failureText`。
+    var displayErrorMessage: String? {
+        if isRunning { return errorMessage }
+        guard let stored = SyncDataLastRunStore.shared.report else { return errorMessage }
+        return failureText(for: stored)
+    }
+
     // MARK: - 生命周期
 
     /// 页面消失：停掉延迟任务（协调器**不**取消——同步应在后台继续跑完）。
@@ -287,6 +309,9 @@ final class MacSyncDataViewModel: ObservableObject {
         phase = source.phase
         errorMessage = failureText(for: source.report)
         if source.phase == .finished {
+            // 2026-12-04：收尾结果落 App 级「最近结果」（成功 / 失败都记）——面板重开后
+            // 仍显示这一轮；先落盘再释门，门一变就能读到新结果。
+            SyncDataLastRunStore.shared.record(source.report)
             // 收尾 → 先释放在飞门（自动轮与手动轮共用；重复释放是幂等的），
             // 再算「另一轮在跑」——否则收尾瞬间会把自己误报成「正在自动同步」。
             SyncDataRunGate.shared.release()
@@ -315,6 +340,8 @@ final class MacSyncDataViewModel: ObservableObject {
             guard self.coordinator === source, source.phase == .finished else { return }
             self.report = source.report
             self.errorMessage = self.failureText(for: source.report)
+            // 迟到帧可能补了账目：store 跟着最新值走（只记已收尾，守卫在 store 内）。
+            SyncDataLastRunStore.shared.record(source.report)
         }
     }
 

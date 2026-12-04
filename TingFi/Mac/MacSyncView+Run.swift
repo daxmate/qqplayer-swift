@@ -147,8 +147,8 @@ extension MacSyncRunSection {
             isRunning: dataModel.isRunning,
             waitingText: dataModel.waitingText,
             phase: dataModel.phase,
-            errorMessage: dataModel.errorMessage,
-            isFinished: dataModel.report.isFinished
+            errorMessage: dataModel.displayErrorMessage,
+            isFinished: dataModel.displayReport.isFinished
         ))
     }
 
@@ -180,7 +180,7 @@ extension MacSyncRunSection {
                 Text("sync_run_data_bar_last_run_prefix".localized)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                SyncConclusionLine(line: SyncEntityOutcomeDisclosure.dataConclusion(dataModel.report))
+                SyncConclusionLine(line: SyncEntityOutcomeDisclosure.dataConclusion(dataModel.displayReport))
             }
         }
     }

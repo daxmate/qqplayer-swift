@@ -86,6 +86,59 @@ struct SyncDataBarShapeTests {
         #expect(!dataBar.contains("startButtonTitle"), "数据页底栏不得渲染传歌「开始同步」按钮")
         #expect(dataBar.contains("dataBarContent"), "数据页底栏必须渲染播放数据状态")
     }
+
+    /// 去掉行注释后再做包含性断言：守卫只看实现，不听注释。
+    private func strippingLineComments(_ source: String) -> String {
+        source
+            .split(separator: "\n", omittingEmptySubsequences: false)
+            .map { line in
+                guard let range = line.range(of: "//") else { return String(line) }
+                return String(line[line.startIndex ..< range.lowerBound])
+            }
+            .joined(separator: "\n")
+    }
+
+    @Test("形状：数据面板不再重复底栏的状态 / 结论文字（注释不算）")
+    func paneDoesNotDuplicateStatusText() throws {
+        let url = Self.repoRoot.appendingPathComponent("TingFi/Mac/SyncDataPane.swift")
+        let code = strippingLineComments(try String(contentsOf: url, encoding: .utf8))
+
+        #expect(!code.contains("sync_run_data_result_none"), "面板不得再显示「还没有同步过播放数据」")
+        #expect(!code.contains("dataModel.errorMessage"), "失败文案由底栏承担，面板不重复")
+        #expect(!code.contains("waitingText"), "等待 / 阶段文案由底栏承担")
+        #expect(!code.contains("SyncConclusionLine"), "结论行由底栏承担，面板不重复数字")
+    }
+
+    @Test("形状：面板保留「详情」，内容取 displayReport")
+    func paneKeepsDetailFromDisplayReport() throws {
+        let url = Self.repoRoot.appendingPathComponent("TingFi/Mac/SyncDataPane.swift")
+        let code = strippingLineComments(try String(contentsOf: url, encoding: .utf8))
+
+        #expect(code.contains("DisclosureGroup"), "有明细时仍要有「详情」入口")
+        #expect(code.contains("SyncEntityOutcomeDisclosure.detailLabelKey"))
+        #expect(code.contains("let report = dataModel.displayReport"), "详情内容必须取最近结果")
+    }
+
+    @Test("形状：自动轮收尾先把报告写入最近结果再 finish（面板才读得到）")
+    func autoRunnerRecordsBeforeFinish() throws {
+        let url = Self.repoRoot.appendingPathComponent("TingFi/Mac/SyncHostCenter.swift")
+        let code = strippingLineComments(try String(contentsOf: url, encoding: .utf8))
+
+        let start = try #require(code.range(of: "coordinator.onStateChange = { [weak self] phase in"))
+        let block = code[start.lowerBound...]
+        let record = try #require(block.range(of: "SyncDataLastRunStore.shared.record(report)"))
+        let finish = try #require(block.range(of: "self.finish()"))
+        #expect(record.lowerBound < finish.lowerBound, "自动轮必须先记结果再释门")
+    }
+
+    @Test("形状：数据底栏读 displayReport（自动轮结果也能回到面板）")
+    func dataBarUsesDisplayReport() throws {
+        let url = Self.repoRoot.appendingPathComponent("TingFi/Mac/MacSyncView+Run.swift")
+        let code = strippingLineComments(try String(contentsOf: url, encoding: .utf8))
+
+        #expect(code.contains("isFinished: dataModel.displayReport.isFinished"))
+        #expect(code.contains("dataConclusion(dataModel.displayReport)"))
+    }
 }
 
 // MARK: - 数据页底栏状态优先级
@@ -120,7 +173,9 @@ struct SyncDataBarPresenterTests {
             finished: true
         ))
         #expect(status.kind == .autoRunning)
-        #expect(status.textKey == "sync_run_data_reason_auto_running")
+        // 底栏用**状态句**；「…完成后再试」是按钮禁用解释，两 key 不得混用（2026-12-04）。
+        #expect(status.textKey == "sync_run_data_bar_auto_running")
+        #expect(status.textKey != "sync_run_data_reason_auto_running")
         #expect(status.text == nil)
     }
 

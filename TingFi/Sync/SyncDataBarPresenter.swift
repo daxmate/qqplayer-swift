@@ -55,14 +55,17 @@ struct SyncDataBarFacts {
     var phase: SyncDataSyncPhase
     /// 失败 / 中断文案（已本地化；nil = 无）。
     var errorMessage: String?
-    /// 最近一轮是否已收尾（`report.isFinished`）；true = 底栏显示「上次同步」+ 结论行。
+    /// 最近一轮是否已收尾（`displayReport.isFinished`）；true = 底栏显示「上次同步」+ 结论行。
     var isFinished: Bool
 }
 
 /// 数据页底栏状态的唯一判定（优先级从高到低）：
 /// 另一轮在跑 → 本 VM 在跑 → 失败 → 上次结果 → 还没跑过。
 enum SyncDataBarPresenter {
-    static let autoRunningKey = "sync_run_data_reason_auto_running"
+    /// 底栏的**状态句**（「正在自动同步播放数据…」）。⚠️ 与按钮禁用解释
+    /// `sync_run_data_reason_auto_running`（「…完成后再试。」）**不是同一句**，不得混用
+    /// （2026-12-04 用户要求：底栏只说状态，不说「怎么办」）。
+    static let autoRunningKey = "sync_run_data_bar_auto_running"
     static let neverKey = "sync_run_data_result_none"
     static let phasePushingKey = "sync_run_data_phase_pushing"
     static let phasePullingKey = "sync_run_data_phase_pulling"

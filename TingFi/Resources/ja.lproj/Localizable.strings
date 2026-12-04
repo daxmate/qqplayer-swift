@@ -1081,6 +1081,7 @@
 "sync_run_data_reason_auto_running" = "再生データを自動同期しています。完了後にもう一度お試しください。";
 "sync_run_data_conclusion_applied" = "%d 件を適用しました";
 "sync_run_data_conclusion_pending" = "%d 件が楽曲の到着待ちです";
+"sync_run_data_bar_auto_running" = "再生データを自動同期しています…";
 "sync_run_data_bar_last_run_prefix" = "前回の同期：";
 "sync_run_data_reset_button" = "最初から再同期（カーソルをリセット）";
 "sync_run_data_reset_help" = "このデバイスとの再生データの同期位置をリセットし、次回は最初からやり直します";
