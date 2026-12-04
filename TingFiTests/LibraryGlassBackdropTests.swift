@@ -272,9 +272,9 @@ struct GlassBackdropSingleImplementationTests {
                 vignetteOwners.append(relative)
             }
             if relative == GlassBackdropContract.sharedComponentPath {
-                // 单层雾面数值不动（浅 0.30 / 深 0.36；0.62 是 macOS 口径，iOS 不采用）
+                // 单层雾面数值与 macOS 逐字同值（浅 0.62 / 深 0.36；2026-12-04 用户拍板对齐）
                 #expect(stripped.contains("Color.black.opacity(0.36)"), "深色雾面数值被改动")
-                #expect(stripped.contains("Color.white.opacity(0.30)"), "浅色雾面数值被改动")
+                #expect(stripped.contains("Color.white.opacity(0.62)"), "浅色雾面数值被改动")
                 scrimMissing = !stripped.contains("private var scrim: Color")
             }
         }
@@ -285,6 +285,21 @@ struct GlassBackdropSingleImplementationTests {
     @Test("共享组件仍在位（删掉 = 契约失效）")
     func sharedComponentExists() {
         #expect(GlassBackdropContract.read(GlassBackdropContract.sharedComponentPath) != nil)
+    }
+
+    @Test("iOS 玻璃雾面与 macOS 窗口玻璃逐字同值（浅 0.62 / 深 0.36）")
+    func scrimMatchesMacOSWindowGlass() {
+        let macPath = "TingFi/Mac/MacWindowGlass.swift"
+        guard let mac = GlassBackdropContract.read(macPath),
+              let ios = GlassBackdropContract.read(GlassBackdropContract.sharedComponentPath)
+        else {
+            Issue.record("雾面契约读取失败（fail-closed）")
+            return
+        }
+        for source in [GlassBackdropContract.stripped(mac), GlassBackdropContract.stripped(ios)] {
+            #expect(source.contains("Color.white.opacity(0.62)"), "浅色雾面未与 macOS 对齐（应为 white 0.62）")
+            #expect(source.contains("Color.black.opacity(0.36)"), "深色雾面被改动（应为 black 0.36）")
+        }
     }
 }
 
