@@ -965,7 +965,7 @@
 "sync_source_all_library" = "Biblioteca completa";
 "sync_source_smart_group" = "Listas inteligentes";
 "sync_run_pick_tracks" = "Seleccionar canciones";
-"sync_run_pick_tracks_hint" = "Haz doble clic en una lista para elegir canciones; márcala para sincronizar toda la lista";
+"sync_run_pick_tracks_hint" = "Marca la casilla para sincronizar toda la lista; haz doble clic en el texto para elegir canciones";
 "sync_run_smart_selected" = "%d de %d seleccionadas";
 "sync_run_smart_snapshot_badge" = "Instantánea";
 "sync_run_library_row_title" = "Biblioteca completa";
@@ -1316,7 +1316,6 @@
 
 // 2026-11-16 P1a: devices entry moved out / direction capsule card / empty-state guide
 "sync_devices_button" = "Dispositivos…";
-"sync_empty_title" = "Aún no hay nada seleccionado para sincronizar";
 "sync_direction_flip" = "Invertir la dirección de sincronización";
 
 // 2026-11-16: macOS song detail sheet (context menu "Song Info")

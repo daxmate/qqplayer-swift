@@ -965,7 +965,7 @@
 "sync_source_all_library" = "라이브러리 전체";
 "sync_source_smart_group" = "스마트 재생목록";
 "sync_run_pick_tracks" = "곡 선택";
-"sync_run_pick_tracks_hint" = "재생목록을 두 번 클릭하면 곡을 선택할 수 있습니다. 체크하면 전체 동기화합니다";
+"sync_run_pick_tracks_hint" = "체크박스를 클릭하면 전체 동기화, 텍스트를 두 번 클릭하면 곡 선택";
 "sync_run_smart_selected" = "%d / %d 선택됨";
 "sync_run_smart_snapshot_badge" = "스냅샷";
 "sync_run_library_row_title" = "라이브러리 전체";
@@ -1316,7 +1316,6 @@
 
 // 2026-11-16 P1a: devices entry moved out / direction capsule card / empty-state guide
 "sync_devices_button" = "기기…";
-"sync_empty_title" = "아직 동기화할 항목을 선택하지 않았습니다";
 "sync_direction_flip" = "동기화 방향 전환";
 
 // 2026-11-16: macOS song detail sheet (context menu "Song Info")

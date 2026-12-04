@@ -33,7 +33,6 @@ extension MacSyncRunSection {
                     .font(.callout)
                     .foregroundStyle(.secondary)
             } else {
-                emptySelectionGuide
                 if content.source == .peer {
                     peerSummaryRow
                 }
@@ -57,21 +56,6 @@ extension MacSyncRunSection {
             Text(contentHeader)
         } footer: {
             Text("sync_run_selection_footer".localized)
-        }
-    }
-
-    // MARK: - 空态引导（P1a：未选内容时给行动入口，替掉死胡同）
-
-    /// 已选方向、但还没选任何内容时的提示卡（内容区顶部）。
-    /// ⚠️ 空态只给标题提示，行动入口就是下面的模式选择器（不再放按钮，避免与三模式重复）。
-    /// 不新增任何统计数字、不显示假数据；未选方向时仍走上面的方向引导，不被本卡覆盖。
-    @ViewBuilder
-    private var emptySelectionGuide: some View {
-        if content.selectionSummary.isEmpty {
-            Label("sync_empty_title".localized, systemImage: "tray")
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .padding(.vertical, DesignTokens.space4)
         }
     }
 
@@ -235,7 +219,6 @@ extension MacSyncRunSection {
                         }
                         .contentShape(Rectangle())
                         .onTapGesture(count: 2) { content.pickTracks(in: option.ref) }
-                        .onTapGesture { toggleRowSelection(option.ref) }
                         Spacer(minLength: DesignTokens.space0)
                         if smartSnapshotBusyID == option.ref.id {
                             ProgressView()
@@ -281,7 +264,6 @@ extension MacSyncRunSection {
                         }
                         .contentShape(Rectangle())
                         .onTapGesture(count: 2) { pickTracksRow(option.id) }
-                        .onTapGesture { content.togglePlaylist(option.id) }
                         Spacer(minLength: DesignTokens.space0)
                     }
                 }
@@ -289,16 +271,7 @@ extension MacSyncRunSection {
         }
     }
 
-    // MARK: - 行交互（单击勾选 / 双击挑歌）
-
-    /// 行主体单击 = 勾选切换（智能源 = 快照取数；歌单 = 直接切换）。
-    private func toggleRowSelection(_ ref: SyncBrowseSourceRef) {
-        if ref.kind == .smart {
-            toggleSmartSnapshot(ref)
-        } else {
-            content.togglePlaylist(ref.id)
-        }
-    }
+    // MARK: - 行交互（文字区双击挑歌）
 
     /// 双击歌单行 = 进入单曲级并选好来源（原来的「挑选歌曲」按钮）。
     private func pickTracksRow(_ id: String) {

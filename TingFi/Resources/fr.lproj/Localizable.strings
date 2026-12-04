@@ -963,7 +963,7 @@
 "sync_source_all_library" = "Bibliothèque entière";
 "sync_source_smart_group" = "Playlists intelligentes";
 "sync_run_pick_tracks" = "Sélectionner des morceaux";
-"sync_run_pick_tracks_hint" = "Double-cliquez sur une liste pour choisir des morceaux ; cochez-la pour tout synchroniser";
+"sync_run_pick_tracks_hint" = "Cochez la case pour synchroniser toute la liste ; double-cliquez sur le texte pour choisir des morceaux";
 "sync_run_smart_selected" = "%d sur %d sélectionnés";
 "sync_run_smart_snapshot_badge" = "Instantané";
 "sync_run_library_row_title" = "Toute la bibliothèque";
@@ -1314,7 +1314,6 @@
 
 // 2026-11-16 P1a : entrée « Appareils » déplacée / carte de direction / guide d'état vide
 "sync_devices_button" = "Appareils…";
-"sync_empty_title" = "Rien à synchroniser pour l'instant";
 "sync_direction_flip" = "Inverser le sens de la synchronisation";
 
 // 2026-11-16 : feuille « Informations sur le morceau » (macOS)
