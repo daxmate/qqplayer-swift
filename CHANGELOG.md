@@ -2,6 +2,14 @@
 
 本文件记录 TingFi 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.7.4] - 2026-12-04
+
+### 🐛 修复
+
+- **歌词时间轴对齐入口**：macOS 在系统不支持（macOS 26 以下）时不再隐藏入口，改为置灰显示并在悬停时说明原因，点击给出准确提示；入口图标与 iOS 统一为波形图标（已对齐带勾），macOS 14 上自动回退到兼容符号。
+
+[2.7.4]: https://github.com/daxmate/tingfi/compare/v2.7.3...v2.7.4
+
 ## [2.7.3] - 2026-12-04
 
 ### 🐛 修复
