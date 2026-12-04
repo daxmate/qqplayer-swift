@@ -2,6 +2,14 @@
 
 本文件记录 TingFi 的版本变更。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.7.3] - 2026-12-04
+
+### 🐛 修复
+
+- **iOS 毛玻璃背景偏暗**：移除模糊层内部遗留的线性渐变压暗（顶部 0.28 / 底部 0.42），并把浅色雾面对齐 macOS 的 `white 0.62`（深色保持 `black 0.36`）。浅色外观下不再出现一整块发闷的深灰底，两端观感一致；新增契约测试锁住两端雾面数值同值。
+
+[2.7.3]: https://github.com/daxmate/tingfi/compare/v2.7.2...v2.7.3
+
 ## [2.7.2] - 2026-12-03
 
 ### ⚙️ 其他
