@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-03T22:17:30Z",
+  "updated_at": "2026-12-04T00:18:45Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -10262,15 +10262,15 @@
     },
     "TingFi/Views/Utility/ArtworkBlurBackground.swift": {
       "role": "index",
-      "sha256": "19d0b85c9eba2adfd41f349882afa928739ab19af1a2f851b6b2dd247573706f",
-      "size": 5902,
-      "normalized_sha256": "19d0b85c9eba2adfd41f349882afa928739ab19af1a2f851b6b2dd247573706f"
+      "sha256": "d03e33f8df37a5b7b29df0014cd29c04020b48218a65ee5fe3f83d077c8e9266",
+      "size": 5631,
+      "normalized_sha256": "d03e33f8df37a5b7b29df0014cd29c04020b48218a65ee5fe3f83d077c8e9266"
     },
     "TingFi/Views/Utility/ArtworkGlassBackdrop.swift": {
       "role": "index",
-      "sha256": "c4d4bfc15a94307a0ca2f8b0ae71a2c4edddcaf6786a21d32f24e68eefcf8327",
-      "size": 15065,
-      "normalized_sha256": "c4d4bfc15a94307a0ca2f8b0ae71a2c4edddcaf6786a21d32f24e68eefcf8327"
+      "sha256": "0fd9fad198b5edac18cb46000a595b0bfc301b16cf9998e474331866f2b652fc",
+      "size": 15193,
+      "normalized_sha256": "0fd9fad198b5edac18cb46000a595b0bfc301b16cf9998e474331866f2b652fc"
     },
     "TingFi/Views/Utility/BackgroundTextureView.swift": {
       "role": "index",
@@ -10922,9 +10922,9 @@
     },
     "TingFiTests/LibraryGlassBackdropTests.swift": {
       "role": "index",
-      "sha256": "e30140244f52aba2a5014fe047eb21ea3ec379a4639ae43db152fb9efe9c0125",
-      "size": 13336,
-      "normalized_sha256": "e30140244f52aba2a5014fe047eb21ea3ec379a4639ae43db152fb9efe9c0125"
+      "sha256": "80c85690c9a165f8c6490ef977d5fc7c528d733ff258919ad49a72a263c7101a",
+      "size": 14320,
+      "normalized_sha256": "80c85690c9a165f8c6490ef977d5fc7c528d733ff258919ad49a72a263c7101a"
     },
     "TingFiTests/LibraryHiddenLayoutMigrationTests.swift": {
       "role": "index",
@@ -12140,9 +12140,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "9b9f6810f456b6323a5ea9c26eeb04bae5b6013e6480d825bd408371850ee582",
-      "size": 541808,
-      "normalized_sha256": "9b9f6810f456b6323a5ea9c26eeb04bae5b6013e6480d825bd408371850ee582"
+      "sha256": "f9b25c365fe47fb084104932f9494d5e7be007e507bfa8e6a9e8ab596f3bda5e",
+      "size": 542049,
+      "normalized_sha256": "f9b25c365fe47fb084104932f9494d5e7be007e507bfa8e6a9e8ab596f3bda5e"
     },
     "aoci.meta.txt": {
       "role": "index",
