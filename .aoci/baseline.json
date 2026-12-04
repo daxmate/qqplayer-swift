@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-04T03:09:38Z",
+  "updated_at": "2026-12-04T03:22:08Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -8030,9 +8030,9 @@
     },
     "TingFi/Services/IOSPassiveSyncCenter+Reconnect.swift": {
       "role": "index",
-      "sha256": "0499627f45ed7556050a4566a5b136fa001eac76860f5126de938db9a5c808a8",
-      "size": 13615,
-      "normalized_sha256": "0499627f45ed7556050a4566a5b136fa001eac76860f5126de938db9a5c808a8"
+      "sha256": "5b7a81d44d4df536487241e739246168f62f3d191e3e2ab9d4eeef34085c6d40",
+      "size": 14356,
+      "normalized_sha256": "5b7a81d44d4df536487241e739246168f62f3d191e3e2ab9d4eeef34085c6d40"
     },
     "TingFi/Services/IOSPassiveSyncCenter.swift": {
       "role": "index",
@@ -10838,9 +10838,9 @@
     },
     "TingFiTests/IOSPassiveSyncCenterTests.swift": {
       "role": "index",
-      "sha256": "d0ec3b77263f3b9e70ad3dfdb622ef2c76ffb872e0517a64776f78e1ad30c8b0",
-      "size": 42957,
-      "normalized_sha256": "d0ec3b77263f3b9e70ad3dfdb622ef2c76ffb872e0517a64776f78e1ad30c8b0"
+      "sha256": "4d0743ed167e03f7a614e3d991d97c52496e94e09d2580c24a38632794ec8b74",
+      "size": 44738,
+      "normalized_sha256": "4d0743ed167e03f7a614e3d991d97c52496e94e09d2580c24a38632794ec8b74"
     },
     "TingFiTests/ITunesScrapeClientTests.swift": {
       "role": "index",
@@ -12140,9 +12140,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "a20306c86a5407af1452c2096ae2dad3289b7b8a0f1d609c324099bf9f1f10af",
-      "size": 541895,
-      "normalized_sha256": "a20306c86a5407af1452c2096ae2dad3289b7b8a0f1d609c324099bf9f1f10af"
+      "sha256": "3de17ef703617be8e89c0559aed80e512a2da705f5ed5e88e59b658755242dfe",
+      "size": 542243,
+      "normalized_sha256": "3de17ef703617be8e89c0559aed80e512a2da705f5ed5e88e59b658755242dfe"
     },
     "aoci.meta.txt": {
       "role": "index",
