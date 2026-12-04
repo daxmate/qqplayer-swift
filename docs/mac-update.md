@@ -1,4 +1,25 @@
-# macOS 应用内更新（2.3.0）
+# macOS 应用内更新
+
+> **2026-12-04 起：macOS 应用内更新由 Sparkle 2.10.1 接管。**
+> App 内入口：`TingFi/Mac/Update/SparkleUpdater.swift`；配置在 `TingFiMac-Info.plist`
+> （`SUFeedURL` = `https://www.daxmate.cn/downloads/tingfi/appcast.xml`、`SUPublicEDKey`、
+> `SUEnableAutomaticChecks=true`、`SUAutomaticallyUpdate=false`）。
+> 发版时用 Sparkle 的 `generate_appcast` 为**通用 DMG** 生成并签名 appcast，再部署到上述 URL。
+> 下文是 2.3.0–2.7.x **旧自研更新器**的存档（检查 → 下载 → SHA-256/Gatekeeper → 打开 DMG）
+> 与 `latest.json` 契约；旧代码保留待真机验证后删除，但菜单/关于页入口与自动检查已停用。
+
+## 0. Sparkle 发版步骤（2026-12-04 起）
+
+1. `./scripts/build-app.sh macos --release --arch universal` 构建通用包并按要求签名/公证。
+2. 把 `TingFi-<版本>-universal.dmg` 放进发版目录；用 Sparkle 发布包里的
+   `bin/generate_appcast <目录> -o appcast.xml` 生成签名 appcast（私钥在发版机 login Keychain：
+   service `https://sparkle-project.org` / account `ed25519`）。
+3. 把 appcast.xml 与通用 DMG 部署到 `https://www.daxmate.cn/downloads/tingfi/`。
+4. 私钥必须离线备份；丢失后已发布用户无法继续自动更新。
+
+---
+
+# 旧自研更新器存档（2.3.0）
 
 > 为什么有这份文档：2.3.0 之前的 macOS 版只能靠用户自己去 GitHub / 官网看有没有新版。
 > 2.3.0 把「检查 → 下载 → 校验 → 打开安装包」做进 App。这份文档说明它现在**怎么工作**、

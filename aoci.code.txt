@@ -1116,7 +1116,7 @@ sync-slo.md[SN7T]: F:同步 SLO 与失败分类（T1）：验收硬门禁（同 
 preflight.md[SQ6T]: F:preflight 使用说明：为什么需要、步骤与 CI 映射、覆盖边界与退出码约定 | R:code:scripts/preflight.sh,code:scripts/check-aoci-abs-paths.sh | A:preflight | S:文档明确『本地绿 ≠ 提交绿』，单测只在 CI 跑；不要拿本地 preflight 结果替代 CI 结论
 lyrics-alignment.md[SG6T]: F:歌词时间轴自动对齐设计文档：文件分工、五步流水线、阈值一览（相似度 0.6/窄带 ±8s/MAD 0.4/每字 0.22s/低质判据 覆盖率 0.45+锚点 3）、音频管线、资产等待口径、落库与展示优先级 | R:code:TingFi/Services/LyricsAlignment/LyricAlignmentAligner.swift,code:TingFi/Services/LyricsAlignment/LyricsAlignmentAudioFile.swift | A:- | S:改阈值必须同步本表与 Aligner 常量（文档即契约）；质量判据用识别覆盖率不用行命中率；assetInstallationRequest 返回 nil 只表示系统已在下载/排队
 recommendation-v4.md[SA7S]: F:推荐 v4 说明书：每次刷新重抽、画像行为化（半衰+完成率）、通道下限+MMR、已下载保留与归一化匹配、移除输入框；含参数、验收与回滚 | R:code:TingFi/Services/RecommendationV3Engine.swift | A:- | S:文中参数（下限 2/2/1、MMR 0.7/0.3、池级 4/2、已下载保留 3）与代码同源，改代码要同步本文
-mac-update.md[SV7S]: F:macOS 应用内更新设计：检查/下载/校验/打开、两源优先级与切源阈值、缓存调度、发版清单；、打开安装包后自动退出的行为与原因 | R:code:TingFi/Mac/Update/MacUpdateController.swift | A:- | S:发版后必须重跑站点 gen_update_manifest.py 更新 latest.json；改字段即破坏客户端，先改客户端；资产名改 TingFi-版本-架构.dmg 后客户端仍须兼容旧 QQPlayer- 前缀
+mac-update.md[SV7S]: F:macOS 应用内更新文档：2026-12-04 起 Sparkle 2.10.1 接管（feed/公钥/通用 DMG + generate_appcast 发版步骤）；后半存档旧自研更新器的检查/下载/校验/打开、两源优先级与切源阈值、缓存调度、latest.json 契约 | R:code:TingFi/Mac/Update/SparkleUpdater.swift,code:TingFi/Mac/Update/MacUpdateController.swift | A:- | S:发版时先用 Sparkle generate_appcast 生成并签名 appcast（私钥在发版机 Keychain，必须离线备份）；旧 latest.json 仍供旧版客户端兜底，改字段先改客户端；资产名 TingFi-版本-架构.dmg 需兼容旧 QQPlayer- 前缀
 
 ===/<repository>/scripts/===
 add-test-file.py[XV5M]: F:把新测试文件注册进 TingFiTests target 的 pbxproj（4 处插入） | R:code:TingFi.xcodeproj/project.pbxproj | A:- | S:任何定位锚点找不到即报错退出绝不写坏文件；写回前必须 plutil -lint 否则回滚；target 名已改 TingFiTests，脚本按新名定位
