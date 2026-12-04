@@ -8,12 +8,12 @@
 //    SFBAudioEngineManager+Queue.swift     progress/format compatibility
 //
 import AVFoundation
-#if os(iOS)
-    import CarPlay
-#endif
 import Foundation
 import Observation
 import SFBAudioEngine
+#if os(iOS)
+    import CarPlay
+#endif
 #if os(iOS)
     import UIKit
 #endif

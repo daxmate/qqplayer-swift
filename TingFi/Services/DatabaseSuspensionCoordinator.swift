@@ -9,10 +9,10 @@
 
 import Combine
 import Foundation
+@preconcurrency import GRDB
 #if os(iOS)
     import UIKit
 #endif
-@preconcurrency import GRDB
 
 // MARK: - Suspension coordination (0xdead10cc)
 

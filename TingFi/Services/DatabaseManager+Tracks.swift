@@ -41,8 +41,8 @@ extension DatabaseManager {
             // stable-ID relationship owned by previous app versions.
             if trackToSave.id == nil,
                let existing = try Track
-               .filter(Column("stable_id") == trackToSave.stableId)
-               .fetchOne(db) {
+                   .filter(Column("stable_id") == trackToSave.stableId)
+                   .fetchOne(db) {
                 trackToSave.id = existing.id
             }
 

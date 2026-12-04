@@ -8,9 +8,8 @@
 //
 
 import Testing
-import UIKit
-
 @testable import TingFi
+import UIKit
 struct SmartPlaylistUILogicTests {
     @Test func iconMappingCoversAllKinds() {
         #expect(SmartPlaylistUILogic.iconName(for: .recentAdded) == "clock")

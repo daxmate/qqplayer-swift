@@ -9,9 +9,8 @@
 
 import Foundation
 import Testing
-import UIKit
-
 @testable import TingFi
+import UIKit
 @MainActor
 struct CarPlayPlayerPageThumbnailCacheTests {
     @Test("同 key 命中缓存：make 只调用一次")

@@ -55,12 +55,12 @@
         private func handleSFBGaplessNextStarted() {
             guard usingSFBEngine, let pending = sfbPendingGaplessNext else { return }
             guard let nextIndex = GaplessNextIndex.next(
-                queueCount: playbackQueue.count,
-                currentIndex: currentIndex,
-                isRepeating: isRepeating,
-                isLoopingSong: isLoopingSong
-            ), playbackQueue.indices.contains(nextIndex),
-            playbackQueue[nextIndex].stableId == pending.stableId else {
+                      queueCount: playbackQueue.count,
+                      currentIndex: currentIndex,
+                      isRepeating: isRepeating,
+                      isLoopingSong: isLoopingSong
+                  ), playbackQueue.indices.contains(nextIndex),
+                  playbackQueue[nextIndex].stableId == pending.stableId else {
                 // 队列在预排后变过（正常路径已被 clearQueuedGaplessNext 作废）：停手，交给曲终兜底。
                 sfbPendingGaplessNext = nil
                 return

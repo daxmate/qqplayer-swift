@@ -16,9 +16,8 @@
 
 import Foundation
 import Testing
-import UIKit
-
 @testable import TingFi
+import UIKit
 struct ArtworkCacheEncodingTests {
     private func makeImage(width: Int, height: Int) -> UIImage {
         let format = UIGraphicsImageRendererFormat()

@@ -9,9 +9,8 @@
 
 import Foundation
 import Testing
-import UserNotifications
-
 @testable import TingFi
+import UserNotifications
 
 @MainActor
 struct NotificationServiceTests {

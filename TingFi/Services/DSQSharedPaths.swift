@@ -117,7 +117,7 @@ struct DSQSharedResolver {
     func resolve() -> DSQSharedLocations {
         if let raw = environment[DSQSharedLocations.environmentKey]?
             .trimmingCharacters(in: .whitespacesAndNewlines),
-            !raw.isEmpty {
+           !raw.isEmpty {
             return DSQSharedLocations(
                 root: Self.url(from: raw),
                 source: .environment
