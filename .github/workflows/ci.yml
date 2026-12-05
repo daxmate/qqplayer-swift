@@ -42,6 +42,29 @@ jobs:
         uses: actions/checkout@v7
       - run: bash scripts/check-aoci-abs-paths.sh
 
+  doc-references:
+    name: Doc references (paths exist)
+    # 文档点名的仓库路径必须真实存在：文件改名/删除而文档没跟上 = 读者点进空处、
+    # 而 CI 仍全绿。只查严格限定的反引号路径 token（口径见脚本头注释），
+    # 刻意示例走 scripts/doc-references-allowlist.txt。零依赖 python3，秒级。
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # 自托管 runner 偶发 git exit 128（工作区残留锁 / 网络抖动）：先清残留锁，再给一次重试。
+      - name: Clear stale git locks
+        shell: bash
+        run: |
+          ws="${GITHUB_WORKSPACE:-$PWD}"
+          rm -f "$ws/.git/index.lock" "$ws/.git/shallow.lock" "$ws/.git/HEAD.lock" "$ws/.git/config.lock" 2>/dev/null || true
+      - id: checkout
+        uses: actions/checkout@v7
+        continue-on-error: true
+      - name: Retry checkout (transient git 128)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
+      - name: Check docs reference existing paths
+        run: python3 scripts/check-doc-references.py
+
   aoci-coverage:
     name: AOCI coverage (index aligned with code)
     # 覆盖度门禁（2026-12-02 用户拍板）：上面的 hygiene 查「结构位」（段根 / 引用格式），

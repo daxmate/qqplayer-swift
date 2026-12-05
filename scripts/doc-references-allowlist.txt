@@ -1,0 +1,19 @@
+# 文档引用存在性检查的显式放行表（scripts/check-doc-references.py）
+#
+# 每行「路径  # 理由」。只放行**不是本仓库文件**的刻意示例 / 运行时路径 / 跨仓路径；
+# 本仓库路径一律不放行——文件被改名或删除就应该红。
+
+Documents/Artwork/ArtworkMapping.plist                    # 设备/沙盒容器内的运行时路径，不是仓库文件
+Documents/ArtworkMapping.plist                            # 设备/沙盒容器内的运行时路径，不是仓库文件
+Documents/lyrics-aligned/{stableId}.json                  # 运行时文件命名模板（{stableId} 为占位符）
+Documents/lyrics-manual/{stableId}.json                   # 运行时文件命名模板（{stableId} 为占位符）
+Documents/qqplayer-favorites.json                         # 旧版运行时导出文件
+Documents/qqplayer-player-state.json                       # 旧版运行时导出文件
+Services/AppCoordinator{,+ImportExport,+iCloud,Models}.swift  # 文档里的花括号简写示例，不是单个文件
+$TMPDIR/qqp-sync-harness-build/closure-cache.json        # shell 变量展开后的临时缓存路径
+@lyrics/{content_hash}.json                               # 同步载荷里的虚拟命名空间模板，不是仓库文件
+daxmate-site/scripts/gen_update_manifest.py               # 官网仓库（daxmate-site）的脚本，不在本仓
+downloads/latest.json                                     # 官网发布产物路径（站点仓库）
+public/downloads/latest.json                              # 官网发布产物路径（站点仓库）
+resolve/main/config.json                                  # Hugging Face 仓库 URL 的路径后缀，不是本仓文件
+tingfi/docs/ui-design-tokens.md                           # web 端仓库的对应文档（本仓为 docs/ui-design-tokens.md）

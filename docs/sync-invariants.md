@@ -13,12 +13,19 @@
 
 ### INV-1　outbox 必须是本地真值的**可重建派生**（业务表是唯一真值，outbox 只是变更流；业务表有一行而 outbox 没有对应 upsert ⇒ 该事实永不同步）
 
-- **现有守护**：`✗ 无守护`（**只活在文档里**）
-  - 只有部分实体的**运行时**补救：`SyncChangeLogDanglingRepair.reconcileLocalTruth`（`TingFi/Sync/SyncChangeLogMapping.swift:588`），覆盖 `.favorite / .playHistory / .playlistItem`（`reconcilableEntities` `:571`）——**不含 `.playlist`**。
-  - 行为用例只覆盖已覆盖的三类：`TingFiTests/SyncChangeLogContentMapTests.swift:793/:821/:843/:861/:881`。
+- **现有守护**：`△ 部分守护`（无静态契约；运行时补发已覆盖全部表载体实体）
+  - 运行时补救：`SyncChangeLogDanglingRepair.reconcileLocalTruth(_:)`
+    （`TingFi/Services/SyncChangeLogDanglingRepair.swift`）按注册表 `reconcilesLocalTruth` 补发
+    `.favorite / .playHistory / .playlistItem / .playlist`；参与清单唯一声明处 =
+    `TingFi/Sync/SyncEntityRegistry.swift` 的 `SyncEntityRegistryEntry.reconcilesLocalTruth`。
+    `.playlist` **参与补发**：它是结构行（不引用歌曲），走 `emit(requiresTrackIdentity: false)`
+    跳过身份判定，载荷与 `createPlaylist` / `renamePlaylist` 同形。
+  - 行为用例：`SyncChangeLogContentMapTests` 的 T15b-2 补发组（收藏 / 歌单成员 / 播放历史、
+    手动歌单结构行、幂等、本地悬空不补、缺指纹照补），以及矩阵契约
+    「补发要覆盖所有「本地载体是业务表」的同步实体」。
 - **建议**：**静态契约**（新增）+ 行为用例（补齐）
   - 静态：断言 `SyncChangeEntity.allCases` 的每个 case 都能被回答「本地真值在哪张表 / 由谁补发」——在 `SyncWiringContract.requirements` 里加一条，或在 `TingFiTests` 加「实体 × 补发归属表」全覆盖用例（`#expect` 每个 `allCases` 都有归属，防止新增实体漏通道）。
-  - 行为：为 `.playlist` 补 `reconcileLocalTruth` 分支 + 用例（现无，见矩阵 C⑤）。
+  - 行为：保持（`.playlist` 的补发分支与幂等用例已在，见上）。
 - **L0 守护（2026-09-15 立，实体注册表包——散名单收口到唯一声明处）**：
   - 遍历 + 静态：`TingFiTests/SyncWiringContractTests.swift` → `everyEntityCaseIsRegistered`
     （`SyncChangeEntity.allCases` 每个 case **必须**在唯一声明处 `TingFi/Sync/SyncEntityRegistry.swift`
@@ -32,17 +39,17 @@
   - 合成自证（fail-closed，证明断言不空转）：`syntheticUnregisteredEntityIsCaught` /
     `syntheticSecondEntityListIsCaught` / `syntheticNotSyncedImplementationIsCaught` /
     `syntheticL0IDMismatchIsCaught`；登记自洽：`registryEntriesAreSelfConsistent`
-  - 行为用例仍为：`TingFiTests/SyncChangeLogContentMapTests.swift:793/:821/:843/:861/:881`
+  - 行为用例：同上 `SyncChangeLogContentMapTests` 的 T15b-2 补发组。
 
 ### INV-2　本地写入点必须与 outbox 记录**同一事务**（绝不先改业务行后补 outbox，或反之）
 
-- **现有守护**：**行为用例**，部分覆盖：`SyncChangeLogStoreTests.swift:73/:101/:167/:203/:237`
+- **现有守护**：**行为用例**，部分覆盖：`SyncChangeLogStoreTests.swift`
   （断言「调一次业务 API → outbox 出现一行」）；无「事务原子性」的故障注入用例（无法证明失败时不写 outbox）。
 - **建议**：**行为用例**：write 事务内抛错 → 断言业务行与 outbox 行**都没有**（用 GRDB 内存库注入一次失败的事务）。
 
 ### INV-3　outbox 行引用的歌曲必须在本端 `track` 表可解析（悬空引用 = 废行，必须修或清，不得每轮重发）
 
-- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift:593`（按 `played_at` 改写救回）、`:632`（不可修复 → 清理 + 计数）、`:674`（幂等）、`:707`（不误伤业务行）。
+- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift`（按 `played_at` 改写救回）；同文件另有「不可修复 → 清理 + 计数」「幂等」「不误伤业务行」用例。
 - **建议**：保持；补一条**面板披露**要求（清理数当前只在日志里 `logText`，`MacSyncView.swift` 未展示）。
 
 ---
@@ -51,35 +58,35 @@
 
 ### INV-4　引用歌曲的实体行，**没有可用身份键就不许落库**（落库会写出 `JOIN track` 永不匹配的孤儿行：界面无变化而面板显示「已应用 N」）
 
-- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift:412`（缺身份键的 play_history 不落库、计数回调收到 1）；`SyncLWWReconcileTests.swift:276`（applier 身份兜底：favorite / play_history / playlist_item 一律跳过）；实现 `SyncChangeLogApplier.trackRowExists` `SyncChangeLogApplier.swift:96`。
+- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift`（缺身份键的 play_history 不落库、计数回调收到 1）；`SyncLWWReconcileTests.swift`（applier 身份兜底：favorite / play_history / playlist_item 一律跳过）；实现 `SyncChangeLogApplier.trackRowExists` `SyncChangeLogApplier.swift`。
 - **形状守护（2026-09-15 身份入口包，B1b 扩到三方向）**：`SyncIdentityContractTests.productionHasSingleIdentityImplementation`（静态扫描：生产码里 `stable_id ↔ content_hash` 与「曲库路径 → 身份」都**只有一处**实现，白名单只留 `TingFi/Sync/SyncChangeLogMapping.swift`；并且生产码里不得再用闭包构造身份映射）+ `SyncWiringContractTests` 的 `identity-entry-implemented-and-wired`（入口遵守声明与映射构造点存在）——防止「新增消费点各自写一套解析」，那正是「不落库也看不出来」的上游。
 - **建议**：保持；**静态契约**补一条：`SyncChangeLogApplier` 的五个 `apply*` 分支中，凡 `SyncTrackReference.referencesTrack(entity) == true` 的必须在写业务行前调用 `trackRowExists`（防止新增实体漏查）。
 
 ### INV-5　引用歌曲的行上不了线时**必须被计数并披露**，不得静默填 nil
 
-- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift:284`（拉取侧未定位 + 推送侧缺指纹各自计数，且不提前收尾）；实现 `SyncWireMissingIdentity` `SyncChangeLogMapping.swift:210`、`wireEntriesDetailed` `:257`。
+- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift`（拉取侧未定位 + 推送侧缺指纹各自计数，且不提前收尾）；实现 `SyncWireMissingIdentity` `SyncChangeLogMapping.swift`、`wireEntriesDetailed`。
 - **形状守护（2026-09-15 身份入口包，B1b 扩到三方向）**：`SyncIdentityContractTests.productionHasSingleIdentityImplementation` + `SyncWiringContractTests` 的 `identity-entry-implemented-and-wired`——身份解析收口到唯一入口 `SyncIdentityResolving`（生产实现 `SyncContentHashResolver`；三方向 = stableId → content_hash / content_hash → stableId / 曲库路径 → 身份）；「拿不到身份键」只可能发生在**一个**解析点上，不再有「某一路径忘了接线、于是静默返回 nil」的第二种成因。
 - **建议**：保持；补**面板披露**强约束（见 INV-12）。
 
 ### INV-6　不引用歌曲的实体（`playlist`）不得被要求提供身份键（必须走 passThrough，不许被判「未定位」）
 
-- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift:208`（歌单行 contentHash = nil 且 row_key 不改写）、`:338`（歌单行 → 透传）；实现 `SyncTrackReference.referencesTrack` `SyncChangeLogMapping.swift:152`。
+- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift`（歌单行 contentHash = nil 且 row_key 不改写）；同文件另有「歌单行 → 透传」用例；实现 `SyncTrackReference.referencesTrack` `SyncChangeLogMapping.swift`。
 - **建议**：保持。**风险点**：新增实体（如未来 `setting`）忘了在 `referencesTrack` 里表态 → 默认 `true` → 被判「未定位」静默丢弃。建议加**静态契约**：`referencesTrack` 必须对 `SyncChangeEntity.allCases` 全覆盖（`switch` 无 `default` 分支即编译期强制）。
 
 ### INV-7　对端行必须先**本地化**才能进 LWW（LWW 键 = `(entity, row_key)`，两端 stableId 不同；不本地化 = 各记一条、永不收敛）
 
-- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift:266`（命中映射 → row_key + payload 改写）、`:338`（无此歌 → 挂起）、`:446`（跨端 roundtrip 落地）；`SyncDataSyncCoreTests.swift:152`（推增量 → 对端按 contentHash 落库）。
+- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift`（命中映射 → row_key + payload 改写）；同文件另有「无此歌 → 挂起」「跨端 roundtrip 落地」用例；`SyncDataSyncCoreTests.swift`（推增量 → 对端按 contentHash 落库）。
 - **建议**：保持。
 
 ### INV-8　本地缺歌时必须**挂起**而不是丢弃；且挂起行必须有重放触发点
 
-- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift:471`（挂起 → 歌带 `content_hash` 入库 → 自动补上）、`:504`（重放幂等）、`:522`（重放走 LWW）、`:549`（挂起幂等）。
+- **现有守护**：**行为用例**：`SyncChangeLogContentMapTests.swift`（挂起 → 歌带 `content_hash` 入库 → 自动补上）；同文件另有「重放幂等」「重放走 LWW」「挂起幂等」用例。
 - **装配守护：✅ 已收（2026-11-09，`replay-trigger-attached`）**
   - 注册表申报：`TingFi/Sync/SyncEntityRegistry+Assembly.swift` 的 `sharedAssemblyPoints` → `replay-trigger-attached`
     （路径 `TingFi/Services/DatabaseManager+Tracks.swift`，标记 `SyncChangeLogReplay.replayAfterTrackSave(`）。
   - 第二个触发点（`content_hash` 回填后重放「缺身份键」那一半）由用例 `replayTriggersAttachToTrackIngestion` 一并扫源码钉住
     （`DatabaseManager+ContentHash.swift` 的 `SyncChangeLogReplay.replay(`）。
-  - 现状核实：触发点已从 `DatabaseManager.swift:999` 迁到 `DatabaseManager+ContentHash.swift`（旧文档指针作废，已改）。
+  - 现状核实：触发点已从 `DatabaseManager.swift` 迁到 `DatabaseManager+ContentHash.swift`（旧文档指针作废，已改）。
   - 反向验证：删掉任一处调用 → 对应断言/用例红（静态契约，不依赖运行时状态 → 无 probe）。
 
 ---
@@ -88,10 +95,10 @@
 
 ### INV-9　游标越过即不回头 ⇒ **必须**有重置入口（否则身份键修复后，被越过的行永不再同步）
 
-- **现有守护**：**行为用例**：`SyncChangeLogStoreTests.swift:300`（`resetCursors` 同时清零两个方向、不碰其它 peer、可重复调用）；UI 入口 `MacSyncView.swift:918`（按钮）+ `:100`（二次确认）；编排 `MacSyncDataViewModel.resetCursorsForPeer` `TingFi/Mac/MacSyncDataViewModel.swift:189`。
+- **现有守护**：**行为用例**：`SyncChangeLogStoreTests.swift`（`resetCursors` 同时清零两个方向、不碰其它 peer、可重复调用）；UI 入口 `MacSyncView.swift`（按钮 + 二次确认）；编排 `MacSyncDataViewModel.resetCursorsForPeer` `TingFi/Mac/MacSyncDataViewModel.swift`。
 - **现状：✅ 已收（2026-11-09，`ios-data-sync-reset-reachable`，形态 = 显式不支持）**
-  - 事实：`grep -rn resetCursors TingFi/` → 只有 Mac 侧调用点（`MacSyncView.swift:235` → `MacSyncDataViewModel.resetCursorsForPeer`）
-    + store 定义（`SyncChangeLogStore.swift:193`）；iOS 侧**零调用点**。
+  - 事实：`grep -rn resetCursors TingFi/` → 只有 Mac 侧调用点（`MacSyncView.swift` → `MacSyncDataViewModel.resetCursorsForPeer`）
+    + store 定义（`SyncChangeLogStore.swift`）；iOS 侧**零调用点**。
   - 决策（本次）：**iOS 不提供「重新对账」入口（显式不支持）** —— 生产装配里 iOS 是纯被动端（发起方恒为 Mac），
     重置入口留在 Mac 侧；不新增 UI。
   - 守护（三层，均扫真实源码）：
@@ -104,17 +111,17 @@
 
 ### INV-10　游标推进值必须 = **本批实际发出去的最后一行 id**，且与取批在同一读事务（否则分页下第 N+1 行起被永久越过）
 
-- **现有守护**：**行为用例**：`SyncChangeLogStoreTests.swift:336`（page 的 `lastOutboxID` = 本批末行、批外行不被越过、空批/越末尾不动游标）；`SyncDataSyncCoreTests.swift:209`（超 batch 分批，每批末行 id）；`SyncPlaybackCarryTests.swift:369`（carry 方向同口径）。
+- **现有守护**：**行为用例**：`SyncChangeLogStoreTests.swift`（page 的 `lastOutboxID` = 本批末行、批外行不被越过、空批/越末尾不动游标）；`SyncDataSyncCoreTests.swift`（超 batch 分批，每批末行 id）；`SyncPlaybackCarryTests.swift`（carry 方向同口径）。
 - **建议**：保持（这是少数已收口得很好的不变量）。
 
 ### INV-11　推送游标与拉取游标**绝不可复用同一张表**（方向相反，合表 = 推/拉互把对方位置当自己起点）
 
-- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift:130`（推送游标不串 peer、与拉取游标互不干扰）；表分离 `SyncPeerCursor` / `SyncPeerPushCursor`（`SyncDataSyncModels.swift:93/:117`）。
+- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift`（推送游标不串 peer、与拉取游标互不干扰）；表分离 `SyncPeerCursor` / `SyncPeerPushCursor`（`SyncDataSyncModels.swift`）。
 - **建议**：保持。
 
 ### INV-12　推送批次**全部成功**才推进 pushCursor（任一批失败 ⇒ 整体失败、游标不动）
 
-- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift:152`（重推 0 条不发帧）。
+- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift`（重推 0 条不发帧）。
 - **缺口**：**无「中途失败游标不动」用例** → `△ 部分守护`。
 - **建议**：**行为用例**：第 2 批发帧失败 → 断言 pushCursor 仍是原值、重跑能补上。
 
@@ -124,19 +131,19 @@
 
 ### INV-13　删除不跨端传播：`delete` 变更不上线、收到一律忽略、且**绝不在接收侧挂起**
 
-- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift:179`（同键本批末行是 delete → 其更早 upsert 也不上线）、`:343`（帧 9 里的 delete 被忽略并计数）；`SyncLWWReconcileTests.swift:142/:177/:224`（applier 层 delete 被忽略、不删本地行）；`SyncPlaybackCarryTests.swift:248`。
+- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift`（同键本批末行是 delete → 其更早 upsert 也不上线）；同文件另有「帧 9 里的 delete 被忽略并计数」用例；`SyncLWWReconcileTests.swift`（applier 层 delete 被忽略、不删本地行）；`SyncPlaybackCarryTests.swift`。
 - **单一事实源**：`SyncChangeLogDeletionPolicy`（`TingFi/Sync/SyncChangeLogDeletionPolicy.swift`，5 个消费点，刻意不 import GRDB 以进 harness）。
 - **建议**：保持。补**静态契约**：断言 `delete` 判定只出现在该文件（`grep "op == \"delete\"\|isDelete"` 命中数上限），防未来多写一处判定而漂移。
   - 现在这条**只活在文件头注释里**（「散落实现必然漂移」），尚未变成断言。
 
 ### INV-14　同键「批内末行是 delete」⇒ 该键**更早的 upsert 也不上线**（否则对端复活一个本端已删的状态，且 delete 永不上线无法纠正）
 
-- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift:179`。
+- **现有守护**：**行为用例**：`SyncDataSyncCoreTests.swift`。
 - **建议**：保持。
 
 ### INV-15　挂起表里**不得**存在 delete 行（历史遗留库也必须被防御性清理）
 
-- **现有守护**：**行为用例**：`SyncLWWReconcileTests.swift` 的 delete 忽略组 + 重放防御实现 `SyncChangeLogPendingStore.swift:151-161`。
+- **现有守护**：**行为用例**：`SyncLWWReconcileTests.swift` 的 delete 忽略组 + 重放防御实现 `SyncChangeLogPendingStore.swift`。
 - **缺口**：**无「历史 delete 挂起行被清理」的专门用例** → `△`。
 - **建议**：**行为用例**：手工插一条 delete 挂起行 → `replay` → 断言挂起行消失且本地业务行未删。
 
@@ -168,7 +175,7 @@
   - **新落地的装配断言**：`ios-lyrics-receiver-attached`（← 原本就在建议清单里）、`mac-playback-capture-attached`、
     `ios-playback-position-sink-attached`、`mac-lyrics-push-attached`、`ios-file-receiver-attached`、`mac-library-push-attached`。
 - **缺口**：粒度仍是「类型被构造」而不是「每个实体都被处理」（B/C/D 三实体共用 A 的帧 8/9 装配点，登记里写明「同 A」）；
-  且 `TingFi/Mac/*` 属 Mac target（iOS 单测 target 看不到，仓库无 macOS 单测 target）→ Mac 侧行为**只能靠编译 + 契约扫源码 + Mac 侧运行时自检**（`MacSyncDataViewModel.swift:29-31` 自述）。
+  且 `TingFi/Mac/*` 属 Mac target（iOS 单测 target 看不到，仓库无 macOS 单测 target）→ Mac 侧行为**只能靠编译 + 契约扫源码 + Mac 侧运行时自检**（`MacSyncDataViewModel.swift` 自述）。
 - **✅ 原「建议（仍未做）」两条已落地（2026-11-09）**：
   1. `ios-data-sync-reset-reachable` —— 形态 = **显式不支持**（iOS 无重置入口，重置在 Mac；见 INV-9）
   2. `replay-trigger-attached` —— 静态契约 + 双触发点用例（见 INV-8）
@@ -182,7 +189,7 @@
 
 ### INV-17　同一会话只装一个 changeLog 处理器（重复装配 = 帧被处理两次 / 游标错乱）
 
-- **现有守护**：**行为用例（间接）**：`SyncDataSyncCoreTests.swift:325/:396`；实现层用 `dataSyncPeer == nil` 守卫（`IOSPassiveSyncCenter.swift:521`）。
+- **现有守护**：**行为用例（间接）**：`SyncDataSyncCoreTests.swift`；实现层用 `dataSyncPeer == nil` 守卫（`IOSPassiveSyncCenter.swift`）。
 - **建议**：**静态契约**：`SyncChangeLogPeer(` 的构造点计数上限（Mac 1 处 + iOS 1 处，防止未来复制粘贴出第三个）。
 
 ### INV-18　缺口必须**计数并上屏**，且**区分实体**
@@ -207,7 +214,7 @@
 
 ### INV-19　面板数字必须来自**协调器账目单一数据源**（不在 UI 层补算）
 
-- **现有守护**：**行为用例**：`SyncUIStateTests.swift`（`SyncUIReportSummary.make` 唯一映射）；注释纪律 `SyncUIState.swift:478`「唯一数据源；不在这里补算任何数字」。
+- **现有守护**：**行为用例**：`SyncUIStateTests.swift`（`SyncUIReportSummary.make` 唯一映射）；注释纪律 `SyncUIState.swift`「唯一数据源；不在这里补算任何数字」。
 - **L6 守护（2026-09-15 立）**：两端账目**持有同一个** `SyncOutcomeTally`（Mac `SyncDataSyncReport.tally` / iOS `IOSPassiveDataSyncSummary.tally`），面板/纯逻辑读的是它的投影——L6 之前 iOS 那套是**自己声明**的一份计数（同一账目两个结构）。
   - 行为用例：`TingFiTests/SyncDataSyncCoreTests.swift` → `bothLedgersShareOneTally`（同样写入 → 同一份账目；旧读数名 = 槽位口径）+ `tallyAccumulateAndOverwriteSemantics`（累加 / 「最近一批」覆盖写）
   - 静态：`TingFiTests/SyncWiringContractTests.swift` → `productionHasSingleOutcomeTally`（别处不得分类 `+=` / `=`；**只读投影与比较放行**——Mac 面板 / iOS 纯逻辑就是只读）
@@ -227,13 +234,13 @@
 
 ### INV-21　依附内容必须用**同一跨端身份键**定位（歌词用歌曲 `content_hash`，不得用本端 stableId）
 
-- **现有守护**：**行为用例**：`AlignedLyricsSyncTests.swift:149`（命名空间双向）、`:160`（manifest 以歌曲 content_hash 为键）、`:234`（生产映射复用 resolver）、`:348`（端到端按 content_hash 映射落本端 stableId）；**无模拟器 harness** `scripts/sync-harness/main.swift`。
+- **现有守护**：**行为用例**：`AlignedLyricsSyncTests.swift`（命名空间双向）；同文件另有「manifest 以歌曲 content_hash 为键」「生产映射复用 resolver」「端到端按 content_hash 映射落本端 stableId」用例；**无模拟器 harness** `scripts/sync-harness/main.swift`。
 - **建议**：保持。
 
 ### INV-22　依附内容在目标端定位不到时不得写孤儿（歌词丢弃 + 记账；封面同理）
 
 - **现有守护：✅ 已收（2026-09-15，H 封面防回归守护包）**
-  - 歌词：`AlignedLyricsSyncTests.swift:374`（无对应歌曲 → 丢弃不落库）、`:394`（删除不传播）。
+  - 歌词：`AlignedLyricsSyncTests.swift`（无对应歌曲 → 丢弃不落库）；同文件另有「删除不传播」用例。
   - 封面（行为）：`TingFiTests/SyncLWWReconcileTests.swift` → `playlistCoverNeverComesFromPeer`
     （喂一条带对端 `custom_cover_image_path` 的 playlist 载荷：新建 → 本端为 nil；更新 → 保留本端值，
     且**其它字段照常跟随对端**——证明是封面这一项的规则，不是整行不更新）。
@@ -277,7 +284,7 @@
 
 ### INV-25　对端来的载荷一律按不可信输入处理（不得用于拼路径）
 
-- **现有守护**：**行为用例**：`AlignedLyricsSyncTests.swift:107`（非法 stableId 拒）、`:181`（越界 / 软链逃逸拒）、`:149`（hash 形态校验）；`SyncPeerLibraryTests.swift`（路径包含性）。
+- **现有守护**：**行为用例**：`AlignedLyricsSyncTests.swift`（非法 stableId 拒）；同文件另有「越界 / 软链逃逸拒」「hash 形态校验」用例；`SyncPeerLibraryTests.swift`（路径包含性）。
 - **建议**：保持。
 
 ---
@@ -286,14 +293,14 @@
 
 | 不变量 | 只活在何处 | 建议立刻补的守护 |
 | --- | --- | --- |
-| INV-1 outbox = 本地真值派生 | `docs/lan-sync-design.md` §6.2 文字 + `SyncChangeLogMapping.swift:37-48` 注释 | **静态契约**（allCases × 补发归属全覆盖） |
+| INV-1 outbox = 本地真值派生 | `docs/lan-sync-design.md` §6.2 文字 + `SyncChangeLogMapping.swift` 注释 | **静态契约**（allCases × 补发归属全覆盖） |
 | INV-4 无身份键不得落库 | 实现有、注释有 | 静态契约（applier 分支全覆盖） |
 | INV-8 挂起必须有重放触发点 | **✅ 已收（2026-11-09）** | 静态契约 `replay-trigger-attached` + 用例 `replayTriggersAttachToTrackIngestion`（两处触发点） |
 | INV-9 游标越过即不回头 ⇒ 必须有重置入口 | **✅ 已收（2026-11-09，显式不支持）** | 申报 `ios-data-sync-reset-reachable` + 负向扫描用例 `iosHasNoCursorResetEntryPoint` + 文档用例 |
-| INV-13 删除不传播收口到单一事实源 | `SyncChangeLogDeletionPolicy.swift:13-18` 注释 | **静态契约**（delete 判定只准出现在该文件） |
-| INV-17 同一会话只装一个 changeLog 处理器 | `IOSPassiveSyncCenter.swift:21-32` 注释 | 静态契约（构造点计数上限） |
+| INV-13 删除不传播收口到单一事实源 | `SyncChangeLogDeletionPolicy.swift` 注释 | **静态契约**（delete 判定只准出现在该文件） |
+| INV-17 同一会话只装一个 changeLog 处理器 | `IOSPassiveSyncCenter.swift` 注释 | 静态契约（构造点计数上限） |
 | ~~INV-18 缺口必须计数并上屏~~ **已收（2026-09-15）** | — | 已落：二维分桶 + `SyncEntityOutcomeDisclosure` 唯一投影 + 界面层自算静态契约 |
-| INV-20 「已应用」= 真的落库 | `SyncChangeLogApplier.swift:223-255` 注释自承「v1 不落库」 | **行为用例**（sink nil ⇒ 不算 applied）+ 面板披露 |
+| INV-20 「已应用」= 真的落库 | `SyncChangeLogApplier.swift` 注释自承「v1 不落库」 | **行为用例**（sink nil ⇒ 不算 applied）+ 面板披露 |
 | ~~INV-23 封面路径不可跨端引用~~ **已收（2026-09-15）** | — | 已落：`playlistCoverNeverComesFromPeer` + `SyncCoverValueContract`（静态 + 合成自证） |
 
 ### INV-26　跨端续播（`playback_position`）必须由**同一个开关**门控，且**默认开**（关 = 零出站零入站）

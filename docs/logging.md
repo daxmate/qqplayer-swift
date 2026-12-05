@@ -111,30 +111,36 @@ xcrun devicectl device copy from --domain-type appDataContainer \
 
 ## 四、同步状态可见（用户价值最大的一条）
 
-以前速率与停住原因**只在日志里**；现在同步页直接显示：
+以前进度、速率与停住原因**都只在日志里**；现在同步页显示进度与失败原因（速率仍只在日志行）：
 
-- **进度**：已完成/计划文件数（`SyncUIProgress`）
-- **实际速率**：`Rate 3.42 MB/s`——数据来源是**既有的每文件一行** `SyncTransferMetrics`
-  （不另造计量），累计口径 = 成功轮字节 ÷ 成功轮耗时（加权平均）
-- **为什么停住了**：`SyncStallReason` 把既有失败原因串分类成可读结论
-  （对端无应答 / 前台限制 / 校验不符 / 断点不符 / 磁盘满 / 文件不可读 / IO 失败 /
-  设备断开 / 协议不一致 / 未归类），并保留**原始原因串**作为详情
+- **进度**：已完成/计划文件数（`SyncUIProgress`，`TingFi/Services/SyncUIState.swift`）；
+  界面只显示进度与失败原因，**不显示实时速率**。
+- **速率只在日志里**：每文件一行 `SyncTransferMetrics.logLine`
+  （`TingFi/Sync/SyncFileTransferModels.swift`）的 `rate=%.2fMB/s`
+  ——口径 = 本轮实际走过的字节（`moved = totalSize - startOffset`）÷ 本轮耗时；
+  续传轮的分母是剩余字节，不是 `totalSize`。
+- **为什么停住了**：失败原因串由 `SyncUIFailureReasonText.key(for:)`
+  （`TingFi/Services/SyncUIState+BundleSummary.swift`）映射成本地化文案
+  （传输失败 / 路径非法 / 落盘失败 / 本地文件不可用 / 未识别），运行中掉线与用户取消由
+  `SyncUIInterruption.resolve(phase:didDisconnectWhileRunning:)` 区分；原始原因串保留在失败行详情里。
 
-速率的**唯一实现**是 `SyncTransferRate`（`TingFi/Services/SyncTransferStatus.swift`）：
-日志行与 UI 共用同一份换算与格式（有契约测试锁住，禁止日志侧再算一套）。
+速率换算**只有这一处**：日志行的 `SyncTransferMetrics.logLine`；没有独立的速率类型，UI 也不另算一套。
 
 ## 五、迁移状态与守卫
 
-### 当前状态（截至 2026-09-21）
+### 当前状态（截至 2026-12-05）
 
 - **小组件扩展已纳入日志栈**（2026-09-21 用户拍板方案 b）：`PlayerWidgetExtension` 的共享文件名单
   现在含 `Services/AppLog.swift` + `Services/LogRotation.swift`（登记走
   `scripts/pbxproj-membership.py --target widget-extension`）——因此 `Models/WidgetData.swift`
   得以迁到 `AppLog`，**不留第 3 处政策例外**：扩展内日志与 App 走同一出口、同一轮转实现。
-- `print` → `AppLog` 迁移**已完成**：`Models/WidgetData.swift` 的 30 处是最后一块可迁的存量，
-  已随「小组件扩展接入批」迁完。
-  剩下 `Mac/MacScanLogger.swift`、`Services/SyncConnectDiag.swift` 各 **1 处**是**政策保留的落点本体**，
-  即终态（**剩余 = 2 处**，不是漏网）。
+- **主 App（`TingFi/`）已迁完；三个扩展仍有 87 处裸 `print` 待迁**：
+  `Share/` 42 处、`SiriIntentsExtension/` 39 处、`PlayerWidget/` 6 处
+  （`PlayerWidget.swift` 4 + `PlaylistWidget.swift` 2）。这些存量已钉进结构预算基线，只能减不能增。
+  主 App 只剩 `Mac/MacScanLogger.swift`、`Services/SyncConnectDiag.swift` 各 **1 处**是**政策保留的落点本体**，
+  即终态。总量以 `TingFiTests/Fixtures/structural-budget-print-baseline.tsv` 的 `# TOTAL: 89`
+  为准（87 扩展 + 2 主 App），由 `scripts/check-structural-budget.sh check` 与
+  `TingFiTests/AppLogShapeContractTests.swift` 把关。
 - 批次推进（每批独立分支 + 门禁 + FF 合入 main）：
   批 1 地基（`AppLog` 出口 + `LogRotation` + 形状守卫）→ 批 2/3（sync、migration/DB）→
   批 4a/4b（播放引擎）→ 批 5（音频元数据/封面/歌词）→ 批 6（索引/扫描/清理）→

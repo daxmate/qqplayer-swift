@@ -72,7 +72,8 @@ full，`build/` 全新（DerivedData 全清，SPM checkout 走共享缓存）：
 
 ## 六、它没覆盖的（仍由 CI 兜底）
 
-- **单元测试**（约 2481 例）：只在 CI 的 `Test (xcodebuild test, iOS simulator)` 跑，本机禁模拟器。
+- **单元测试**：只在 CI 的 `Test (xcodebuild test, iOS simulator)` 跑，本机禁模拟器。用例数随功能增长，
+  以该步骤的 CI 输出为准（截至 2026-12 约 3,100 例），本文件不写死具体数字。
 - `scripts/detect-device-test.py`（真机探测判据自测）、`scripts/run-dsq-shared-tests.sh`（DSQ 资源共享 harness）。
 - iOS / macOS 版本号一致性断言（`Assert iOS/macOS version sync`）。
 - 编译警告零容忍：CI 从 `/tmp/xcodebuild-*.log` 里 grep `warning:`；preflight 只保证「编得过」。
