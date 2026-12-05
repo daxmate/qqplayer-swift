@@ -349,6 +349,7 @@
 		107B3010FA6942BD9D92E65B /* MacEQEditorModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D8CA6967394515AE431156 /* MacEQEditorModelTests.swift */; };
 		A06BBE918FA34BD49F0600C4 /* GraphicEQEditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBC6ABDBA65D4FA683CE7706 /* GraphicEQEditorModel.swift */; };
 		678691234B6E401F969D4158 /* ManualEQEditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF64FA73E3A14FA3A35E3B2A /* ManualEQEditorModel.swift */; };
+		0493D973F7E0407BAF30ACBD /* EQSharedLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA3A4DD25FE405A8DBC410E /* EQSharedLogicTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -753,6 +754,7 @@
 		B4D8CA6967394515AE431156 /* MacEQEditorModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MacEQEditorModelTests.swift"; sourceTree = "<group>"; };
 		EBC6ABDBA65D4FA683CE7706 /* GraphicEQEditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GraphicEQEditorModel.swift"; path = "TingFi/Services/EQ/GraphicEQEditorModel.swift"; sourceTree = SOURCE_ROOT; };
 		DF64FA73E3A14FA3A35E3B2A /* ManualEQEditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ManualEQEditorModel.swift"; path = "TingFi/Services/EQ/ManualEQEditorModel.swift"; sourceTree = SOURCE_ROOT; };
+		AAA3A4DD25FE405A8DBC410E /* EQSharedLogicTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EQSharedLogicTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1003,10 +1005,10 @@
 				Services/DecodedTrackSource.swift,
 				Services/EQ/EQActivation.swift,
 				Services/EQ/EQBandMath.swift,
-				Services/EQ/EQCurveGraph.swift,
-				Services/EQ/EQEditorSections.swift,
+				Views/EQShared/EQCurveGraph.swift,
+				Views/EQShared/EQEditorSections.swift,
 				"Services/EQ/EQManager+BandStore.swift",
-				Services/EQ/EQSettingsComponents.swift,
+				Views/EQShared/EQSettingsComponents.swift,
 				Services/EQ/GraphicEQEditorModel.swift,
 				Services/EQ/ManualEQEditorModel.swift,
 				Services/LibraryBackupBuilder.swift,
@@ -1978,6 +1980,7 @@
 				B7714C8C45C549EAA013E3D7 /* PlaybackTransportPlannerTests.swift */,
 				82DB96D09E66426A9A0B3248 /* PlayerEngineTransportTests.swift */,
 				B0DAFF57D689445998973FB3 /* ID3v2ReaderTests.swift */,
+				AAA3A4DD25FE405A8DBC410E /* EQSharedLogicTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2667,6 +2670,7 @@
 				DC80225169454DF3A3D3127C /* PlaybackTransportPlannerTests.swift in Sources */,
 				64BA8BAC636E4161B3BCAB6A /* PlayerEngineTransportTests.swift in Sources */,
 				FE8EEE34DFAA42A0A1C955E3 /* ID3v2ReaderTests.swift in Sources */,
+				0493D973F7E0407BAF30ACBD /* EQSharedLogicTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
