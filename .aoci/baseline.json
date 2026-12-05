@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T09:33:49Z",
+  "updated_at": "2026-12-05T09:48:37Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -5984,9 +5984,9 @@
     },
     "TingFi.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "baa1e25eaf75606ccd9da6ca0d50d578986413e3998a2bf836befd2f7a51c53b",
-      "size": 254411,
-      "normalized_sha256": "baa1e25eaf75606ccd9da6ca0d50d578986413e3998a2bf836befd2f7a51c53b"
+      "sha256": "457498c77d9493174559f9857e8410ab79ce1c1b7abed4dc9e5f88051d99d12c",
+      "size": 256035,
+      "normalized_sha256": "457498c77d9493174559f9857e8410ab79ce1c1b7abed4dc9e5f88051d99d12c"
     },
     "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -7698,6 +7698,60 @@
       "size": 10819,
       "normalized_sha256": "a152acebe6d83383e0e93259e50ceffc69ad050232c227daf96e0cb960e10fcd"
     },
+    "TingFi/Services/AudioMetadata/MP3/MP3AssetLoader.swift": {
+      "role": "index",
+      "sha256": "0ce011b84a0c99621a517683b5a1c625a9993a49ded507eca9fce1489c1203c6",
+      "size": 1676,
+      "normalized_sha256": "0ce011b84a0c99621a517683b5a1c625a9993a49ded507eca9fce1489c1203c6"
+    },
+    "TingFi/Services/AudioMetadata/MP3/MP3CommonTagsReader.swift": {
+      "role": "index",
+      "sha256": "211b00522f5730168da135a6755445ae539d110e6eb877831add2dd2f3cc0dc5",
+      "size": 1672,
+      "normalized_sha256": "211b00522f5730168da135a6755445ae539d110e6eb877831add2dd2f3cc0dc5"
+    },
+    "TingFi/Services/AudioMetadata/MP3/MP3ExtendedTagsReader.swift": {
+      "role": "index",
+      "sha256": "74ca66ad7c56c13ed54d3f53ffd17cbdec03a64411749e359c6a73b091688604",
+      "size": 2595,
+      "normalized_sha256": "74ca66ad7c56c13ed54d3f53ffd17cbdec03a64411749e359c6a73b091688604"
+    },
+    "TingFi/Services/AudioMetadata/MP3/MP3FilenameFallback.swift": {
+      "role": "index",
+      "sha256": "69a90a706bb15190a4e1e49be6dc2e2e08166ea39fe25e8b6d7d8d4d3d003f06",
+      "size": 750,
+      "normalized_sha256": "69a90a706bb15190a4e1e49be6dc2e2e08166ea39fe25e8b6d7d8d4d3d003f06"
+    },
+    "TingFi/Services/AudioMetadata/MP3/MP3FormatReader.swift": {
+      "role": "index",
+      "sha256": "4a0a269feac7ea4f29a5b1261c6c52ebf628193551e4eb170dad00bdb8aec020",
+      "size": 1624,
+      "normalized_sha256": "4a0a269feac7ea4f29a5b1261c6c52ebf628193551e4eb170dad00bdb8aec020"
+    },
+    "TingFi/Services/AudioMetadata/MP3/MP3IdentifierTagsReader.swift": {
+      "role": "index",
+      "sha256": "79d8e3fee66fa790011fbe68e14b10b0dae1e04bb409a8cf1aa12fe958384501",
+      "size": 2291,
+      "normalized_sha256": "79d8e3fee66fa790011fbe68e14b10b0dae1e04bb409a8cf1aa12fe958384501"
+    },
+    "TingFi/Services/AudioMetadata/MP3/MP3MP4TagsReader.swift": {
+      "role": "index",
+      "sha256": "28793890daddc435ec1caf65d7c7b108c275b86cb1859731b11d3c42b881b50f",
+      "size": 2643,
+      "normalized_sha256": "28793890daddc435ec1caf65d7c7b108c275b86cb1859731b11d3c42b881b50f"
+    },
+    "TingFi/Services/AudioMetadata/MP3/MP3TagFields.swift": {
+      "role": "index",
+      "sha256": "6887e2a7192f4a67956dcaf838e68c344e409b5aff6c865fcb1ff36075112ba5",
+      "size": 464,
+      "normalized_sha256": "6887e2a7192f4a67956dcaf838e68c344e409b5aff6c865fcb1ff36075112ba5"
+    },
+    "TingFi/Services/AudioMetadata/MP3/MP3TagReader.swift": {
+      "role": "index",
+      "sha256": "ec23993e7756ef155b693bc0addbb7887d1e2e1b9706e283e5583353dd91ab32",
+      "size": 1216,
+      "normalized_sha256": "ec23993e7756ef155b693bc0addbb7887d1e2e1b9706e283e5583353dd91ab32"
+    },
     "TingFi/Services/AudioMetadataParser+Basic.swift": {
       "role": "index",
       "sha256": "8ed595439615b7a24e74799429c884e0df6f210c9544d2e8ffd536b52c81b900",
@@ -7718,9 +7772,9 @@
     },
     "TingFi/Services/AudioMetadataParser+MP3WAV.swift": {
       "role": "index",
-      "sha256": "3eadb2f5c2135d2db2f81dbd826830997bd5a2f861ae5cc3e955c43297b3d9df",
-      "size": 20237,
-      "normalized_sha256": "3eadb2f5c2135d2db2f81dbd826830997bd5a2f861ae5cc3e955c43297b3d9df"
+      "sha256": "7934e224daf9b0bc31df82c167f7e3fface32e300f37b8d87336bf6ed02ce6ff",
+      "size": 8759,
+      "normalized_sha256": "7934e224daf9b0bc31df82c167f7e3fface32e300f37b8d87336bf6ed02ce6ff"
     },
     "TingFi/Services/AudioMetadataParser.swift": {
       "role": "index",
@@ -11364,6 +11418,18 @@
       "size": 10659,
       "normalized_sha256": "dbc95b49c944e4f8aa47d96c9b371087998c36d314d48aa967fc3737b303f55e"
     },
+    "TingFiTests/MP3MetadataFixtures.swift": {
+      "role": "index",
+      "sha256": "4356305414415afa280bda5251c79218a9be0dd87f40dc7a88ae3308bcc626ef",
+      "size": 30099,
+      "normalized_sha256": "4356305414415afa280bda5251c79218a9be0dd87f40dc7a88ae3308bcc626ef"
+    },
+    "TingFiTests/MP3MetadataParserCharacterizationTests.swift": {
+      "role": "index",
+      "sha256": "955c5c3b8af596496e3d984c56fb9bb0325da60f573b2d4f3f48f1ed5b5d5f2b",
+      "size": 6683,
+      "normalized_sha256": "955c5c3b8af596496e3d984c56fb9bb0325da60f573b2d4f3f48f1ed5b5d5f2b"
+    },
     "TingFiTests/MP4EmptyCovrStripperTests.swift": {
       "role": "index",
       "sha256": "38be4cab0b3d551bea6e7d4db14bb374379e97a280dabc754ef003ebfd2e702d",
@@ -12476,9 +12542,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "25ce751bb7f723eade2643712af4ea7efb051f484a17681f1d5a3d2d32d68fd6",
-      "size": 577250,
-      "normalized_sha256": "25ce751bb7f723eade2643712af4ea7efb051f484a17681f1d5a3d2d32d68fd6"
+      "sha256": "a4fc5cde42848c499425b7245e1bddcf4d729078927e0cb121b1db1a93b9bf98",
+      "size": 580572,
+      "normalized_sha256": "a4fc5cde42848c499425b7245e1bddcf4d729078927e0cb121b1db1a93b9bf98"
     },
     "aoci.meta.txt": {
       "role": "index",
