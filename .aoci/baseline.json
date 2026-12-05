@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T09:24:51Z",
+  "updated_at": "2026-12-05T09:26:06Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -6644,9 +6644,9 @@
     },
     "TingFi/Mac/MacManualEQEditorView.swift": {
       "role": "index",
-      "sha256": "91920051370cdc76e890b8d5caca2f4372328ea5c405fd07ee0e1938546476eb",
-      "size": 7050,
-      "normalized_sha256": "91920051370cdc76e890b8d5caca2f4372328ea5c405fd07ee0e1938546476eb"
+      "sha256": "23db9750c024c06d09422a6423d3f5c918a2e03d96408799bb19fb6820769909",
+      "size": 7067,
+      "normalized_sha256": "23db9750c024c06d09422a6423d3f5c918a2e03d96408799bb19fb6820769909"
     },
     "TingFi/Mac/MacNotificationSettingsView.swift": {
       "role": "index",
@@ -8012,9 +8012,9 @@
     },
     "TingFi/Services/EQ/ManualEQEditorModel.swift": {
       "role": "index",
-      "sha256": "1cd242e05aed2fa0c55a858632ef8cfe887c363da741e7dff91bcefd8952eea3",
-      "size": 6128,
-      "normalized_sha256": "1cd242e05aed2fa0c55a858632ef8cfe887c363da741e7dff91bcefd8952eea3"
+      "sha256": "f6054c24234cf80e1ea6ba6be6c0ebfb8680659ab9d1c15744a954b532763b0b",
+      "size": 6136,
+      "normalized_sha256": "f6054c24234cf80e1ea6ba6be6c0ebfb8680659ab9d1c15744a954b532763b0b"
     },
     "TingFi/Services/EQManager+Presets.swift": {
       "role": "index",
@@ -12476,9 +12476,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "cfacf54b2dc515d8709f9e33cc96e5b5ca26e31c4a8904a8a5ed2c791d216680",
-      "size": 577251,
-      "normalized_sha256": "cfacf54b2dc515d8709f9e33cc96e5b5ca26e31c4a8904a8a5ed2c791d216680"
+      "sha256": "25ce751bb7f723eade2643712af4ea7efb051f484a17681f1d5a3d2d32d68fd6",
+      "size": 577250,
+      "normalized_sha256": "25ce751bb7f723eade2643712af4ea7efb051f484a17681f1d5a3d2d32d68fd6"
     },
     "aoci.meta.txt": {
       "role": "index",

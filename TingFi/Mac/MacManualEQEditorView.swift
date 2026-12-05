@@ -4,7 +4,7 @@
 //
 //  macOS manual parametric EQ 壳（容器/导航/header/材质）。
 //  表单内容与编辑状态机在共享层（EQParametricEditorSection / EQSelectedBandSection / ManualEQEditorModel）。
-//  增益范围保持 macOS ±12 dB（iOS ±18 dB，由平台注入 gainRange）。
+//  增益范围与 iOS 统一为 ±18 dB（2026-12-05 用户拍板；由平台注入 gainRange）。
 //  TingFiMac target only。
 //
 
@@ -105,7 +105,7 @@ struct MacManualEQEditorView: View {
     @Environment(\.appAccentColor) private var appAccentColor
 
     let preset: EQPreset
-    @State private var model = ManualEQEditorModel(gainRange: -12.0 ... 12.0)
+    @State private var model = ManualEQEditorModel(gainRange: -18.0 ... 18.0)
 
     var body: some View {
         VStack(spacing: DesignTokens.space0) {

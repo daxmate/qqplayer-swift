@@ -20,7 +20,7 @@ protocol EQBandStore: AnyObject {
 @MainActor
 @Observable
 final class ManualEQEditorModel {
-    /// 平台增益范围（iOS ±18 / macOS ±12，产品口径不统一，注入而非写死）
+    /// 平台增益范围（两端统一 ±18 dB；仍注入而非写死，便于测试与后续调整）
     let gainRange: ClosedRange<Double>
     let maxBands: Int
 
