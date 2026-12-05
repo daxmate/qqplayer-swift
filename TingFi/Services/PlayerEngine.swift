@@ -32,6 +32,17 @@ import Observation
 class PlayerEngine: NSObject {
     static let shared = PlayerEngine()
 
+    #if os(iOS)
+        /// 测试注入的依赖集合（Q7 第二阶段）。nil = 生产路径：四个面全部落回引擎自身。
+        /// 只由 `init(dependencies:)` 写入；生产实例永远是 nil。
+        @ObservationIgnored private var injectedDependencies: PlayerEngineDependencies?
+
+        /// play() 传输路径实际使用的依赖：测试注入优先，否则为生产实现。
+        var transportDependencies: PlayerEngineDependencies {
+            injectedDependencies ?? .live(for: self)
+        }
+    #endif
+
     var currentTrack: Track? {
         didSet {
             currentTrackSubject.send(currentTrack)
@@ -97,7 +108,6 @@ class PlayerEngine: NSObject {
     var isLoopingSong = false
 
     @ObservationIgnored var originalQueue: [String] = []
-    @ObservationIgnored private let maxPersistedQueueSize = 2000
 
     // Generation token to prevent stale completion handlers from firing
     /// 调度代（seek/play 前 `cancelPendingCompletions()` 递增；语义见 `PlaybackGeneration`）。
@@ -320,6 +330,15 @@ class PlayerEngine: NSObject {
         ReplayGainManager.shared.activate()
     }
 
+    #if os(iOS)
+        /// 测试入口（Q7 第二阶段）：装配步骤与生产 init 完全一致，只把 play() 的
+        /// 副作用出口替换为注入的依赖 —— 生产实例与 `.shared` 行为不变。
+        convenience init(dependencies: PlayerEngineDependencies) {
+            self.init()
+            injectedDependencies = dependencies
+        }
+    #endif
+
     // MARK: - Playback Control
 
     /// 当前倍速（KaraokeController 驱动；接入 AVAudioUnitTimePitch 由跟唱任务实现）
@@ -376,72 +395,6 @@ class PlayerEngine: NSObject {
             // concept; audio keeps playing on the default output device.
             AppLog.info(.general, "ℹ️ setupBackgroundSessionForSiri: no-op on macOS")
         #endif
-    }
-
-    func savePlayerState() {
-        guard let currentTrack = currentTrack else {
-            AppLog.warn(.general, "🚫 No current track to save state for")
-            return
-        }
-
-        let playbackQueueTrackIds = playbackQueue.map { $0.stableId }
-        let (cappedQueueTrackIds, cappedCurrentIndex) = cappedTrackIdsForPersistence(
-            playbackQueueTrackIds,
-            currentIndex: currentIndex
-        )
-        let originalQueueCurrentIndex = originalQueue.firstIndex(of: currentTrack.stableId) ?? 0
-        let (cappedOriginalQueueTrackIds, _) = cappedTrackIdsForPersistence(
-            originalQueue,
-            currentIndex: originalQueueCurrentIndex
-        )
-
-        // Same reason as the interruption handler: playbackTime is only
-        // refreshed by the foreground UI timer, so while backgrounded it goes
-        // stale. Persist the live render position instead, or a track playing
-        // with the screen locked is restored minutes behind where it actually is.
-        let positionToPersist = isPlaying ? nowPlayingElapsedTime() : playbackTime
-
-        let playerState: [String: Any] = [
-            "currentTrackStableId": currentTrack.stableId,
-            "playbackTime": positionToPersist,
-            "isPlaying": false, // Always save as paused to prevent auto-play on launch
-            "queueTrackIds": cappedQueueTrackIds,
-            "currentIndex": cappedCurrentIndex,
-            "isRepeating": isRepeating,
-            "isShuffled": isShuffled,
-            "isLoopingSong": isLoopingSong,
-            "originalQueueTrackIds": cappedOriginalQueueTrackIds,
-            "lastSavedAt": Date(),
-        ]
-
-        UserDefaults.standard.set(playerState, forKey: "TingFiState")
-        UserDefaults.standard.synchronize()
-        AppLog.info(.general, "✅ Player state saved to UserDefaults (offline, per-device)")
-
-        // S2-T12+（2026-09-15）：跨端续播（同步面板开关；2026-11-25 起默认开）。
-        // 关 = `recordIfEnabled` 直接 return：不读设置外的任何东西、不碰 DB、不写 outbox。
-        PlaybackPositionCapture.recordIfEnabled(
-            trackStableId: currentTrack.stableId,
-            positionMs: Int64(positionToPersist * 1000),
-            enabled: DeleteSettings.load().syncPlaybackPositionEnabled
-        )
-    }
-
-    private func cappedTrackIdsForPersistence(_ trackIds: [String], currentIndex: Int) -> ([String], Int) {
-        guard !trackIds.isEmpty else { return ([], 0) }
-        guard trackIds.count > maxPersistedQueueSize else {
-            let safeIndex = max(0, min(currentIndex, trackIds.count - 1))
-            return (trackIds, safeIndex)
-        }
-
-        let halfWindow = maxPersistedQueueSize / 2
-        var start = max(0, currentIndex - halfWindow)
-        let end = min(trackIds.count, start + maxPersistedQueueSize)
-        start = max(0, end - maxPersistedQueueSize)
-
-        let cappedTrackIds = Array(trackIds[start ..< end])
-        let adjustedIndex = max(0, min(currentIndex - start, cappedTrackIds.count - 1))
-        return (cappedTrackIds, adjustedIndex)
     }
 
     func ensurePlayerStateRestored() async {
@@ -577,17 +530,6 @@ class PlayerEngine: NSObject {
     // restorePlayerState() 已删除（2026-09-12 审计死代码 ⚰️-1）：全仓 grep 仅命中定义处、零调用方，
     // 且与 restoreUIStateOnly()（唯一在用的恢复入口，只恢复 UI 不载音频）功能重叠；
     // 需要时从 git 历史取回。
-
-    private func setupPeriodicStateSaving() {
-        // Save state every 30 seconds while playing, and on important events
-        Timer.scheduledTimer(withTimeInterval: 30.0, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                if self?.isPlaying == true && self?.currentTrack != nil {
-                    self?.savePlayerState()
-                }
-            }
-        }
-    }
 
     deinit {
         // Note: Cannot access main actor properties or methods in deinit
