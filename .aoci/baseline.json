@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T08:48:33Z",
+  "updated_at": "2026-12-05T08:58:49Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -17,9 +17,9 @@
     },
     ".github/workflows/ci.yml": {
       "role": "index",
-      "sha256": "30b6aef9e233874cf37ae4855c438717e645709042a8377ecc37793391b68777",
-      "size": 43673,
-      "normalized_sha256": "30b6aef9e233874cf37ae4855c438717e645709042a8377ecc37793391b68777"
+      "sha256": "e606a9164f06e15d9ed2aa6a6617f562cfb695f6a405518ea6b927335ae2c568",
+      "size": 43776,
+      "normalized_sha256": "e606a9164f06e15d9ed2aa6a6617f562cfb695f6a405518ea6b927335ae2c568"
     },
     ".gitignore": {
       "role": "index",
