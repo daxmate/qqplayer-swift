@@ -182,6 +182,9 @@ def normalize_line_counts(data) -> dict[int, int]:
     if isinstance(data, list):
         for item in data:
             if isinstance(item, dict):
+                # 归档会显式标 isExecutable=false；这类行永远不计入分母
+                if item.get("isExecutable") is False:
+                    continue
                 add(item.get("line", item.get("lineNumber")),
                     item.get("count", item.get("executionCount")))
     elif isinstance(data, dict):
@@ -227,10 +230,9 @@ def _xccov_file_lines(xcresult: str, path: str) -> dict[int, int]:
 def _xccov_archive_lines(xcresult: str, path: str, rel_path: str) -> dict[int, int]:
     """取某文件的逐行执行次数。
 
-    xccov 的 `--file` 对路径形式敏感：绝对路径 / 仓库相对路径 / 归档内记录路径
-    在不同 Xcode 版本与构建目录下表现不一致，且查不到时返回 0 退出码 + 空结果，
-    不会报错。因此依次尝试两种路径形式，仍拿不到再退回整份归档 JSON 按后缀匹配，
-    避免把路径形式差异误判成「文件未参与编译」。
+    xccov 的 `--file` 对路径形式敏感：只认归档里记录的绝对路径，给仓库相对路径
+    会返回 0 退出码 + 空结果（不报错）。因此依次尝试两种路径形式，仍拿不到再
+    退回整份归档 JSON 按后缀匹配，避免把路径形式差异误判成「文件未参与编译」。
 
     归档 JSON 很大（几千个文件），一次 diff 里可能有多份文件都要走这条路，
     所以按 xcresult 路径缓存解析结果，避免重复 dump。
@@ -241,22 +243,58 @@ def _xccov_archive_lines(xcresult: str, path: str, rel_path: str) -> dict[int, i
         if counts:
             return counts
 
-    entries = _archive_entries(xcresult)
+    counts = _archive_lookup(_archive_index(xcresult), rel_path)
+    if counts:
+        return counts
+    raise GateError(f"xccov 未返回 {rel_path} 的逐行执行次数（文件可能未参与编译）")
+
+
+_ARCHIVE_INDEX: dict[str, dict[str, object]] = {}
+
+
+def _archive_index_from_json(archive: object) -> dict[str, object]:
+    """把 xccov 的整份归档归一成 {路径: 逐行数据}。
+
+    兼容两种形态（都在真实 Xcode 上出现过）：
+      · 扁平 {"<绝对路径>": [{"line": 1, "executionCount": 0}, …]}（Xcode 16+）
+      · 嵌套 {"targets": [{"files": [{"path": …, "lines": […]}]}]}（旧版）
+    解析与匹配不依赖 xcrun，可直接单测。
+    """
+    index: dict[str, object] = {}
+    if not isinstance(archive, dict):
+        return index
+    targets = archive.get("targets")
+    if isinstance(targets, list):
+        for target in targets:
+            if not isinstance(target, dict):
+                continue
+            for entry in target.get("files") or []:
+                if not isinstance(entry, dict):
+                    continue
+                name = str(entry.get("path") or "")
+                if name:
+                    index[name] = entry
+        return index
+    for name, entry in archive.items():
+        if isinstance(entry, (list, dict)):
+            index[str(name)] = entry
+    return index
+
+
+def _archive_lookup(index: dict[str, object], rel_path: str) -> dict[int, int]:
+    """按后缀在归档索引里找目标文件的逐行数据；空 dict 表示没找到。"""
     want = "/" + rel_path.lstrip("/")
-    for name, entry in entries:
+    for name, entry in index.items():
         if name and (name == rel_path or name.endswith(want)):
             counts = normalize_line_counts(entry)
             if counts:
                 return counts
-    raise GateError(f"xccov 未返回 {rel_path} 的逐行执行次数（文件可能未参与编译）")
+    return {}
 
 
-_ARCHIVE_ENTRIES: dict[str, list[tuple[str, dict]]] = {}
-
-
-def _archive_entries(xcresult: str) -> list[tuple[str, dict]]:
-    """整份归档里所有 (路径, 文件条目)；同一 xcresult 只 dump 一次。"""
-    cached = _ARCHIVE_ENTRIES.get(xcresult)
+def _archive_index(xcresult: str) -> dict[str, object]:
+    """整份归档的路径索引；同一 xcresult 只 dump 一次。"""
+    cached = _ARCHIVE_INDEX.get(xcresult)
     if cached is not None:
         return cached
     proc = subprocess.run(
@@ -270,16 +308,9 @@ def _archive_entries(xcresult: str) -> list[tuple[str, dict]]:
         archive = json.loads(proc.stdout)
     except json.JSONDecodeError as exc:
         raise GateError(f"xccov 的归档输出不是 JSON：{exc}") from exc
-    entries: list[tuple[str, dict]] = []
-    for target in archive.get("targets") or []:
-        if not isinstance(target, dict):
-            continue
-        for entry in target.get("files") or []:
-            if not isinstance(entry, dict):
-                continue
-            entries.append((str(entry.get("path", "")), entry))
-    _ARCHIVE_ENTRIES[xcresult] = entries
-    return entries
+    index = _archive_index_from_json(archive)
+    _ARCHIVE_INDEX[xcresult] = index
+    return index
 
 def line_counts_for(report: dict, rel_path: str, xcresult: str,
                     cache: dict[str, dict[int, int]]) -> dict[int, int]:
@@ -299,6 +330,12 @@ def line_counts_for(report: dict, rel_path: str, xcresult: str,
                 f"报告没有 {rel_path} 的逐行数据，且未提供 --xcresult；"
                 "diff 覆盖率无法测量（不让它静默通过）"
             )
+        executable = _as_int(entry.get("executableLines"))
+        if executable == 0:
+            # 文件确实参与了编译（在报告里），但没有任何可执行行（如纯协议一致性
+            # 声明的 extension）。归档里不会有逐行数据，也没什么可测——按无新增可执行行处理。
+            cache[rel_path] = counts
+            return counts
         counts = _xccov_archive_lines(
             xcresult, str(entry.get("path") or rel_path), rel_path
         )
@@ -595,29 +632,60 @@ def selftest() -> int:
         _git(repo, "commit", "-qm", "feature")
         rev2 = _git(repo, "rev-parse", "HEAD")
 
-        # 归档后缀回退分支（Q5 修过）：报告里没有 lines 字段时会走 _xccov_archive_lines。
-        # 这里用桩函数把该分支跑通——之前把函数名拼成 _xcov_…，一进分支就 NameError，
-        # 而当时的自测只覆盖了「报告自带 lines」的快路径，所以没兜住。
-        stub_report = _report_json(40, 100, [{
-            "path": str(foo),
-            "coveredLines": 30,
-            "executableLines": 40,
-            "lineCoverage": 0.75,
-        }])
-        original_archive_lines = globals()["_xccov_archive_lines"]
-        globals()["_xccov_archive_lines"] = lambda *a, **k: {1: 1, 2: 0, 3: 5}
-        try:
-            got = line_counts_for(stub_report, str(foo), "/nonexistent.xcresult", {})
-            ok = got == {1: 1, 2: 0, 3: 5}
-            print(("  ✅ " if ok else "  ❌ ") + "归档后缀回退分支：报告缺 lines 时走归档查询")
+        # 归档解析（真实 Xcode 16 的归档是扁平 {绝对路径: 逐行列表}，旧版是
+        # {"targets": [...]}）。Q5 只按旧版写，回退分支一进就抛「文件可能未参与编译」，
+        # 而且自测把整个函数打桩掉，根本没覆盖解析。这里直接测解析+匹配。
+        flat_archive = {
+            "/build/checkout/TingFi/Services/EQ/Foo.swift": [
+                {"line": 1, "isExecutable": False, "executionCount": 0},
+                {"line": 2, "isExecutable": True, "executionCount": 3},
+                {"line": 3, "isExecutable": True, "executionCount": 0},
+            ],
+            "/build/checkout/TingFi/Other/Bar.swift": [
+                {"line": 1, "isExecutable": True, "executionCount": 1},
+            ],
+        }
+        nested_archive = {
+            "targets": [
+                {"files": [
+                    {"path": "/build/checkout/TingFi/Services/Foo2.swift",
+                     "lines": [{"line": 5, "count": 2}]},
+                ]},
+            ],
+        }
+        flat_counts = _archive_lookup(_archive_index_from_json(flat_archive), "TingFi/Services/EQ/Foo.swift")
+        nested_counts = _archive_lookup(_archive_index_from_json(nested_archive), "TingFi/Services/Foo2.swift")
+        checks = [
+            ("扁平归档按后缀匹配到逐行数据", flat_counts == {2: 3, 3: 0}),
+            ("嵌套归档（旧版 targets）仍可用", nested_counts == {5: 2}),
+            ("归档里没有的文件返回空（不误判为已覆盖）",
+             _archive_lookup(_archive_index_from_json(flat_archive), "TingFi/Nope.swift") == {}),
+        ]
+        for label, ok in checks:
+            print(("  ✅ " if ok else "  ❌ ") + label)
             if not ok:
-                failures.append("归档后缀回退分支")
-        except Exception as exc:  # 自测要把异常变成可读失败，不能让它冒泡
-            print(f"  ❌ 归档后缀回退分支抛异常：{type(exc).__name__}: {exc}")
-            failures.append("归档后缀回退分支")
+                failures.append(label)
+        zero_report = _report_json(40, 100, [{
+            "path": str(foo),
+            "coveredLines": 0,
+            "executableLines": 0,
+            "lineCoverage": 0.0,
+        }])
+        def boom(*_a, **_k):
+            raise AssertionError("零可执行行不应去查归档")
+        original_archive = globals()["_xccov_archive_lines"]
+        globals()["_xccov_archive_lines"] = boom
+        try:
+            zero_counts = line_counts_for(zero_report, str(foo), "/nonexistent.xcresult", {})
+            zero_ok = zero_counts == {}
+        except Exception as exc:
+            zero_counts = f"{type(exc).__name__}: {exc}"
+            zero_ok = False
         finally:
-            globals()["_xccov_archive_lines"] = original_archive_lines
-
+            globals()["_xccov_archive_lines"] = original_archive
+        print(("  ✅ " if zero_ok else "  ❌ ") + f"可执行行为 0 的文件不查归档、不算未覆盖（{zero_counts}）")
+        if not zero_ok:
+            failures.append("零可执行行")
         baseline = base / "baseline.json"
         baseline.write_text(json.dumps({
             "totalLineCoverage": 39.0,

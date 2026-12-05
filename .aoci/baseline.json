@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T09:26:06Z",
+  "updated_at": "2026-12-05T09:33:49Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -12680,9 +12680,9 @@
     },
     "scripts/coverage-gate.py": {
       "role": "index",
-      "sha256": "e9cfbac25eb44c3524830d99130abe37a6867967a8f7e4bd7168a9d00f3a20d3",
-      "size": 31512,
-      "normalized_sha256": "e9cfbac25eb44c3524830d99130abe37a6867967a8f7e4bd7168a9d00f3a20d3"
+      "sha256": "e2ed6de13442c36ef393ddf126912c87b6d10e93544547ab06043d5d91c67db3",
+      "size": 34468,
+      "normalized_sha256": "e2ed6de13442c36ef393ddf126912c87b6d10e93544547ab06043d5d91c67db3"
     },
     "scripts/detect-device-test.py": {
       "role": "index",
