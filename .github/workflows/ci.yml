@@ -442,7 +442,14 @@ jobs:
             echo "❌ iOS 与 macOS 版本号不一致（应只改项目级一处）"
             exit 1
           fi
-          echo "✅ iOS 与 macOS 版本号同步：$(printf '%s ' $IOS)"
+          echo "✅ iOS 与 macOS 版本号同步：$(printf '%s ' $IOS)
+
+      # 并发注解棘轮（Q8）：Mac 编译面 @preconcurrency / @unchecked Sendable /
+      # nonisolated(unsafe) 只降不升（基线 scripts/concurrency-baseline.json）。
+      # 这些注解是「让编译器闭嘴」的豁免点，数字反弹不会让任何测试变红，只能靠这里兜住。
+      - name: Check concurrency annotation ratchet (Mac compile surface)
+        run: bash scripts/check-concurrency-ratchet.sh
+
       # macOS 整窗玻璃 / 工具栏的结构断言（无模拟器，swiftc 直编生产源码）：
       # 2026-11-23 连踩三个只能靠肉眼发现的回归（侧栏被 Liquid Glass 包住 / 换列丢
       # .sidebar behavior 导致 4 个按钮跑到中间 / 冷启动胶囊残留），用户要求变成自动断言。
@@ -497,6 +504,23 @@ jobs:
             $SPM_ARGS \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-macos.log
 
+      # Release 构建 leg（Q8）：只编 Debug 会漏掉「全模块 / WMO 才出现」的诊断
+      # （Animatable conformance 隔离、KeyPath Sendable、sending 类），故双配置都编。
+      - name: Build TingFiMac (Release)
+        run: |
+          set -o pipefail
+          SPM_ARGS="-skipPackageUpdates"
+          if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
+            SPM_ARGS="-clonedSourcePackagesDirPath $HOME/spm-cache/tingfi/SourcePackagesShared $SPM_ARGS"
+          fi
+          xcodebuild build \
+            -project TingFi.xcodeproj \
+            -scheme TingFiMac \
+            -configuration Release \
+            -derivedDataPath build/DerivedDataMac \
+            $SPM_ARGS \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-macos-release.log
+
       # 编译警告零容忍（同 swift job）：macOS target 源码同在 TingFi/ 目录，覆盖 TingFi/Mac/*
       # if: always()：同上（swift job）——构建失败时也把警告一并报出来，不被单一红灯掩盖。
       - name: Check zero warnings (source + target-level)
@@ -504,7 +528,7 @@ jobs:
         run: |
           set -euo pipefail
           LOGS=""
-          for LOG in /tmp/xcodebuild-macos.log /tmp/xcodebuild-macos-tests.log; do
+          for LOG in /tmp/xcodebuild-macos.log /tmp/xcodebuild-macos-release.log /tmp/xcodebuild-macos-tests.log; do
             [ -f "$LOG" ] && LOGS="$LOGS $LOG"
           done
           if [ -z "$LOGS" ]; then

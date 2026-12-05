@@ -9,8 +9,8 @@
 #
 # 用法：
 #   scripts/preflight.sh            # 默认 quick，目标 < 4 分钟
-#   scripts/preflight.sh --quick    # swiftlint + swiftformat + target 成员 + 同步 harness
-#   scripts/preflight.sh --full     # quick + iOS / macOS 编译级验证，目标 < 10 分钟
+#   scripts/preflight.sh --quick    # swiftlint + swiftformat + target 成员 + 同步 harness + 并发注解棘轮
+#   scripts/preflight.sh --full     # quick + iOS / macOS（Debug + Release）编译级验证，目标 < 10 分钟
 #
 # 约定：
 #   - 任一步失败立即停跑，但仍会把已跑步骤的耗时表打完（便于看清卡在哪一步）。
@@ -126,6 +126,10 @@ run_step "swiftformat --lint ." swiftformat --lint . || fail_fast
 # AOCI 索引曾把段根写死成生成机的绝对路径（worktree 一删就全指空），这里守住。
 run_step "aoci 索引绝对路径检查" bash scripts/check-aoci-abs-paths.sh || fail_fast
 
+# Mac 编译面并发注解棘轮（Q8）：@preconcurrency / @unchecked Sendable / nonisolated(unsafe)
+# 只降不升。纯静态计数，不编译，秒级。
+run_step "并发注解棘轮（Mac 编译面）" bash scripts/check-concurrency-ratchet.sh || fail_fast
+
 if git rev-parse --verify -q HEAD~1 >/dev/null 2>&1; then
   # 与 CI 一致：只看相对上一提交新增的文件是否登记了 target 归属
   run_step "target membership（--base HEAD~1）" \
@@ -158,6 +162,16 @@ if [ "$MODE" = "full" ]; then
     -project TingFi.xcodeproj \
     -scheme TingFiMac \
     -configuration Debug \
+    CODE_SIGNING_ALLOWED=NO || fail_fast
+
+  # Release leg（Q8）：Debug 增量视角看不到的全模块诊断（Animatable conformance /
+  # KeyPath Sendable / WMO 下的隔离告警）只在 Release whole-module 出现，所以双配置都编。
+  run_step "macOS 编译（Release，TingFiMac）" \
+    env QQPLAYER_DD="$ROOT/build/DerivedDataMac" \
+    scripts/xcbuild.sh build \
+    -project TingFi.xcodeproj \
+    -scheme TingFiMac \
+    -configuration Release \
     CODE_SIGNING_ALLOWED=NO || fail_fast
 fi
 
