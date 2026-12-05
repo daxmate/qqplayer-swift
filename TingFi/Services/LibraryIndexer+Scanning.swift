@@ -197,8 +197,11 @@ extension LibraryIndexer {
                 // entitlement 时 startDownloadingUbiquitousItem 无效（2026-09-02
                 // 实测），等待会让索引卡死。只索引已本地化文件；云端文件由用户
                 // 在 Finder 下载（或 entitlement 就绪）后自动补入（scan 尾部调度）。
-                let (localFiles, skippedDataless) = await Task.detached {
-                    await Self.partitionLocalFiles(musicFiles)
+                // 显式 @Sendable + 快照捕获：detached 闭包必须自证可并发执行。
+                // partitionLocalFiles 是 nonisolated 静态函数，入参 [URL] 本身 Sendable。
+                let filesForPartition = musicFiles
+                let (localFiles, skippedDataless) = await Task.detached { @Sendable in
+                    await Self.partitionLocalFiles(filesForPartition)
                 }.value
                 musicFiles = localFiles
                 if skippedDataless > 0 {

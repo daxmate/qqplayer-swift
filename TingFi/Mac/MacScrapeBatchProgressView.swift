@@ -12,8 +12,8 @@
 //
 //  - batchEnabled=false 时 sheet 内显示未开启提示（batch_disabled_hint），不调
 //    runBatch（服务层另有 .disabled 双保险）
-//  - progress 回调在后台 executor 触发 → hop 回 MainActor 再落表（Task 入队 FIFO
-//    保序；收尾再等队列排空，避免汇总先于最后几行出现）
+//  - progress 回调由服务层在 MainActor 上派发（@MainActor @Sendable）→ 直接落表，
+//    顺序 = 处理顺序；收尾再以返回值为准整体覆盖一次（杜绝竞态缺行）
 //  - 取消/关闭 sheet（含 Esc）→ .task 自动取消 → runBatch 在检查点抛
 //    CancellationError → 静默退出，不展示错误
 //  - 批量写完后 runBatch 统一发 LibraryFolderContentChanged（列表/曲库刷新）
@@ -315,13 +315,11 @@ struct MacScrapeBatchProgressView: View {
                 libraryMode: library,
                 batchEnabled: true
             ) { result in
-                // progress 回调在后台 executor → hop 回 MainActor 落表
-                Task { @MainActor in
-                    results.append(result)
-                }
+                // 回调已在 MainActor 上派发（服务层 MainActor.run）→ 直接落表
+                results.append(result)
             }
             guard !Task.isCancelled else { return }
-            // 等最后一批 hop 落表（Task 入队 FIFO；runBatch 返回前全部入队完毕）
+            // 防御性等待：正常情况下回调已全部落表（runBatch 返回前派发完毕）
             while results.count < returned.results.count {
                 await Task.yield()
             }

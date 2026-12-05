@@ -148,7 +148,9 @@ enum ScrapeBatchService {
         paths: [String],
         libraryMode: Bool,
         batchEnabled: Bool,
-        progress: @escaping (ScrapeBatchResult) -> Void
+        // 逐首进度回调：在 MainActor 上派发（Swift 6 下跨并发域必须 Sendable；
+        // 视图侧直接落 @State，不再自己 hop，顺序仍与处理顺序一致）。
+        progress: @escaping @MainActor @Sendable (ScrapeBatchResult) -> Void
     ) async throws -> (results: [ScrapeBatchResult], truncated: Bool) {
         guard batchEnabled else {
             throw ScrapeBatchError.disabled
@@ -186,7 +188,7 @@ enum ScrapeBatchService {
 
             let result = await processFile(path: path, libraryMode: libraryMode, sourceOrder: sourceOrder)
             results.append(result)
-            progress(result)
+            await MainActor.run { progress(result) }
 
             // ⚠️ 每文件刮削完必须查取消：MB/netease 查询内部吞错（catch 返回 []，
             // 含取消），只有这里能把取消正确传播出去——绝不把取消当 skipped 写下去

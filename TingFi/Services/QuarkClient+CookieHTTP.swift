@@ -119,6 +119,7 @@ extension QuarkClient {
     /// 单次请求（ephemeral session，手动 Cookie 管理——禁 URLSession 自动 cookie
     /// 存储/附加，web httpx 语义全手动）。测试经 protocolClasses 注入 URLProtocol mock。
     /// 分片：跨文件可见（原 private）
+    nonisolated(nonsending)
     func perform(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = Self.poolTimeout
@@ -140,6 +141,7 @@ extension QuarkClient {
 
     /// GET JSON：非 2xx → httpStatus；JSON 非法 → invalidResponse（都不静默）
     /// 分片：跨文件可见（原 private）
+    nonisolated(nonsending)
     func getJSON(url: URL, headers: [String: String]) async throws -> [String: Any] {
         let (data, http) = try await perform(makeRequest(url: url, headers: headers))
         guard (200 ..< 300).contains(http.statusCode) else {
@@ -153,6 +155,7 @@ extension QuarkClient {
 
     /// POST JSON：非 2xx → httpStatus；JSON 非法 → invalidResponse
     /// 分片：跨文件可见（原 private）
+    nonisolated(nonsending)
     func postJSON(
         url: URL, headers: [String: String], body: [String: Any]
     ) async throws -> [String: Any] {

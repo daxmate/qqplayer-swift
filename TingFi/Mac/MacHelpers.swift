@@ -22,7 +22,11 @@ enum MacTimeFormat {
 extension NSItemProvider {
     /// 把拖入的 fileURL provider 异步解出本地 URL（Finder 文件拖拽走
     /// public.file-url，值为 NSURL/Data 两种形态都可能，双兼容）。
-    func loadFileURL() async -> URL? {
+    ///
+    /// nonisolated(nonsending)：provider 是主线程拖放回调交来的非 Sendable 对象；
+    /// 本方法只是注册 completion 后挂起等 continuation，不跨执行器，标成 nonsending
+    /// 后就不再需要把 provider「送」到并发执行器（Swift 6 的 sending 检查）。
+    nonisolated(nonsending) func loadFileURL() async -> URL? {
         await withCheckedContinuation { continuation in
             loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { item, _ in
                 if let url = item as? URL {

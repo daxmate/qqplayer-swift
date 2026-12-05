@@ -20,6 +20,7 @@ extension QuarkClient {
 
     /// 匿名解析夸克分享链接（不需要登录）→ 文件列表（web resolve_share）。
     /// 目录型分享递归进入（深度 ≤3）；无文件/任何失败 → []（web 语义，不抛）。
+    nonisolated(nonsending)
     func resolveShare(_ shareURL: String) async -> [QuarkShareFile] {
         let (files, _) = await resolveShareVerbose(shareURL)
         return files
@@ -30,6 +31,7 @@ extension QuarkClient {
     /// ⚠️ share_fid_token 绑定本次 stoken：下载直链必须用同一个 stoken
     /// （新 stoken + 旧 fid_token → 41020 转存文件token校验异常）。
     /// 失败返回 ([], "")（web 语义，不抛）。
+    nonisolated(nonsending)
     func resolveShareVerbose(_ shareURL: String) async -> (files: [QuarkShareFile], stoken: String) {
         do {
             guard let pwdID = QuarkLogic.shareToken(from: shareURL) else {
@@ -63,6 +65,7 @@ extension QuarkClient {
     /// 未登录（cookie 文件不存在/已失效）抛 loginRequired；401/403 同样抛
     /// loginRequired 但**不删 cookie 文件**（保留现场便于诊断，web 注释原文）。
     /// 实现对齐社区 quark-share-downloader（POST /file/download，fids/fids_token）。
+    nonisolated(nonsending)
     func getDownloadURL(
         shareURL: String,
         fid: String,
@@ -152,6 +155,7 @@ extension QuarkClient {
     /// 刷新 __puus 会话 cookie（约 2h 过期）：发一次不带 __puus 的
     /// GET /1/clouddrive/config（alist#830 方案），服务端会重新下发 __puus；
     /// 只有确认重新下发才持久化，避免误删旧值。失败静默（web 语义）。
+    nonisolated(nonsending)
     func refreshPUUS() async {
         guard hasStoredCookies else { return }
         do {
@@ -176,6 +180,7 @@ extension QuarkClient {
     // MARK: - 分享内部：stoken / 目录列表 / 递归（web 同名函数）
 
     /// 匿名取分享 stoken（web _get_share_stoken：POST share/sharepage/token）
+    nonisolated(nonsending)
     private func fetchShareStoken(pwdID: String) async throws -> String {
         let url = Self.url(Self.driveAPIBase, "/share/sharepage/token", query: [
             "pr": "ucpro", "fr": "pc",
@@ -202,6 +207,7 @@ extension QuarkClient {
 
     /// 列分享目录单层（翻页；web _list_share_dir），返回原始 JSON 项（目录判定在
     /// walk 里做，保持 web item 字段可读）；失败抛异常由 resolve 汇总层兜底。
+    nonisolated(nonsending)
     private func listShareDirectory(
         pwdID: String, stoken: String, pdirFid: String
     ) async throws -> (items: [[String: Any]], total: Int) {
@@ -248,6 +254,7 @@ extension QuarkClient {
 
     /// 递归列分享目录（web _walk_share）：深度 > MAX_SHARE_DEPTH 不再进入，fid 去重。
     /// 目录项本身也进文件列表（web 先 append 再递归，dir 的 fid 也占 seen）。
+    nonisolated(nonsending)
     private func walkShare(
         pwdID: String,
         stoken: String,

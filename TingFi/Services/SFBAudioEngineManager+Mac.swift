@@ -176,11 +176,16 @@
         // MARK: - AudioPlayer.Delegate（无缝切歌）
 
         nonisolated func audioPlayer(_ audioPlayer: AudioPlayer, nowPlayingChanged nowPlaying: PCMDecoding?) {
+            // 跨隔离域只传「身份」：ObjectIdentifier 是 Sendable，解码器本身（PCMDecoding，
+            // 非 Sendable）不再被送进主 actor。命中时用主 actor 侧已持有的 queued 对象，
+            // 与原判定 (nowPlaying as AnyObject) === (queued as AnyObject) 语义完全等价。
+            guard let nowPlaying else { return }
+            let nowPlayingID = ObjectIdentifier(nowPlaying as AnyObject)
             Task { @MainActor [weak self] in
-                guard let self, let nowPlaying else { return }
+                guard let self else { return }
                 guard let queued = self.queuedGaplessNextDecoder,
-                      (nowPlaying as AnyObject) === (queued as AnyObject) else { return }
-                self.promoteQueuedGaplessNext(nowPlaying)
+                      ObjectIdentifier(queued as AnyObject) == nowPlayingID else { return }
+                self.promoteQueuedGaplessNext(queued)
             }
         }
 

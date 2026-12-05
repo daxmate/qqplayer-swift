@@ -105,6 +105,9 @@ private final class QuarkLegacyMigrationState: @unchecked Sendable {
 
 // MARK: - 客户端
 
+/// 并发口径（Swift 6）：本类型（及其扩展）的 async 方法统一 `nonisolated(nonsending)`——
+/// 调用留在调用方执行器上，不把 client（含 cookie / 二维码状态等非 Sendable 状态盒子）
+/// 送进并发执行器；内部网络请求仍是异步挂起（URLSession），不会阻塞调用方线程。
 struct QuarkClient {
     // MARK: 常量（web quark_provider.py 逐字对齐）
 
@@ -196,6 +199,7 @@ struct QuarkClient {
     /// 组装网页端 weblogin 二维码内容 URL（逐字对齐 web）。
     /// - Returns: 二维码内容 + qrID（供 loginStatus(qrID:) 轮询）+ TTL。
     /// - Throws: token 缺失 / 非 2xx / JSON 非法（web 均冒泡 500，不静默）。
+    nonisolated(nonsending)
     func loginQRCode() async throws -> QuarkQRCode {
         let url = Self.url(Self.uopBase, "/cas/ajax/getTokenForQrcodeLogin", query: [
             "client_id": Self.qrClientID,
@@ -228,6 +232,7 @@ struct QuarkClient {
     /// 首查 HTTP/传输错误折成 error 状态（web 返回 error 状态）；ticket 交换阶段
     /// 与 JSON 解析错误抛出（web _exchange_ticket 在 login_status 的 try 之外，
     /// 异常冒泡 500 对齐——由调用方捕获展示）。
+    nonisolated(nonsending)
     func loginStatus(qrID: String) async throws -> QuarkLoginStatus {
         guard let token = qrTokens.token(for: qrID) else {
             return .error(message: "登录会话已失效，请重新扫码")
@@ -285,6 +290,7 @@ struct QuarkClient {
     /// （GET pan.quark.cn/account/info 200 且 success）才算 logged_in。
     /// 非 200 / success=false → 清掉失效 cookie（web 手动检查状态码，无 raise）；
     /// JSON 解析失败/网络抖动 → 保留文件下次再试（web except ValueError/HTTPError 对齐）。
+    nonisolated(nonsending)
     func loginState() async -> (loggedIn: Bool, nickname: String?) {
         guard hasStoredCookies else {
             return (false, nil)
@@ -322,6 +328,7 @@ struct QuarkClient {
     /// GET pan.quark.cn/account/info?st=&lw=scan（匿名浏览器 UA，收 Set-Cookie），
     /// 成功后把响应 cookie 持久化（新登录整体替换旧文件——web 用全新 client 语义）。
     /// - Throws: 非 2xx / JSON 非法（web 冒泡 500 对齐）。
+    nonisolated(nonsending)
     private func exchangeTicket(_ ticket: String) async throws -> QuarkLoginStatus {
         let url = Self.url(Self.panBase, "/account/info", query: ["st": ticket, "lw": "scan"])
         var request = URLRequest(url: url)

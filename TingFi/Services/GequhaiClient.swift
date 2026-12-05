@@ -133,6 +133,8 @@ enum GequhaiDownloadError: Error, LocalizedError, Equatable {
 /// 歌曲海搜索 + 夸克分享 URL 提取 + 直链衔接编排（web gequhai_provider + /api/gequhai/download 对齐）。
 /// 每实例自带网络栈（protocolClasses 注入 mock）；quark 下载编排复用注入的 QuarkClient
 /// （登录 cookie 归 QuarkClient 管，本层不接触）。所有网络路径经 URLProtocol mock 验证。
+/// 并发口径（Swift 6）：async 方法统一 `nonisolated(nonsending)`——调用留在调用方
+/// 执行器上，不把 client（持有非 Sendable 的注入字段 / QuarkClient）送进并发执行器。
 struct GequhaiClient {
     // MARK: 常量（web gequhai_provider.py 逐字对齐）
 
@@ -172,6 +174,7 @@ struct GequhaiClient {
     /// 搜索歌曲；失败返回 [] 不抛（web docstring 原文）。
     /// 预检 POST /api/s（code==1 才算可用）→ GET /s/<kw> 翻页凑 limit（每页 10 条，
     /// 上限 50，HTML 解析无结果即停）。
+    nonisolated(nonsending)
     func search(query: String, limit: Int = 20) async -> [GequhaiSong] {
         let keyword = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !keyword.isEmpty else { return [] }
@@ -201,6 +204,7 @@ struct GequhaiClient {
     /// 搜索预检：POST /api/s（XMLHttpRequest），code==1 才算可用。
     /// 网络异常 / 非 JSON / code!=1 一律视为不可用（返回 false，search 得 []）——
     /// web _api_ready 注释原文，预检语义不抛。
+    nonisolated(nonsending)
     private func apiReady(keyword: String) async throws -> Bool {
         let url = URL(string: Self.searchAPIURL)!
         var request = makeRequest(url: url, referer: "\(Self.baseURL)/")
@@ -226,6 +230,7 @@ struct GequhaiClient {
 
     /// 播放页解析：GET /play/<id> → {shareURL, playID}。
     /// 网络/解析失败或无分享 → shareURL = nil，不抛（web get_share_url 语义）。
+    nonisolated(nonsending)
     func playInfo(songID: String) async -> GequhaiShareInfo {
         let sid = songID.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !sid.isEmpty else {
@@ -254,6 +259,7 @@ struct GequhaiClient {
     ///   - songID: 歌曲海播放页数字 id
     ///   - quality: 音质偏好（web 读设置 quarkQuality，默认 "mp3"；nil 走 QuarkLogic
     ///     pickFile 默认 mp3 优先）
+    nonisolated(nonsending)
     func downloadInfo(songID: String, quality: String? = nil) async throws -> GequhaiDownloadInfo {
         let info = await playInfo(songID: songID)
         guard let shareURL = info.shareURL else {
@@ -264,6 +270,7 @@ struct GequhaiClient {
 
     /// 分享 URL → 可下载直链 + 元信息（组合 QuarkClient：resolveShareVerbose →
     /// QuarkLogic.pickFile(quality) → getDownloadURL），供批 2b 下载编排直接用。
+    nonisolated(nonsending)
     func downloadInfo(
         shareURL: String, quality: String? = nil
     ) async throws -> GequhaiDownloadInfo {
@@ -327,6 +334,7 @@ struct GequhaiClient {
 
     /// GET 页面 HTML；非 2xx → httpStatus、字节解码失败 → invalidResponse（均抛出，
     /// 由公开方法按 web 语义兜底）
+    nonisolated(nonsending)
     private func fetchHTML(url: URL, referer: String?) async throws -> String? {
         let request = makeRequest(url: url, referer: referer)
         let (data, http) = try await perform(request)
@@ -340,6 +348,7 @@ struct GequhaiClient {
 
     /// 单次请求（ephemeral session——歌曲海无需 cookie，架构与 QuarkClient 一致；
     /// 测试经 protocolClasses 注入 URLProtocol mock）
+    nonisolated(nonsending)
     private func perform(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = Self.timeout
