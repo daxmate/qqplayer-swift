@@ -40,22 +40,11 @@ struct MacEQImportView: View {
                 }
 
                 Section(Localized.formatInfo) {
-                    VStack(alignment: .leading, spacing: DesignTokens.space8) {
-                        Text(Localized.expectedGraphicEQFormat)
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-
-                        Text("GraphicEQ: 20 -7.9; 21 -7.9; 22 -8.0; 23 -8.0; ...")
-                            .font(.caption2.monospaced())
-                            .foregroundColor(.secondary)
-                            .padding(DesignTokens.space8)
-                            .background(Color.gray.opacity(0.15))
-                            .cornerRadius(DesignTokens.radius4)
-
-                        Text(Localized.frequencyGainPair)
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                    }
+                    EQFormatInfoContent(
+                        title: Localized.expectedGraphicEQFormat,
+                        description: Localized.frequencyGainPair,
+                        codeBackground: Color.gray.opacity(0.15)
+                    )
                 }
             }
             .formStyle(.grouped)

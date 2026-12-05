@@ -150,15 +150,10 @@ struct MacEQSettingsView: View {
                     }
                 }
             } else {
-                VStack(alignment: .leading, spacing: DesignTokens.space8) {
-                    Text(Localized.noManualPresetsCreated)
-                        .foregroundColor(.secondary)
-                        .italic()
-
-                    Text(Localized.createManualEQDescription)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
+                EQPresetEmptyState(
+                    title: Localized.noManualPresetsCreated,
+                    description: Localized.createManualEQDescription
+                )
             }
 
             Button(Localized.eqCreateManual) {
@@ -181,15 +176,10 @@ struct MacEQSettingsView: View {
                     }
                 }
             } else {
-                VStack(alignment: .leading, spacing: DesignTokens.space8) {
-                    Text(Localized.noPresetsImported)
-                        .foregroundColor(.secondary)
-                        .italic()
-
-                    Text(Localized.importGraphicEQDescription)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
+                EQPresetEmptyState(
+                    title: Localized.noPresetsImported,
+                    description: Localized.importGraphicEQDescription
+                )
             }
 
             Button(Localized.importGraphicEQFile) {
@@ -224,23 +214,11 @@ struct MacEQSettingsView: View {
 
     private var formatInfoSection: some View {
         Section(Localized.aboutGraphicEQFormat) {
-            VStack(alignment: .leading, spacing: DesignTokens.space8) {
-                Text(Localized.importGraphicEQFormatDescription)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-
-                Text("GraphicEQ: 20 -7.9; 21 -7.8; 22 -8.0; ...")
-                    .font(.caption2.monospaced())
-                    .foregroundColor(.secondary)
-                    .padding(.vertical, DesignTokens.space4)
-                    .padding(.horizontal, DesignTokens.space8)
-                    .background(Color.gray.opacity(0.15))
-                    .cornerRadius(DesignTokens.radius4)
-
-                Text(Localized.frequencyGainPairDescription)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            EQFormatInfoContent(
+                title: Localized.importGraphicEQFormatDescription,
+                description: Localized.frequencyGainPairDescription,
+                codeBackground: Color.gray.opacity(0.15)
+            )
         }
     }
 
@@ -277,25 +255,14 @@ struct MacEQSettingsView: View {
             Button {
                 onSelect()
             } label: {
-                HStack {
-                    VStack(alignment: .leading, spacing: DesignTokens.space2) {
-                        Text(preset.name)
-                            .font(.headline)
-                            .foregroundColor(.primary)
-
-                        Text(subtitle)
-                            .font(.caption)
-                            .foregroundColor(subtitleColor)
-                    }
-
-                    Spacer()
-
-                    if eqManager.currentPreset?.id == preset.id {
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundColor(appAccentColor)
-                            .font(.system(size: DesignTokens.font18))
-                    }
-                }
+                EQPresetRowLabel(
+                    name: preset.name,
+                    subtitle: subtitle,
+                    subtitleColor: subtitleColor,
+                    isSelected: eqManager.currentPreset?.id == preset.id,
+                    accentColor: appAccentColor,
+                    checkmarkSize: DesignTokens.font18
+                )
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

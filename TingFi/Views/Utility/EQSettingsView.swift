@@ -53,24 +53,14 @@ struct EQSettingsView: View {
             Section(Localized.manualEQPresets) {
                 if eqManager.availablePresets.contains(where: { $0.presetType == .manual }) {
                     ForEach(eqManager.availablePresets.filter { $0.presetType == .manual }) { preset in
-                        HStack {
-                            VStack(alignment: .leading, spacing: DesignTokens.space2) {
-                                Text(preset.name)
-                                    .font(.headline)
-
-                                Text(Localized.eqManualParametric)
-                                    .font(.caption)
-                                    .foregroundColor(.green)
-                            }
-
-                            Spacer()
-
-                            if eqManager.currentPreset?.id == preset.id {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(appAccentColor)
-                                    .font(.system(size: DesignTokens.font20))
-                            }
-                        }
+                        EQPresetRowLabel(
+                            name: preset.name,
+                            subtitle: Localized.eqManualParametric,
+                            subtitleColor: .green,
+                            isSelected: eqManager.currentPreset?.id == preset.id,
+                            accentColor: appAccentColor,
+                            checkmarkSize: DesignTokens.font20
+                        )
                         .contentShape(Rectangle())
                         .onTapGesture {
                             eqManager.activatePreset(preset)
@@ -94,15 +84,10 @@ struct EQSettingsView: View {
                         }
                     }
                 } else {
-                    VStack(alignment: .leading, spacing: DesignTokens.space8) {
-                        Text(Localized.noManualPresetsCreated)
-                            .foregroundColor(.secondary)
-                            .italic()
-
-                        Text(Localized.createManualEQDescription)
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                    }
+                    EQPresetEmptyState(
+                        title: Localized.noManualPresetsCreated,
+                        description: Localized.createManualEQDescription
+                    )
                 }
 
                 Button(Localized.eqCreateManual) {
@@ -116,24 +101,14 @@ struct EQSettingsView: View {
             Section(Localized.importedPresets) {
                 if eqManager.availablePresets.contains(where: { $0.presetType == .imported }) {
                     ForEach(eqManager.availablePresets.filter { $0.presetType == .imported }) { preset in
-                        HStack {
-                            VStack(alignment: .leading, spacing: DesignTokens.space2) {
-                                Text(preset.name)
-                                    .font(.headline)
-
-                                Text(Localized.importedGraphicEQ)
-                                    .font(.caption)
-                                    .foregroundColor(appAccentColor)
-                            }
-
-                            Spacer()
-
-                            if eqManager.currentPreset?.id == preset.id {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(appAccentColor)
-                                    .font(.system(size: DesignTokens.font20))
-                            }
-                        }
+                        EQPresetRowLabel(
+                            name: preset.name,
+                            subtitle: Localized.importedGraphicEQ,
+                            subtitleColor: appAccentColor,
+                            isSelected: eqManager.currentPreset?.id == preset.id,
+                            accentColor: appAccentColor,
+                            checkmarkSize: DesignTokens.font20
+                        )
                         .contentShape(Rectangle())
                         .onTapGesture {
                             eqManager.activatePreset(preset)
@@ -150,15 +125,10 @@ struct EQSettingsView: View {
                         }
                     }
                 } else {
-                    VStack(alignment: .leading, spacing: DesignTokens.space8) {
-                        Text(Localized.noPresetsImported)
-                            .foregroundColor(.secondary)
-                            .italic()
-
-                        Text(Localized.importGraphicEQDescription)
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                    }
+                    EQPresetEmptyState(
+                        title: Localized.noPresetsImported,
+                        description: Localized.importGraphicEQDescription
+                    )
                 }
 
                 Button(Localized.importGraphicEQFile) {
@@ -194,23 +164,11 @@ struct EQSettingsView: View {
 
             // Info Section
             Section(Localized.aboutGraphicEQFormat) {
-                VStack(alignment: .leading, spacing: DesignTokens.space8) {
-                    Text(Localized.importGraphicEQFormatDescription)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-
-                    Text("GraphicEQ: 20 -7.9; 21 -7.8; 22 -8.0; ...")
-                        .font(.caption2.monospaced())
-                        .foregroundColor(.secondary)
-                        .padding(.vertical, DesignTokens.space4)
-                        .padding(.horizontal, DesignTokens.space8)
-                        .background(Color(.systemGray6))
-                        .cornerRadius(DesignTokens.radius4)
-
-                    Text(Localized.frequencyGainPairDescription)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
+                EQFormatInfoContent(
+                    title: Localized.importGraphicEQFormatDescription,
+                    description: Localized.frequencyGainPairDescription,
+                    codeBackground: Color(.systemGray6)
+                )
             }
             .glassClearRowBackground()
         }

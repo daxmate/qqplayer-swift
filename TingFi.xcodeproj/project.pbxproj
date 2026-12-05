@@ -1006,6 +1006,7 @@
 				Services/EQ/EQCurveGraph.swift,
 				Services/EQ/EQEditorSections.swift,
 				"Services/EQ/EQManager+BandStore.swift",
+				Services/EQ/EQSettingsComponents.swift,
 				Services/EQ/GraphicEQEditorModel.swift,
 				Services/EQ/ManualEQEditorModel.swift,
 				Services/LibraryBackupBuilder.swift,
