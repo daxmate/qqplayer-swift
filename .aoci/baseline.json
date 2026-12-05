@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T06:58:15Z",
+  "updated_at": "2026-12-05T07:10:45Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -12254,9 +12254,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "c0b1758a21e90f82a342b1c450f3f9a5d15c89cf11058df56edf0c5afc649390",
-      "size": 559584,
-      "normalized_sha256": "c0b1758a21e90f82a342b1c450f3f9a5d15c89cf11058df56edf0c5afc649390"
+      "sha256": "e04221208397989396b1a2fd4ca93915cf111e555248ff540f53414de379495f",
+      "size": 559580,
+      "normalized_sha256": "e04221208397989396b1a2fd4ca93915cf111e555248ff540f53414de379495f"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12290,9 +12290,9 @@
     },
     "docs/coverage-gate.md": {
       "role": "index",
-      "sha256": "2b2e61c7649fce91fc2ec909ead97a7dd6dc66b44e979389ede22f2197d9c1da",
-      "size": 4179,
-      "normalized_sha256": "2b2e61c7649fce91fc2ec909ead97a7dd6dc66b44e979389ede22f2197d9c1da"
+      "sha256": "f4d86293dd4ee68cdc407e5f8c2acbfbd4082b1a3ca45c0e79c5e828f8c5d463",
+      "size": 4771,
+      "normalized_sha256": "f4d86293dd4ee68cdc407e5f8c2acbfbd4082b1a3ca45c0e79c5e828f8c5d463"
     },
     "docs/lan-sync-design.md": {
       "role": "index",
@@ -12440,15 +12440,15 @@
     },
     "scripts/coverage-baseline.json": {
       "role": "index",
-      "sha256": "6cac3e0e25e4cb32badacb40cc13ccb55e8882c8a5e9083db71b6ea133ac80e9",
-      "size": 441,
-      "normalized_sha256": "6cac3e0e25e4cb32badacb40cc13ccb55e8882c8a5e9083db71b6ea133ac80e9"
+      "sha256": "3975fe583a62934225e762a8c9c67e4a1beb78d8762995605159234d59b72ec3",
+      "size": 590,
+      "normalized_sha256": "3975fe583a62934225e762a8c9c67e4a1beb78d8762995605159234d59b72ec3"
     },
     "scripts/coverage-gate.py": {
       "role": "index",
-      "sha256": "1c257bd59ba7535fe5577a177e5d10c70451d0eea396740f4ff805f47da86223",
-      "size": 26408,
-      "normalized_sha256": "1c257bd59ba7535fe5577a177e5d10c70451d0eea396740f4ff805f47da86223"
+      "sha256": "026f36178d0c22e454c9d7ab39f0d5f417368b1adfb57a6a66cb854d079184b7",
+      "size": 27940,
+      "normalized_sha256": "026f36178d0c22e454c9d7ab39f0d5f417368b1adfb57a6a66cb854d079184b7"
     },
     "scripts/detect-device-test.py": {
       "role": "index",
