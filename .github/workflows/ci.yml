@@ -137,10 +137,15 @@ jobs:
           fi
       - id: checkout
         uses: actions/checkout@v7
+        with:
+          # 覆盖率闸门的 diff 对比需要 base commit 在本地；默认 depth=1 会让 diff 永远 SKIP。
+          fetch-depth: 0
         continue-on-error: true
       - name: Retry checkout (transient git 128)
         if: steps.checkout.outcome == 'failure'
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       # 第三方许可清单漂移检查（秒级，不构建、不联网）：
       # docs/third-party-licenses.json ↔ Package.resolved 双向一致，
@@ -243,6 +248,7 @@ jobs:
       # 更新而变（iPhone 16/17 系列都可能），写死型号会随镜像升级失配；动态选取在任何镜像上都成立。
       # （本机已验证等价命令：iPhone 17 Pro 上 xcodebuild test 全绿，9 tests / 2 suites）
       - name: Test (xcodebuild test, iOS simulator)
+        id: test
         run: |
           set -o pipefail
           # 用 UDID 而不是设备名：同名设备（含已删运行时的僵尸设备）会让 xcodebuild 抽错，报 Invalid connectionUUID。
@@ -252,6 +258,9 @@ jobs:
             exit 1
           fi
           echo "Using simulator: $DEVICE"
+          # 自托管 runner 的 job 临时目录可能残留上一轮同名 result bundle；
+          # xcodebuild 遇到已存在的 -resultBundlePath 会直接失败。
+          rm -rf "$RUNNER_TEMP/tingfi-tests.xcresult"
           # SPM：只用 Package.resolved 版本，禁止联网更新；自托管复用持久包目录（首次从 SwiftPM 全局缓存克隆）
           SPM_ARGS="-skipPackageUpdates"
           if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
@@ -264,8 +273,34 @@ jobs:
             -destination "platform=iOS Simulator,id=$DEVICE" \
             -derivedDataPath build/DerivedData \
             -only-testing:TingFiTests \
+            -enableCodeCoverage YES \
+            -resultBundlePath "$RUNNER_TEMP/tingfi-tests.xcresult" \
             $SPM_ARGS \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-ios.log
+
+      # 覆盖率闸门（2026-12-05 Q5）：总行覆盖只降不升 + Services/Sync 新增行 diff 覆盖 >= 60%。
+      # 口径 / 基线更新 / 校准流程见 docs/coverage-gate.md；基线值只在 scripts/coverage-baseline.json。
+      # 测试红时 job 已红，本步不再制造第二条噪声（if: always() + 显式看 outcome）。
+      - name: Coverage gate (xccov + baseline)
+        if: always() && steps.test.outcome == 'success'
+        env:
+          # push: 上一个提交（新分支/首推为全 0 → 脚本打印 SKIP，只查总覆盖）；
+          # PR: 目标分支 sha；workflow_dispatch: 空 → 同样 SKIP diff。
+          BASE_SHA: ${{ github.event_name == 'push' && github.event.before || github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          RESULT="$RUNNER_TEMP/tingfi-tests.xcresult"
+          REPORT="$RUNNER_TEMP/coverage-report.json"
+          if [ ! -d "$RESULT" ]; then
+            echo "❌ 未生成 xcresult（$RESULT）：覆盖率无法测量，按失败处理"
+            exit 1
+          fi
+          xcrun xccov view --report --json "$RESULT" > "$REPORT"
+          python3 scripts/coverage-gate.py \
+            --report "$REPORT" \
+            --baseline scripts/coverage-baseline.json \
+            --base "${BASE_SHA:-}" \
+            --xcresult "$RESULT"
 
       # 编译警告零容忍（2026-09-08 用户立规矩）：源码警告（路径含 /TingFi/ 或 /TingFiTests/）
       # + 工程级警告（行尾含 "(in target ...)"，如缺 LSApplicationCategory）一律拦截，当场清零。
