@@ -133,31 +133,7 @@ extension LyricsView {
         }
     }
 
-    /// 验收日志：滚动停稳后（0.3s 防抖）打印高亮行实测高度 / 中心偏差 / 当前占位，确认后删除。
-    private func scheduleCenterLog(rowMidY: CGFloat, viewportHeight: CGFloat) {
-        let rowHeight = centerProbe.rowHeight
-            ?? 2 * LyricsCenterMetrics.rowHalfHeight(
-                emphasis: 1.0,
-                karaoke: karaoke.isKaraokeOn,
-                fontScale: 1.0
-            )
-        let inset = measuredInset
-            ?? LyricsCenterMetrics.topInset(viewportHeight: viewportHeight, rowHalfHeight: rowHeight / 2)
-        LyricsCenterLogger.log(
-            platform: "ios",
-            mode: "fullscreen",
-            sample: LyricsCenterMetrics.Sample(
-                rowHeight: rowHeight,
-                rowMidY: rowMidY,
-                viewportHeight: viewportHeight,
-                inset: inset
-            )
-        ) { message in
-            AppLog.info(.ui, message)
-        }
-    }
-
-    /// 行内几何探针：写入实测偏移（落定后重锚判定）+ 打居中日志。
+    /// 行内几何探针：写入实测偏移（落定后重锚判定）。
     private func recordCenter(
         _ rowProxy: GeometryProxy,
         viewportHeight: CGFloat,
@@ -168,13 +144,6 @@ extension LyricsView {
         let frame = rowProxy.frame(in: .named(LyricsCenterMetrics.coordinateSpaceName))
         centerProbe.delta = frame.midY - viewportHeight / 2
         centerProbe.rowHeight = frame.height
-        scheduleCenterLog(rowMidY: frame.midY, viewportHeight: viewportHeight)
-    }
-
-    /// 用实测偏移（delta）落日志：重锚路径也能打点，不依赖行内几何再次变化。
-    private func scheduleCenterLog(delta: CGFloat?, viewportHeight: CGFloat) {
-        guard let delta else { return }
-        scheduleCenterLog(rowMidY: viewportHeight / 2 + delta, viewportHeight: viewportHeight)
     }
 
     private func lyricLineView(

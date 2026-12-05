@@ -234,15 +234,11 @@ extension MacLyricsView {
 
     /// 动画落定后的幂等重锚：0.45s / 0.90s 各先用实测行高刷新占位，再按需补滚（带 index 幂等）。
     /// 补滚不带 `withAnimation` → 同一 index 的重复 scrollTo 无可见位移；占位与偏差都没变时完全不动。
-    /// 末拍附一次居中诊断日志（两种呈现模式共用，避免只有 fullscreen 有日志）。
     private func scheduleSettleReanchor(proxy: ScrollViewProxy, index: Int, viewportHeight: CGFloat) {
         for delay in LyricsCenterMetrics.settleReanchorDelays {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
                 refreshInsetThenReanchor(proxy: proxy, index: index, viewportHeight: viewportHeight)
             }
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            scheduleCenterLog(delta: centerProbe.delta, viewportHeight: viewportHeight)
         }
     }
 
@@ -298,35 +294,7 @@ extension MacLyricsView {
         }
     }
 
-    /// 验收日志：滚动停稳后（0.3s 防抖）打印高亮行实测高度 / 中心偏差 / 当前占位，确认后删除。
-    /// `viewportH` 来自包住 ScrollView 的 GeometryReader（header + Divider 之下），
-    /// 即歌词区高度：docked 时 ≈ 面板高 − 头部（量级 200–400），不是整窗高度。
-    private func scheduleCenterLog(rowMidY: CGFloat, viewportHeight: CGFloat) {
-        let rowHeight = centerProbe.rowHeight
-            ?? 2 * LyricsCenterMetrics.rowHalfHeight(
-                emphasis: 1.0,
-                karaoke: karaoke.isKaraokeOn,
-                fontScale: fontScale
-            )
-        let inset = measuredInset
-            ?? LyricsCenterMetrics.topInset(viewportHeight: viewportHeight, rowHalfHeight: rowHeight / 2)
-        LyricsCenterLogger.log(
-            platform: "mac",
-            mode: lyricsSurfaceMode,
-            sample: LyricsCenterMetrics.Sample(
-                rowHeight: rowHeight,
-                rowMidY: rowMidY,
-                viewportHeight: viewportHeight,
-                inset: inset,
-                panelHeight: panelGeometry?.panelHeight ?? 0,
-                availableHeight: panelGeometry?.availableHeight ?? 0
-            )
-        ) { message in
-            AppLog.info(.ui, message)
-        }
-    }
-
-    /// 行内几何探针：写入实测偏移（供落定后重锚判定）+ 打居中日志。
+    /// 行内几何探针：写入实测偏移（供落定后重锚判定）。
     private func recordCenter(
         _ rowProxy: GeometryProxy,
         viewportHeight: CGFloat,
@@ -337,19 +305,6 @@ extension MacLyricsView {
         let frame = rowProxy.frame(in: .named(LyricsCenterMetrics.coordinateSpaceName))
         centerProbe.delta = frame.midY - viewportHeight / 2
         centerProbe.rowHeight = frame.height
-        scheduleCenterLog(rowMidY: frame.midY, viewportHeight: viewportHeight)
-    }
-
-    /// 用实测偏移（delta）落日志：滚动 / 重锚路径也能打点，不依赖行内几何再次变化。
-    private func scheduleCenterLog(delta: CGFloat?, viewportHeight: CGFloat) {
-        guard let delta else { return }
-        scheduleCenterLog(rowMidY: viewportHeight / 2 + delta, viewportHeight: viewportHeight)
-    }
-
-    /// 诊断用的「呈现模式」：docked = 底部歌词面板，fullscreen = 独立歌词页 / 跟唱大画面。
-    /// 之前日志只在 fullscreen 出现，是因为打点只挂在行内几何变化上；本值让两种模式都可区分。
-    private var lyricsSurfaceMode: String {
-        isFullscreen ? "fullscreen" : "docked"
     }
 
     private func lyricLineView(

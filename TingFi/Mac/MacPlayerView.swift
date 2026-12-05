@@ -108,7 +108,7 @@ struct MacPlayerView: View {
     @State private var dragStartPanelHeight: CGFloat?
     /// 歌词面板高度持久化 key
     private static let lyricsPanelHeightKey = "tingfi.lyricsPanelHeight"
-    /// 歌词面板布局实测（布局放置子视图时写、居中日志读；见 `LyricsCenterMetrics.PanelGeometry`）
+    /// 歌词面板布局实测（布局放置子视图时写、面板渲染读；见 `LyricsCenterMetrics.PanelGeometry`）
     @State private var panelGeometry = LyricsCenterMetrics.PanelGeometry()
     /// 播放区可用宽度（窄面板降档用；由 `playerSection` 背景几何量一次，2026-11-17）。
     /// 分片：跨文件可见
@@ -214,18 +214,8 @@ struct MacPlayerView: View {
                     onAlignTimeline: track != nil ? { startLyricAlignment() } : nil,
                     onRevertTimeline: hasAlignedLyricsTimeline ? { revertLyricAlignment() } : nil,
                     alignTimelineUnavailableReason: alignTimelineUnavailableReason,
-                    hasAlignedTimeline: hasAlignedLyricsTimeline,
-                    panelGeometry: panelGeometry
+                    hasAlignedTimeline: hasAlignedLyricsTimeline
                 )
-                // 面板实际高度（实测，日志用；布局只上报可用上限）
-                .background(
-                    GeometryReader { proxy in
-                        Color.clear.preference(key: LyricsPanelHeightKey.self, value: proxy.size.height)
-                    }
-                )
-                .onPreferenceChange(LyricsPanelHeightKey.self) { height in
-                    panelGeometry.panelHeight = height
-                }
                 // 保险：面板高度已由布局按实测可用空间算好，万一内容仍要画到窗口外，一律裁掉
                 .clipped()
             }
@@ -500,7 +490,7 @@ private struct MacPlayerVerticalLayout: Layout {
     var handleHeight: CGFloat
     /// 面板最小高度（容器极矮时保底）
     var minPanelHeight: CGFloat
-    /// 布局实测上报（居中日志核对 `panelH ≤ availableH`）
+    /// 布局实测上报（面板渲染读 `availableH`）
     var report: LyricsCenterMetrics.PanelGeometry
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
@@ -546,15 +536,5 @@ private struct MacPlayerVerticalLayout: Layout {
             proposal: ProposedViewSize(width: bounds.width, height: panelHeight)
         )
         report.availableHeight = available
-    }
-}
-
-/// 面板实际高度的实测上报（日志核对 `panelH − header − divider ≈ viewportH`）。
-/// 由面板自身背景几何写入；布局只上报可用上限，两者分开写，避免互相覆盖。
-private struct LyricsPanelHeightKey: PreferenceKey {
-    static let defaultValue: CGFloat = 0
-
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = nextValue()
     }
 }

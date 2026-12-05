@@ -3,20 +3,15 @@
 //  TingFi
 //
 //  桌面浮窗内容视图（E3→v2；TingFiMac target only）：
-//  - MacMiniPlayerView：迷你播放器（web mini.html 语义）——封面 + 标题/歌手 +
-//    上一首/播放暂停/下一首 + 进度滑杆（拖动 seek）+ 桌面歌词开关；
-//    点封面/标题 = 返回主窗（v2：迷你模式与主窗互斥，封面是唯一显式出口）
-//  - MacDesktopLyricView：桌面歌词（web desktop-lyric.html 语义）——当前句大字 +
-//    译文行（跟随「歌词」分类译文偏好），字号读 DeleteSettings.desktopLyricFontSize；
-//    无歌词/无播放时占位不打扰
+//  - MacMiniPlayerView：迷你播放器（web mini.html 语义）——封面 + 标题/歌手 + 上一首/播放暂停/下一首 + 进度滑杆（拖动 seek）+ 桌面歌词开关；点封面/标题 = 返回主窗（v2：迷你模式与主窗互斥，封面是唯一显式出口）
+//  - MacDesktopLyricView：桌面歌词（web desktop-lyric.html 语义）——当前句大字 + 译文行（跟随「歌词」分类译文偏好），字号读 DeleteSettings.desktopLyricFontSize；无歌词/无播放时占位不打扰
 //
-//  两视图都由 DesktopWindowsManager 置于透明无边框置顶 NSPanel 中；
-//  数据源：PlayerEngine.shared + KaraokeController.shared（主窗播放时注入歌词，
-//  桌面歌词仅在有歌词注入时显示内容）。v2：桌面歌词只存在于迷你模式（主窗态
-//  歌词在窗内面板，不产生桌面歌词）；显隐收敛见 MacDesktopWindowsManager。
+//  两视图都由 DesktopWindowsManager 置于透明无边框置顶 NSPanel 中；数据源：PlayerEngine.shared + KaraokeController.shared（主窗播放时注入歌词）。
+//  桌面歌词仅存在于迷你模式（主窗态歌词在窗内面板，不产生桌面歌词）；显隐收敛见 MacDesktopWindowsManager。
 //
 
 import AppKit
+import Combine
 import SwiftUI
 
 // MARK: - 迷你播放器窗
@@ -149,15 +144,11 @@ struct MacMiniPlayerView: View {
             Spacer(minLength: DesignTokens.space0)
         }
         .padding(DesignTokens.space12)
-        // 拖动挂在卡片内部、`.compositingGroup()` / `.clipShape(...)` 之前，而不是整条修饰链最外层：
-        // 外层手势要穿过合成组 + 圆角裁切才命中，实测收不到 WindowDragGesture（同一 gesture
-        // 挂在纯文本的桌面歌词窗最外层就正常，差别只在迷你卡有合成组/裁切）。
-        // `.contentShape(Rectangle())` 让整张卡片（文字 / Spacer / padding 留白）都算命中区；
-        // 仍是普通 `.gesture`，卡片里的 Button / Slider 自身命中优先，不会被拖动吞掉。
+        // 拖动挂在卡片内部、`.compositingGroup()` / `.clipShape(...)` 之前（外层手势要穿过合成组/裁切才命中，实测收不到 WindowDragGesture）。
+        // `.contentShape(Rectangle())` 让整张卡片（含留白）算命中区；普通 `.gesture` 下 Button / Slider 命中优先，不会被吞。
         .contentShape(Rectangle())
         .macWindowDragGesture()
-        // 玻璃生效 → 封面模糊底（与主窗同一配方 `MacWindowGlass`，只换底色）；
-        // 不生效 → 原 `.ultraThinMaterial` 圆角卡（逐像素还原）。
+        // 玻璃生效 → 封面模糊底（同主窗 `MacWindowGlass`）；不生效 → 原 `.ultraThinMaterial` 圆角卡。
         .background {
             if glassActive {
                 MacWindowGlass(artwork: artwork, cacheKey: artworkTrackId)
@@ -170,9 +161,8 @@ struct MacMiniPlayerView: View {
             RoundedRectangle(cornerRadius: DesignTokens.radius16, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
         )
-        // 圆角裁切提到内容根上（背景 / 内容 / 描边一起裁，半径与卡片同一个 radius16）：
-        // `.compositingGroup()` 先把整棵子树合成一层再裁，否则毛玻璃层的 `.blur` / `.scaleEffect(1.15)`
-        // 越界部分会从圆角外漏出来（真机表现为「迷你窗变硬角」）。
+        // 圆角裁切提到内容根（背景 / 内容 / 描边一起裁，半径同 radius16）：`.compositingGroup()` 先合成一层再裁，
+        // 否则毛玻璃层的 `.blur` / `.scaleEffect(1.15)` 越界部分从圆角外漏出（真机为「迷你窗变硬角」）。
         .compositingGroup()
         .clipShape(RoundedRectangle(cornerRadius: DesignTokens.radius16, style: .continuous))
         .task(id: player.currentTrack?.stableId) {
@@ -188,8 +178,7 @@ struct MacMiniPlayerView: View {
             )) ?? ""
             await loadArtwork(for: track)
         }
-        // 光标栈兜底（审计 L2）：面板被 orderOut/视图被卸载时 onHover(false) 可能不送达，
-        // 若不弹出则整个 App 后续任意窗口都会显示手型光标
+        // 光标栈兜底（审计 L2）：面板 orderOut/视图卸载时 onHover(false) 可能不送达，不弹出则后续任意窗口都显示手型光标
         .onDisappear {
             updateCursor(hovering: false)
         }
@@ -224,7 +213,7 @@ struct MacMiniPlayerView: View {
     ) -> some View {
         Button(action: action) {
             Image(systemName: systemImage)
-                .font(.system(size: size))
+                .font(CachedFont.system(size: size))
                 .foregroundColor(accent ?? .secondary)
                 .frame(width: 30, height: 24)
                 .contentShape(Rectangle())
@@ -243,27 +232,37 @@ struct MacDesktopLyricView: View {
     @State private var showTranslation = DeleteSettings.load().lyricShowTranslation
     @State private var showRoman = DeleteSettings.load().lyricShowRoman
     @State private var lyricOffset: Double = DeleteSettings.load().lyricOffset
+    /// 当前高亮行 + 5Hz 采样源：仅在索引变化时写 @State → 句子不变不重建歌词树
+    @State private var activeIndex: Int?
+    private let tick = Timer.publish(every: 0.2, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 0.2)) { _ in
-            let index = LyricTiming.activeLineIndex(
-                time: player.playbackTime - lyricOffset,
-                in: karaoke.currentLines
-            )
-            content(line: index.map { karaoke.currentLines[$0] })
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.horizontal, DesignTokens.space24)
-        .padding(.vertical, DesignTokens.space12)
-        .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
-            let settings = DeleteSettings.load()
-            fontSize = settings.desktopLyricFontSize
-            showTranslation = settings.lyricShowTranslation
-            showRoman = settings.lyricShowRoman
-            lyricOffset = settings.lyricOffset
-        }
-        // 整窗拖动（隐式背景拖动在新系统上实测失效，见 macWindowDragGesture）
-        .macWindowDragGesture()
+        content(line: currentLine)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.horizontal, DesignTokens.space24)
+            .padding(.vertical, DesignTokens.space12)
+            .onReceive(tick) { _ in refreshActiveLine() }
+            .onAppear { refreshActiveLine() }
+            .onReceive(NotificationCenter.default.publisher(for: .tingfiSettingsDidChange)) { _ in
+                let settings = DeleteSettings.load()
+                fontSize = settings.desktopLyricFontSize
+                showTranslation = settings.lyricShowTranslation
+                showRoman = settings.lyricShowRoman
+                lyricOffset = settings.lyricOffset
+            }
+            // 整窗拖动（隐式背景拖动在新系统上实测失效，见 macWindowDragGesture）
+            .macWindowDragGesture()
+    }
+
+    /// 高亮行（切歌瞬间行数组可能先变、索引下一拍才重算 → 越界保护）
+    private var currentLine: LyricsLine? {
+        guard let activeIndex, karaoke.currentLines.indices.contains(activeIndex) else { return nil }
+        return karaoke.currentLines[activeIndex]
+    }
+
+    private func refreshActiveLine() {
+        let index = LyricTiming.activeLineIndex(time: player.playbackTime - lyricOffset, in: karaoke.currentLines)
+        if index != activeIndex { activeIndex = index }
     }
 
     @ViewBuilder
@@ -271,7 +270,7 @@ struct MacDesktopLyricView: View {
         VStack(spacing: DesignTokens.space6) {
             if let line {
                 Text(line.displayText)
-                    .font(.system(size: fontSize, weight: .semibold))
+                    .font(CachedFont.system(size: fontSize, weight: .semibold))
                     .foregroundColor(.white)
                     .shadow(color: .black.opacity(0.55), radius: 3, x: 0, y: 1)
                     .lineLimit(2)
@@ -279,7 +278,7 @@ struct MacDesktopLyricView: View {
                     .minimumScaleFactor(0.6)
                 if showRoman, let roman = line.displayRoman, !roman.isEmpty {
                     Text(roman)
-                        .font(.system(size: fontSize * 0.45, weight: .regular))
+                        .font(CachedFont.system(size: fontSize * 0.45, weight: .regular))
                         .foregroundColor(.white.opacity(0.72))
                         .shadow(color: .black.opacity(0.45), radius: 2, x: 0, y: 1)
                         .lineLimit(2)
@@ -288,7 +287,7 @@ struct MacDesktopLyricView: View {
                 }
                 if showTranslation, let translation = line.displayTranslation, !translation.isEmpty {
                     Text(translation)
-                        .font(.system(size: fontSize * 0.55, weight: .regular))
+                        .font(CachedFont.system(size: fontSize * 0.55, weight: .regular))
                         .foregroundColor(.white.opacity(0.8))
                         .shadow(color: .black.opacity(0.5), radius: 2, x: 0, y: 1)
                         .lineLimit(2)
@@ -298,7 +297,7 @@ struct MacDesktopLyricView: View {
             } else {
                 // 无歌词/前奏无句：弱占位，不打扰
                 Text("♪")
-                    .font(.system(size: fontSize * 0.7))
+                    .font(CachedFont.system(size: fontSize * 0.7))
                     .foregroundColor(.white.opacity(0.12))
             }
         }

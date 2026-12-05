@@ -40,13 +40,41 @@ final class MacSpectrumAnalyzer {
     /// 视图继续绘制（`isActive || isFrozen` 决定是否绘制）。
     private(set) var isFrozen = false
 
+    /// 主线程发布节流：2026-12-05 由 ~30fps 降到 15fps。
+    /// 依据（Instruments heap/采样，Release 2.7.6）：频谱 Canvas 与歌词同在主线程，
+    /// 30fps 的重绘与逐帧字体/路径分配叠加；15fps（66ms/帧）仍是视觉平滑下限，
+    /// 发布次数减半即少一半 SwiftUI 重绘。DSP 侧 30fps 节流保留为音频线程上限，
+    /// 不改其语义（`MacSpectrumDSP.mainUpdateInterval`）。
+    static let publishInterval: TimeInterval = 1.0 / 15.0
+
     /// DSP 核（无隔离；音频线程只碰它）
     @ObservationIgnored private let dsp = MacSpectrumDSP()
+    /// 上次主线程发布时刻（`publishInterval` 节流用）
+    @ObservationIgnored private var lastPublish = Date.distantPast
+    /// 是否有可见的绘制方（MacVisualizerView onAppear/onDisappear 置位）：
+    /// 无观察者时不发布新帧（DSP 照算），避免不可见时仍驱动 SwiftUI 失效。
+    @ObservationIgnored private var isObserved = false
     /// 迁移前即非 `@Published`（不发通知）⇒ 保持不被追踪（批 6-1）
     @ObservationIgnored private weak var installedEngine: AVAudioEngine?
 
     private init() {
         levels = Array(repeating: 0, count: MacSpectrumDSP.binCount)
+    }
+
+    // MARK: - 可见性 / 发布（主线程）
+
+    /// 绘制方出现 / 消失（onAppear / onDisappear 成对调用；置位幂等）。
+    func setObserved(_ observed: Bool) {
+        isObserved = observed
+    }
+
+    /// 主线程发布一帧：无观察者或未到 15fps 节拍则丢弃（数据已在 DSP 算完）。
+    private func publish(_ snapshot: [Float]) {
+        guard isObserved else { return }
+        let now = Date()
+        guard now.timeIntervalSince(lastPublish) >= Self.publishInterval else { return }
+        lastPublish = now
+        levels = snapshot
     }
 
     // MARK: - Tap 生命周期（主线程）
@@ -67,7 +95,7 @@ final class MacSpectrumAnalyzer {
         ) { [weak self, dsp] buffer, _ in
             guard let snapshot = dsp.process(buffer: buffer) else { return }
             Task { @MainActor in
-                self?.levels = snapshot
+                self?.publish(snapshot)
             }
         }
         isActive = true

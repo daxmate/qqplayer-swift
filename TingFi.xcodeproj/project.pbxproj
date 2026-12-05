@@ -869,6 +869,7 @@
 				"Helpers/Localized+SmartPlaylistRule.swift",
 				Helpers/ObjCExceptionCatcher.m,
 				Mac/AccentInjector.swift,
+				Mac/CachedFont.swift,
 				Mac/MacActionButton.swift,
 				Mac/MacAlbumArtistViews.swift,
 				Mac/MacAlbumGrid.swift,

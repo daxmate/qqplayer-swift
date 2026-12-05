@@ -38,8 +38,6 @@ struct MacLyricsView: View {
     var alignTimelineUnavailableReason: String?
     /// 当前曲目是否已有对齐产物（true = 换带勾图标）
     var hasAlignedTimeline: Bool = false
-    /// 面板布局实测（居中日志核对 panelH / availableH 用；nil = 宿主未提供）
-    var panelGeometry: LyricsCenterMetrics.PanelGeometry?
 
     /// 分片：跨文件可见（原 private）
     @Environment(KaraokeController.self) var karaoke
@@ -313,7 +311,7 @@ struct MacLyricsView: View {
     private func plainView(_ text: String) -> some View {
         ScrollView(showsIndicators: false) {
             Text(text)
-                .font(.system(size: DesignTokens.font17 * fontScale, weight: .medium))
+                .font(CachedFont.system(size: DesignTokens.font17 * fontScale, weight: .medium))
                 .foregroundColor(.primary.opacity(0.9))
                 .lineSpacing(10)
                 .multilineTextAlignment(.leading)
