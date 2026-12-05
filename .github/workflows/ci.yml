@@ -442,7 +442,7 @@ jobs:
             echo "❌ iOS 与 macOS 版本号不一致（应只改项目级一处）"
             exit 1
           fi
-          echo "✅ iOS 与 macOS 版本号同步：$(printf '%s ' $IOS)
+          echo "✅ iOS 与 macOS 版本号同步：$(printf '%s ' $IOS)"
 
       # Q8：断言 Mac target 真的以 Swift 6 + complete 并发检查编译。
       # （pbxproj 被回退成 5.0 时并发检查会悄悄失效，而所有测试仍然绿。）
