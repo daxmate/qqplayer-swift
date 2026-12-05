@@ -446,7 +446,6 @@ check(
 check(NSVisualEffectView.Material.headerView.macGlassBackdropFamily == .headerView, "P7c .headerView 归一")
 check(NSVisualEffectView.Material.contentBackground.macGlassBackdropFamily == nil, "P7d 其他材质不归一")
 
-
 // MARK: - macOS 15 真机层次：祖先背板 ⇒ 透明遮罩
 
 // 为什么在真实 AppKit 树里跑：macOS 15.7.3（x86）真机上侧栏材质是内容的**祖先**

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T08:23:08Z",
+  "updated_at": "2026-12-05T08:23:54Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -12650,9 +12650,9 @@
     },
     "scripts/mac-chrome-harness/main.swift": {
       "role": "index",
-      "sha256": "79076e64efc3cf09bbc8338f57acb23dbc0fe758efa7a65165ecf85cba3ab6ab",
-      "size": 36583,
-      "normalized_sha256": "79076e64efc3cf09bbc8338f57acb23dbc0fe758efa7a65165ecf85cba3ab6ab"
+      "sha256": "c660032ad4ad3688c67b9dac044cb9379f29b8225561ff022c193ee86ea5c701",
+      "size": 36582,
+      "normalized_sha256": "c660032ad4ad3688c67b9dac044cb9379f29b8225561ff022c193ee86ea5c701"
     },
     "scripts/mac-column-width-harness/ColumnWidthStubs.swift": {
       "role": "index",
