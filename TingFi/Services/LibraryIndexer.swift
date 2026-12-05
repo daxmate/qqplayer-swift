@@ -32,6 +32,15 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
     private var hasPendingLibraryRefresh = false
     /// 排队补扫标记：唯一读写入口 = requestScan() / markScanEnded()（stop() 先清位）。
     private(set) var pendingRescanRequested = false
+    /// 上次扫描结束时刻（自动重扫合并的间隔基准）。写入唯一入口 = `markScanEnded()`。
+    private(set) var lastScanEndedAt: Date?
+    /// 自动重扫（FSEvents）的待补扫标记：扫描中收到请求只记位，结束后延迟再起。
+    /// 唯一读写入口 = requestScanCoalesced() / markScanEnded() / requestScan() / stop()。
+    /// 分片：跨文件可见（原 private(set)）
+    var pendingCoalescedRescan = false
+    /// 自动重扫的延迟任务；到期前重复请求合并到这一个（保留最早截止时间）。
+    /// 分片：跨文件可见（原 private）
+    var coalescedRescanTask: Task<Void, Never>?
     /// stop() 自增：让在途 start() 延迟的工作知道自己那一轮已被取消。分片：跨文件可见（原 private）。
     var indexingGeneration = 0
     /// 在途扫描任务（start/startOfflineMode 注册，stop 取消）：generation 只让闭包提前 return，cancel 才让取消传播（审计 🔵-9）。分片：跨文件可见（原 private(set)）。
@@ -70,12 +79,22 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
     /// 结束一轮扫描：**唯一**把 `isIndexing` 置 false 的入口（正常结束 / 取消 / 失败同此）。
     func markScanEnded() {
         isIndexing = false
+        lastScanEndedAt = Date()
         isIndexingSubject.send(false)
 
         // 排队补扫唯一消费点（正常结束 / 失败 / 取消；`stop()` 已先清位）。
+        // 用户主动请求优先级最高：立即起扫，自动重扫的待补/延迟一并作废。
         if pendingRescanRequested {
             pendingRescanRequested = false
+            pendingCoalescedRescan = false
+            cancelCoalescedRescan()
             start()
+            return
+        }
+        // 自动触发的补扫：不背靠背，等满最小间隔再起（避免扫描尾部改名自愈连轴转）。
+        if pendingCoalescedRescan {
+            pendingCoalescedRescan = false
+            scheduleCoalescedRescan(after: ScanCoalescingPolicy.minimumGap)
         }
     }
 
@@ -133,50 +152,16 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
     }
 
     /// 刷新曲库**唯一入口**（侧栏 / 文件菜单 / 通知共用）：空闲直接开扫，扫描中排队补扫。
+    /// 用户主动入口：语义不变（空闲立即、扫描中立即排队），不受自动重扫最小间隔约束。
     func requestScan() {
+        // 用户已手动要求刷新 → 在排的自动重扫作废，避免稍后多扫一轮。
+        pendingCoalescedRescan = false
+        cancelCoalescedRescan()
         if isIndexing {
             pendingRescanRequested = true
         } else {
             start()
         }
-    }
-
-    func start() {
-        guard !isIndexing else { return }
-
-        #if os(macOS)
-            // macOS 数据源：FileManager 目录扫描（默认 ~/Music/QQPlayer）。
-            // 2026-09-02：支持设置页「音乐库」添加的多个外部文件夹。
-            // MVP 策略：启动全扫 + 手动刷新；FSEvents 实时监控后补（调研报告 §3.5 风险 2）。
-            startMacScan()
-        #else
-            // iOS 数据源：FileManager 扫描沙盒 Documents（M3-2 切主扫，退役
-            // NSMetadataQuery/iCloud ubiquity 路径）。启动全扫 + 手动刷新。
-            markScanStarted()
-
-            let generation = indexingGeneration
-
-            activeScanTask = Task {
-                // 取消检查：stop() 已取消本轮 → 不再复制共享容器文件、不再起扫
-                guard !Task.isCancelled else {
-                    AppLog.warn(.general, "🛑 iOS scan cancelled - indexing was stopped")
-                    return
-                }
-
-                // Copy any new files from share extension first
-                await copyFilesFromSharedContainer()
-
-                // stop() or switchToOfflineMode() may have run while the shared
-                // container was being processed. Without this the scan would run
-                // again just after being stopped.
-                guard generation == indexingGeneration, isIndexing else {
-                    AppLog.warn(.general, "🛑 iOS scan cancelled - indexing was stopped")
-                    return
-                }
-
-                await scanLocalDocuments(generation: generation)
-            }
-        #endif
     }
 
     func startOfflineMode() {
@@ -192,8 +177,11 @@ class LibraryIndexer: NSObject, IndexingStateProviding {
 
     func stop() {
         indexingGeneration &+= 1
-        // 停扫 = 用户/系统主动终止：排队请求作废，避免 markScanEnded 又拉起一轮。
+        // 停扫 = 用户/系统主动终止：排队请求与在排的自动重扫都作废，
+        // 避免 markScanEnded 又拉起一轮。
         pendingRescanRequested = false
+        pendingCoalescedRescan = false
+        cancelCoalescedRescan()
         markScanEnded()
         // 取消在途扫描：generation 只让任务组内的 guard 提前 return，任务组仍会
         // 等已入队文件跑完（审计 🔵-9）；cancel 让取消向子任务传播，配合扫描内

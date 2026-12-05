@@ -15,6 +15,44 @@ import GRDB
 import SFBAudioEngine
 
 extension LibraryIndexer {
+    func start() {
+        guard !isIndexing else { return }
+
+        #if os(macOS)
+            // macOS 数据源：FileManager 目录扫描（默认 ~/Music/QQPlayer）。
+            // 2026-09-02：支持设置页「音乐库」添加的多个外部文件夹。
+            // MVP 策略：启动全扫 + 手动刷新；FSEvents 实时监控后补（调研报告 §3.5 风险 2）。
+            startMacScan()
+        #else
+            // iOS 数据源：FileManager 扫描沙盒 Documents（M3-2 切主扫，退役
+            // NSMetadataQuery/iCloud ubiquity 路径）。启动全扫 + 手动刷新。
+            markScanStarted()
+
+            let generation = indexingGeneration
+
+            activeScanTask = Task {
+                // 取消检查：stop() 已取消本轮 → 不再复制共享容器文件、不再起扫
+                guard !Task.isCancelled else {
+                    AppLog.warn(.general, "🛑 iOS scan cancelled - indexing was stopped")
+                    return
+                }
+
+                // Copy any new files from share extension first
+                await copyFilesFromSharedContainer()
+
+                // stop() or switchToOfflineMode() may have run while the shared
+                // container was being processed. Without this the scan would run
+                // again just after being stopped.
+                guard generation == indexingGeneration, isIndexing else {
+                    AppLog.warn(.general, "🛑 iOS scan cancelled - indexing was stopped")
+                    return
+                }
+
+                await scanLocalDocuments(generation: generation)
+            }
+        #endif
+    }
+
     /// iOS 主扫/offline 统一入口（M3-2 起 = 唯一主扫；2026-09-22 起曲库根 = `Documents/Music`）。
     /// 带 generation guard，与 macOS scanMusicFolder 同一套取消语义。
     /// 分片：跨文件可见（原 private）

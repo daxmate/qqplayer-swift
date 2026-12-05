@@ -342,8 +342,8 @@ struct MacLibraryView: View {
             // 同款语义：reload 立即对齐 DB + 启动/排队重扫
             MacScanLogger.log("LibraryFolderContentChanged received, isIndexing=\(indexer.isIndexing)")
             reloadLibrary()
-            // 排队/启动统一走唯一入口（扫描中自动补扫，不再各自记 rescanWhenIdle）
-            indexer.requestScan()
+            // 自动触发走合并入口（FSEvents 连发不背靠背全量扫描；用户刷新仍走 requestScan()）
+            indexer.requestScanCoalesced()
         }
         .onChange(of: indexer.isIndexing) { _, isIndexing in
             if !isIndexing {

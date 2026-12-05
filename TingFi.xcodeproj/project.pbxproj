@@ -298,6 +298,7 @@
 		9BCC508888F54A28BC779EC4 /* ListeningStatsServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05CCD65CE864659BE465756 /* ListeningStatsServiceTests.swift */; };
 		C55D1C90E54F444E87C24B8B /* LastFMScrobbleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */; };
 		A1B2C3D4E5F60718293B1001 /* RenameSweepGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293B1002 /* RenameSweepGateTests.swift */; };
+		A1B2C3D4E5F60718293B1003 /* ScanCoalescingPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293B1004 /* ScanCoalescingPolicyTests.swift */; };
 		1D9A7B17106D49F399ECD29D /* DecodedTrackSourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D592A58C934466F9EBC81C5 /* DecodedTrackSourceTests.swift */; };
 		5ABA63AC1F584D2A86A9BF43 /* SyncSmartSnapshotPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF8E0B73712944A696A0FA86 /* SyncSmartSnapshotPlanTests.swift */; };
 		37B2F5E243EE4F91A6C5CC21 /* SyncDataBarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C654CEADCF647DBB9349B1E /* SyncDataBarTests.swift */; };
@@ -649,6 +650,7 @@
 		C05CCD65CE864659BE465756 /* ListeningStatsServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ListeningStatsServiceTests.swift; sourceTree = "<group>"; };
 		AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LastFMScrobbleTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F60718293B1002 /* RenameSweepGateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RenameSweepGateTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293B1004 /* ScanCoalescingPolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScanCoalescingPolicyTests.swift; sourceTree = "<group>"; };
 		7D592A58C934466F9EBC81C5 /* DecodedTrackSourceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DecodedTrackSourceTests.swift; sourceTree = "<group>"; };
 		FF8E0B73712944A696A0FA86 /* SyncSmartSnapshotPlanTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncSmartSnapshotPlanTests.swift; sourceTree = "<group>"; };
 		2C654CEADCF647DBB9349B1E /* SyncDataBarTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncDataBarTests.swift; sourceTree = "<group>"; };
@@ -1147,6 +1149,7 @@
 				"Services/LibraryIndexer+RenameNormalize.swift",
 				Services/LibraryIndexer.swift,
 				"Services/LibraryIndexer+Parsing.swift",
+				"Services/LibraryIndexer+Coalescing.swift",
 				"Services/LibraryIndexer+Scanning.swift",
 				"Services/LibraryIndexer+SharedImport.swift",
 				Services/LibraryIndexerModels.swift,
@@ -1228,6 +1231,7 @@
 				Services/RecommendationResultCache.swift,
 				Services/RecommendationStore.swift,
 				Services/RecommendationTypes.swift,
+				Services/ScanCoalescingPolicy.swift,
 				"Services/SFBAudioEngineManager+Decoder.swift",
 				"Services/SFBAudioEngineManager+Mac.swift",
 				Services/ScrapeBatchService.swift,
@@ -1841,6 +1845,7 @@
 				AC1F1D30D93343F99845FB83 /* LastFMScrobbleTests.swift */,
 				7D592A58C934466F9EBC81C5 /* DecodedTrackSourceTests.swift */,
 				A1B2C3D4E5F60718293B1002 /* RenameSweepGateTests.swift */,
+				A1B2C3D4E5F60718293B1004 /* ScanCoalescingPolicyTests.swift */,
 				FF8E0B73712944A696A0FA86 /* SyncSmartSnapshotPlanTests.swift */,
 				2C654CEADCF647DBB9349B1E /* SyncDataBarTests.swift */,
 				BF54F2BD85C54DB2B621DB0B /* SyncDataLastRunStoreTests.swift */,
@@ -2446,6 +2451,7 @@
 				C55D1C90E54F444E87C24B8B /* LastFMScrobbleTests.swift in Sources */,
 				1D9A7B17106D49F399ECD29D /* DecodedTrackSourceTests.swift in Sources */,
 				A1B2C3D4E5F60718293B1001 /* RenameSweepGateTests.swift in Sources */,
+				A1B2C3D4E5F60718293B1003 /* ScanCoalescingPolicyTests.swift in Sources */,
 				5ABA63AC1F584D2A86A9BF43 /* SyncSmartSnapshotPlanTests.swift in Sources */,
 				37B2F5E243EE4F91A6C5CC21 /* SyncDataBarTests.swift in Sources */,
 				014C42A7CAFC4402BA4A5771 /* SyncDataLastRunStoreTests.swift in Sources */,
