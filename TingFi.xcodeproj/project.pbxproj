@@ -343,6 +343,9 @@
 		B2A100000000000000002105 /* ID3v2Frame.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002005 /* ID3v2Frame.swift */; };
 		B2A100000000000000002106 /* ID3v2Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002006 /* ID3v2Reader.swift */; };
 		B2A100000000000000002107 /* MacID3v2ReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002007 /* MacID3v2ReaderTests.swift */; };
+		5039F26BC27F47528391229D /* MacEQEditorRefactorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28B1A106A4794C23A1458396 /* MacEQEditorRefactorTests.swift */; };
+		038FDADBF3A74D408A575497 /* EQActivation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70D234D58B154A9C82558CD3 /* EQActivation.swift */; };
+		03B73F222996490091873F66 /* EQBandMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 134FE0FFBB464A30A1A97808 /* EQBandMath.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -741,6 +744,9 @@
 		B2A100000000000000002005 /* ID3v2Frame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ID3v2Frame.swift"; path = "TingFi/Services/ID3/ID3v2Frame.swift"; sourceTree = SOURCE_ROOT; };
 		B2A100000000000000002006 /* ID3v2Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ID3v2Reader.swift"; path = "TingFi/Services/ID3/ID3v2Reader.swift"; sourceTree = SOURCE_ROOT; };
 		B2A100000000000000002007 /* MacID3v2ReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MacID3v2ReaderTests.swift"; sourceTree = "<group>"; };
+		28B1A106A4794C23A1458396 /* MacEQEditorRefactorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MacEQEditorRefactorTests.swift"; sourceTree = "<group>"; };
+		70D234D58B154A9C82558CD3 /* EQActivation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EQActivation.swift"; path = "TingFi/Services/EQ/EQActivation.swift"; sourceTree = SOURCE_ROOT; };
+		134FE0FFBB464A30A1A97808 /* EQBandMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EQBandMath.swift"; path = "TingFi/Services/EQ/EQBandMath.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -989,6 +995,8 @@
 				"Services/AppCoordinator+M3U.swift",
 				Services/CrossfadeModels.swift,
 				Services/DecodedTrackSource.swift,
+				Services/EQ/EQActivation.swift,
+				Services/EQ/EQBandMath.swift,
 				Services/LibraryBackupBuilder.swift,
 				Services/LibraryBackupExportService.swift,
 				Services/LibraryBackupModels.swift,
@@ -2007,6 +2015,9 @@
 				B2A100000000000000002005 /* ID3v2Frame.swift */,
 				B2A100000000000000002006 /* ID3v2Reader.swift */,
 				B2A100000000000000002007 /* MacID3v2ReaderTests.swift */,
+				28B1A106A4794C23A1458396 /* MacEQEditorRefactorTests.swift */,
+				70D234D58B154A9C82558CD3 /* EQActivation.swift */,
+				134FE0FFBB464A30A1A97808 /* EQBandMath.swift */,
 			);
 			name = TingFiMacTests;
 			packageProductDependencies = (
@@ -2696,6 +2707,9 @@
 				B2A100000000000000002105 /* ID3v2Frame.swift in Sources */,
 				B2A100000000000000002106 /* ID3v2Reader.swift in Sources */,
 				B2A100000000000000002107 /* MacID3v2ReaderTests.swift in Sources */,
+				5039F26BC27F47528391229D /* MacEQEditorRefactorTests.swift in Sources */,
+				038FDADBF3A74D408A575497 /* EQActivation.swift in Sources */,
+				03B73F222996490091873F66 /* EQBandMath.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

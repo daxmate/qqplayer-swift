@@ -107,7 +107,7 @@ struct GraphicEQImportView: View {
                     let preset = try await eqManager.importGraphicEQPreset(from: content, name: finalPresetName)
 
                     await MainActor.run {
-                        eqManager.currentPreset = preset
+                        eqManager.activatePreset(preset)
                         importError = nil
                         dismiss()
                     }
@@ -129,7 +129,7 @@ struct GraphicEQImportView: View {
                 let preset = try await eqManager.importGraphicEQPreset(from: content, name: name)
 
                 await MainActor.run {
-                    eqManager.currentPreset = preset
+                    eqManager.activatePreset(preset)
                     importError = nil
                     dismiss()
                 }

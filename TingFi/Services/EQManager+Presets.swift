@@ -25,16 +25,9 @@ extension EQManager {
         }
     }
 
+    /// 保留既有 API（iOS 单测 EQFrequencyTests 直调）；实现收敛到 EQBandMath（单一事实源）。
     static func defaultParametricFrequencies(for bandCount: Int) -> [Double] {
-        let clampedBandCount = max(0, min(16, bandCount))
-        guard clampedBandCount > 0 else { return [] }
-        guard clampedBandCount > 1 else { return [1000.0] }
-
-        let minFrequency = 20.0
-        let maxFrequency = 20_000.0
-        return (0 ..< clampedBandCount).map { index in
-            minFrequency * pow(maxFrequency / minFrequency, Double(index) / Double(clampedBandCount - 1))
-        }
+        EQBandMath.defaultFrequencies(for: bandCount)
     }
 
     func createPreset(

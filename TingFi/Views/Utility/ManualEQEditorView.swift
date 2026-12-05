@@ -68,7 +68,7 @@ struct CreateManualEQView: View {
                 let preset = try await eqManager.createManualParametricPreset(name: presetName, bandCount: bandCount)
 
                 await MainActor.run {
-                    eqManager.currentPreset = preset
+                    eqManager.activatePreset(preset)
                     createError = nil
                     dismiss()
                 }

@@ -95,9 +95,7 @@ struct MacEQImportView: View {
                 let preset = try await eqManager.importGraphicEQPreset(from: textContent, name: finalName)
 
                 await MainActor.run {
-                    eqManager.clearBuiltin()
-                    eqManager.isEnabled = true
-                    eqManager.currentPreset = preset
+                    eqManager.activatePreset(preset)
                     importError = nil
                     dismiss()
                 }

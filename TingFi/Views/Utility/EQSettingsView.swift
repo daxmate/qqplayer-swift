@@ -73,9 +73,7 @@ struct EQSettingsView: View {
                         }
                         .contentShape(Rectangle())
                         .onTapGesture {
-                            eqManager.clearBuiltin()
-                            eqManager.isEnabled = true
-                            eqManager.currentPreset = preset
+                            eqManager.activatePreset(preset)
                             showingEditManual = true
                         }
                         .swipeActions(edge: .trailing) {
@@ -84,9 +82,7 @@ struct EQSettingsView: View {
                             }
 
                             Button(Localized.eqEdit) {
-                                eqManager.clearBuiltin()
-                                eqManager.isEnabled = true
-                                eqManager.currentPreset = preset
+                                eqManager.activatePreset(preset)
                                 showingEditManual = true
                             }
                             .tint(.green)
@@ -140,9 +136,7 @@ struct EQSettingsView: View {
                         }
                         .contentShape(Rectangle())
                         .onTapGesture {
-                            eqManager.clearBuiltin()
-                            eqManager.isEnabled = true
-                            eqManager.currentPreset = preset
+                            eqManager.activatePreset(preset)
                         }
                         .swipeActions(edge: .trailing) {
                             Button(Localized.eqDelete, role: .destructive) {

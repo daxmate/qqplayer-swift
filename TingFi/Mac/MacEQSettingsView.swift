@@ -323,15 +323,11 @@ struct MacEQSettingsView: View {
     // MARK: - Actions
 
     private func applyManualPreset(_ preset: EQPreset) {
-        eqManager.clearBuiltin()
-        eqManager.isEnabled = true
-        eqManager.currentPreset = preset
+        eqManager.activatePreset(preset)
     }
 
     private func applyImportedPreset(_ preset: EQPreset) {
-        eqManager.clearBuiltin()
-        eqManager.isEnabled = true
-        eqManager.currentPreset = preset
+        eqManager.activatePreset(preset)
     }
 
     private func deletePreset(_ preset: EQPreset) {

@@ -83,7 +83,7 @@ struct MacCreateManualEQView: View {
                 let preset = try await eqManager.createManualParametricPreset(name: presetName, bandCount: bandCount)
 
                 await MainActor.run {
-                    eqManager.currentPreset = preset
+                    eqManager.activatePreset(preset)
                     createError = nil
                     dismiss()
                 }
@@ -268,27 +268,14 @@ struct MacManualEQEditorView: View {
         Task {
             do {
                 let bands = try await eqManager.databaseManager.getBands(for: preset)
-                let sortedBands = bands.sorted { $0.bandIndex < $1.bandIndex }
-                let targetBandCount = sortedBands.count
 
                 await MainActor.run {
-                    bandFrequencies = []
-                    bandGains = []
-                    bandBandwidths = []
-
-                    for index in 0 ..< targetBandCount {
-                        let defaultFrequency = defaultFrequencies(for: targetBandCount)[index]
-
-                        if index < sortedBands.count {
-                            bandFrequencies.append(max(minFrequency, min(maxFrequency, sortedBands[index].frequency)))
-                            bandGains.append(sortedBands[index].gain)
-                            bandBandwidths.append(max(0.05, min(5.0, sortedBands[index].bandwidth)))
-                        } else {
-                            bandFrequencies.append(defaultFrequency)
-                            bandGains.append(0.0)
-                            bandBandwidths.append(1.0)
-                        }
-                    }
+                    // 共享安全取值（Q9-2 修越界）：只按 band 自身下标迭代，
+                    // 不再用 defaultFrequencies(for: count)[index]（该表 clamp 到 16）。
+                    let values = EQBandMath.values(from: bands)
+                    bandFrequencies = values.frequencies
+                    bandGains = values.gains
+                    bandBandwidths = values.bandwidths
 
                     selectedBandIndex = editableBandCount > 0 ? 0 : nil
                     isLoading = false
@@ -377,9 +364,12 @@ struct MacManualEQEditorView: View {
     }
 
     private func resetToFlat() {
-        let defaults = defaultFrequencies(for: editableBandCount)
+        let defaults = EQBandMath.defaultFrequencies(for: editableBandCount)
         for index in 0 ..< editableBandCount {
-            bandFrequencies[index] = defaults[index]
+            // 防御：默认频率表长度由共享层 clamp 决定，可能短于当前 band 数（> 16 的旧数据）
+            if index < defaults.count {
+                bandFrequencies[index] = defaults[index]
+            }
             bandGains[index] = 0.0
             bandBandwidths[index] = 1.0
         }

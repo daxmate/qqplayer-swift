@@ -226,14 +226,13 @@ class EQManager {
     func applyEQSettings() {
         let eqNode = self.eqNode
 
-        // 内置预设（常用预设 / 自定义 10 段）激活时直接应用运行时数据，
-        // 不走 DB preset 加载路径（activeBuiltinKey 默认 nil，现有行为零变化）
-        if activeBuiltinKey != nil {
+        // 分支顺序收敛在 EQActivationState.applyRoute（纯值，可单测）：
+        // 内置预设激活时直接应用运行时数据，不走 DB preset 加载路径。
+        switch currentActivationState.applyRoute {
+        case .builtin:
             applyBuiltinEQData()
             return
-        }
-
-        if !isEnabled || currentPreset == nil {
+        case .disabled:
             eqNode?.bands.forEach { $0.bypass = true }
             // EQ 关闭 = 全 band bypass，但 ReplayGain 偏移仍要下发（独立增益需求）
             eqNode?.globalGain = Float(effectiveGlobalGainDB)
@@ -241,6 +240,8 @@ class EQManager {
             SFBAudioEngineManager.shared.updateEQSettings()
             AppLog.info(.general, "🚫 EQ disabled - all bands bypassed")
             return
+        case .preset:
+            break
         }
 
         guard let preset = currentPreset else {
@@ -330,6 +331,20 @@ extension EQManager {
         if let data = try? JSONEncoder().encode(clamped) {
             UserDefaults.standard.set(data, forKey: Self.builtinCustomGainsUserDefaultsKey)
         }
+    }
+
+    /// 当前激活决策的纯值快照（applyEQSettings / 单测共用）。
+    var currentActivationState: EQActivationState {
+        EQActivationState(activeBuiltinKey: activeBuiltinKey, isEnabled: isEnabled, currentPresetId: currentPreset?.id)
+    }
+
+    /// 「选中一个 DB 预设」的唯一入口（iOS / macOS 所有消费点都走这里）。
+    ///
+    /// 顺序固定：先 clearBuiltin（否则 applyEQSettings 会在内置分支早返回），
+    /// 再设 currentPreset（触发一次应用），最后确保 isEnabled（触发的是导入曲线）。
+    /// 修前 iOS 导入/新建只设 currentPreset —— 曾导致导入预设不生效（Q9-2）。
+    func activatePreset(_ preset: EQPreset) {
+        EQActivation.activate(preset, on: self)
     }
 
     /// 清除内置预设选中态（应用 DB 预设前由 UI 层调用）。
