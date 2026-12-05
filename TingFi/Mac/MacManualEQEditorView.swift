@@ -2,9 +2,9 @@
 //  MacManualEQEditorView.swift
 //  TingFi
 //
-//  macOS manual parametric EQ (对齐 iOS CreateManualEQView +
-//  ManualEQEditorView)：创建页（名称 + 0-16 段）+ 编辑器（波段列表、
-//  选中波段频率/增益/Q 滑杆、Add/Remove Band、Reset、曲线图、Save/Cancel）。
+//  macOS manual parametric EQ 壳（容器/导航/header/材质）。
+//  表单内容与编辑状态机在共享层（EQParametricEditorSection / EQSelectedBandSection / ManualEQEditorModel）。
+//  增益范围保持 macOS ±12 dB（iOS ±18 dB，由平台注入 gainRange）。
 //  TingFiMac target only。
 //
 
@@ -98,33 +98,19 @@ struct MacCreateManualEQView: View {
 
 // MARK: - Manual EQ Editor
 
+/// macOS 壳：VStack + 自定义 header + grouped Form + 窗口尺寸；表单内容在共享层。
 struct MacManualEQEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(EQManager.self) private var eqManager
     @Environment(\.appAccentColor) private var appAccentColor
 
     let preset: EQPreset
-    @State private var bandFrequencies: [Double] = []
-    @State private var bandGains: [Double] = []
-    @State private var bandBandwidths: [Double] = []
-    @State private var selectedBandIndex: Int?
-    @State private var isLoading = true
-    @State private var saveError: String?
-
-    private let minFrequency = 20.0
-    private let maxFrequency = 20_000.0
-    private let minGain = -12.0
-    private let maxGain = 12.0
-    private let maxBands = 16
-
-    private var editableBandCount: Int {
-        min(bandFrequencies.count, min(bandGains.count, bandBandwidths.count))
-    }
+    @State private var model = ManualEQEditorModel(gainRange: -12.0 ... 12.0)
 
     var body: some View {
         VStack(spacing: DesignTokens.space0) {
             header
-            if isLoading {
+            if model.isLoading {
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .onAppear {
@@ -137,110 +123,44 @@ struct MacManualEQEditorView: View {
                             Text(preset.name)
                                 .font(.headline)
                             Spacer()
-                            Text(Localized.eqBandsCount(editableBandCount, maxBands))
+                            Text(Localized.eqBandsCount(model.editableBandCount, model.maxBands))
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                         }
                     }
 
-                    Section(Localized.eqParametricEditor) {
-                        MacParametricEQGraphView(
-                            frequencies: $bandFrequencies,
-                            gains: $bandGains,
-                            selectedBandIndex: $selectedBandIndex,
-                            minFrequency: minFrequency,
-                            maxFrequency: maxFrequency,
-                            minGain: minGain,
-                            maxGain: maxGain
-                        )
-                        .frame(height: 240)
+                    EQParametricEditorSection(
+                        model: model,
+                        accentColor: appAccentColor,
+                        graphBackground: Color(nsColor: .controlBackgroundColor),
+                        graphHeight: 240,
+                        usesBorderedButtons: false
+                    )
 
-                        HStack {
-                            Button(Localized.eqAddBand) {
-                                addBand()
-                            }
-                            .disabled(editableBandCount >= maxBands)
-
-                            Button(Localized.eqRemoveBand) {
-                                removeSelectedBand()
-                            }
-                            .disabled(editableBandCount == 0)
-                        }
-                    }
-
-                    if let selectedBandIndex, selectedBandIndex < editableBandCount {
-                        Section(Localized.eqSelectedBand) {
-                            Text(Localized.eqBandNumber(selectedBandIndex + 1))
-                                .font(.headline)
-
-                            HStack {
-                                Text(Localized.eqFrequency)
-                                Spacer()
-                                Text(formatFrequency(bandFrequencies[selectedBandIndex]))
-                                    .foregroundColor(.secondary)
-                            }
-                            Slider(
-                                value: Binding(
-                                    get: { logFrequencyValue(for: bandFrequencies[selectedBandIndex]) },
-                                    set: { bandFrequencies[selectedBandIndex] = frequency(fromLogValue: $0).rounded(toPlaces: 1) }
-                                ),
-                                in: log10(minFrequency) ... log10(maxFrequency)
-                            )
-                            .tint(.orange)
-
-                            HStack {
-                                Text(Localized.eqGain)
-                                Spacer()
-                                Text("\(bandGains[selectedBandIndex], specifier: "%.1f") dB")
-                                    .foregroundColor(.secondary)
-                            }
-                            Slider(value: $bandGains[selectedBandIndex], in: minGain ... maxGain, step: 0.1)
-                                .tint(appAccentColor)
-
-                            HStack {
-                                Text(Localized.eqQ)
-                                Spacer()
-                                Text("\(qFactor(fromBandwidth: bandBandwidths[selectedBandIndex]), specifier: "%.2f")")
-                                    .foregroundColor(.secondary)
-                            }
-                            Slider(
-                                value: Binding(
-                                    get: { qFactor(fromBandwidth: bandBandwidths[selectedBandIndex]) },
-                                    set: { bandBandwidths[selectedBandIndex] = bandwidth(fromQFactor: $0) }
-                                ),
-                                in: 0.10 ... 10.0,
-                                step: 0.01
-                            )
-                            .tint(.purple)
-                        }
-                    }
+                    EQSelectedBandSection(model: model, accentColor: appAccentColor)
 
                     Section {
                         Button(Localized.resetToFlat) {
-                            resetToFlat()
+                            model.resetToFlat()
                         }
                     }
                 }
                 .formStyle(.grouped)
                 // 设置窗谱系的 sheet：让路判据取两键并集（与其它 EQ 子页同款）
                 .macSheetGlassListBackground()
-                .onChange(of: editableBandCount) { _, newCount in
-                    if newCount == 0 {
-                        selectedBandIndex = nil
-                    } else if let selectedBandIndex, selectedBandIndex >= newCount {
-                        self.selectedBandIndex = newCount - 1
-                    }
+                .onChange(of: model.editableBandCount) { _, _ in
+                    model.normalizeSelection()
                 }
             }
         }
         .frame(minWidth: 520, minHeight: 620)
         .alert(Localized.eqError, isPresented: Binding(
-            get: { saveError != nil },
-            set: { if !$0 { saveError = nil } }
+            get: { model.saveError != nil },
+            set: { if !$0 { model.saveError = nil } }
         )) {
             Button(Localized.done, role: .cancel) {}
         } message: {
-            Text(saveError ?? "")
+            Text(model.saveError ?? "")
         }
     }
 
@@ -267,24 +187,9 @@ struct MacManualEQEditorView: View {
     private func loadBands() {
         Task {
             do {
-                let bands = try await eqManager.databaseManager.getBands(for: preset)
-
-                await MainActor.run {
-                    // 共享安全取值（Q9-2 修越界）：只按 band 自身下标迭代，
-                    // 不再用 defaultFrequencies(for: count)[index]（该表 clamp 到 16）。
-                    let values = EQBandMath.values(from: bands)
-                    bandFrequencies = values.frequencies
-                    bandGains = values.gains
-                    bandBandwidths = values.bandwidths
-
-                    selectedBandIndex = editableBandCount > 0 ? 0 : nil
-                    isLoading = false
-                }
+                try await model.loadBands(for: preset, from: eqManager)
             } catch {
                 AppLog.error(.ui, "❌ Failed to load bands: \(error)")
-                await MainActor.run {
-                    isLoading = false
-                }
             }
         }
     }
@@ -292,234 +197,16 @@ struct MacManualEQEditorView: View {
     private func saveChanges() {
         Task {
             do {
-                let sortedBands = (0 ..< editableBandCount)
-                    .map { index in
-                        (
-                            frequency: bandFrequencies[index],
-                            gain: bandGains[index],
-                            bandwidth: bandBandwidths[index]
-                        )
-                    }
-                    .sorted { $0.frequency < $1.frequency }
-
-                try await eqManager.updatePresetBands(
-                    preset,
-                    frequencies: sortedBands.map { $0.frequency },
-                    gains: sortedBands.map { $0.gain },
-                    bandwidths: sortedBands.map { $0.bandwidth }
-                )
-
+                try await model.save(preset: preset, to: eqManager)
                 await MainActor.run {
                     dismiss()
                 }
             } catch {
                 AppLog.error(.ui, "❌ Failed to save changes: \(error)")
                 await MainActor.run {
-                    saveError = NSLocalizedString("failed_to_save", value: "Failed to save changes", comment: "") + ": \(error.localizedDescription)"
+                    model.saveError = NSLocalizedString("failed_to_save", value: "Failed to save changes", comment: "") + ": \(error.localizedDescription)"
                 }
             }
         }
-    }
-
-    // MARK: - Band editing helpers
-
-    private func formatFrequency(_ freq: Double) -> String {
-        if freq >= 1000 {
-            return String(format: "%.1fkHz", freq / 1000)
-        } else {
-            return String(format: "%.0fHz", freq)
-        }
-    }
-
-    private func defaultFrequencies(for totalBands: Int) -> [Double] {
-        EQManager.defaultParametricFrequencies(for: totalBands)
-    }
-
-    private func qFactor(fromBandwidth bandwidth: Double) -> Double {
-        let clampedBandwidth = max(0.05, min(5.0, bandwidth))
-        let twoPowBandwidth = pow(2.0, clampedBandwidth)
-        let denominator = max(twoPowBandwidth - 1.0, 0.0001)
-        let q = sqrt(twoPowBandwidth) / denominator
-        return max(0.1, min(10.0, q))
-    }
-
-    private func bandwidth(fromQFactor qFactor: Double) -> Double {
-        let q = max(0.1, min(10.0, qFactor))
-        let reciprocal = 1.0 / (2.0 * q)
-        let sqrtTerm = sqrt(1.0 + (1.0 / (4.0 * q * q)))
-        let denominator = max(sqrtTerm - reciprocal, 0.0001)
-        let bandwidth = log2((sqrtTerm + reciprocal) / denominator)
-        guard bandwidth.isFinite else { return 1.0 }
-        return max(0.05, min(5.0, bandwidth))
-    }
-
-    private func logFrequencyValue(for frequency: Double) -> Double {
-        let clampedFrequency = max(minFrequency, min(maxFrequency, frequency))
-        return log10(clampedFrequency)
-    }
-
-    private func frequency(fromLogValue logValue: Double) -> Double {
-        let clampedLogValue = max(log10(minFrequency), min(log10(maxFrequency), logValue))
-        return pow(10, clampedLogValue)
-    }
-
-    private func resetToFlat() {
-        let defaults = EQBandMath.defaultFrequencies(for: editableBandCount)
-        for index in 0 ..< editableBandCount {
-            // 防御：默认频率表长度由共享层 clamp 决定，可能短于当前 band 数（> 16 的旧数据）
-            if index < defaults.count {
-                bandFrequencies[index] = defaults[index]
-            }
-            bandGains[index] = 0.0
-            bandBandwidths[index] = 1.0
-        }
-    }
-
-    private func addBand() {
-        guard editableBandCount < maxBands else { return }
-
-        let newFrequency: Double
-        if let selectedBandIndex, bandFrequencies.indices.contains(selectedBandIndex), selectedBandIndex < editableBandCount - 1 {
-            newFrequency = sqrt(bandFrequencies[selectedBandIndex] * bandFrequencies[selectedBandIndex + 1])
-        } else if let lastFrequency = bandFrequencies.last {
-            newFrequency = min(maxFrequency, lastFrequency * 1.5)
-        } else {
-            newFrequency = 1000.0
-        }
-
-        bandFrequencies.append(max(minFrequency, min(maxFrequency, newFrequency)))
-        bandGains.append(0.0)
-        bandBandwidths.append(1.0)
-
-        selectedBandIndex = bandFrequencies.count - 1
-    }
-
-    private func removeSelectedBand() {
-        guard editableBandCount > 0 else { return }
-        let indexToRemove: Int
-        if let selectedBandIndex, selectedBandIndex >= 0, selectedBandIndex < editableBandCount {
-            indexToRemove = selectedBandIndex
-        } else {
-            indexToRemove = editableBandCount - 1
-        }
-
-        bandFrequencies.remove(at: indexToRemove)
-        bandGains.remove(at: indexToRemove)
-        bandBandwidths.remove(at: indexToRemove)
-
-        if editableBandCount == 0 {
-            self.selectedBandIndex = nil
-        } else {
-            self.selectedBandIndex = min(indexToRemove, editableBandCount - 1)
-        }
-    }
-}
-
-// MARK: - Parametric EQ graph
-
-private struct MacParametricEQGraphView: View {
-    @Environment(\.appAccentColor) private var appAccentColor
-
-    @Binding var frequencies: [Double]
-    @Binding var gains: [Double]
-    @Binding var selectedBandIndex: Int?
-
-    let minFrequency: Double
-    let maxFrequency: Double
-    let minGain: Double
-    let maxGain: Double
-
-    var body: some View {
-        GeometryReader { geometry in
-            let plotRect = CGRect(
-                x: 12,
-                y: 12,
-                width: max(geometry.size.width - 24, 1),
-                height: max(geometry.size.height - 24, 1)
-            )
-            let points = frequencies.enumerated()
-                .map { index, frequency in
-                    (
-                        index: index,
-                        point: point(forFrequency: frequency, gain: gains[safe: index] ?? 0.0, in: plotRect)
-                    )
-                }
-                .sorted { $0.point.x < $1.point.x }
-
-            ZStack {
-                RoundedRectangle(cornerRadius: DesignTokens.radius12)
-                    .fill(Color(nsColor: .controlBackgroundColor))
-
-                Path { path in
-                    for tick in 0 ... 6 {
-                        let ratio = CGFloat(tick) / 6.0
-                        let y = plotRect.minY + ratio * plotRect.height
-                        path.move(to: CGPoint(x: plotRect.minX, y: y))
-                        path.addLine(to: CGPoint(x: plotRect.maxX, y: y))
-                    }
-                }
-                .stroke(Color.secondary.opacity(0.2), lineWidth: 0.5)
-
-                Path { path in
-                    guard let firstPoint = points.first?.point else { return }
-                    path.move(to: firstPoint)
-                    for point in points.dropFirst() {
-                        path.addLine(to: point.point)
-                    }
-                }
-                .stroke(appAccentColor.opacity(0.85), lineWidth: 2)
-
-                ForEach(points, id: \.index) { item in
-                    Circle()
-                        .fill(selectedBandIndex == item.index ? Color.orange : appAccentColor)
-                        .frame(width: selectedBandIndex == item.index ? 14 : 12, height: selectedBandIndex == item.index ? 14 : 12)
-                        .position(item.point)
-                        .gesture(
-                            DragGesture(minimumDistance: 0)
-                                .onChanged { value in
-                                    selectedBandIndex = item.index
-                                    frequencies[item.index] = frequency(forX: value.location.x, in: plotRect)
-                                    gains[item.index] = gain(forY: value.location.y, in: plotRect)
-                                }
-                        )
-                        .onTapGesture {
-                            selectedBandIndex = item.index
-                        }
-                }
-            }
-        }
-    }
-
-    private func point(forFrequency frequency: Double, gain: Double, in plotRect: CGRect) -> CGPoint {
-        let clampedFrequency = max(minFrequency, min(maxFrequency, frequency))
-        let clampedGain = max(minGain, min(maxGain, gain))
-
-        let xRatio = (log10(clampedFrequency) - log10(minFrequency)) / (log10(maxFrequency) - log10(minFrequency))
-        let yRatio = (maxGain - clampedGain) / (maxGain - minGain)
-
-        return CGPoint(
-            x: plotRect.minX + CGFloat(xRatio) * plotRect.width,
-            y: plotRect.minY + CGFloat(yRatio) * plotRect.height
-        )
-    }
-
-    private func frequency(forX x: CGFloat, in plotRect: CGRect) -> Double {
-        let clampedX = max(plotRect.minX, min(plotRect.maxX, x))
-        let ratio = Double((clampedX - plotRect.minX) / plotRect.width)
-        let logFrequency = log10(minFrequency) + ratio * (log10(maxFrequency) - log10(minFrequency))
-        return pow(10, logFrequency)
-    }
-
-    private func gain(forY y: CGFloat, in plotRect: CGRect) -> Double {
-        let clampedY = max(plotRect.minY, min(plotRect.maxY, y))
-        let ratio = Double((clampedY - plotRect.minY) / plotRect.height)
-        return maxGain - ratio * (maxGain - minGain)
-    }
-}
-
-private extension Array {
-    subscript(safe index: Int) -> Element? {
-        guard indices.contains(index) else { return nil }
-        return self[index]
     }
 }

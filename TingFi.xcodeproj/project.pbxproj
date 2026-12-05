@@ -346,6 +346,9 @@
 		5039F26BC27F47528391229D /* MacEQEditorRefactorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28B1A106A4794C23A1458396 /* MacEQEditorRefactorTests.swift */; };
 		038FDADBF3A74D408A575497 /* EQActivation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70D234D58B154A9C82558CD3 /* EQActivation.swift */; };
 		03B73F222996490091873F66 /* EQBandMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 134FE0FFBB464A30A1A97808 /* EQBandMath.swift */; };
+		107B3010FA6942BD9D92E65B /* MacEQEditorModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D8CA6967394515AE431156 /* MacEQEditorModelTests.swift */; };
+		A06BBE918FA34BD49F0600C4 /* GraphicEQEditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBC6ABDBA65D4FA683CE7706 /* GraphicEQEditorModel.swift */; };
+		678691234B6E401F969D4158 /* ManualEQEditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF64FA73E3A14FA3A35E3B2A /* ManualEQEditorModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -747,6 +750,9 @@
 		28B1A106A4794C23A1458396 /* MacEQEditorRefactorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MacEQEditorRefactorTests.swift"; sourceTree = "<group>"; };
 		70D234D58B154A9C82558CD3 /* EQActivation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EQActivation.swift"; path = "TingFi/Services/EQ/EQActivation.swift"; sourceTree = SOURCE_ROOT; };
 		134FE0FFBB464A30A1A97808 /* EQBandMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EQBandMath.swift"; path = "TingFi/Services/EQ/EQBandMath.swift"; sourceTree = SOURCE_ROOT; };
+		B4D8CA6967394515AE431156 /* MacEQEditorModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MacEQEditorModelTests.swift"; sourceTree = "<group>"; };
+		EBC6ABDBA65D4FA683CE7706 /* GraphicEQEditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GraphicEQEditorModel.swift"; path = "TingFi/Services/EQ/GraphicEQEditorModel.swift"; sourceTree = SOURCE_ROOT; };
+		DF64FA73E3A14FA3A35E3B2A /* ManualEQEditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ManualEQEditorModel.swift"; path = "TingFi/Services/EQ/ManualEQEditorModel.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -997,6 +1003,11 @@
 				Services/DecodedTrackSource.swift,
 				Services/EQ/EQActivation.swift,
 				Services/EQ/EQBandMath.swift,
+				Services/EQ/EQCurveGraph.swift,
+				Services/EQ/EQEditorSections.swift,
+				"Services/EQ/EQManager+BandStore.swift",
+				Services/EQ/GraphicEQEditorModel.swift,
+				Services/EQ/ManualEQEditorModel.swift,
 				Services/LibraryBackupBuilder.swift,
 				Services/LibraryBackupExportService.swift,
 				Services/LibraryBackupModels.swift,
@@ -2018,6 +2029,9 @@
 				28B1A106A4794C23A1458396 /* MacEQEditorRefactorTests.swift */,
 				70D234D58B154A9C82558CD3 /* EQActivation.swift */,
 				134FE0FFBB464A30A1A97808 /* EQBandMath.swift */,
+				B4D8CA6967394515AE431156 /* MacEQEditorModelTests.swift */,
+				EBC6ABDBA65D4FA683CE7706 /* GraphicEQEditorModel.swift */,
+				DF64FA73E3A14FA3A35E3B2A /* ManualEQEditorModel.swift */,
 			);
 			name = TingFiMacTests;
 			packageProductDependencies = (
@@ -2710,6 +2724,9 @@
 				5039F26BC27F47528391229D /* MacEQEditorRefactorTests.swift in Sources */,
 				038FDADBF3A74D408A575497 /* EQActivation.swift in Sources */,
 				03B73F222996490091873F66 /* EQBandMath.swift in Sources */,
+				107B3010FA6942BD9D92E65B /* MacEQEditorModelTests.swift in Sources */,
+				A06BBE918FA34BD49F0600C4 /* GraphicEQEditorModel.swift in Sources */,
+				678691234B6E401F969D4158 /* ManualEQEditorModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
