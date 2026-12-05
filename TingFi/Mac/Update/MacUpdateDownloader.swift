@@ -26,7 +26,7 @@ struct MacUpdateDownloadResult: Equatable {
 /// 全部可变状态只在主线程读写：「URLSession」的 delegateQueue 固定 .main，
 /// 计时器挂在 main RunLoop，控制器（MacUpdateController）本身是 @MainActor。
 /// Swift 6 下 URLSessionDelegate 要求 Sendable —— 用「类整体 @MainActor +
-/// 协议回调 nonisolated + assumeIsolated」表达这一事实，而不是加 @unchecked Sendable。
+/// 协议回调 nonisolated + assumeIsolated」表达这一事实，而不是把类标成 unchecked Sendable 来逃逸检查。
 @MainActor
 final class MacUpdateDownloader: NSObject {
     typealias ProgressHandler = @MainActor (UpdateDownloadProgress) -> Void

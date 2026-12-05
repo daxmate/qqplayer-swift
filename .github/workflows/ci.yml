@@ -444,6 +444,18 @@ jobs:
           fi
           echo "✅ iOS 与 macOS 版本号同步：$(printf '%s ' $IOS)
 
+      # Q8：断言 Mac target 真的以 Swift 6 + complete 并发检查编译。
+      # （pbxproj 被回退成 5.0 时并发检查会悄悄失效，而所有测试仍然绿。）
+      - name: Assert TingFiMac Swift 6 + complete concurrency
+        run: |
+          set -euo pipefail
+          SETTINGS="$(xcodebuild -showBuildSettings -project TingFi.xcodeproj -target TingFiMac -configuration Release 2>/dev/null)"
+          printf '%s\n' "$SETTINGS" | grep -q 'SWIFT_VERSION = 6.0' \
+            || { echo "❌ TingFiMac SWIFT_VERSION 不是 6.0"; exit 1; }
+          printf '%s\n' "$SETTINGS" | grep -q 'SWIFT_STRICT_CONCURRENCY = complete' \
+            || { echo "❌ TingFiMac 未开启 SWIFT_STRICT_CONCURRENCY=complete"; exit 1; }
+          echo "✅ TingFiMac：Swift 6 + complete concurrency"
+
       # 并发注解棘轮（Q8）：Mac 编译面 @preconcurrency / @unchecked Sendable /
       # nonisolated(unsafe) 只降不升（基线 scripts/concurrency-baseline.json）。
       # 这些注解是「让编译器闭嘴」的豁免点，数字反弹不会让任何测试变红，只能靠这里兜住。
