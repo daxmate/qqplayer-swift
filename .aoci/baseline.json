@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T06:14:24Z",
+  "updated_at": "2026-12-05T06:58:15Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -17,9 +17,9 @@
     },
     ".github/workflows/ci.yml": {
       "role": "index",
-      "sha256": "339a599f99dd5761609cc26218e63be37e56cf3794d9f9986a37e0e34e96adf4",
-      "size": 38677,
-      "normalized_sha256": "339a599f99dd5761609cc26218e63be37e56cf3794d9f9986a37e0e34e96adf4"
+      "sha256": "6eb9df685dde0b2dbec4e1a2fbf4ce1b2a3373493f3a2ebe83e26dd2e77caff7",
+      "size": 40578,
+      "normalized_sha256": "6eb9df685dde0b2dbec4e1a2fbf4ce1b2a3373493f3a2ebe83e26dd2e77caff7"
     },
     ".gitignore": {
       "role": "index",
@@ -12254,9 +12254,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "e5efbb040a459e1b159afcfdfeb626874b4309ebc689ab15a4d95f6db9175cc0",
-      "size": 558121,
-      "normalized_sha256": "e5efbb040a459e1b159afcfdfeb626874b4309ebc689ab15a4d95f6db9175cc0"
+      "sha256": "c0b1758a21e90f82a342b1c450f3f9a5d15c89cf11058df56edf0c5afc649390",
+      "size": 559584,
+      "normalized_sha256": "c0b1758a21e90f82a342b1c450f3f9a5d15c89cf11058df56edf0c5afc649390"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12287,6 +12287,12 @@
       "sha256": "bac8eb2da946d382caccaacc0099657768f617fc29a8c19615d5d91916f15c83",
       "size": 3607,
       "normalized_sha256": "bac8eb2da946d382caccaacc0099657768f617fc29a8c19615d5d91916f15c83"
+    },
+    "docs/coverage-gate.md": {
+      "role": "index",
+      "sha256": "2b2e61c7649fce91fc2ec909ead97a7dd6dc66b44e979389ede22f2197d9c1da",
+      "size": 4179,
+      "normalized_sha256": "2b2e61c7649fce91fc2ec909ead97a7dd6dc66b44e979389ede22f2197d9c1da"
     },
     "docs/lan-sync-design.md": {
       "role": "index",
@@ -12431,6 +12437,18 @@
       "sha256": "5b60e5d85daca53fb81a8e1dc08fd7f312e32c05a14d7586b73f630f11ea8060",
       "size": 2448,
       "normalized_sha256": "5b60e5d85daca53fb81a8e1dc08fd7f312e32c05a14d7586b73f630f11ea8060"
+    },
+    "scripts/coverage-baseline.json": {
+      "role": "index",
+      "sha256": "6cac3e0e25e4cb32badacb40cc13ccb55e8882c8a5e9083db71b6ea133ac80e9",
+      "size": 441,
+      "normalized_sha256": "6cac3e0e25e4cb32badacb40cc13ccb55e8882c8a5e9083db71b6ea133ac80e9"
+    },
+    "scripts/coverage-gate.py": {
+      "role": "index",
+      "sha256": "1c257bd59ba7535fe5577a177e5d10c70451d0eea396740f4ff805f47da86223",
+      "size": 26408,
+      "normalized_sha256": "1c257bd59ba7535fe5577a177e5d10c70451d0eea396740f4ff805f47da86223"
     },
     "scripts/detect-device-test.py": {
       "role": "index",
