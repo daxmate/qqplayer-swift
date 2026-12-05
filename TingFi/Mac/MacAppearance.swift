@@ -40,13 +40,18 @@ enum MacAppearance {
     /// system = nil（跟随系统立即恢复）。2026-09-02 用户实测 preferredColorScheme
     /// 只作用于挂载视图且 .dark→nil 不重新解析，故用 NSApp。
     static func apply(theme: AppearanceTheme) {
-        switch theme {
-        case .system:
-            NSApp.appearance = nil
-        case .dark:
-            NSApp.appearance = NSAppearance(named: .darkAqua)
-        case .light:
-            NSApp.appearance = NSAppearance(named: .aqua)
+        // NSApp / NSApplication.appearance 是主线程独占的全局（AppKit 在 Swift 6 下标 @MainActor）。
+        // 调用点全部在主线程（App 启动、设置变更回调），这里把这一事实写进代码：
+        // 将来若真有人从别的线程调，会在 assumeIsolated 处直接暴露，而不是静默竞态。
+        MainActor.assumeIsolated {
+            switch theme {
+            case .system:
+                NSApp.appearance = nil
+            case .dark:
+                NSApp.appearance = NSAppearance(named: .darkAqua)
+            case .light:
+                NSApp.appearance = NSAppearance(named: .aqua)
+            }
         }
     }
 

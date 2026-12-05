@@ -318,9 +318,11 @@ anchorWindow.orderFrontRegardless()
 pump(0.2)
 let anchorVisible = anchorWindow.isVisible
 let anchorBefore = anchorWindow.frame
-let anchorOutcome = MacWindowFrameAnchor.perform(on: anchorWindow) {
-    // 模拟掩码手术的真实效果：只改高度、origin 不动
-    anchorWindow.setFrame(NSRect(x: 200, y: 200, width: 800, height: 652), display: false)
+let anchorOutcome = MainActor.assumeIsolated {
+    MacWindowFrameAnchor.perform(on: anchorWindow) {
+        // 模拟掩码手术的真实效果：只改高度、origin 不动
+        anchorWindow.setFrame(NSRect(x: 200, y: 200, width: 800, height: 652), display: false)
+    }
 }
 check(
     anchorOutcome.before == anchorBefore,
@@ -677,7 +679,7 @@ func makeScrollerStyleFixture(style: NSScroller.Style, includeHorizontal: Bool =
     return ScrollerStyleFixture(window: window, scrollView: scrollView)
 }
 
-do {
+MainActor.assumeIsolated {
     let fixture = makeScrollerStyleFixture(style: .legacy)
     let scrollView = fixture.scrollView
     check(scrollView.scrollerStyle == .legacy, "S1 legacy 夹具已生效（显式 style 未被系统改写）")
@@ -718,7 +720,7 @@ do {
     pump(0.05)
 }
 
-do {
+MainActor.assumeIsolated {
     // 重建竞态：旧宿主新宿主先后接管同一个 NSScrollView
     let fixture = makeScrollerStyleFixture(style: .legacy)
     let scrollView = fixture.scrollView
@@ -746,7 +748,7 @@ do {
     pump(0.05)
 }
 
-do {
+MainActor.assumeIsolated {
     // 反序：旧宿主先 restore（还原 legacy），新宿主随后 apply → 仍是 overlay
     let fixture = makeScrollerStyleFixture(style: .legacy)
     let scrollView = fixture.scrollView
@@ -764,7 +766,7 @@ do {
     pump(0.05)
 }
 
-do {
+MainActor.assumeIsolated {
     // 本来 overlay：不写、不记录、revert 是 no-op
     let fixture = makeScrollerStyleFixture(style: .overlay, includeHorizontal: false)
     let scrollView = fixture.scrollView
@@ -779,7 +781,7 @@ do {
     pump(0.05)
 }
 
-do {
+MainActor.assumeIsolated {
     // 宿主 window=nil：SwiftUI 只重建宿主，不得还原（新宿主随后接管）
     let window = NSWindow(
         contentRect: NSRect(x: 0, y: 0, width: 360, height: 240),

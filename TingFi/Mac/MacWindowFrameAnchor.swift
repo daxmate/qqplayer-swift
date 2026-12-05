@@ -40,6 +40,9 @@ enum MacWindowFrameAnchor {
     ///
     /// `isVisible == false` 时**不** setFrame：窗口正在关闭 / 还没显示，
     /// 这时动 frame 只会污染 AppKit 的 autosave frame，观感上也没有任何收益。
+    /// NSWindow.frame / isVisible / setFrame 都是主线程独占（AppKit 在 Swift 6 下标 @MainActor）；
+    /// 本工具只在窗口 chrome 手术（主线程）里用，故整个入口隔离到主 actor。
+    @MainActor
     @discardableResult
     static func perform(
         on window: NSWindow,

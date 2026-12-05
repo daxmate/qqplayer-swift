@@ -132,8 +132,13 @@ struct MacSidebarMaterialStripper: NSViewRepresentable {
         private weak var sidebarScrollView: NSScrollView?
 
         deinit {
-            if let observer = activationObserver {
-                NotificationCenter.default.removeObserver(observer)
+            // deinit 是 nonisolated；NSView 的存储属性主线程独占（视图树只在主线程拆），
+            // dealloc 必在主线程发生。显式声明这一事实：Swift 6 下从 nonisolated deinit
+            // 读非 Sendable 的观察者句柄会被当成数据竞争，这里用 assumeIsolated 收口。
+            MainActor.assumeIsolated {
+                if let observer = activationObserver {
+                    NotificationCenter.default.removeObserver(observer)
+                }
             }
         }
 
@@ -180,7 +185,8 @@ struct MacSidebarMaterialStripper: NSViewRepresentable {
                     object: window,
                     queue: .main
                 ) { [weak self] _ in
-                    self?.strip()
+                    // 观察者注册在 .main 队列 → 回调必在主线程；strip() 是主线程隔离的。
+                    MainActor.assumeIsolated { self?.strip() }
                 }
             } else if let observer = activationObserver {
                 center.removeObserver(observer)

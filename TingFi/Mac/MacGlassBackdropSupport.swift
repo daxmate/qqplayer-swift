@@ -98,24 +98,31 @@ enum MacGlassBackdropSearch {
         maxAncestorDepth: Int = MacGlassBackdropPolicy.maxAncestorDepth,
         maxSubtreeDepth: Int = 6
     ) -> NSScrollView? {
-        var node = probe.superview
-        var depth = 0
-        while let view = node, depth < maxAncestorDepth {
-            if let found = firstTableScrollView(in: view, depthLeft: maxSubtreeDepth) { return found }
-            node = view.superview
-            depth += 1
+        // AppKit 视图属性（superview / subviews / window …）在 Swift 6 下是主线程隔离的。
+        // 本函数只被布局 / 视图回调调用，必在主线程；assumeIsolated 把这一点写实，
+        // 越界调用会立刻暴露而不是静默产生数据竞争。
+        MainActor.assumeIsolated {
+            var node = probe.superview
+            var depth = 0
+            while let view = node, depth < maxAncestorDepth {
+                if let found = firstTableScrollView(in: view, depthLeft: maxSubtreeDepth) { return found }
+                node = view.superview
+                depth += 1
+            }
+            return nil
         }
-        return nil
     }
 
     private static func firstTableScrollView(in view: NSView, depthLeft: Int) -> NSScrollView? {
-        if let scroll = view as? NSScrollView, scroll.documentView is NSTableView { return scroll }
-        // 表格行不承载背板，也不再往下走（与设置窗剥离器同口径）
-        guard depthLeft > 0, !(view is NSTableView) else { return nil }
-        for subview in view.subviews {
-            if let found = firstTableScrollView(in: subview, depthLeft: depthLeft - 1) { return found }
+        MainActor.assumeIsolated {
+            if let scroll = view as? NSScrollView, scroll.documentView is NSTableView { return scroll }
+            // 表格行不承载背板，也不再往下走（与设置窗剥离器同口径）
+            guard depthLeft > 0, !(view is NSTableView) else { return nil }
+            for subview in view.subviews {
+                if let found = firstTableScrollView(in: subview, depthLeft: depthLeft - 1) { return found }
+            }
+            return nil
         }
-        return nil
     }
 
     /// 探针身后真正承载它的滚动容器：表格内核优先（Table / List 的历史口径），
@@ -139,19 +146,21 @@ enum MacGlassBackdropSearch {
         maxAncestorDepth: Int = MacGlassBackdropPolicy.maxAncestorDepth,
         maxSubtreeDepth: Int = 6
     ) -> NSScrollView? {
-        var node = probe.superview
-        var depth = 0
-        while let view = node, depth < maxAncestorDepth {
-            var candidates: [NSScrollView] = []
-            collectScrollViews(in: view, depthLeft: maxSubtreeDepth, into: &candidates)
-            if let best = candidates.max(by: { overlapArea(probe, $0) < overlapArea(probe, $1) }),
-               overlapArea(probe, best) > 0 {
-                return best
+        MainActor.assumeIsolated {
+            var node = probe.superview
+            var depth = 0
+            while let view = node, depth < maxAncestorDepth {
+                var candidates: [NSScrollView] = []
+                collectScrollViews(in: view, depthLeft: maxSubtreeDepth, into: &candidates)
+                if let best = candidates.max(by: { overlapArea(probe, $0) < overlapArea(probe, $1) }),
+                   overlapArea(probe, best) > 0 {
+                    return best
+                }
+                node = view.superview
+                depth += 1
             }
-            node = view.superview
-            depth += 1
+            return nil
         }
-        return nil
     }
 
     private static func collectScrollViews(
@@ -159,23 +168,27 @@ enum MacGlassBackdropSearch {
         depthLeft: Int,
         into result: inout [NSScrollView]
     ) {
-        // 候选数上限：`layout()` 每帧都会走到这里，防止病态层级下的重复扫描
-        guard result.count < 16 else { return }
-        if let scroll = view as? NSScrollView { result.append(scroll) }
-        // 表格行里没有滚动容器，不再往下走（与 tableScrollView 同口径）
-        guard depthLeft > 0, !(view is NSTableView) else { return }
-        for subview in view.subviews {
-            collectScrollViews(in: subview, depthLeft: depthLeft - 1, into: &result)
+        MainActor.assumeIsolated {
+            // 候选数上限：`layout()` 每帧都会走到这里，防止病态层级下的重复扫描
+            guard result.count < 16 else { return }
+            if let scroll = view as? NSScrollView { result.append(scroll) }
+            // 表格行里没有滚动容器，不再往下走（与 tableScrollView 同口径）
+            guard depthLeft > 0, !(view is NSTableView) else { return }
+            for subview in view.subviews {
+                collectScrollViews(in: subview, depthLeft: depthLeft - 1, into: &result)
+            }
         }
     }
 
     /// 探针与滚动容器在窗口坐标系里的重叠面积（>0 才认作「这个滚动容器在我身后」）。
     private static func overlapArea(_ probe: NSView, _ scrollView: NSScrollView) -> CGFloat {
-        guard let window = probe.window, scrollView.window === window else { return 0 }
-        let overlap = probe.convert(probe.bounds, to: nil)
-            .intersection(scrollView.convert(scrollView.bounds, to: nil))
-        guard !overlap.isNull else { return 0 }
-        return overlap.width * overlap.height
+        MainActor.assumeIsolated {
+            guard let window = probe.window, scrollView.window === window else { return 0 }
+            let overlap = probe.convert(probe.bounds, to: nil)
+                .intersection(scrollView.convert(scrollView.bounds, to: nil))
+            guard !overlap.isNull else { return 0 }
+            return overlap.width * overlap.height
+        }
     }
 }
 
@@ -184,7 +197,12 @@ enum MacGlassBackdropSearch {
 /// 设置窗那套兜底（NSTableView.backgroundColor = .clear、NSScrollView / NSClipView
 /// drawsBackground = false、隐藏同族 NSVisualEffectView）现在主窗侧栏与中栏列表都要用，
 /// 所以只在这里记一次**原值**：重复调用只重放，不把「改过的值」当原值（否则还原不回去）。
+/// 全部方法只从布局 / 视图回调（主线程）调用；Swift 6 下把这一点写成 @MainActor，
+/// 而不是给每个 AppKit 属性访问加 assumeIsolated（后者会把 self 送进主隔离域）。
+@MainActor
 final class MacGlassBackdropAdjustments {
+    /// 嵌套类型不继承外层类型的全局 actor，单独隔离（只被主线程的 adjust/reapply 使用）。
+    @MainActor
     private final class Entry {
         weak var view: NSView?
         let kind: Kind

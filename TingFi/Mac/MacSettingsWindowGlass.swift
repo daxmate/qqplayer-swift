@@ -547,30 +547,36 @@ struct MacSettingsBackdropStripper: NSViewRepresentable {
             var originalTableBackground: NSColor?
 
             func revert() {
-                switch kind {
-                case .visualEffect:
-                    view?.isHidden = originalHidden
-                case .scrollView:
-                    (view as? NSScrollView)?.drawsBackground = originalDrawsBackground
-                case .clipView:
-                    (view as? NSClipView)?.drawsBackground = originalDrawsBackground
-                case .tableView:
-                    if let color = originalTableBackground {
-                        (view as? NSTableView)?.backgroundColor = color
+                // AppKit 属性主线程独占（Swift 6 下 @MainActor）；本记录器只在窗口手术
+                // （主线程）里还原，assumeIsolated 把事实写实。
+                MainActor.assumeIsolated {
+                    switch kind {
+                    case .visualEffect:
+                        view?.isHidden = originalHidden
+                    case .scrollView:
+                        (view as? NSScrollView)?.drawsBackground = originalDrawsBackground
+                    case .clipView:
+                        (view as? NSClipView)?.drawsBackground = originalDrawsBackground
+                    case .tableView:
+                        if let color = originalTableBackground {
+                            (view as? NSTableView)?.backgroundColor = color
+                        }
                     }
                 }
             }
 
             func reapply() {
-                switch kind {
-                case .visualEffect:
-                    view?.isHidden = true
-                case .scrollView:
-                    (view as? NSScrollView)?.drawsBackground = false
-                case .clipView:
-                    (view as? NSClipView)?.drawsBackground = false
-                case .tableView:
-                    (view as? NSTableView)?.backgroundColor = .clear
+                MainActor.assumeIsolated {
+                    switch kind {
+                    case .visualEffect:
+                        view?.isHidden = true
+                    case .scrollView:
+                        (view as? NSScrollView)?.drawsBackground = false
+                    case .clipView:
+                        (view as? NSClipView)?.drawsBackground = false
+                    case .tableView:
+                        (view as? NSTableView)?.backgroundColor = .clear
+                    }
                 }
             }
         }
