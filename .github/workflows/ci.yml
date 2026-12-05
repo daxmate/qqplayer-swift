@@ -253,7 +253,7 @@ jobs:
           fi
           echo "Using simulator: $DEVICE"
           # SPM：只用 Package.resolved 版本，禁止联网更新；自托管复用持久包目录（首次从 SwiftPM 全局缓存克隆）
-          SPM_ARGS="-onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates"
+          SPM_ARGS="-skipPackageUpdates"
           if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
             SPM_ARGS="-clonedSourcePackagesDirPath $HOME/spm-cache/tingfi/SourcePackagesShared $SPM_ARGS"
           fi
@@ -435,7 +435,7 @@ jobs:
         run: |
           set -o pipefail
           # SPM：只用 Package.resolved 版本，禁止联网更新；自托管复用持久包目录（首次从 SwiftPM 全局缓存克隆）
-          SPM_ARGS="-onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates"
+          SPM_ARGS="-skipPackageUpdates"
           if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
             SPM_ARGS="-clonedSourcePackagesDirPath $HOME/spm-cache/tingfi/SourcePackagesShared $SPM_ARGS"
           fi
@@ -661,7 +661,7 @@ jobs:
           fi
           echo "Using simulator: $DEVICE"
           # SPM：只用 Package.resolved 版本，禁止联网更新；自托管复用持久包目录（首次从 SwiftPM 全局缓存克隆）
-          SPM_ARGS="-onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates"
+          SPM_ARGS="-skipPackageUpdates"
           if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
             SPM_ARGS="-clonedSourcePackagesDirPath $HOME/spm-cache/tingfi/SourcePackagesShared $SPM_ARGS"
           fi

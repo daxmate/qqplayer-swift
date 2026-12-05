@@ -18,7 +18,7 @@ TingFiMac-Info.plist[FN5T]: F:macOS target 的 Info.plist 补充片段：数组�
 TingFiMac.entitlements[FS8T]: F:macOS 授权：App Group B6FA37AYT5.dsqcommon（共享资源根）＋ network.client；未声明 App Sandbox（非沙盒，便于共享根与旧路径 symlink） | R:code:TingFi/Services/DSQSharedPaths.swift, code:TingFi/TingFi.entitlements | A:com.apple.security.application-groups | S:App Group 必须与 DSQSharedPaths 的共享根一致
 
 ===/<repository>/.github/workflows/===
-ci.yml[OQ7L]: F:CI 七 job：AOCI 结构/覆盖度、Swift 单测/lint/零警告/三方许可漂移、doc-references、local-harness、macOS 构建、Siri；checkout 前清锁并核本机源 commit；同 ref 排队不取消；三个自托管构建 job 固定包版本并复用持久 SPM 目录 | R:code:scripts/xcbuild.sh,code:scripts/check-aoci-abs-paths.sh,code:scripts/check-aoci-aligned.sh,code:scripts/ci-ensure-local-source.sh,code:scripts/run-local-sync-tests.sh | A:jobs aoci-*,doc-references,Swift(+third-party-licenses),local-harness,macOS,Siri | S:构建 job 用 -onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates，自托管再加 $HOME/spm-cache/tingfi/SourcePackagesShared（首次从 SwiftPM 全局缓存克隆）；模拟器 job→tingfi-sim，构建→tingfi-build；PR 禁走自托管
+ci.yml[OQ7L]: F:CI 七 job：AOCI 结构/覆盖度、Swift 单测/lint/零警告/三方许可漂移、doc-references、local-harness、macOS 构建、Siri；checkout 前清锁并核本机源 commit；同 ref 排队不取消；三个自托管构建 job 复用持久 SPM 目录 | R:code:scripts/xcbuild.sh,code:scripts/check-aoci-abs-paths.sh,code:scripts/check-aoci-aligned.sh,code:scripts/ci-ensure-local-source.sh,code:scripts/run-local-sync-tests.sh | A:jobs aoci-*,doc-references,Swift(+third-party-licenses),local-harness,macOS,Siri | S:构建 job 用 -skipPackageUpdates，自托管再加 $HOME/spm-cache/tingfi/SourcePackagesShared（首次从 SwiftPM 全局缓存克隆，空目录自动补齐）；模拟器 job→tingfi-sim，构建→tingfi-build；PR 禁走自托管
 
 ===/<repository>/PlayerWidget/===
 Info.plist[FV4T]: F:Widget 扩展 Info.plist，声明 NSExtensionPointIdentifier 为 com.apple.widgetkit-extension | R:- | A:- | S:-
@@ -1134,7 +1134,7 @@ check-doc-references.py[XQ6M]: F:文档引用存在性检查：严格提取 docs
 check-structural-budget.sh[XQ5T]: F:结构预算棘轮本地校验/生成入口（check/selftest/emit/emit-prints） | R:code:scripts/structural-budget-tool.swift,code:TingFiTests/StructuralBudgetRule.swift | A:- | S:不复制计数逻辑，口径在 StructuralBudgetRule.swift，仓库根由其 #filePath 推出
 check-target-membership.py[XQ6S]: F:Xcode 工程文件到 target 成员一致性守卫（名单完整性/Mac 自有文件/归属决策门） | R:- | A:- | S:混合目录新文件必须三选一表态否则红；可在文件头 40 行内加 // target: ios-only；target 已改名 TingFi/TingFiMac/TingFiTests
 check-third-party-licenses.py[XQ6L]: F:三方许可漂移检查：Package.resolved ↔ 清单双向一致、生成物等于渲染结果、可核对 checkouts 许可文件；支持 --emit/--selftest | R:code:docs/third-party-licenses.json,code:THIRD-PARTY-NOTICES.md | A:--check,--emit,--selftest | S:只用标准库；找不到 checkouts 时明确 skip 不算红；selftest 在 /tmp 合成 fixture 证明每条规则都能变红
-ci-ensure-local-source.sh[LS1T]: F:checkout 前置自检：确认本机检出含目标 commit，缺失时先从 GitHub fetch 补齐；本机无检出则放行走网络 | R:code:.github/workflows/ci.yml | A:Ensure local git source has target commit | S:fetch 指向本机检出；缺 commit 先从 GitHub 补，无检出走网络
+ci-ensure-local-source.sh[LS1T]: F:checkout 前置自检：确认本机检出含目标 commit，缺失时先从 GitHub fetch 补齐；本机无检出则放行走网络 | R:code:.github/workflows/ci.yml | A:Ensure local git source has target commit | S:并发 job 争 origin/* ref 时 fetch 重试 3 次；无检出走网络
 detect-device-test.py[TH4S]: F:detect-device.py 选择判据的自测（纯 stdlib 无需真机） | R:code:scripts/detect-device.py | A:- | S:fixture 取 2026-09-20 真机实测形状；含模拟器拒绝/字段缺失放行用例
 detect-device.py[XH5T]: F:从 devicectl list 输出挑出可用于构建/安装的 iOS 真机 | R:- | A:- | S:不能只认 tunnelState 等于 connected（按需建立会误报）；字段缺失一律放行、仅已知坏值才拒；模拟器 reality=simulated 必须排除，否则真机构建落到模拟器产物（2026-11-10 事故）
 doc-references-allowlist.txt[XQ4T]: F:文档引用检查例外清单：每行「路径 # 理由」，放过刻意示例与已删除文件的说明性引用 | R:code:scripts/check-doc-references.py | A:- | S:新增例外必须写清理由；能改文档就别加例外

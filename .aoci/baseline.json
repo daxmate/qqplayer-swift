@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T05:58:45Z",
+  "updated_at": "2026-12-05T06:04:26Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -17,9 +17,9 @@
     },
     ".github/workflows/ci.yml": {
       "role": "index",
-      "sha256": "c2fbb640ffe8583f6c385bd42dfff17af3a875891dbce39a6707ebc986630ae2",
-      "size": 38797,
-      "normalized_sha256": "c2fbb640ffe8583f6c385bd42dfff17af3a875891dbce39a6707ebc986630ae2"
+      "sha256": "339a599f99dd5761609cc26218e63be37e56cf3794d9f9986a37e0e34e96adf4",
+      "size": 38677,
+      "normalized_sha256": "339a599f99dd5761609cc26218e63be37e56cf3794d9f9986a37e0e34e96adf4"
     },
     ".gitignore": {
       "role": "index",
@@ -12242,9 +12242,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "2d144288ec8678c3525012e19e98541050b023710cca4992f4661b0bf1d13044",
-      "size": 557457,
-      "normalized_sha256": "2d144288ec8678c3525012e19e98541050b023710cca4992f4661b0bf1d13044"
+      "sha256": "bc43e350b67868860b51b7d4907007d15ca333425aa530e6f19a9e66d804f6c5",
+      "size": 557418,
+      "normalized_sha256": "bc43e350b67868860b51b7d4907007d15ca333425aa530e6f19a9e66d804f6c5"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12416,9 +12416,9 @@
     },
     "scripts/ci-ensure-local-source.sh": {
       "role": "index",
-      "sha256": "df7d8a0c5763169ff13868fcbb4069a47decdf3b1c367cdd7dcfa75552acb10e",
-      "size": 2162,
-      "normalized_sha256": "df7d8a0c5763169ff13868fcbb4069a47decdf3b1c367cdd7dcfa75552acb10e"
+      "sha256": "5b60e5d85daca53fb81a8e1dc08fd7f312e32c05a14d7586b73f630f11ea8060",
+      "size": 2448,
+      "normalized_sha256": "5b60e5d85daca53fb81a8e1dc08fd7f312e32c05a14d7586b73f630f11ea8060"
     },
     "scripts/detect-device-test.py": {
       "role": "index",

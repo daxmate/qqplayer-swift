@@ -40,9 +40,17 @@ if git -C "$SRC" cat-file -e "${SHA}^{commit}" 2>/dev/null; then
 fi
 
 echo "⚠️  本机检出缺少 $SHA —— GitHub 与本地不同步，先从 GitHub 补一次"
-if git -C "$SRC" fetch --no-tags origin "+refs/heads/*:refs/remotes/origin/*" 2>&1 | tail -5; then
-  :
-else
+# 并发 job 可能同时更新 origin/* → 偶发 ref 锁竞态；重试 3 次
+fetch_ok=0
+for attempt in 1 2 3; do
+  if git -C "$SRC" fetch --no-tags --force origin "+refs/heads/*:refs/remotes/origin/*" 2>&1 | tail -5; then
+    fetch_ok=1
+    break
+  fi
+  echo "⚠️  fetch 尝试 $attempt 失败（可能是并发 ref 锁），重试…" >&2
+  sleep 2
+done
+if [ "$fetch_ok" != "1" ]; then
   echo "❌ 从 GitHub fetch 失败（网络或权限），无法补齐 $SHA" >&2
   exit 1
 fi
