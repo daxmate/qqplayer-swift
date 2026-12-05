@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T03:29:18Z",
+  "updated_at": "2026-12-05T04:39:14Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -10814,15 +10814,15 @@
     },
     "TingFiTests/Fixtures/structural-budget-print-baseline.tsv": {
       "role": "index",
-      "sha256": "c9407308740b600878f53fe86f4996e58746bd2d430f26718d22984e9f13ecbd",
-      "size": 711,
-      "normalized_sha256": "c9407308740b600878f53fe86f4996e58746bd2d430f26718d22984e9f13ecbd"
+      "sha256": "e70eb721fc81b66b4e62a34f0c19ed469b99055281d7d08f8717fe409c26fc46",
+      "size": 931,
+      "normalized_sha256": "e70eb721fc81b66b4e62a34f0c19ed469b99055281d7d08f8717fe409c26fc46"
     },
     "TingFiTests/Fixtures/structural-budget-size-baseline.tsv": {
       "role": "index",
-      "sha256": "ddce0232560c71c1ea102856f98e05e9a72b2e552e6eb7acff485fe3ee8da4c0",
-      "size": 673,
-      "normalized_sha256": "ddce0232560c71c1ea102856f98e05e9a72b2e552e6eb7acff485fe3ee8da4c0"
+      "sha256": "2e050885327ba5f0860422b98da84a4410b895b5e58b5f34825912c3b39c1e27",
+      "size": 789,
+      "normalized_sha256": "2e050885327ba5f0860422b98da84a4410b895b5e58b5f34825912c3b39c1e27"
     },
     "TingFiTests/Fixtures/track-deletion-shape.tsv": {
       "role": "index",
@@ -11738,15 +11738,15 @@
     },
     "TingFiTests/StructuralBudgetContractTests.swift": {
       "role": "index",
-      "sha256": "54a51cef2303dbd6a4a2a9a6f21a3cafd86f66f71ad346c72c53131d004a5c89",
-      "size": 7647,
-      "normalized_sha256": "54a51cef2303dbd6a4a2a9a6f21a3cafd86f66f71ad346c72c53131d004a5c89"
+      "sha256": "3a7966d849de861e714d5687d06e73bdbd9cba092e06a80c65c91713f85fad8b",
+      "size": 8051,
+      "normalized_sha256": "3a7966d849de861e714d5687d06e73bdbd9cba092e06a80c65c91713f85fad8b"
     },
     "TingFiTests/StructuralBudgetRule.swift": {
       "role": "index",
-      "sha256": "1f213e08311f1fbbfc0220123787953bf1009f5c7920c7ae2c7940aaee0b6808",
-      "size": 12502,
-      "normalized_sha256": "1f213e08311f1fbbfc0220123787953bf1009f5c7920c7ae2c7940aaee0b6808"
+      "sha256": "55510f500dcb0aa84d7a4b79acd67448b6a801996ff01f8cc1e672d180c13930",
+      "size": 13577,
+      "normalized_sha256": "55510f500dcb0aa84d7a4b79acd67448b6a801996ff01f8cc1e672d180c13930"
     },
     "TingFiTests/SyncAutoConnectLogicTests.swift": {
       "role": "index",
@@ -12218,9 +12218,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "b983f10a83c922427e6ff0d0e4c22fc8a816a20a7931c178ec090f8e8979d446",
-      "size": 553249,
-      "normalized_sha256": "b983f10a83c922427e6ff0d0e4c22fc8a816a20a7931c178ec090f8e8979d446"
+      "sha256": "a35135654b54f0c10bbe7fad948b057d31a068f9f85f1cd7505fc033ccea916b",
+      "size": 553718,
+      "normalized_sha256": "a35135654b54f0c10bbe7fad948b057d31a068f9f85f1cd7505fc033ccea916b"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12266,9 +12266,9 @@
     },
     "docs/logging.md": {
       "role": "index",
-      "sha256": "c3e7df45f4405c05946e9195f1103a7e1b7daeefdd841c706e55b182c5009dda",
-      "size": 13751,
-      "normalized_sha256": "c3e7df45f4405c05946e9195f1103a7e1b7daeefdd841c706e55b182c5009dda"
+      "sha256": "d616da4a2e1dbe5557f966afadcca2cd940e1462872ef5ec2960cf6725cf29f0",
+      "size": 13896,
+      "normalized_sha256": "d616da4a2e1dbe5557f966afadcca2cd940e1462872ef5ec2960cf6725cf29f0"
     },
     "docs/lyrics-alignment.md": {
       "role": "index",
@@ -12590,9 +12590,9 @@
     },
     "scripts/structural-budget-tool.swift": {
       "role": "index",
-      "sha256": "22f2067e85314dcbb560a5557569dd764f86701dd510fbad31ffd27f8f21c576",
-      "size": 10096,
-      "normalized_sha256": "22f2067e85314dcbb560a5557569dd764f86701dd510fbad31ffd27f8f21c576"
+      "sha256": "3854e55dbc9f383b6fea9f134a95b69bd863912c3ff401d1c9e6a4e116cd29ef",
+      "size": 11417,
+      "normalized_sha256": "3854e55dbc9f383b6fea9f134a95b69bd863912c3ff401d1c9e6a4e116cd29ef"
     },
     "scripts/sync-harness/GRDBShim.swift": {
       "role": "index",
