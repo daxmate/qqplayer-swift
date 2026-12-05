@@ -210,22 +210,59 @@ def _report_file(report: dict, rel_path: str) -> dict | None:
     return None
 
 
-def _xcov_archive_lines(xcresult: str, path: str) -> dict[int, int]:
+def _xccov_file_lines(xcresult: str, path: str) -> dict[int, int]:
+    """单文件逐行查询；查不到返回空 dict（由调用方换路径形式重试）。"""
     proc = subprocess.run(
         ["xcrun", "xccov", "view", "--archive", "--file", path, "--json", xcresult],
         capture_output=True, text=True,
     )
     if proc.returncode != 0:
-        detail = (proc.stderr or proc.stdout).strip().splitlines()[:3]
-        raise GateError(f"xccov 读取逐行覆盖失败（{path}）：{' / '.join(detail)}")
+        return {}
     try:
-        data = json.loads(proc.stdout)
+        return normalize_line_counts(json.loads(proc.stdout))
+    except json.JSONDecodeError:
+        return {}
+
+
+def _xccov_archive_lines(xcresult: str, path: str, rel_path: str) -> dict[int, int]:
+    """取某文件的逐行执行次数。
+
+    xccov 的 `--file` 对路径形式敏感：绝对路径 / 仓库相对路径 / 归档内记录路径
+    在不同 Xcode 版本与构建目录下表现不一致，且查不到时返回 0 退出码 + 空结果，
+    不会报错。因此依次尝试两种路径形式，仍拿不到再退回整份归档 JSON 按后缀匹配，
+    避免把路径形式差异误判成「文件未参与编译」。
+    """
+    candidates = [path] if path == rel_path else [path, rel_path]
+    for candidate in candidates:
+        counts = _xccov_file_lines(xcresult, candidate)
+        if counts:
+            return counts
+
+    proc = subprocess.run(
+        ["xcrun", "xccov", "view", "--archive", "--json", xcresult],
+        capture_output=True, text=True,
+    )
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout).strip().splitlines()[:3]
+        raise GateError(f"xccov 读取归档失败（{rel_path}）：{' / '.join(detail)}")
+    try:
+        archive = json.loads(proc.stdout)
     except json.JSONDecodeError as exc:
-        raise GateError(f"xccov 的逐行输出不是 JSON（{path}）：{exc}") from exc
-    counts = normalize_line_counts(data)
-    if not counts:
-        raise GateError(f"xccov 未返回 {path} 的逐行执行次数（文件可能未参与编译）")
-    return counts
+        raise GateError(f"xccov 的归档输出不是 JSON：{exc}") from exc
+
+    want = "/" + rel_path.lstrip("/")
+    for target in archive.get("targets") or []:
+        if not isinstance(target, dict):
+            continue
+        for entry in target.get("files") or []:
+            if not isinstance(entry, dict):
+                continue
+            name = str(entry.get("path", ""))
+            if name and (name == rel_path or name.endswith(want)):
+                counts = normalize_line_counts(entry)
+                if counts:
+                    return counts
+    raise GateError(f"xccov 未返回 {rel_path} 的逐行执行次数（文件可能未参与编译）")
 
 
 def line_counts_for(report: dict, rel_path: str, xcresult: str,
@@ -246,7 +283,9 @@ def line_counts_for(report: dict, rel_path: str, xcresult: str,
                 f"报告没有 {rel_path} 的逐行数据，且未提供 --xcresult；"
                 "diff 覆盖率无法测量（不让它静默通过）"
             )
-        counts = _xcov_archive_lines(xcresult, str(entry.get("path") or rel_path))
+        counts = _xcov_archive_lines(
+            xcresult, str(entry.get("path") or rel_path), rel_path
+        )
     cache[rel_path] = counts
     return counts
 
