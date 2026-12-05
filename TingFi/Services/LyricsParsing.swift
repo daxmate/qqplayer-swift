@@ -107,17 +107,11 @@ extension LyricsManager {
 
     nonisolated func extractDSFLyrics(from url: URL) async -> String? {
         guard let data = await readFileData(url),
-              data.count >= 28,
-              data[0] == 0x44, data[1] == 0x53, data[2] == 0x44, data[3] == 0x20 else {
+              let metadataOffset = DSFMetadataLocator.id3TagOffset(in: data) else {
             return nil
         }
 
-        let metadataPointer = readLittleEndianUInt64(from: data, offset: 20)
-        guard metadataPointer > 0, metadataPointer < UInt64(data.count) else {
-            return nil
-        }
-
-        return parseID3Lyrics(from: data, offset: Int(metadataPointer))
+        return parseID3Lyrics(from: data, offset: metadataOffset)
     }
 
     private nonisolated func readFileData(_ url: URL) async -> Data? {
@@ -221,160 +215,11 @@ extension LyricsManager {
     }
 
     private nonisolated func parseID3Lyrics(from data: Data, offset: Int) -> String? {
-        guard offset >= 0,
-              offset + 10 <= data.count,
-              data[offset] == 0x49, data[offset + 1] == 0x44, data[offset + 2] == 0x33 else {
-            return nil
-        }
+        // 歌词只在 v2.3 / v2.4 标签里找（旧实现的显式版本门）
+        guard offset >= 0, let tag = ID3v2Reader.parse(data, at: offset) else { return nil }
+        guard tag.majorVersion == 3 || tag.majorVersion == 4 else { return nil }
 
-        let majorVersion = data[offset + 3]
-        guard majorVersion == 3 || majorVersion == 4 else {
-            return nil
-        }
-
-        let tagSize = readSynchsafeUInt32(from: data, offset: offset + 6)
-        var frameOffset = offset + 10
-        let endOffset = min(data.count, offset + 10 + Int(tagSize))
-
-        while frameOffset + 10 <= endOffset {
-            let frameId = String(data: data.subdata(in: frameOffset ..< frameOffset + 4), encoding: .ascii) ?? ""
-            if frameId.trimmingCharacters(in: .controlCharacters).isEmpty {
-                break
-            }
-
-            let frameSize: UInt32
-            if majorVersion == 4 {
-                frameSize = readSynchsafeUInt32(from: data, offset: frameOffset + 4)
-            } else {
-                frameSize = readBigEndianUInt32(from: data, offset: frameOffset + 4)
-            }
-
-            frameOffset += 10
-
-            guard frameSize > 0, frameOffset + Int(frameSize) <= endOffset else {
-                break
-            }
-
-            let frameData = data.subdata(in: frameOffset ..< frameOffset + Int(frameSize))
-
-            if frameId == "USLT", let lyrics = parseUnsyncedLyricsFrame(frameData), isUsableLyricsText(lyrics) {
-                return lyrics
-            }
-
-            if frameId == "SYLT", let lyrics = parseSimpleSyncedLyricsFrame(frameData), isUsableLyricsText(lyrics) {
-                return lyrics
-            }
-
-            frameOffset += Int(frameSize)
-        }
-
-        return nil
-    }
-
-    private nonisolated func parseUnsyncedLyricsFrame(_ data: Data) -> String? {
-        guard data.count > 4 else { return nil }
-
-        let encoding = data[0]
-        let payloadStart = 4
-
-        guard let descriptorEnd = findStringTerminator(in: data, from: payloadStart, encoding: encoding) else {
-            return nil
-        }
-
-        let lyricsStart = descriptorEnd + terminatorLength(for: encoding)
-        guard lyricsStart < data.count else { return nil }
-
-        return decodeText(data.subdata(in: lyricsStart ..< data.count), encoding: encoding)
-    }
-
-    private nonisolated func parseSimpleSyncedLyricsFrame(_ data: Data) -> String? {
-        guard data.count > 6 else { return nil }
-
-        let encoding = data[0]
-        let timestampFormat = data[4]
-        guard timestampFormat == 2 else { return nil }
-
-        var offset = 6
-
-        guard let descriptorEnd = findStringTerminator(in: data, from: offset, encoding: encoding) else {
-            return nil
-        }
-
-        offset = descriptorEnd + terminatorLength(for: encoding)
-        var lrcLines: [String] = []
-
-        while offset < data.count {
-            guard let textEnd = findStringTerminator(in: data, from: offset, encoding: encoding) else {
-                break
-            }
-
-            let textData = data.subdata(in: offset ..< textEnd)
-            offset = textEnd + terminatorLength(for: encoding)
-
-            guard offset + 4 <= data.count else { break }
-
-            let timestampMs = readBigEndianUInt32(from: data, offset: offset)
-            offset += 4
-
-            guard let text = decodeText(textData, encoding: encoding), !text.isEmpty else {
-                continue
-            }
-
-            let timestamp = Double(timestampMs) / 1000.0
-            let minutes = Int(timestamp / 60)
-            let seconds = Int(timestamp.truncatingRemainder(dividingBy: 60))
-            let centiseconds = Int((timestamp - floor(timestamp)) * 100)
-            lrcLines.append(String(format: "[%02d:%02d.%02d]%@", minutes, seconds, centiseconds, text))
-        }
-
-        return lrcLines.isEmpty ? nil : lrcLines.joined(separator: "\n")
-    }
-
-    private nonisolated func findStringTerminator(in data: Data, from start: Int, encoding: UInt8) -> Int? {
-        guard start < data.count else { return nil }
-
-        if terminatorLength(for: encoding) == 2 {
-            var index = start
-            while index + 1 < data.count {
-                if data[index] == 0, data[index + 1] == 0 {
-                    return index
-                }
-                index += 2
-            }
-        } else {
-            var index = start
-            while index < data.count {
-                if data[index] == 0 {
-                    return index
-                }
-                index += 1
-            }
-        }
-
-        return nil
-    }
-
-    private nonisolated func terminatorLength(for encoding: UInt8) -> Int {
-        encoding == 1 || encoding == 2 ? 2 : 1
-    }
-
-    private nonisolated func decodeText(_ data: Data, encoding: UInt8) -> String? {
-        let decoded: String?
-
-        switch encoding {
-        case 0:
-            decoded = String(data: data, encoding: .isoLatin1)
-        case 1:
-            decoded = String(data: data, encoding: .utf16)
-        case 2:
-            decoded = String(data: data, encoding: .utf16BigEndian)
-        case 3:
-            decoded = String(data: data, encoding: .utf8)
-        default:
-            decoded = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1)
-        }
-
-        return decoded?.trimmingCharacters(in: .controlCharacters.union(.whitespacesAndNewlines))
+        return ID3LyricsExtractor.lyricsCandidates(from: tag.frames).first(where: isUsableLyricsText)
     }
 
     private nonisolated func isUsableLyricsText(_ text: String) -> Bool {
@@ -385,19 +230,6 @@ extension LyricsManager {
         return trimmed.contains("\n") || trimmed.contains("[") || trimmed.count > 40
     }
 
-    private nonisolated func readLittleEndianUInt64(from data: Data, offset: Int) -> UInt64 {
-        guard offset >= 0, offset + 8 <= data.count else { return 0 }
-
-        return UInt64(data[offset]) |
-            UInt64(data[offset + 1]) << 8 |
-            UInt64(data[offset + 2]) << 16 |
-            UInt64(data[offset + 3]) << 24 |
-            UInt64(data[offset + 4]) << 32 |
-            UInt64(data[offset + 5]) << 40 |
-            UInt64(data[offset + 6]) << 48 |
-            UInt64(data[offset + 7]) << 56
-    }
-
     private nonisolated func readLittleEndianUInt32(from data: Data, offset: Int) -> UInt32 {
         guard offset >= 0, offset + 4 <= data.count else { return 0 }
 
@@ -405,24 +237,6 @@ extension LyricsManager {
             UInt32(data[offset + 1]) << 8 |
             UInt32(data[offset + 2]) << 16 |
             UInt32(data[offset + 3]) << 24
-    }
-
-    private nonisolated func readBigEndianUInt32(from data: Data, offset: Int) -> UInt32 {
-        guard offset >= 0, offset + 4 <= data.count else { return 0 }
-
-        return UInt32(data[offset]) << 24 |
-            UInt32(data[offset + 1]) << 16 |
-            UInt32(data[offset + 2]) << 8 |
-            UInt32(data[offset + 3])
-    }
-
-    private nonisolated func readSynchsafeUInt32(from data: Data, offset: Int) -> UInt32 {
-        guard offset >= 0, offset + 4 <= data.count else { return 0 }
-
-        return UInt32(data[offset]) << 21 |
-            UInt32(data[offset + 1]) << 14 |
-            UInt32(data[offset + 2]) << 7 |
-            UInt32(data[offset + 3])
     }
 
     func parseLyrics(_ text: String, source: Lyrics.LyricsSource) -> Lyrics {

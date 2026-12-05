@@ -335,6 +335,14 @@
 		B2A100000000000000001052 /* SyncUIDirectionContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000001051 /* SyncUIDirectionContent.swift */; };
 		B2A100000000000000001054 /* SyncPeerLibraryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000001053 /* SyncPeerLibraryModels.swift */; };
 		B2A1000000000000000000aa /* GRDB in Frameworks */ = {isa = PBXBuildFile; productRef = 23C312EB2E7806AB00342F7C /* GRDB */; };
+		FE8EEE34DFAA42A0A1C955E3 /* ID3v2ReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0DAFF57D689445998973FB3 /* ID3v2ReaderTests.swift */; };
+		B2A100000000000000002101 /* DSFMetadataLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002001 /* DSFMetadataLocator.swift */; };
+		B2A100000000000000002102 /* ID3ArtworkExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002002 /* ID3ArtworkExtractor.swift */; };
+		B2A100000000000000002103 /* ID3LyricsExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002003 /* ID3LyricsExtractor.swift */; };
+		B2A100000000000000002104 /* ID3TextFrameDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002004 /* ID3TextFrameDecoder.swift */; };
+		B2A100000000000000002105 /* ID3v2Frame.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002005 /* ID3v2Frame.swift */; };
+		B2A100000000000000002106 /* ID3v2Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002006 /* ID3v2Reader.swift */; };
+		B2A100000000000000002107 /* MacID3v2ReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A100000000000000002007 /* MacID3v2ReaderTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -725,6 +733,14 @@
 		B2A100000000000000001049 /* DatabaseModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DatabaseModels.swift"; path = "TingFi/Models/DatabaseModels.swift"; sourceTree = SOURCE_ROOT; };
 		B2A100000000000000001051 /* SyncUIDirectionContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SyncUIDirectionContent.swift"; path = "TingFi/Services/SyncUIDirectionContent.swift"; sourceTree = SOURCE_ROOT; };
 		B2A100000000000000001053 /* SyncPeerLibraryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SyncPeerLibraryModels.swift"; path = "TingFi/Sync/SyncPeerLibraryModels.swift"; sourceTree = SOURCE_ROOT; };
+		B0DAFF57D689445998973FB3 /* ID3v2ReaderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ID3v2ReaderTests.swift; sourceTree = "<group>"; };
+		B2A100000000000000002001 /* DSFMetadataLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DSFMetadataLocator.swift"; path = "TingFi/Services/ID3/DSFMetadataLocator.swift"; sourceTree = SOURCE_ROOT; };
+		B2A100000000000000002002 /* ID3ArtworkExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ID3ArtworkExtractor.swift"; path = "TingFi/Services/ID3/ID3ArtworkExtractor.swift"; sourceTree = SOURCE_ROOT; };
+		B2A100000000000000002003 /* ID3LyricsExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ID3LyricsExtractor.swift"; path = "TingFi/Services/ID3/ID3LyricsExtractor.swift"; sourceTree = SOURCE_ROOT; };
+		B2A100000000000000002004 /* ID3TextFrameDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ID3TextFrameDecoder.swift"; path = "TingFi/Services/ID3/ID3TextFrameDecoder.swift"; sourceTree = SOURCE_ROOT; };
+		B2A100000000000000002005 /* ID3v2Frame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ID3v2Frame.swift"; path = "TingFi/Services/ID3/ID3v2Frame.swift"; sourceTree = SOURCE_ROOT; };
+		B2A100000000000000002006 /* ID3v2Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ID3v2Reader.swift"; path = "TingFi/Services/ID3/ID3v2Reader.swift"; sourceTree = SOURCE_ROOT; };
+		B2A100000000000000002007 /* MacID3v2ReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MacID3v2ReaderTests.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1172,6 +1188,12 @@
 				"Services/AudioMetadataParser+DSD.swift",
 				"Services/AudioMetadataParser+FLAC.swift",
 				"Services/AudioMetadataParser+MP3WAV.swift",
+				"Services/ID3/DSFMetadataLocator.swift",
+				"Services/ID3/ID3ArtworkExtractor.swift",
+				"Services/ID3/ID3LyricsExtractor.swift",
+				"Services/ID3/ID3TextFrameDecoder.swift",
+				"Services/ID3/ID3v2Frame.swift",
+				"Services/ID3/ID3v2Reader.swift",
 				Services/BuiltinEQPresets.swift,
 				Services/CharacterMapResourceLoader.swift,
 				Services/CloudFileAvailability.swift,
@@ -1935,6 +1957,7 @@
 				8FD5F43C1FEA41678513101A /* SyncMemoryHardeningTests.swift */,
 				B7714C8C45C549EAA013E3D7 /* PlaybackTransportPlannerTests.swift */,
 				82DB96D09E66426A9A0B3248 /* PlayerEngineTransportTests.swift */,
+				B0DAFF57D689445998973FB3 /* ID3v2ReaderTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -1977,6 +2000,13 @@
 				B2A100000000000000001049 /* DatabaseModels.swift */,
 				B2A100000000000000001051 /* SyncUIDirectionContent.swift */,
 				B2A100000000000000001053 /* SyncPeerLibraryModels.swift */,
+				B2A100000000000000002001 /* DSFMetadataLocator.swift */,
+				B2A100000000000000002002 /* ID3ArtworkExtractor.swift */,
+				B2A100000000000000002003 /* ID3LyricsExtractor.swift */,
+				B2A100000000000000002004 /* ID3TextFrameDecoder.swift */,
+				B2A100000000000000002005 /* ID3v2Frame.swift */,
+				B2A100000000000000002006 /* ID3v2Reader.swift */,
+				B2A100000000000000002007 /* MacID3v2ReaderTests.swift */,
 			);
 			name = TingFiMacTests;
 			packageProductDependencies = (
@@ -2610,6 +2640,7 @@
 				0A0888E3EC64497CBF2D578A /* SyncMemoryHardeningTests.swift in Sources */,
 				DC80225169454DF3A3D3127C /* PlaybackTransportPlannerTests.swift in Sources */,
 				64BA8BAC636E4161B3BCAB6A /* PlayerEngineTransportTests.swift in Sources */,
+				FE8EEE34DFAA42A0A1C955E3 /* ID3v2ReaderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2658,6 +2689,13 @@
 				B2A100000000000000001050 /* DatabaseModels.swift in Sources */,
 				B2A100000000000000001052 /* SyncUIDirectionContent.swift in Sources */,
 				B2A100000000000000001054 /* SyncPeerLibraryModels.swift in Sources */,
+				B2A100000000000000002101 /* DSFMetadataLocator.swift in Sources */,
+				B2A100000000000000002102 /* ID3ArtworkExtractor.swift in Sources */,
+				B2A100000000000000002103 /* ID3LyricsExtractor.swift in Sources */,
+				B2A100000000000000002104 /* ID3TextFrameDecoder.swift in Sources */,
+				B2A100000000000000002105 /* ID3v2Frame.swift in Sources */,
+				B2A100000000000000002106 /* ID3v2Reader.swift in Sources */,
+				B2A100000000000000002107 /* MacID3v2ReaderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

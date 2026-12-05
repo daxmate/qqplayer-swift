@@ -109,10 +109,10 @@ extension AudioMetadataParser {
             throw AudioParseError.unsupportedFormat
         }
 
-        // Read DSF header (little-endian) with safe byte-by-byte reading
-        let chunkSize = readLittleEndianUInt64(from: data, offset: 4)
-        let totalFileSize = readLittleEndianUInt64(from: data, offset: 12)
-        let metadataPointer = readLittleEndianUInt64(from: data, offset: 20)
+        // Read DSF header (little-endian)；字节读取统一走 DSFMetadataLocator
+        let chunkSize = DSFMetadataLocator.readLittleEndianUInt64(data, at: 4)
+        let totalFileSize = DSFMetadataLocator.readLittleEndianUInt64(data, at: 12)
+        let metadataPointer = DSFMetadataLocator.metadataPointer(in: data) ?? 0
 
         AppLog.info(.general, "📊 DSF Header Analysis for \(url.lastPathComponent):"
             + "\n   Chunk Size: \(chunkSize)"
@@ -127,14 +127,14 @@ extension AudioMetadataParser {
         if data.count >= 52 &&
             data[28] == 0x66 && data[29] == 0x6D && data[30] == 0x74 && data[31] == 0x20 { // "fmt "
 
-            let fmtChunkSize = readLittleEndianUInt64(from: data, offset: 32)
+            let fmtChunkSize = DSFMetadataLocator.readLittleEndianUInt64(data, at: 32)
 
             if fmtChunkSize >= 52 {
-                let formatVersion = readLittleEndianUInt32(from: data, offset: 40)
-                let formatId = readLittleEndianUInt32(from: data, offset: 44)
-                let channelType = readLittleEndianUInt32(from: data, offset: 48)
-                let channelNum = readLittleEndianUInt32(from: data, offset: 52)
-                let sampleFrequency = readLittleEndianUInt32(from: data, offset: 56)
+                let formatVersion = DSFMetadataLocator.readLittleEndianUInt32(data, at: 40)
+                let formatId = DSFMetadataLocator.readLittleEndianUInt32(data, at: 44)
+                let channelType = DSFMetadataLocator.readLittleEndianUInt32(data, at: 48)
+                let channelNum = DSFMetadataLocator.readLittleEndianUInt32(data, at: 52)
+                let sampleFrequency = DSFMetadataLocator.readLittleEndianUInt32(data, at: 56)
 
                 sampleRate = Int(sampleFrequency)
                 channels = Int(channelNum)
@@ -157,26 +157,52 @@ extension AudioMetadataParser {
         var year: Int?
         var hasEmbeddedArt = false
 
-        if metadataPointer > 0 && metadataPointer < data.count {
-            let metadataOffset = Int(metadataPointer)
+        if let metadataOffset = DSFMetadataLocator.id3TagOffset(in: data) {
+            AppLog.info(.general, "🏷️ Found ID3v2 tag at offset \(metadataOffset)")
 
-            // Check for ID3v2 signature at metadata pointer
-            if data.count >= metadataOffset + 10 &&
-                data[metadataOffset] == 0x49 && data[metadataOffset + 1] == 0x44 && data[metadataOffset + 2] == 0x33 { // "ID3"
+            let id3Data = data.subdata(in: metadataOffset ..< data.count)
+            if let tag = ID3v2Reader.parse(id3Data) {
+                AppLog.info(.general, "🏷️ ID3v2.\(tag.majorVersion).\(tag.revision) tag, size: \(tag.bodySize) bytes, flags: 0x\(String(tag.flags, radix: 16))")
 
-                AppLog.info(.general, "🏷️ Found ID3v2 tag at offset \(metadataOffset)")
+                // 字段选择策略与旧实现逐字一致：同一帧多次出现时后者覆盖前者
+                for frame in tag.frames {
+                    switch frame.id {
+                    case "TIT2":
+                        title = ID3TextFrameDecoder.text(fromFramePayload: frame.payload)
+                    case "TPE1":
+                        artist = ID3TextFrameDecoder.text(fromFramePayload: frame.payload)
+                    case "TALB":
+                        album = ID3TextFrameDecoder.text(fromFramePayload: frame.payload)
+                    case "TPE2":
+                        albumArtist = ID3TextFrameDecoder.text(fromFramePayload: frame.payload)
+                    case "TRCK":
+                        if let trackString = ID3TextFrameDecoder.text(fromFramePayload: frame.payload) {
+                            trackNumber = Int(trackString.components(separatedBy: "/").first ?? "")
+                        }
+                    case "TPOS":
+                        if let discString = ID3TextFrameDecoder.text(fromFramePayload: frame.payload) {
+                            discNumber = Int(discString.components(separatedBy: "/").first ?? "")
+                        }
+                    case "TYER", "TDRC":
+                        if let yearString = ID3TextFrameDecoder.text(fromFramePayload: frame.payload) {
+                            year = Int(String(yearString.prefix(4)))
+                        }
+                    case "APIC":
+                        hasEmbeddedArt = true
+                        AppLog.info(.general, "🎨 Found embedded artwork in ID3v2 tag")
+                    default:
+                        break
+                    }
+                }
 
-                let id3Data = data.subdata(in: metadataOffset ..< data.count)
-                let parsedTags = parseID3v2Tags(from: id3Data)
-
-                title = parsedTags.title
-                artist = parsedTags.artist
-                album = parsedTags.album
-                albumArtist = parsedTags.albumArtist
-                trackNumber = parsedTags.trackNumber
-                discNumber = parsedTags.discNumber
-                year = parsedTags.year
-                hasEmbeddedArt = parsedTags.hasArtwork
+                AppLog.info(.general, "🎵 Parsed ID3v2 metadata:"
+                    + "\n   Title: \(title ?? "nil")"
+                    + "\n   Artist: \(artist ?? "nil")"
+                    + "\n   Album: \(album ?? "nil")"
+                    + "\n   Album Artist: \(albumArtist ?? "nil")"
+                    + "\n   Track: \(trackNumber?.description ?? "nil")"
+                    + "\n   Year: \(year?.description ?? "nil")"
+                    + "\n   Has Artwork: \(hasEmbeddedArt)")
             }
         }
 
@@ -192,155 +218,5 @@ extension AudioMetadataParser {
             sampleRate: sampleRate,
             channels: channels
         )
-    }
-
-    // Parse ID3v2 tags from binary data
-    private static func parseID3v2Tags(from data: Data) -> (title: String?, artist: String?, album: String?, albumArtist: String?, trackNumber: Int?, discNumber: Int?, year: Int?, hasArtwork: Bool) {
-        guard data.count >= 10 else { return (nil, nil, nil, nil, nil, nil, nil, false) }
-
-        // Read ID3v2 header
-        let majorVersion = data[3]
-        let revision = data[4]
-        let flags = data[5]
-
-        // Read size (synchsafe integer)
-        let tagSize = Int((UInt32(data[6]) << 21) | (UInt32(data[7]) << 14) | (UInt32(data[8]) << 7) | UInt32(data[9]))
-
-        AppLog.info(.general, "🏷️ ID3v2.\(majorVersion).\(revision) tag, size: \(tagSize) bytes, flags: 0x\(String(flags, radix: 16))")
-
-        var title: String?
-        var artist: String?
-        var album: String?
-        var albumArtist: String?
-        var trackNumber: Int?
-        var discNumber: Int?
-        var year: Int?
-        var hasArtwork = false
-
-        // Parse frames (starting from offset 10)
-        var offset = 10
-        let endOffset = min(data.count, 10 + tagSize)
-
-        while offset < endOffset - 10 {
-            // Read frame header (10 bytes for v2.3/v2.4)
-            let frameId = String(data: data.subdata(in: offset ..< offset + 4), encoding: .ascii) ?? ""
-
-            let frameSize: Int
-            if majorVersion >= 4 {
-                // ID3v2.4 uses synchsafe integers for frame size
-                frameSize = Int((UInt32(data[offset + 4]) << 21) | (UInt32(data[offset + 5]) << 14) | (UInt32(data[offset + 6]) << 7) | UInt32(data[offset + 7]))
-            } else {
-                // ID3v2.3 uses regular 32-bit big-endian integer
-                frameSize = Int((UInt32(data[offset + 4]) << 24) | (UInt32(data[offset + 5]) << 16) | (UInt32(data[offset + 6]) << 8) | UInt32(data[offset + 7]))
-            }
-
-            _ = (UInt16(data[offset + 8]) << 8) | UInt16(data[offset + 9])
-
-            // Move to frame data
-            offset += 10
-
-            guard frameSize > 0 && offset + frameSize <= endOffset else {
-                break
-            }
-
-            let frameData = data.subdata(in: offset ..< offset + frameSize)
-
-            // Parse frame based on ID
-            switch frameId {
-            case "TIT2": // Title
-                title = parseTextFrame(frameData)
-            case "TPE1": // Artist
-                artist = parseTextFrame(frameData)
-            case "TALB": // Album
-                album = parseTextFrame(frameData)
-            case "TPE2": // Album Artist
-                albumArtist = parseTextFrame(frameData)
-            case "TRCK": // Track number
-                if let trackString = parseTextFrame(frameData) {
-                    trackNumber = Int(trackString.components(separatedBy: "/").first ?? "")
-                }
-            case "TPOS": // Disc number
-                if let discString = parseTextFrame(frameData) {
-                    discNumber = Int(discString.components(separatedBy: "/").first ?? "")
-                }
-            case "TYER", "TDRC": // Year (TYER in v2.3, TDRC in v2.4)
-                if let yearString = parseTextFrame(frameData) {
-                    year = Int(String(yearString.prefix(4)))
-                }
-            case "APIC": // Attached picture
-                hasArtwork = true
-                AppLog.info(.general, "🎨 Found embedded artwork in ID3v2 tag")
-            default:
-                break
-            }
-
-            offset += frameSize
-        }
-
-        AppLog.info(.general, "🎵 Parsed ID3v2 metadata:"
-            + "\n   Title: \(title ?? "nil")"
-            + "\n   Artist: \(artist ?? "nil")"
-            + "\n   Album: \(album ?? "nil")"
-            + "\n   Album Artist: \(albumArtist ?? "nil")"
-            + "\n   Track: \(trackNumber?.description ?? "nil")"
-            + "\n   Year: \(year?.description ?? "nil")"
-            + "\n   Has Artwork: \(hasArtwork)")
-
-        return (title, artist, album, albumArtist, trackNumber, discNumber, year, hasArtwork)
-    }
-
-    // Parse text frame data handling different encodings
-    private static func parseTextFrame(_ data: Data) -> String? {
-        guard !data.isEmpty else { return nil }
-
-        let encoding = data[0]
-        let textData = data.subdata(in: 1 ..< data.count)
-
-        switch encoding {
-        case 0: // ISO-8859-1
-            return String(data: textData, encoding: .isoLatin1)?.trimmingCharacters(in: .controlCharacters.union(.whitespacesAndNewlines))
-        case 1: // UTF-16 with BOM
-            return String(data: textData, encoding: .utf16)?.trimmingCharacters(in: .controlCharacters.union(.whitespacesAndNewlines))
-        case 2: // UTF-16BE without BOM
-            return String(data: textData, encoding: .utf16BigEndian)?.trimmingCharacters(in: .controlCharacters.union(.whitespacesAndNewlines))
-        case 3: // UTF-8
-            return String(data: textData, encoding: .utf8)?.trimmingCharacters(in: .controlCharacters.union(.whitespacesAndNewlines))
-        default:
-            // Fallback to UTF-8
-            return String(data: textData, encoding: .utf8)?.trimmingCharacters(in: .controlCharacters.union(.whitespacesAndNewlines))
-        }
-    }
-
-    // Safe byte reading helpers for DSF format (little-endian)
-    private static func readLittleEndianUInt64(from data: Data, offset: Int) -> UInt64 {
-        guard offset >= 0 && offset + 8 <= data.count else {
-            AppLog.warn(.general, "⚠️ Invalid byte access: offset=\(offset), dataSize=\(data.count)")
-            return 0
-        }
-
-        let byte0 = UInt64(data[offset])
-        let byte1 = UInt64(data[offset + 1]) << 8
-        let byte2 = UInt64(data[offset + 2]) << 16
-        let byte3 = UInt64(data[offset + 3]) << 24
-        let byte4 = UInt64(data[offset + 4]) << 32
-        let byte5 = UInt64(data[offset + 5]) << 40
-        let byte6 = UInt64(data[offset + 6]) << 48
-        let byte7 = UInt64(data[offset + 7]) << 56
-
-        return byte0 | byte1 | byte2 | byte3 | byte4 | byte5 | byte6 | byte7
-    }
-
-    private static func readLittleEndianUInt32(from data: Data, offset: Int) -> UInt32 {
-        guard offset >= 0 && offset + 4 <= data.count else {
-            AppLog.warn(.general, "⚠️ Invalid byte access: offset=\(offset), dataSize=\(data.count)")
-            return 0
-        }
-
-        let byte0 = UInt32(data[offset])
-        let byte1 = UInt32(data[offset + 1]) << 8
-        let byte2 = UInt32(data[offset + 2]) << 16
-        let byte3 = UInt32(data[offset + 3]) << 24
-
-        return byte0 | byte1 | byte2 | byte3
     }
 }
