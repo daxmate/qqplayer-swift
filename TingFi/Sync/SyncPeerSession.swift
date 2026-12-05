@@ -80,6 +80,13 @@ final class SyncPeerSession: @unchecked Sendable {
     /// 发送端据此在**发第一个帧之前**决定要不要发探针（旧端会在曲库落 .part）。
     var peerProbeCapable: Bool { peerHelloValue?.probeCapable == true }
 
+    /// 诊断/测试：入站拼帧缓冲当前持有的字节数（会话关闭 / 帧解码失败后必须归零）。
+    var inboundBufferedBytes: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return frameDecoder.bufferedCount
+    }
+
     /// 链路事实（INV-37）：转发底层通道的实测值（取不到 = 全未知）。
     var linkFacts: SyncDiagLinkFacts { transport?.linkFacts ?? .unknown }
     var pendingPairRequest: PairRequest?
@@ -202,6 +209,14 @@ final class SyncPeerSession: @unchecked Sendable {
             flush(effects)
         }
         guard phaseValue != .closed, phaseValue != .idle else { return }
+        // 传输层单次交付不应超过一帧（生产 receive 上限 256KB）。超过 = 上游异常
+        // （错误的分块策略 / 别的传输实现），直接按协议错误终结：绝不让它进拼帧缓冲。
+        guard data.count <= SyncFrameDecoder.maxFrameSize else {
+            effects.append(contentsOf: closeEffectsLocked(
+                .protocolViolation("入站块过大：\(data.count) 字节")
+            ))
+            return
+        }
         let frames: [SyncFrame]
         let parseStartedAt = SyncTransferTiming.now()
         inboundDecryptMs = 0
@@ -382,6 +397,12 @@ final class SyncPeerSession: @unchecked Sendable {
         phaseValue = .closed
         closeReasonValue = reason
         cancelDeadlineLocked()
+        // 失败即释放（2026-12-05 sync-mem）：拼帧缓冲显式置空。
+        // 关闭后的会话不再可能收帧，却可能被分发链 / 连接池继续持有——不显式释放就会把
+        // 残缺帧的缓冲（最大一帧 16MB，1MB 分块下通常是若干块）一直挂住。
+        // 注意：peerHelloValue 等握手事实**不清**——关闭回调（SyncHostCenter）还要读对端
+        // Device ID 做台账/拆线判定，清了会改观测与接线行为。
+        frameDecoder.release()
         return extraEffects + [.notifyState(phaseValue), .close(reason)]
     }
 

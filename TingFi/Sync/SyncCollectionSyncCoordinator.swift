@@ -128,8 +128,11 @@ final class SyncCollectionSyncCoordinator: @unchecked Sendable {
     private var manifestResendItem: DispatchWorkItem?
     /// 本编排已重发清单请求的次数（诊断）。
     var manifestRequestAttempt = 0
-    /// 清单请求重发间隔（秒）：防丢帧/装配竞态，总超时不延长。
-    static let manifestResendInterval: TimeInterval = 3
+    /// 清单请求重发退避（2026-12-05 sync-mem）：固定 3s → 1/2/4/8/16/32s（±20% 抖动）。
+    /// 理由：失败/对端未装配时固定 3s 会在总超时窗口里连发 6 次（实测日志刷屏、
+    /// 给已失败的链路持续加压）；指数退避保留「晚到装配 ~1s 就能恢复」的能力，
+    /// 同时把窗口内的请求数压到 4 次以内。总超时（peerManifestTimeout）不变。
+    static let manifestResendBackoff = SyncRetryBackoff.standard
     /// 进入计划态（发出首个清单请求）的时刻：超时/重发日志据此报「已等待秒数」。
     private var planningStartedAt: Date?
     /// 本轮清单请求的关联 id（线上随载荷下发；两端日志对齐用）。
@@ -303,9 +306,10 @@ final class SyncCollectionSyncCoordinator: @unchecked Sendable {
         let rid = manifestRequestID
         lock.unlock()
         let waited = startedAt.map { Int(Date().timeIntervalSince($0).rounded()) } ?? Int(seconds)
+        // 结构化失败行（sync-mem）：dom=plan 标明失败域，attempts/waited 供退避效果对照。
         AppLog.warn(.sync, "⏱️ manifest 超时：rid=\(rid ?? "-") attempts=\(attempts)"
             + " collection=\(collection.kind.rawValue) ids=\(collection.ids.count)"
-            + " waited=\(waited)s limit=\(Int(seconds))s")
+            + " dom=plan waited=\(waited)s limit=\(Int(seconds))s")
     }
 
     /// 取消**尚未触发**的到点检查（S4：每次编排后不再留一个最多 `peerManifestTimeout`
@@ -324,10 +328,10 @@ final class SyncCollectionSyncCoordinator: @unchecked Sendable {
         resend?.cancel()
     }
 
-    /// 等清单期间每 `manifestResendInterval` 秒重发一次请求（幂等；总超时不变）。
+    /// 等清单期间按指数退避重发请求（1/2/4/8…s；幂等，总超时不变）。
     ///
     /// 背景：真机「绿点亮了、数据同步也成功，但上传清单等 20s 超时」——丢帧或对端 provider
-    /// 尚未装配时，单发一次就得等满 20s。重发让「晚到的装配」也能在 ~3s 内恢复，
+    /// 尚未装配时，单发一次就得等满 20s。重发让「晚到的装配」也能在 ~1s 内恢复，
     /// 且不改变用户可感知的最长等待（仍是 `peerManifestTimeout`）。
     private func schedulePeerManifestResend() {
         lock.lock()
@@ -336,12 +340,15 @@ final class SyncCollectionSyncCoordinator: @unchecked Sendable {
             return
         }
         manifestResendItem?.cancel()
+        // 下一次重发的序号（1-based）：第 1 次重发等 ~1s，之后按指数退避。
+        let nextAttempt = max(1, manifestRequestAttempt + 1)
+        let delay = Self.manifestResendBackoff.delay(afterAttempt: nextAttempt) ?? 0
         let item = DispatchWorkItem { [weak self] in
             self?.resendManifestIfStillWaiting()
         }
         manifestResendItem = item
         lock.unlock()
-        manifestResendQueue.asyncAfter(deadline: .now() + Self.manifestResendInterval, execute: item)
+        manifestResendQueue.asyncAfter(deadline: .now() + delay, execute: item)
     }
 
     /// 仍处于「等对端清单」→ 重发一次并续排下一轮；否则静默退出。

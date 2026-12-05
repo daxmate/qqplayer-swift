@@ -458,7 +458,8 @@ final class SyncFileReceiver: @unchecked Sendable {
             errorLine: error.map { "\($0)" },
             wireBytes: progress.wireBytes,
             concurrency: progress.concurrency,
-            slot: progress.slot
+            slot: progress.slot,
+            failureDomain: error?.domainToken
         )
     }
 

@@ -107,6 +107,8 @@ struct SyncTransferMetrics: Equatable, Sendable {
     var concurrency: Int?
     /// 本文件占用的并发槽位（0 起；串行时恒为 0）
     var slot: Int?
+    /// 失败域（成功为 nil；取值见 SyncFileTransferError.domainToken）
+    var failureDomain: String?
 
     /// 单行日志（键=值，便于 grep/切分；一行一个文件）。
     var logLine: String {
@@ -137,6 +139,7 @@ struct SyncTransferMetrics: Equatable, Sendable {
         if let last = lastChunkWaitMs { parts.append("ackWaitLast=\(last)ms") }
         if let concurrency { parts.append("conc=\(concurrency)") }
         if let slot { parts.append("slot=\(slot)") }
+        if let failureDomain { parts.append("dom=\(failureDomain)") }
         if let errorLine { parts.append("error=\(errorLine)") }
         return parts.joined(separator: " ")
     }
@@ -251,6 +254,22 @@ enum SyncFileTransferError: Error, Equatable, Sendable {
     case probeUnsupported(String)
     /// 协议违例（对端 protocolError / 本地检出），附 fileID + 原因
     case protocolError(String, String)
+
+    /// 失败域 token（结构化日志用；只增不改，便于跨版本聚合「卡在哪一层」）。
+    var domainToken: String {
+        switch self {
+        case .sessionNotReady, .sessionClosed: return "session"
+        case .fileUnavailable, .invalidArgument, .transferInProgress: return "local"
+        case .cancelled: return "cancel"
+        case .sendFailed: return "send"
+        case .ioError: return "io"
+        case .diskFull: return "disk"
+        case .checksumMismatch: return "checksum"
+        case .resumeMismatch: return "resume"
+        case .probeUnsupported: return "probe"
+        case .protocolError: return "protocol"
+        }
+    }
 }
 
 /// file_chunk 二进制载荷编解码（阶段 B，2026-11-06）。

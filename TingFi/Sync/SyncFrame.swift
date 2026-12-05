@@ -158,36 +158,115 @@ struct SyncFrame: Equatable, Sendable {
 }
 
 /// 流式拼帧解码器（Network 层把任意分块的字节喂进来，输出完整帧）。
+///
 /// 值类型：跨线程使用时由持有方保证串行（会话锁内调用）。
+///
+/// **内存纪律（2026-12-05 sync-mem）**：拼帧缓冲「先验帧头、再收帧体」——
+///  - 帧头（10B）到齐后立即校验 magic / length / type；长度超过 maxPayloadSize
+///    时在**追加任何帧体之前**就抛 payloadTooLarge（旧实现是「先 append 整块，
+///    再在 decode 里校验」，坏 length 会先吃掉一整个 receive 块）；
+///  - 帧体按**声明长度**截断着收：缓冲最多持有 10B 帧头 + 声明帧体（≤ 16MB），
+///    与对端实际灌多少字节无关（超出部分留给下一帧的头部解析）；
+///  - 任何协议错误都视为流已损坏 → release() 清空缓冲后再抛错（调用方终结连接，
+///    不允许坏流把残料挂在会话对象上）。
 struct SyncFrameDecoder {
+    /// 单帧线上最大字节数（帧头 + 最大 payload）。
+    static var maxFrameSize: Int { SyncFrame.headerLength + SyncFrame.maxPayloadSize }
+
     private var buffer = Data()
+    /// 已通过校验、正在等帧体的 payload 字节数（nil = 还没收齐帧头）。
+    private var expectedPayloadLength: Int?
 
     init() {}
 
     /// 追加一块字节，解出其中所有完整帧。残缺帧留在缓冲等下一块。
-    /// 帧头/长度校验失败（magic 错 / 超 16MB / type 非法）抛错——流的损坏
-    /// 不可恢复，由调用方终结连接。
+    /// 帧头/长度校验失败（magic 错 / 超 16MB / type 非法）抛错并**清空缓冲**——
+    /// 流的损坏不可恢复，由调用方终结连接。
     mutating func feed(_ chunk: Data) throws -> [SyncFrame] {
-        buffer.append(chunk)
-        var frames: [SyncFrame] = []
-        while true {
-            // 少于 10B：等待更多数据（也可能是永远残缺的短连接——由调用方超时兜底）
-            guard buffer.count >= SyncFrame.headerLength else { break }
-            // magic 校验放在整帧收齐前先做一次，尽早识别错流
-            guard buffer.prefix(4) == SyncFrame.magic else {
-                throw SyncFrameError.invalidMagic
-            }
-            do {
-                let result = try SyncFrame.decode(from: buffer)
-                frames.append(result.frame)
-                buffer.removeFirst(result.consumed)
-            } catch SyncFrameError.truncatedPayload {
-                break // 帧体未收全，等下一块
-            }
+        guard !chunk.isEmpty else { return [] }
+        do {
+            return try consume(chunk)
+        } catch {
+            release()
+            throw error
         }
-        return frames
     }
 
     /// 剩余缓冲字节数（诊断/测试用）。
     var bufferedCount: Int { buffer.count }
+
+    /// 释放拼帧缓冲（会话关闭 / 传输失败 / 协议错误时显式调用）。
+    /// 幂等；调用后 bufferedCount == 0，下一次 feed 从空缓冲重新开始。
+    mutating func release() {
+        buffer = Data()
+        expectedPayloadLength = nil
+    }
+
+    // MARK: - 内部
+
+    private mutating func consume(_ chunk: Data) throws -> [SyncFrame] {
+        var frames: [SyncFrame] = []
+        var index = chunk.startIndex
+        let end = chunk.endIndex
+        while index < end {
+            if let expected = expectedPayloadLength {
+                let received = buffer.count - SyncFrame.headerLength
+                let missing = expected - received
+                if missing > 0 {
+                    let take = min(missing, chunk.distance(from: index, to: end))
+                    let next = chunk.index(index, offsetBy: take)
+                    buffer.append(chunk[index ..< next])
+                    index = next
+                    if buffer.count - SyncFrame.headerLength < expected { break }
+                }
+                frames.append(try Self.finishFrameLocked(from: buffer, payloadLength: expected))
+                // 只持有一帧：解出即整块归还（keepingCapacity 复用容量但不再增长）。
+                buffer.removeAll(keepingCapacity: true)
+                expectedPayloadLength = nil
+                continue
+            }
+            // 帧头：先凑齐 10B，校验通过才允许继续收帧体。
+            let take = min(SyncFrame.headerLength - buffer.count, chunk.distance(from: index, to: end))
+            let next = chunk.index(index, offsetBy: take)
+            buffer.append(chunk[index ..< next])
+            index = next
+            if buffer.count < SyncFrame.headerLength { break }
+            expectedPayloadLength = try Self.validateHeaderLocked(buffer)
+        }
+        return frames
+    }
+
+    /// 帧头校验（10B 已在 buffer 里）：magic / length 上限 / type 合法。
+    /// 返回声明 payload 长度；任何一项不合法都抛错（调用方清缓冲 + 终结连接）。
+    private static func validateHeaderLocked(_ header: Data) throws -> Int {
+        guard header.prefix(4) == SyncFrame.magic else {
+            throw SyncFrameError.invalidMagic
+        }
+        let length = Int(
+            UInt32(header[header.startIndex + 4]) << 24
+                | UInt32(header[header.startIndex + 5]) << 16
+                | UInt32(header[header.startIndex + 6]) << 8
+                | UInt32(header[header.startIndex + 7])
+        )
+        guard length <= SyncFrame.maxPayloadSize else {
+            throw SyncFrameError.payloadTooLarge(length)
+        }
+        let typeValue = header[header.startIndex + 8]
+        guard SyncFrameType(rawValue: typeValue) != nil else {
+            throw SyncFrameError.invalidType(typeValue)
+        }
+        return length
+    }
+
+    /// 帧体已按声明长度收齐 → 组帧（buffer 恰好是 10B 帧头 + payload）。
+    private static func finishFrameLocked(from buffer: Data, payloadLength: Int) throws -> SyncFrame {
+        let typeValue = buffer[buffer.startIndex + 8]
+        guard let type = SyncFrameType(rawValue: typeValue) else {
+            throw SyncFrameError.invalidType(typeValue)
+        }
+        let flags = SyncFrameFlags(rawValue: buffer[buffer.startIndex + 9])
+        let payloadStart = buffer.startIndex + SyncFrame.headerLength
+        let payload = buffer.subdata(in: payloadStart ..< (payloadStart + payloadLength))
+        return SyncFrame(type: type, flags: flags, payload: payload)
+    }
 }

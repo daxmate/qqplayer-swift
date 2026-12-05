@@ -33,7 +33,8 @@ extension SyncFileSender {
             inFlightMax: current.inFlightMax,
             wireBytes: current.wireBytes,
             concurrency: metricConcurrency,
-            slot: metricSlot
+            slot: metricSlot,
+            failureDomain: error?.domainToken
         )
     }
 
