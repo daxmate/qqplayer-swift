@@ -7,6 +7,10 @@
 //
 //  - Pausing does NOT close the session; resuming keeps accumulating into the
 //    same `play_history` record.
+//  - Paused intervals are excluded from the duration, including the case where
+//    the track is switched away or playback is stopped while paused: a paused
+//    session settles without a final accumulate (otherwise "pause instant ->
+//    settle instant" idle time was credited to the previous song).
 //  - Only settling (track switch / stop / natural end) closes the session and
 //    stores the actually-listened duration via an UPDATE.
 //  - Duration uses WALL CLOCK (pause/resume segment deltas), not playback
@@ -33,15 +37,21 @@ final class PlayHistoryRecorder {
     private(set) var sessionStartWallTime: Date = .distantPast
     /// `play_history` row id of the open session; the settling UPDATE targets it.
     private(set) var activeRecordId: Int64?
+    /// 会话是否处于暂停态。暂停态下不再累计墙钟段落——包括「暂停期间切歌/停止」的
+    /// 结算路径（否则暂停时刻 → 结算时刻的整段空闲会被记到上一首）。
+    private(set) var isSessionPaused = false
 
     /// Upper bound for a single accumulated segment (seconds). Pure backstop
     /// against corrupt timestamps; a real segment is bounded by track length.
     private static let maxSegmentDurationSeconds: Double = 24 * 60 * 60
 
     private var database: DatabaseManager
+    /// Wall-clock source (test seam). Production always reads `Date()`.
+    private let now: () -> Date
 
     private init() {
         database = DatabaseManager.shared
+        now = { Date() }
     }
 
     /// Test seam: point the recorder at an injected (in-memory) database so
@@ -49,6 +59,14 @@ final class PlayHistoryRecorder {
     /// Production always uses the private init + shared singleton.
     init(database: DatabaseManager) {
         self.database = database
+        now = { Date() }
+    }
+
+    /// Test seam with a controllable clock: duration accounting is asserted
+    /// without sleeping on the real wall clock.
+    init(database: DatabaseManager, now: @escaping () -> Date) {
+        self.database = database
+        self.now = now
     }
 
     // MARK: - Instrumentation entry points (called by PlayerEngine)
@@ -63,7 +81,8 @@ final class PlayHistoryRecorder {
         guard let track, !track.stableId.isEmpty else { return }
         guard activeSessionTrackStableId != track.stableId else {
             // 同曲恢复：重置墙钟检查点（暂停间隔不计入时长）
-            sessionStartWallTime = Date()
+            sessionStartWallTime = now()
+            isSessionPaused = false
             LastFMScrobbleService.shared.playbackResumed()
             return
         }
@@ -83,7 +102,7 @@ final class PlayHistoryRecorder {
                 // 全被 guard 挡住，播放时长从未写入。2026-08-30 墙钟测试暴露）。
                 let entry = PlayHistoryEntry(
                     trackStableId: track.stableId,
-                    playedAt: Int64(Date().timeIntervalSince1970),
+                    playedAt: Int64(self.now().timeIntervalSince1970),
                     playDurationMs: 0
                 )
                 try entry.insert(db)
@@ -109,15 +128,22 @@ final class PlayHistoryRecorder {
 
         activeRecordId = insertedId
         activeSessionTrackStableId = track.stableId
-        sessionStartWallTime = Date()
+        sessionStartWallTime = now()
+        isSessionPaused = false
     }
 
     /// Playback paused. Accumulates the elapsed segment into the open record
     /// but keeps the session (track unchanged) so a later resume continues it.
+    ///
+    /// Order matters: accumulate happens while the session is still "playing"
+    /// (recording the segment before the pause instant), then the pause flag is
+    /// raised so a settle during the pause adds nothing. A repeated pause is a
+    /// no-op for the duration (accumulate is guarded by `isSessionPaused`).
     func playbackPaused(track: Track?, at playbackTime: Double) {
         guard let track else { return }
         guard activeSessionTrackStableId == track.stableId else { return }
         accumulateDuration(until: playbackTime)
+        isSessionPaused = true
         LastFMScrobbleService.shared.playbackPaused()
     }
 
@@ -137,13 +163,15 @@ final class PlayHistoryRecorder {
     // MARK: - Session accounting
 
     private func accumulateDuration(until playbackTime: Double) {
+        // 暂停态下不累计：暂停 → 切歌/停止的空闲时间不能记到上一首。
+        guard !isSessionPaused else { return }
         guard activeSessionTrackStableId != nil,
               let recordId = activeRecordId else {
             return
         }
         // 墙钟分段：真实收听时长，前向 seek 不虚增、回退不虚减。
         // playbackTime 仅保留在签名里（PlayerEngine 调用契约），不参与计算。
-        let elapsed = Date().timeIntervalSince(sessionStartWallTime)
+        let elapsed = now().timeIntervalSince(sessionStartWallTime)
         if AppLog.isEnabled(.debug, .general) { AppLog.debug(.general, "🔬 accumulate: recordId=\(String(describing: activeRecordId)) wall=\(sessionStartWallTime) elapsed=\(elapsed)") }
         // Only positive, finite segments: out-of-order events or corrupt
         // values must not pollute the duration.
@@ -164,12 +192,15 @@ final class PlayHistoryRecorder {
 
         // Advance the checkpoint so the next accumulate covers only the new
         // segment (pause at 30s, resume, pause at 60s -> 30s wall time, not 60s).
-        sessionStartWallTime = Date()
+        sessionStartWallTime = now()
     }
 
     private func settleSession(endingAt playbackTime: Double) {
         guard activeSessionTrackStableId != nil else { return }
-        accumulateDuration(until: playbackTime)
+        // 暂停态下不做最后一次累计：暂停 → 切歌/停止的空闲时间不计入。
+        if !isSessionPaused {
+            accumulateDuration(until: playbackTime)
+        }
         // S2 M4-1：会话落定 → outbox upsert 最终态（含累计时长）。用 recordId 回读
         // 行拿准确 play_duration_ms；失败只影响变更日志（已记的初始态仍可同步，
         // 时长以 LWW 大者胜收敛），不影响播放主流程。
@@ -199,5 +230,6 @@ final class PlayHistoryRecorder {
         activeSessionTrackStableId = nil
         sessionStartWallTime = .distantPast
         activeRecordId = nil
+        isSessionPaused = false
     }
 }

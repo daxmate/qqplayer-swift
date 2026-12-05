@@ -241,11 +241,20 @@ struct ListeningStatsView: View {
             Spacer(minLength: DesignTokens.space8)
 
             VStack(alignment: .trailing, spacing: DesignTokens.space2) {
-                Text("stats_plays_count".localized(with: item.playCount))
-                    .font(.subheadline.monospacedDigit())
-                Text(ListeningStatsFormat.shortDuration(item.listeningDurationMs))
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                // 主值跟随排序口径：按时长排序时时长是主值、次数是副值，反之亦然。
+                if model.ordering == .listeningTime {
+                    Text(ListeningStatsFormat.shortDuration(item.listeningDurationMs))
+                        .font(.subheadline.monospacedDigit())
+                    Text("stats_plays_count".localized(with: item.playCount))
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("stats_plays_count".localized(with: item.playCount))
+                        .font(.subheadline.monospacedDigit())
+                    Text(ListeningStatsFormat.shortDuration(item.listeningDurationMs))
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .padding(.vertical, DesignTokens.space8)

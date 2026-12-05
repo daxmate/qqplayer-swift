@@ -352,6 +352,7 @@
 		0493D973F7E0407BAF30ACBD /* EQSharedLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA3A4DD25FE405A8DBC410E /* EQSharedLogicTests.swift */; };
 		53A93F5541A4428EB564B1E0 /* MP3MetadataFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10A3FD1348A4C46A92FE706 /* MP3MetadataFixtures.swift */; };
 		304E76C3A7E741C89EACAC01 /* MP3MetadataParserCharacterizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0252A0362D844FDA8D18A64 /* MP3MetadataParserCharacterizationTests.swift */; };
+		58CEEC2643DD43C4A1355C07 /* PlayHistoryRecorderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B0D9F13B8284D61806D3711 /* PlayHistoryRecorderTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -759,6 +760,7 @@
 		AAA3A4DD25FE405A8DBC410E /* EQSharedLogicTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EQSharedLogicTests.swift; sourceTree = "<group>"; };
 		D10A3FD1348A4C46A92FE706 /* MP3MetadataFixtures.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MP3MetadataFixtures.swift; sourceTree = "<group>"; };
 		A0252A0362D844FDA8D18A64 /* MP3MetadataParserCharacterizationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MP3MetadataParserCharacterizationTests.swift; sourceTree = "<group>"; };
+		3B0D9F13B8284D61806D3711 /* PlayHistoryRecorderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlayHistoryRecorderTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1996,6 +1998,7 @@
 				AAA3A4DD25FE405A8DBC410E /* EQSharedLogicTests.swift */,
 				D10A3FD1348A4C46A92FE706 /* MP3MetadataFixtures.swift */,
 				A0252A0362D844FDA8D18A64 /* MP3MetadataParserCharacterizationTests.swift */,
+				3B0D9F13B8284D61806D3711 /* PlayHistoryRecorderTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2688,6 +2691,7 @@
 				0493D973F7E0407BAF30ACBD /* EQSharedLogicTests.swift in Sources */,
 				53A93F5541A4428EB564B1E0 /* MP3MetadataFixtures.swift in Sources */,
 				304E76C3A7E741C89EACAC01 /* MP3MetadataParserCharacterizationTests.swift in Sources */,
+				58CEEC2643DD43C4A1355C07 /* PlayHistoryRecorderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
