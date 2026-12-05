@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 已由 TingFiMacTests 覆盖（scripts/xcbuild.sh test -scheme TingFiMacTests），待用户批准后删除。
 # run-mac-column-width-tests.sh — 曲目列表列宽持久化的 swiftc 断言（无模拟器、无 DerivedData）
 #
 # 为什么存在：仓库没有 macOS 单测 target（TingFiTests 的 SDKROOT=iphoneos，
@@ -33,7 +34,7 @@ PROD_SOURCES=(
 )
 
 FIXTURE_SOURCES=(
-  "scripts/mac-column-width-harness/Stubs.swift"
+  "scripts/mac-column-width-harness/ColumnWidthStubs.swift"
   "scripts/mac-column-width-harness/main.swift"
 )
 

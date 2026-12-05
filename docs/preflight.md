@@ -86,3 +86,37 @@ full，`build/` 全新（DerivedData 全清，SPM checkout 走共享缓存）：
    换 worktree 第一次跑必然付出 ~150s 冷启动；`--refresh` 可强制重算。
 3. **别在脚本运行中编辑它**：bash 是边走边读的，中途改文件会让它重放后面的代码块
    （2026-11-13 实测：一次 full 因此跑了两次 macOS 编译）。
+
+## 五、macOS 单元测试（TingFiMacTests，2026-12-05 Q6）
+
+**是什么**：真正的 macOS 单元测试 bundle（product type = unit-test，**无 TEST_HOST**）。
+在 `xctest` 进程里跑纯逻辑 + AppKit 窗口结构断言；**不起模拟器、不截图、不做像素对比**。
+
+```bash
+# 本地：与 CI 完全同一条命令
+scripts/xcbuild.sh test -scheme TingFiMacTests -destination 'platform=macOS'
+```
+
+- 构建产物/警告同样走共享 SPM 缓存；DerivedData 默认 `<worktree>/build/DerivedData`
+  （可用 `QQPLAYER_DD=` 隔离，CI 用 `build/DerivedDataMacTests`）。
+- CI 位置：macos job 的 **Test (TingFiMacTests, macOS)**，失败即 job 红。
+- 编译警告零容忍：该步骤日志与 `Build TingFiMac` 的日志一起进
+  「Check zero warnings」，`TingFiMacTests/` 与 `scripts/mac-*` 的警告都算。
+
+**目标成员（测试 bundle 只编必要源码）**：
+`TingFi/Mac/MacWindowGlass|MacGlassBackdropSupport|MacWindowGlassChrome|MacWindowFrameAnchor|
+MacTrackColumnFit|MacTrackColumnResizer|MacTrackColumnWidthStore|MacViewMenuState|
+MacLegacyAppCleanup`、`TingFi/Services/MacIdleLastPlayed`、`TingFi/Models/DatabaseModels`（GRDB）、
+以及 `SyncUIDirectionContent`（方向/分页/搜索/错误归一）。夹具复用
+`scripts/mac-chrome-harness/ChromeFixture.swift` 与各 harness 的 Stubs（同一份，不复制）。
+`TingFiMacTests/MacTestStubs.swift` 只放 compile-only 形状（生产的 DB / 语言热切换入口不在本 target 编译）。
+
+**与 4 个 swiftc harness 的关系**：
+- `run-mac-window-chrome-tests.sh`（111 项）、`run-mac-column-width-tests.sh`（50 项）、
+  `run-mac-view-menu-tests.sh`（26 项）、`run-legacy-cleanup-tests.sh`（14 项）的断言
+  已迁移进 TingFiMacTests；**原脚本保留**作回归对照，删除须用户批准。
+- swiftc harness 仍覆盖「直编生产源码的最小编译面」；XCTest target 覆盖同一批断言并
+  追加 `MacIdleLastPlayed`（选择优先级 / 续播队列）与 `MacSyncContentModel` 的纯决策层
+  （方向→内容源、分页拼接、搜索闸门、对端错误归一 + 模型接线契约）。
+- 模型本体（`MacSyncContentModel` 的 ObservableObject 实例）需要宿主 App 的 IO 图，
+  不在本 target 内构造；实例级行为留给后续带宿主 App 的测试形态。

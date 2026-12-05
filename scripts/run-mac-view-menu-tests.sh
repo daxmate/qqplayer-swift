@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 已由 TingFiMacTests 覆盖（scripts/xcbuild.sh test -scheme TingFiMacTests），待用户批准后删除。
 # run-mac-view-menu-tests.sh — MacViewMenuState 的 swiftc 断言（无模拟器、无 DerivedData）
 #
 # 为什么存在：仓库没有 macOS 单测 target（TingFiTests 的 SDKROOT=iphoneos，

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 已由 TingFiMacTests 覆盖（scripts/xcbuild.sh test -scheme TingFiMacTests），待用户批准后删除。
 # run-mac-window-chrome-tests.sh — macOS 窗口 chrome / 工具栏玻璃的无模拟器断言 harness
 #
 # 为什么存在（2026-11-23 血例）：macOS 整窗玻璃连踩三个只能靠肉眼发现的回归——
@@ -8,7 +9,8 @@
 # 本脚本把这些变成自动断言，用户不必再当人肉回归测试机。
 #
 # 做法：用 swiftc **直编生产源码**（TingFi/Mac/MacWindowGlass.swift 与
-# MacWindowGlassChrome.swift，**不复制**实现） + scripts/mac-chrome-harness 的夹具，
+# MacWindowGlassChrome.swift，**不复制**实现） + scripts/mac-chrome-harness 的夹具
+# （ChromeFixture.swift 同时被 TingFiMacTests 编译，两条通道共用一份夹具），
 # 在真实 AppKit 窗口里真跑断言（侧栏可见 glass 数 / 侧栏内容 frame / split item behavior /
 # toolbar platter 数 / toggle isBordered / 4 按钮贴右 / 标题不被挤掉 / 10 轮翻转 / 冷启动）。
 #
@@ -54,6 +56,7 @@ PROD_SOURCES=(
 )
 FIXTURE_SOURCES=(
   "scripts/mac-chrome-harness/Stubs.swift"
+  "scripts/mac-chrome-harness/ChromeFixture.swift"
   "scripts/mac-chrome-harness/HarnessSupport.swift"
   "scripts/mac-chrome-harness/main.swift"
 )

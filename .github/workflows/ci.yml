@@ -466,6 +466,20 @@ jobs:
       - name: Run macOS legacy cleanup harness (path + prompt-once assertions)
         run: bash scripts/run-legacy-cleanup-tests.sh
 
+      # macOS 单元测试（TingFiMacTests · 2026-12-05 Q6）：真实 XCTest target，
+      # 逻辑测试 bundle（不宿主 App、不起模拟器、不截图）。4 组 swiftc harness 的断言
+      # 已迁移进这里；harness 仍保留作回归对照，删除须用户批准。
+      # 失败即 job 红（不使用 continue-on-error）。
+      - name: Test (TingFiMacTests, macOS)
+        env:
+          QQPLAYER_DD: ${{ github.workspace }}/build/DerivedDataMacTests
+        run: |
+          set -o pipefail
+          scripts/xcbuild.sh test \
+            -scheme TingFiMacTests \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-macos-tests.log
+
       - name: Build TingFiMac
         run: |
           set -o pipefail
@@ -489,13 +503,19 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          if [ ! -f /tmp/xcodebuild-macos.log ]; then
+          LOGS=""
+          for LOG in /tmp/xcodebuild-macos.log /tmp/xcodebuild-macos-tests.log; do
+            [ -f "$LOG" ] && LOGS="$LOGS $LOG"
+          done
+          if [ -z "$LOGS" ]; then
             echo "⚠️ 未产出构建日志（前置步骤未跑到编译）——本步骤跳过，构建失败本身已由前置步骤报红"
             exit 0
           fi
-          WARN="$(grep -E 'warning:' /tmp/xcodebuild-macos.log \
+          # 测试 target 的源码在 TingFiMacTests/ 与 scripts/mac-*（与 CLI harness 共用夹具），
+          # 这两处警告同样零容忍。
+          WARN="$(grep -hE 'warning:' $LOGS \
             | grep -v 'Metadata extraction skipped' \
-            | grep -E '/(TingFi|TingFiTests)/|\(in target' \
+            | grep -E '/(TingFi|TingFiMacTests)/|\(in target|scripts/mac-' \
             | sort -u || true)"
           if [ -n "$WARN" ]; then
             echo "❌ 检测到编译警告（零容忍纪律，须当场清零）："
