@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-04T09:39:03Z",
+  "updated_at": "2026-12-05T02:29:19Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -12194,9 +12194,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "050f0757e698dc42ceb441d65ac9dc77e2112200946c8c298d3ae3adf2d4ca49",
-      "size": 549431,
-      "normalized_sha256": "050f0757e698dc42ceb441d65ac9dc77e2112200946c8c298d3ae3adf2d4ca49"
+      "sha256": "3fdd99699ae5cd0177a746cd1ced6c95cc198aa393d6f8e6dda028e241e58f61",
+      "size": 550192,
+      "normalized_sha256": "3fdd99699ae5cd0177a746cd1ced6c95cc198aa393d6f8e6dda028e241e58f61"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12546,11 +12546,23 @@
       "size": 2043,
       "normalized_sha256": "dfa1cb4d841042bd8d88f20fa7fb0c2a7a9c5143ec48eed91976641a8ab9ec4f"
     },
+    "scripts/run-spm-state-heal-tests.sh": {
+      "role": "index",
+      "sha256": "6f62be0d4084cb71eb366be561174121f3c81522eeae594eb2d1262524dd5c86",
+      "size": 8357,
+      "normalized_sha256": "6f62be0d4084cb71eb366be561174121f3c81522eeae594eb2d1262524dd5c86"
+    },
     "scripts/siri-tests-guard.py": {
       "role": "index",
       "sha256": "7584cee4611ed1ddfad8847d9938ab0571873811037515c4913f87cf1fe970ba",
       "size": 6443,
       "normalized_sha256": "7584cee4611ed1ddfad8847d9938ab0571873811037515c4913f87cf1fe970ba"
+    },
+    "scripts/spm-state-heal.py": {
+      "role": "index",
+      "sha256": "67d568cf878eeef87909298b9088282558baf032e2807433e25db31e035b3ec1",
+      "size": 7286,
+      "normalized_sha256": "67d568cf878eeef87909298b9088282558baf032e2807433e25db31e035b3ec1"
     },
     "scripts/structural-budget-tool.swift": {
       "role": "index",
@@ -12596,9 +12608,9 @@
     },
     "scripts/xcbuild.sh": {
       "role": "index",
-      "sha256": "45885cc1090a14cc6437eb82004ef7ed9318ded8a27d878a48c3cef7b9ef2b39",
-      "size": 12846,
-      "normalized_sha256": "45885cc1090a14cc6437eb82004ef7ed9318ded8a27d878a48c3cef7b9ef2b39"
+      "sha256": "9339f9fbdd4e6d1ed2d4717a31dd02f4fa8640c44a27dfa10d8771ff92f975dd",
+      "size": 13553,
+      "normalized_sha256": "9339f9fbdd4e6d1ed2d4717a31dd02f4fa8640c44a27dfa10d8771ff92f975dd"
     }
   },
   "managed_scope": {
