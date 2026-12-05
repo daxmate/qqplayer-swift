@@ -1,4 +1,5 @@
 # 超长文件存量清单（单文件 > 600 行）—— 结构预算棘轮基线，只能减不能增
+# 扫描范围：TingFi / Share / SiriIntentsExtension / PlayerWidget
 #
 # 由 TingFiTests/StructuralBudgetContractTests.swift 守护（口径实现 StructuralBudgetRule.swift）：
 #   - 出现基线里没有的超长文件（新增未登记） → 红
@@ -8,5 +9,5 @@
 #
 # 重新生成（口径由 StructuralBudgetRule 唯一实现，禁止手抄）：
 #   scripts/check-structural-budget.sh emit
-
-# TOTAL: 0
+SiriIntentsExtension/IntentHandler.swift	893
+# TOTAL: 893

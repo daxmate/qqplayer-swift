@@ -182,7 +182,8 @@ xcrun devicectl device copy from --domain-type appDataContainer \
 
 - **规则口径**（`StructuralBudgetRule.printCalls`，权威）：先剥掉 `//` 之后的**行尾注释**，
   再只把处于**词边界**的 `print(` 计为调用（**标识符内出现的 `print(` 不算**，如 `fileFingerprint(`）；
-  扫描范围 `TingFi/**/*.swift`；不计 `NSLog(`。
+  扫描范围 `TingFi/`、`Share/`、`SiriIntentsExtension/`、`PlayerWidget/` 下的 `**/*.swift`
+  （2026-12-05 起扩到三个扩展目录，存量已钉进同一份基线）；不计 `NSLog(`。
   - **2026-09-21 修正**：旧口径是朴素子串匹配，把 `Services/LibraryIndexer.swift`(3) 与
     `Services/LibraryIndexer+Parsing.swift`(1) 的 `fileFingerprint(` 误计为「不可迁的 print」——
     后果是这 4 处永远清不掉、且这两个文件**无法登记进形状守卫**（一登记就红）。

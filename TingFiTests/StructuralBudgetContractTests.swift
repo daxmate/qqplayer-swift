@@ -96,6 +96,13 @@ struct StructuralBudgetContractTests {
         // 合成仓库：一个 700 行文件 + 一个带 print 的文件
         let root = URL(fileURLWithPath: NSTemporaryDirectory())
             .appendingPathComponent("StructuralBudgetSelfTest-\(UUID().uuidString)")
+        // 扫描范围含主 App + 三个扩展目录，合成仓库必须把每个目录都建出来（缺一个 = fail-closed 抛错）。
+        for directoryName in StructuralBudgetRule.scannedDirectories {
+            try FileManager.default.createDirectory(
+                at: root.appendingPathComponent(directoryName),
+                withIntermediateDirectories: true
+            )
+        }
         let services = root.appendingPathComponent("TingFi/Services")
         try FileManager.default.createDirectory(at: services, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }

@@ -75,8 +75,10 @@ struct StructuralBudgetBaseline: Equatable {
 
 /// 结构预算棘轮：口径 + 四条契约判定（纯逻辑，返回违规清单）。
 enum StructuralBudgetRule {
-    /// 扫描范围（相对仓库根）。
-    static let scannedDirectory = "TingFi"
+    /// 扫描范围（相对仓库根）：主 App + 三个扩展。扩展同样要守结构预算——
+    /// 2026-12-05 之前只扫 `TingFi`，`SiriIntentsExtension/IntentHandler.swift`（893 行）
+    /// 与扩展里的裸 `print(` 长期在口径外，棘轮对它们形同不存在。
+    static let scannedDirectories = ["TingFi", "Share", "SiriIntentsExtension", "PlayerWidget"]
     /// 超长文件阈值（行）。
     static let fileSizeThreshold = 600
     /// 唯一日志出口的相对路径：允许自身含 `print(`。AppLog 落地后把它的路径加进来。
@@ -146,22 +148,33 @@ enum StructuralBudgetRule {
 
     // MARK: - 扫描 / 检测
 
-    /// 仓库内 `TingFi/**/*.swift` 的相对路径（按路径排序）。
+    /// 仓库内 `scannedDirectories` 下所有 `*.swift` 的相对路径（按路径排序）。
     /// 注意：先解析符号链接再算相对路径——`FileManager` 枚举返回的是**已解析**路径，
     /// 若 root 本身带软链（macOS `/tmp`、`/var`→`/private/...`）直接用 root.path 做前缀
     /// 会拼出不存在的相对路径（本地 harness 实测踩到）。
+    /// 任一扫描目录缺失 = 抛错（fail-closed）：目录被改名/删除时静默跳过等于悄悄缩小口径。
     static func sourcePaths(repositoryRoot root: URL = repositoryRoot) throws -> [String] {
-        let directory = root.appendingPathComponent(scannedDirectory)
-        guard let enumerator = FileManager.default.enumerator(
-            at: directory,
-            includingPropertiesForKeys: [.isRegularFileKey]
-        ) else {
-            throw CocoaError(.fileReadNoSuchFile)
-        }
-        let prefix = root.resolvingSymlinksInPath().path + "/"
+        let resolvedRoot = root.resolvingSymlinksInPath()
+        let prefix = resolvedRoot.path + "/"
         var paths: [String] = []
-        for case let url as URL in enumerator where url.pathExtension == "swift" {
-            paths.append(url.resolvingSymlinksInPath().path.replacingOccurrences(of: prefix, with: ""))
+        for directoryName in scannedDirectories {
+            let directory = resolvedRoot.appendingPathComponent(directoryName)
+            // 先显式判存在：`FileManager.enumerator` 对不存在的目录**仍返回非 nil**
+            // 枚举器（实测），不先判就会静默得到 0 个文件 —— 口径悄悄缩成空集。
+            var isDirectory: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: directory.path, isDirectory: &isDirectory),
+                  isDirectory.boolValue else {
+                throw CocoaError(.fileReadNoSuchFile)
+            }
+            guard let enumerator = FileManager.default.enumerator(
+                at: directory,
+                includingPropertiesForKeys: [.isRegularFileKey]
+            ) else {
+                throw CocoaError(.fileReadNoSuchFile)
+            }
+            for case let url as URL in enumerator where url.pathExtension == "swift" {
+                paths.append(url.resolvingSymlinksInPath().path.replacingOccurrences(of: prefix, with: ""))
+            }
         }
         return paths.sorted()
     }

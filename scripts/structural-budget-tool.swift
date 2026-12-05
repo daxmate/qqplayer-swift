@@ -20,6 +20,7 @@ func emitSizeBaseline() throws {
     let size = try StructuralBudgetRule.detectedOversizedFiles()
     print("""
     # 超长文件存量清单（单文件 > \(StructuralBudgetRule.fileSizeThreshold) 行）—— 结构预算棘轮基线，只能减不能增
+    # 扫描范围：\(StructuralBudgetRule.scannedDirectories.joined(separator: " / "))
     #
     # 由 TingFiTests/StructuralBudgetContractTests.swift 守护（口径实现 StructuralBudgetRule.swift）：
     #   - 出现基线里没有的超长文件（新增未登记） → 红
@@ -39,6 +40,7 @@ func emitPrintBaseline() throws {
     let prints = try StructuralBudgetRule.detectedPrintCalls()
     print("""
     # 裸 `print(` 存量清单 —— 结构预算棘轮基线，只能减不能增
+    # 扫描范围：\(StructuralBudgetRule.scannedDirectories.joined(separator: " / "))
     #
     # 口径：剥掉 `//` 之后的行尾注释，再数**词边界**上的 `print(`（`fileFingerprint(` 这类标识符不算）；
     #       整行注释不计；字符串字面量里的 `print(` 仍会误计，已知且可接受。
@@ -122,9 +124,33 @@ func runSelfTest() throws {    check("行数：结尾换行不计额外行", Str
 
     let root = URL(fileURLWithPath: NSTemporaryDirectory())
         .appendingPathComponent("StructuralBudgetToolSelfTest-\(UUID().uuidString)")
+    // 扫描范围是多个目录（主 App + 扩展），合成仓库必须把每个目录都建出来。
+    for directoryName in StructuralBudgetRule.scannedDirectories {
+        try FileManager.default.createDirectory(
+            at: root.appendingPathComponent(directoryName),
+            withIntermediateDirectories: true
+        )
+    }
     let services = root.appendingPathComponent("TingFi/Services")
     try FileManager.default.createDirectory(at: services, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: root) }
+
+    // 缺任一扫描目录 → 抛错（fail-closed，避免目录改名后口径悄悄缩小）。
+    let partialRoot = URL(fileURLWithPath: NSTemporaryDirectory())
+        .appendingPathComponent("StructuralBudgetToolSelfTest-Partial-\(UUID().uuidString)")
+    try FileManager.default.createDirectory(
+        at: partialRoot.appendingPathComponent("TingFi"),
+        withIntermediateDirectories: true
+    )
+    defer { try? FileManager.default.removeItem(at: partialRoot) }
+    check(
+        "扫描范围：缺任一扫描目录 → 抛错",
+        (try? StructuralBudgetRule.sourcePaths(repositoryRoot: partialRoot)) == nil
+    )
+    check(
+        "扫描范围：四个目录都建好 → 不抛错",
+        (try? StructuralBudgetRule.sourcePaths(repositoryRoot: root)) != nil
+    )
 
     let bigPath = "TingFi/Services/Big.swift"
     try String(repeating: "let a = 1\n", count: 700)
