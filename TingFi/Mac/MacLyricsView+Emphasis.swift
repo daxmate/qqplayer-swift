@@ -55,8 +55,10 @@ struct LyricLineEmphasis: ViewModifier, Animatable {
     /// 跟唱模式恒 false（不受影响）。
     let reading: Bool
 
-    /// 关键：让 emphasis 可插值 → body 逐帧重算 → 字号连续变化
-    var animatableData: Double {
+    /// 关键：让 emphasis 可插值 → body 逐帧重算 → 字号连续变化。
+    /// Animatable 是 nonisolated 协议、ViewModifier 是主 actor 隔离的；显式 nonisolated
+    /// 才能让 witness 落在协议要求的那一侧（Swift 6 的 ConformanceIsolation 检查）。
+    nonisolated var animatableData: Double {
         get { emphasis }
         set { emphasis = newValue }
     }
@@ -183,7 +185,7 @@ struct LyricTranslationEmphasis: ViewModifier, Animatable {
     let reading: Bool
     var tier: Tier = .translation
 
-    var animatableData: Double {
+    nonisolated var animatableData: Double {
         get { emphasis }
         set { emphasis = newValue }
     }

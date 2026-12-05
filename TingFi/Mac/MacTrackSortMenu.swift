@@ -21,6 +21,10 @@
 import SwiftUI
 
 /// 共享规则 → Table 排序描述符（唯一翻译入口）。
+///
+/// ⚠️ Swift 6 下 SortDescriptor 的 keyPath 初始化要求 `KeyPath & Sendable`，而
+/// 本项目 SDK 里 KeyPath 不满足 Sendable —— 只有**字面量**能直接喂给该初始化器。
+/// 因此每个字段在这里写明两条 descriptor，不再把 KeyPath 当参数传来传去。
 enum MacTrackSortDescriptors {
     static func descriptors(for spec: TrackSortSpec) -> [SortDescriptor<MacTrackTableRow>] {
         let ascending = spec.direction == .ascending
@@ -28,38 +32,64 @@ enum MacTrackSortDescriptors {
         case .manualOrder:
             return []
         case .title:
-            return pair(\.titleIsKnown, \.sortTitle, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.titleIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.sortTitle, order: ascending ? .forward : .reverse)
+            )
         case .artist:
-            return pair(\.artistIsKnown, \.sortArtist, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.artistIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.sortArtist, order: ascending ? .forward : .reverse)
+            )
         case .album:
-            return pair(\.albumIsKnown, \.sortAlbum, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.albumIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.sortAlbum, order: ascending ? .forward : .reverse)
+            )
         case .duration:
-            return pair(\.durationIsKnown, \.durationMs, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.durationIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.durationMs, order: ascending ? .forward : .reverse)
+            )
         case .dateAdded:
-            return pair(\.dateAddedIsKnown, \.dateAdded, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.dateAddedIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.dateAdded, order: ascending ? .forward : .reverse)
+            )
         case .playCount:
-            return pair(\.playCountIsKnown, \.playCount, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.playCountIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.playCount, order: ascending ? .forward : .reverse)
+            )
         case .fileSize:
-            return pair(\.fileSizeIsKnown, \.fileSize, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.fileSizeIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.fileSize, order: ascending ? .forward : .reverse)
+            )
         case .year:
-            return pair(\.albumYearIsKnown, \.albumYear, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.albumYearIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.albumYear, order: ascending ? .forward : .reverse)
+            )
         case .format:
-            return pair(\.formatIsKnown, \.format, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.formatIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.format, order: ascending ? .forward : .reverse)
+            )
         case .sampleRate:
-            return pair(\.sampleRateIsKnown, \.sampleRate, ascending: ascending)
+            return pair(
+                SortDescriptor(\MacTrackTableRow.sampleRateIsKnown, order: .reverse),
+                SortDescriptor(\MacTrackTableRow.sampleRate, order: ascending ? .forward : .reverse)
+            )
         }
     }
 
     /// IsKnown 逆序（1 在前 = 未知排末尾）+ 字段键按方向排序。
-    private static func pair<Value: Comparable>(
-        _ known: KeyPath<MacTrackTableRow, Int>,
-        _ value: KeyPath<MacTrackTableRow, Value>,
-        ascending: Bool
+    private static func pair(
+        _ known: SortDescriptor<MacTrackTableRow>,
+        _ value: SortDescriptor<MacTrackTableRow>
     ) -> [SortDescriptor<MacTrackTableRow>] {
-        [
-            SortDescriptor(known, order: .reverse),
-            SortDescriptor(value, order: ascending ? .forward : .reverse),
-        ]
+        [known, value]
     }
 }
 
