@@ -31,6 +31,10 @@
 - 凭据原文、当事人与范围： [`docs/compliance/upstream-permission.md`](docs/compliance/upstream-permission.md)
 - 该附加许可**不改变**本仓库的整体 GPL-3.0 许可，也不免除源码公开义务
 
+## 第三方组件清单
+
+应用打包的第三方组件（SPM 依赖与源码内置库）及其许可标识见 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)。
+
 ## 第三方数据（非代码）
 
 简繁字形归一使用的映射表是 **OpenCC** 项目的数据文件（Apache-2.0，[BYVoid/OpenCC](https://github.com/BYVoid/OpenCC)），以 Swift 字面量形式内联在源码里，不是运行时依赖：

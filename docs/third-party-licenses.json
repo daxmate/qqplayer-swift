@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "description": "TingFi 第三方组件许可清单（机器可读的唯一事实源）。人工维护，供 scripts/check-third-party-licenses.py 校验并渲染 THIRD-PARTY-NOTICES.md。",
+  "components": [
+    {
+      "name": "AVFAudioExtensions",
+      "version": "0.5.1",
+      "license": "MIT",
+      "source": "https://github.com/sbooth/AVFAudioExtensions",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "CDUMB",
+      "version": "2.0.3",
+      "license": "NOASSERTION",
+      "source": "https://github.com/sbooth/CDUMB",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": true,
+      "notes": "DUMB 自定义许可（zlib 风格，非 SPDX 标准标识）"
+    },
+    {
+      "name": "CSpeex",
+      "version": "1.2.1",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/sbooth/CSpeex",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "CXXAudioRingBuffer",
+      "version": "0.1.1",
+      "license": "MIT",
+      "source": "https://github.com/sbooth/CXXAudioRingBuffer",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "CXXDispatchSemaphore",
+      "version": "0.4.1",
+      "license": "MIT",
+      "source": "https://github.com/sbooth/CXXDispatchSemaphore",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "CXXMonkeysAudio",
+      "version": "12.13.0",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/sbooth/CXXMonkeysAudio",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "CXXRingBuffer",
+      "version": "0.6.1",
+      "license": "MIT",
+      "source": "https://github.com/sbooth/CXXRingBuffer",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "CXXTagLib",
+      "version": "2.3.0",
+      "license": "MPL-1.1",
+      "source": "https://github.com/sbooth/CXXTagLib",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": true
+    },
+    {
+      "name": "CXXUnfairLock",
+      "version": "0.3.1",
+      "license": "MIT",
+      "source": "https://github.com/sbooth/CXXUnfairLock",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "flac-binary-xcframework",
+      "version": "0.2.0",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/sbooth/flac-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false,
+      "notes": "上游 FLAC（Xiph.Org），XCFramework 二进制分发"
+    },
+    {
+      "name": "GRDB.swift",
+      "version": "6.29.3",
+      "license": "MIT",
+      "source": "https://github.com/groue/GRDB.swift",
+      "scope": "spm",
+      "direct": true,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "lame-binary-xcframework",
+      "version": "0.1.2",
+      "license": "LGPL-2.0-or-later",
+      "source": "https://github.com/sbooth/lame-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": true,
+      "notes": "上游 LAME，XCFramework 二进制分发"
+    },
+    {
+      "name": "mpc-binary-xcframework",
+      "version": "0.1.2",
+      "license": "BSD-3-Clause AND LGPL-2.1-or-later",
+      "source": "https://github.com/sbooth/mpc-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE-BSD.txt",
+        "LICENSE-LGPL.txt"
+      ],
+      "requiresLegalReview": true,
+      "notes": "双许可：Musepack BSD-3-Clause + libmpcdec LGPL-2.1-or-later"
+    },
+    {
+      "name": "mpg123-binary-xcframework",
+      "version": "0.3.1",
+      "license": "LGPL-2.1-or-later",
+      "source": "https://github.com/sbooth/mpg123-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": true,
+      "notes": "上游 mpg123，XCFramework 二进制分发"
+    },
+    {
+      "name": "ogg-binary-xcframework",
+      "version": "0.1.3",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/sbooth/ogg-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false,
+      "notes": "上游 libogg（Xiph.Org），XCFramework 二进制分发"
+    },
+    {
+      "name": "opus-binary-xcframework",
+      "version": "0.3.0",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/sbooth/opus-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false,
+      "notes": "上游 libopus（Xiph.Org），XCFramework 二进制分发"
+    },
+    {
+      "name": "SFBAudioEngine",
+      "version": "0.13.0",
+      "license": "MIT",
+      "source": "https://github.com/sbooth/SFBAudioEngine",
+      "scope": "spm",
+      "direct": true,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false
+    },
+    {
+      "name": "sndfile-binary-xcframework",
+      "version": "0.1.2",
+      "license": "LGPL-2.1-or-later",
+      "source": "https://github.com/sbooth/sndfile-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": true,
+      "notes": "上游 libsndfile，XCFramework 二进制分发"
+    },
+    {
+      "name": "Sparkle",
+      "version": "2.10.1",
+      "license": "MIT",
+      "source": "https://github.com/sparkle-project/Sparkle",
+      "scope": "spm",
+      "direct": true,
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requiresLegalReview": false,
+      "notes": "LICENSE 内含 4 个内置组件的外部许可，见 vendored 条目"
+    },
+    {
+      "name": "tta-cpp-binary-xcframework",
+      "version": "0.1.2",
+      "license": "LGPL-3.0-or-later",
+      "source": "https://github.com/sbooth/tta-cpp-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": true,
+      "notes": "上游 TTA++（tta-cpp），XCFramework 二进制分发"
+    },
+    {
+      "name": "vorbis-binary-xcframework",
+      "version": "0.1.2",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/sbooth/vorbis-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false,
+      "notes": "上游 libvorbis（Xiph.Org），XCFramework 二进制分发"
+    },
+    {
+      "name": "wavpack-binary-xcframework",
+      "version": "0.2.0",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/sbooth/wavpack-binary-xcframework",
+      "scope": "spm",
+      "direct": false,
+      "licenseFiles": [
+        "LICENSE.txt"
+      ],
+      "requiresLegalReview": false,
+      "notes": "上游 WavPack，XCFramework 二进制分发"
+    },
+    {
+      "name": "loudness_ebur128",
+      "version": "unversioned",
+      "license": "Apache-2.0",
+      "source": "https://github.com/sbooth/SFBAudioEngine (vendored)",
+      "scope": "vendored",
+      "parent": "SFBAudioEngine",
+      "licenseFiles": [
+        "Sources/CSFBAudioEngine/Analysis/loudness_ebur128/LICENSE.txt"
+      ],
+      "requiresLegalReview": false,
+      "notes": "SFBAudioEngine 源码内置的响度（EBU R128）分析实现，随编译器编入"
+    },
+    {
+      "name": "utf8cpp",
+      "version": "unversioned",
+      "license": "Boost-1.0",
+      "source": "https://github.com/sbooth/CXXTagLib (vendored)",
+      "scope": "vendored",
+      "parent": "CXXTagLib",
+      "licenseFiles": [
+        "Sources/taglib/utfcpp/LICENSE"
+      ],
+      "requiresLegalReview": false,
+      "notes": "taglib 源码内置的 UTF-8 转换库"
+    },
+    {
+      "name": "bsdiff",
+      "version": "unversioned",
+      "license": "BSD-2-Clause",
+      "source": "https://github.com/sparkle-project/Sparkle (vendored)",
+      "scope": "vendored",
+      "parent": "Sparkle",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requiresLegalReview": false,
+      "notes": "Sparkle 内置 bspatch.c / bsdiff.c（bsdiff 4.3，Colin Percival）"
+    },
+    {
+      "name": "sais-lite",
+      "version": "unversioned",
+      "license": "MIT",
+      "source": "https://github.com/sparkle-project/Sparkle (vendored)",
+      "scope": "vendored",
+      "parent": "Sparkle",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requiresLegalReview": false,
+      "notes": "Sparkle 内置 sais.c / sais.h（Yuta Mori）"
+    },
+    {
+      "name": "ed25519",
+      "version": "unversioned",
+      "license": "Zlib",
+      "source": "https://github.com/sparkle-project/Sparkle (vendored)",
+      "scope": "vendored",
+      "parent": "Sparkle",
+      "licenseFiles": [
+        "Vendor/ed25519-sparkle/license.txt"
+      ],
+      "requiresLegalReview": false,
+      "notes": "Sparkle 内置 orlp/ed25519 可移植实现（有改动，见 Vendor/ed25519-sparkle/alterations.txt）"
+    },
+    {
+      "name": "SUSignatureVerifier",
+      "version": "unversioned",
+      "license": "BSD-2-Clause",
+      "source": "https://github.com/sparkle-project/Sparkle (vendored)",
+      "scope": "vendored",
+      "parent": "Sparkle",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "requiresLegalReview": false,
+      "notes": "Sparkle 内置 SUSignatureVerifier.m（Mark Hamlin）"
+    }
+  ]
+}

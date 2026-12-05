@@ -119,6 +119,12 @@ jobs:
         if: steps.checkout.outcome == 'failure'
         uses: actions/checkout@v7
 
+      # 第三方许可清单漂移检查（秒级，不构建、不联网）：
+      # docs/third-party-licenses.json ↔ Package.resolved 双向一致，
+      # THIRD-PARTY-NOTICES.md 必须等于 JSON 的渲染结果（禁止手写漂移）。
+      - name: Third-party licenses (drift)
+        run: python3 scripts/check-third-party-licenses.py
+
       # lint 工具锁版本（2026-09-12）：`brew install` 不锁版本，swiftlint/swiftformat
       # 规则集随上游最新版漂移，会在无关提交上突然连红。改为固定发布的 release 资产，
       # 并**自校验版本号**——资产布局或版本不符一律当场失败，绝不静默退回别的版本。
