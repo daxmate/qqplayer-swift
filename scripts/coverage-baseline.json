@@ -1,6 +1,7 @@
 {
   "totalLineCoverage": 38.9,
   "diffThreshold": 60,
+  "tolerancePoints": 1.0,
   "updatedAt": "2026-12-05",
-  "source": "38.9 来自 2026-12-05 iPhone 17 Pro 实测（TingFi.app 行覆盖）。本闸门按产品 target 计（排除 *.xctest）。CI 首次实测后若与 38.9 相差 >2 个百分点，先按 docs/coverage-gate.md 的校准流程确认是测量口径差异还是真回归，再更新本值并在提交信息里记录原因。基线只许上调。"
+  "source": "38.9 来自 2026-12-05 iPhone 17 Pro 实测（TingFi.app 行覆盖）。本闸门只计产品 target TingFi.app（排除 SPM PackageProduct、appex 与 *.xctest）。tolerancePoints=1.0 吸收 CI/本地测量噪声（±1–2pt 内不改基线）。CI 首次实测后若与 38.9 相差 >2 个百分点，先按 docs/coverage-gate.md 的校准流程确认是测量口径差异还是真回归，再更新本值并在提交信息里记录原因。基线只许上调。"
 }

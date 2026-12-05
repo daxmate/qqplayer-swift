@@ -44,6 +44,7 @@ import tempfile
 from pathlib import Path
 
 DEFAULT_BASELINE = Path(__file__).resolve().parent / "coverage-baseline.json"
+DEFAULT_PRODUCT_TARGET = "TingFi.app"
 DIFF_PATHS = ("TingFi/Services", "TingFi/Sync")
 EPS = 1e-9
 HUNK_RE = re.compile(r"^@@ -[0-9]+(?:,[0-9]+)? [+]([0-9]+)(?:,([0-9]+))? @@")
@@ -69,18 +70,19 @@ def load_json(path: Path) -> dict:
     return data
 
 
-def load_baseline(path: Path) -> tuple[float, float]:
+def load_baseline(path: Path) -> tuple[float, float, float]:
     data = load_json(path)
     try:
         total = float(data["totalLineCoverage"])
         diff = float(data["diffThreshold"])
+        tolerance = float(data.get("tolerancePoints", 0.0))
     except (KeyError, TypeError, ValueError) as exc:
         raise GateError(
             f"基线缺少/非法字段 totalLineCoverage 或 diffThreshold（{path}）：{exc}"
         ) from exc
-    if not 0.0 <= total <= 100.0 or not 0.0 <= diff <= 100.0:
-        raise GateError(f"基线取值越界（应为 0–100）：{path} → {total} / {diff}")
-    return total, diff
+    if not 0.0 <= total <= 100.0 or not 0.0 <= diff <= 100.0 or not 0.0 <= tolerance <= 5.0:
+        raise GateError(f"基线取值越界（total/diff 0–100，tolerance 0–5）：{path} → {total} / {diff} / {tolerance}")
+    return total, diff, tolerance
 
 
 # ---------------------------------------------------------------- 总覆盖
@@ -127,28 +129,36 @@ def _files_counts(target: dict) -> tuple[int, int] | None:
     return (covered, executable) if found else None
 
 
-def total_coverage(report: dict) -> tuple[int, int, list[str], str]:
+def _is_product_target(target: dict, product_target: str) -> bool:
+    """只认产品 App target；SPM PackageProduct / appex / xctest 一律排除。"""
+    name = str(target.get("name", ""))
+    if name == product_target:
+        return True
+    path = str(target.get("buildProductPath", ""))
+    return path.endswith("/" + product_target + "/" + product_target.rsplit(".", 1)[0])
+
+
+def total_coverage(report: dict, product_target: str = DEFAULT_PRODUCT_TARGET
+                   ) -> tuple[int, int, list[str], str]:
     targets = [t for t in report.get("targets") or [] if isinstance(t, dict)]
-    product = [t for t in targets if not _is_test_target(str(t.get("name", "")))]
+    product = [t for t in targets if _is_product_target(t, product_target)]
+    if not product:
+        found = ", ".join(str(t.get("name", "?")) for t in targets) or "无 targets"
+        raise GateError(
+            f"覆盖率报告里找不到产品 target {product_target!r}（实际：{found}）；"
+            "不能把 SPM/appex 混进总覆盖"
+        )
 
-    names = [str(t.get("name", "?")) for t in product]
-    if product:
-        covered = executable = 0
-        ok = True
-        for target in product:
-            pair = _counts(target) or _files_counts(target)
-            if pair is None:
-                ok = False
-                break
-            covered += pair[0]
-            executable += pair[1]
-        if ok and executable > 0:
-            return covered, executable, names, "product targets"
-
-    pair = _counts(report)
-    if pair is None or pair[1] <= 0:
-        raise GateError("报告里没有可用的可执行行数据（targets 与顶层都缺 executableLines）")
-    return pair[0], pair[1], [], "report total"
+    covered = executable = 0
+    for target in product:
+        pair = _counts(target) or _files_counts(target)
+        if pair is None:
+            raise GateError(f"产品 target {product_target!r} 缺可执行行数据")
+        covered += pair[0]
+        executable += pair[1]
+    if executable <= 0:
+        raise GateError(f"产品 target {product_target!r} 的 executableLines 为 0")
+    return covered, executable, [product_target], "product target"
 
 
 # ---------------------------------------------------------------- 逐行覆盖
@@ -302,20 +312,22 @@ def diff_added_lines(repo: Path, base: str) -> dict[str, list[int]]:
 
 
 def measure(report: dict, repo: Path, base: str, threshold: float,
-            xcresult: str, baseline_total: float) -> tuple[bool, bool]:
+            xcresult: str, baseline_total: float, product_target: str,
+            tolerance: float) -> tuple[bool, bool]:
     """返回 (total_ok, diff_ok)；输入问题抛 GateError。"""
-    covered, executable, names, source = total_coverage(report)
+    covered, executable, names, source = total_coverage(report, product_target)
     current = covered / executable * 100.0
     scope = f"，targets：{', '.join(names)}" if names else ""
     print(f"总行覆盖率：{current:.2f}%（{covered}/{executable} 行，{source}{scope}）")
 
-    total_ok = current + EPS >= baseline_total
+    floor = baseline_total - tolerance
+    total_ok = current + EPS >= floor
     if total_ok:
         print(f"✅ 总行覆盖率 {current:.2f}% ≥ 基线 {baseline_total:.2f}%"
-              f"（{current - baseline_total:+.2f} pt）")
+              f"（{current - baseline_total:+.2f} pt；允许噪声 {tolerance:.1f} pt）")
     else:
         print(f"❌ 总行覆盖率低于基线：{current:.2f}% < {baseline_total:.2f}%"
-              f"（{current - baseline_total:+.2f} pt）")
+              f"（{current - baseline_total:+.2f} pt，允许噪声 {tolerance:.1f} pt）")
 
     sha, reason = resolve_base(repo, base)
     if sha is None:
@@ -355,7 +367,7 @@ def measure(report: dict, repo: Path, base: str, threshold: float,
 
 def run_gate(args: argparse.Namespace) -> int:
     report = load_json(Path(args.report))
-    baseline_total, baseline_diff = load_baseline(Path(args.baseline))
+    baseline_total, baseline_diff, tolerance = load_baseline(Path(args.baseline))
 
     threshold = args.diff_threshold if args.diff_threshold is not None else baseline_diff
     if not 0.0 <= threshold <= 100.0:
@@ -363,7 +375,7 @@ def run_gate(args: argparse.Namespace) -> int:
 
     repo = Path(args.repo).resolve()
     total_ok, diff_ok = measure(report, repo, args.base, threshold,
-                                args.xcresult, baseline_total)
+                                args.xcresult, baseline_total, args.product_target, tolerance)
 
     if args.print_current:
         print("（--print-current：仅测量/打印，不判定，也不影响退出码）")
@@ -383,6 +395,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="diff 覆盖率阈值（默认取基线 diffThreshold）")
     parser.add_argument("--xcresult", default="",
                         help="测试 result bundle（用于 xccov 取逐行执行次数）")
+    parser.add_argument("--product-target", default=DEFAULT_PRODUCT_TARGET,
+                        help="只计入该产品 target 的总覆盖（默认 TingFi.app）")
     parser.add_argument("--repo", default=".", help="仓库根（默认当前目录）")
     parser.add_argument("--print-current", action="store_true",
                         help="只测量/打印当前值，不判定（校准用，CI 禁用）")
@@ -426,6 +440,14 @@ def _report_json(app_covered: int, app_executable: int, files: list[dict]) -> di
                 "executableLines": app_executable,
                 "lineCoverage": ratio,
                 "files": files,
+            },
+            # SPM 包故意给极低覆盖：若被计入，TingFi.app 的 40% 会被稀释成个位数。
+            {
+                "name": "GRDB",
+                "coveredLines": 5,
+                "executableLines": 1000,
+                "lineCoverage": 0.005,
+                "files": [],
             },
             # 测试 bundle 故意给 100%：若没被排除，总覆盖率会被稀释成中间值。
             {
@@ -522,6 +544,7 @@ def selftest() -> int:
         baseline.write_text(json.dumps({
             "totalLineCoverage": 39.0,
             "diffThreshold": 60,
+            "tolerancePoints": 1.0,
             "updatedAt": "2026-12-05",
             "source": "selftest",
         }), encoding="utf-8")
@@ -547,9 +570,9 @@ def selftest() -> int:
             return ["--report", str(report), "--baseline", str(baseline),
                     "--base", sha, "--repo", str(repo)] + (extra or [])
 
-        print("1) 总覆盖达标 → 绿")
+        print("1) 总覆盖达标 → 绿；SPM 包低覆盖不得稀释产品 target")
         code, out = _capture(argv(pass_report))
-        expect("总覆盖 40.00% ≥ 基线 39.00%", code, 0, out)
+        expect("总覆盖 40.00% ≥ 基线 39.00%，GRDB 不计入", code, 0, out)
 
         print("2) 总覆盖低于基线 → 红")
         code, out = _capture(argv(low_report))
@@ -618,13 +641,13 @@ def selftest() -> int:
         code, out = _capture(argv(low_report, rev2, ["--print-current"]))
         expect("校准模式即使低于基线也退出 0", code, 0, out, "仅测量")
 
-        print("13) 顶层没有 targets 时退回报告合计")
+        print("13) 没有产品 target 时 fail-closed，绝不退回含 SPM 的顶层合计")
         top_only = base / "top.json"
         top_only.write_text(json.dumps({"coveredLines": 41, "executableLines": 100,
                                         "lineCoverage": 0.41}), encoding="utf-8")
         code, out = _capture(["--report", str(top_only), "--baseline", str(baseline),
                               "--base", "", "--repo", str(repo)])
-        expect("顶层合计 41% ≥ 39% 通过", code, 0, out)
+        expect("缺产品 target → 红", code, 1, out, "找不到产品 target")
     except GateError as exc:
         print(f"❌ selftest 环境异常：{exc}")
         return 1

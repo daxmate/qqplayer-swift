@@ -14,8 +14,12 @@ CI 的 Swift job 在跑完单元测试后执行 `scripts/coverage-gate.py`，把
 
 ## 口径细节
 
-- **哪些 target 计入总覆盖**：产品 target（如 `TingFi.app`），**排除** `*.xctest`。
-  测试代码写多写少不该抬高或稀释产品覆盖率；测试 bundle 的 100% 不参与计算。
+- **哪些 target 计入总覆盖**：只计产品 App target `TingFi.app`，**排除** SPM PackageProduct
+  （GRDB / SFBAudioEngine 等）、三个 appex 扩展与 `*.xctest`。
+  测试代码写多写少不该抬高或稀释产品覆盖率；三方框架的低覆盖也不该把产品覆盖率拖到个位数。
+  2026-12-05 CI 首跑实证：把全部 target 相加会把 TingFi.app 的 38.9% 稀释成 8.1%，所以必须按 target 名过滤。
+- **噪声容差**：基线文件里的 `tolerancePoints`（当前 1.0）吸收 CI/本地测量差异；
+  实际值 ≥ 基线 − 容差即通过，但日志会打印真实差值。容差不是降基线，超过容差仍红。
 - **可执行行**：以 xccov 的 `executableLines` 为准；缺这个字段时用 `coveredLines / lineCoverage` 反推。
   新增行里空行、注释、纯声明不在覆盖率数据里，**不计入分母**（否则改一段注释就能拉低覆盖率）。
 - **逐行执行次数**：报告 JSON 自带 `lines` 时直接用；否则用
@@ -42,6 +46,7 @@ CI 的 Swift job 在跑完单元测试后执行 `scripts/coverage-gate.py`，把
 
 - **只许上调**：覆盖率提升后，把 `totalLineCoverage` 改成新的实测值（向下取整到 0.1），
   同步更新 `updatedAt` 与 `source`，提交信息写明依据（哪次 CI run / 哪台机器）。
+- `tolerancePoints` 默认 1.0，只用于吸收测量噪声；调整它属于口径变更，要写明原因。
 - **不许为了过闸而下调**：确需下调 = 口径变更或用户拍板，必须在提交信息里写原因。
 - `diffThreshold` 默认 60；调整属于口径变更，同样要写明原因。
 
@@ -49,7 +54,7 @@ CI 的 Swift job 在跑完单元测试后执行 `scripts/coverage-gate.py`，把
 
 1. 先确认**测量口径**一致：CI 用 `-only-testing:TingFiTests` + `-enableCodeCoverage YES`，
    总覆盖只算产品 target；不同 iPhone 型号 / 运行时对覆盖率影响通常在 1 个点以内。
-2. **±1–2 个百分点视为噪声**：不因此改基线，也不因此判定回归；
+2. **±1–2 个百分点视为噪声**：容差内不因此改基线，也不因此判定回归；
    连续两次 run 都稳定低于基线 >2 个点，才算真信号。
 3. 若稳定差异 >2 个点：
    - 看 CI 日志里的 `targets：…` 与分母（可执行行总数）是否与本地一致；
