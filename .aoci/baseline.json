@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T07:45:42Z",
+  "updated_at": "2026-12-05T07:53:34Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -17,9 +17,9 @@
     },
     ".github/workflows/ci.yml": {
       "role": "index",
-      "sha256": "6eb9df685dde0b2dbec4e1a2fbf4ce1b2a3373493f3a2ebe83e26dd2e77caff7",
-      "size": 40578,
-      "normalized_sha256": "6eb9df685dde0b2dbec4e1a2fbf4ce1b2a3373493f3a2ebe83e26dd2e77caff7"
+      "sha256": "bcb220e5bde20e06f8a27903ccf03298914c75a4cdb610c3b712d0c8058bf513",
+      "size": 41592,
+      "normalized_sha256": "bcb220e5bde20e06f8a27903ccf03298914c75a4cdb610c3b712d0c8058bf513"
     },
     ".gitignore": {
       "role": "index",
@@ -5984,9 +5984,9 @@
     },
     "TingFi.xcodeproj/project.pbxproj": {
       "role": "index",
-      "sha256": "9588d1922339950a44758c76a79d6149d5ede2d563f659e1ef541f9b3800a1e7",
-      "size": 227959,
-      "normalized_sha256": "9588d1922339950a44758c76a79d6149d5ede2d563f659e1ef541f9b3800a1e7"
+      "sha256": "e9175b562ade02edab1ff1ee19277b2066bea5b0a2b4d812115babca53f112d0",
+      "size": 246059,
+      "normalized_sha256": "e9175b562ade02edab1ff1ee19277b2066bea5b0a2b4d812115babca53f112d0"
     },
     "TingFi.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
       "role": "index",
@@ -6023,6 +6023,12 @@
       "sha256": "2db86a75a27f10f2d6b434a5dea7e0e03c44c4702cf076641f1339bfb9bf708b",
       "size": 2881,
       "normalized_sha256": "2db86a75a27f10f2d6b434a5dea7e0e03c44c4702cf076641f1339bfb9bf708b"
+    },
+    "TingFi.xcodeproj/xcshareddata/xcschemes/TingFiMacTests.xcscheme": {
+      "role": "index",
+      "sha256": "0bb58de7781519aebd1b44b1e92710c87fb3772bd6bde0df64138e6d43d778f7",
+      "size": 2496,
+      "normalized_sha256": "0bb58de7781519aebd1b44b1e92710c87fb3772bd6bde0df64138e6d43d778f7"
     },
     "TingFi.xcodeproj/xcshareddata/xcschemes/TingFiSiri.xcscheme": {
       "role": "index",
@@ -10524,6 +10530,72 @@
       "size": 352,
       "normalized_sha256": "50e9516f7d74265f57e48f8197950b86c0156c8d391945519c497b1885131ca4"
     },
+    "TingFiMacTests/MacGlassBackdropTests.swift": {
+      "role": "index",
+      "sha256": "ea2e6b1210e6289c3071134f4e137dcb5eb829b4f25214661e55da8998eb2ae1",
+      "size": 11770,
+      "normalized_sha256": "ea2e6b1210e6289c3071134f4e137dcb5eb829b4f25214661e55da8998eb2ae1"
+    },
+    "TingFiMacTests/MacGlassScrollerStyleTests.swift": {
+      "role": "index",
+      "sha256": "3db3cc857b6113390e6b7d7b03591f63bfe7329c52ffafff571ab7f40c446e04",
+      "size": 9024,
+      "normalized_sha256": "3db3cc857b6113390e6b7d7b03591f63bfe7329c52ffafff571ab7f40c446e04"
+    },
+    "TingFiMacTests/MacIdleLastPlayedTests.swift": {
+      "role": "index",
+      "sha256": "48e3d5462947c52a10ecaee1346195f8f374a7156ce1b8ae378a35060e5fdaf6",
+      "size": 5087,
+      "normalized_sha256": "48e3d5462947c52a10ecaee1346195f8f374a7156ce1b8ae378a35060e5fdaf6"
+    },
+    "TingFiMacTests/MacLegacyCleanupTests.swift": {
+      "role": "index",
+      "sha256": "3332bee79e1d508b6cabf2569b2874987aa217d575632f0c5382db45f5072437",
+      "size": 5297,
+      "normalized_sha256": "3332bee79e1d508b6cabf2569b2874987aa217d575632f0c5382db45f5072437"
+    },
+    "TingFiMacTests/MacSyncContentModelLogicTests.swift": {
+      "role": "index",
+      "sha256": "be1af654e116b35bed00c38917b7cbb1a709f30763107cfac6a8107b7d2018bd",
+      "size": 6849,
+      "normalized_sha256": "be1af654e116b35bed00c38917b7cbb1a709f30763107cfac6a8107b7d2018bd"
+    },
+    "TingFiMacTests/MacTestStubs.swift": {
+      "role": "index",
+      "sha256": "c65c62a101dfe0f317189017e20db59d1c8bea59e193bae62c8bb7d142a76b2a",
+      "size": 3329,
+      "normalized_sha256": "c65c62a101dfe0f317189017e20db59d1c8bea59e193bae62c8bb7d142a76b2a"
+    },
+    "TingFiMacTests/MacTestSupport.swift": {
+      "role": "index",
+      "sha256": "aa718a49121c8df869dcfb21191ae5639c4939403b76be1c800b2ead1568535a",
+      "size": 1964,
+      "normalized_sha256": "aa718a49121c8df869dcfb21191ae5639c4939403b76be1c800b2ead1568535a"
+    },
+    "TingFiMacTests/MacTrackColumnWidthTests.swift": {
+      "role": "index",
+      "sha256": "9e7d20288bb45ea7dbf9954879d83c67f0f91e51ff5b5f9b28d1750f7fe0af1a",
+      "size": 13558,
+      "normalized_sha256": "9e7d20288bb45ea7dbf9954879d83c67f0f91e51ff5b5f9b28d1750f7fe0af1a"
+    },
+    "TingFiMacTests/MacViewMenuStateTests.swift": {
+      "role": "index",
+      "sha256": "bcee9ff60146d6a560d2e3d07563b2f0b8fdf28beeb86e0a4db8d2cfdc53806b",
+      "size": 4521,
+      "normalized_sha256": "bcee9ff60146d6a560d2e3d07563b2f0b8fdf28beeb86e0a4db8d2cfdc53806b"
+    },
+    "TingFiMacTests/MacWindowChromeTests.swift": {
+      "role": "index",
+      "sha256": "18e0c115ed3fdeec95e35d6c0c5339ca809958b707b1cb77ee5ba27547c3320e",
+      "size": 6013,
+      "normalized_sha256": "18e0c115ed3fdeec95e35d6c0c5339ca809958b707b1cb77ee5ba27547c3320e"
+    },
+    "TingFiMacTests/MacWindowFrameAnchorTests.swift": {
+      "role": "index",
+      "sha256": "2176e01061270b96b2f74ada08403fa2ba17c98a2c7a50408b7cc79352e8afe8",
+      "size": 5182,
+      "normalized_sha256": "2176e01061270b96b2f74ada08403fa2ba17c98a2c7a50408b7cc79352e8afe8"
+    },
     "TingFiSiriTests/BaseTestCase.swift": {
       "role": "index",
       "sha256": "f4e85ce88ea515d399bb49d8832a2e70be6e2930dd5befbed138b5df37f98fc9",
@@ -12272,9 +12344,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "ebaff1b47183005a93839d54f6ec18d2704411e55ab3d02c3a5ca0a40fd62646",
-      "size": 562118,
-      "normalized_sha256": "ebaff1b47183005a93839d54f6ec18d2704411e55ab3d02c3a5ca0a40fd62646"
+      "sha256": "a1335943935848e3004259a2d3741aeb6c305c2b92ce12ef47727a7a5f2ddceb",
+      "size": 567046,
+      "normalized_sha256": "a1335943935848e3004259a2d3741aeb6c305c2b92ce12ef47727a7a5f2ddceb"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -12344,9 +12416,9 @@
     },
     "docs/preflight.md": {
       "role": "index",
-      "sha256": "00585402ab80b2d1e2060bf62456642a764b063f3b2ea972bde0b06cb5bd6bd3",
-      "size": 5319,
-      "normalized_sha256": "00585402ab80b2d1e2060bf62456642a764b063f3b2ea972bde0b06cb5bd6bd3"
+      "sha256": "9d8eebb6d74fb29a8a8351aa4c294c73fbcfbda595e6e822fbee2fbbfe0b42c3",
+      "size": 7673,
+      "normalized_sha256": "9d8eebb6d74fb29a8a8351aa4c294c73fbcfbda595e6e822fbee2fbbfe0b42c3"
     },
     "docs/recommendation-p2.md": {
       "role": "index",
@@ -12546,11 +12618,17 @@
       "size": 5590,
       "normalized_sha256": "39aeab2a5cc3d6af28ac3e199629480082b6121ce0c5e55fc6c0e9b8e423a7e0"
     },
+    "scripts/mac-chrome-harness/ChromeFixture.swift": {
+      "role": "index",
+      "sha256": "5899d3906f24b165dcfc3551b6b7555c92f1abcb1f72838e1db7ef09a679c07d",
+      "size": 18229,
+      "normalized_sha256": "5899d3906f24b165dcfc3551b6b7555c92f1abcb1f72838e1db7ef09a679c07d"
+    },
     "scripts/mac-chrome-harness/HarnessSupport.swift": {
       "role": "index",
-      "sha256": "260c8b5c132028d71b40dd0d817ec1b1a48d824db285cc2f6fa1e751d46999ef",
-      "size": 14073,
-      "normalized_sha256": "260c8b5c132028d71b40dd0d817ec1b1a48d824db285cc2f6fa1e751d46999ef"
+      "sha256": "ddc41f9e580c19ae9ae098540ca7cde9225db1eb9198975ea69221c32154e75a",
+      "size": 1293,
+      "normalized_sha256": "ddc41f9e580c19ae9ae098540ca7cde9225db1eb9198975ea69221c32154e75a"
     },
     "scripts/mac-chrome-harness/Stubs.swift": {
       "role": "index",
@@ -12560,9 +12638,15 @@
     },
     "scripts/mac-chrome-harness/main.swift": {
       "role": "index",
-      "sha256": "088de2d2c846872d1fba220b82de72dbc4abec0c055b446d541e6bb78711a2cc",
-      "size": 40925,
-      "normalized_sha256": "088de2d2c846872d1fba220b82de72dbc4abec0c055b446d541e6bb78711a2cc"
+      "sha256": "ecd8ceb95c8be8702f16c599fb213cea3d58d657357c0d6b941c24ff855e42e9",
+      "size": 36428,
+      "normalized_sha256": "ecd8ceb95c8be8702f16c599fb213cea3d58d657357c0d6b941c24ff855e42e9"
+    },
+    "scripts/mac-column-width-harness/ColumnWidthStubs.swift": {
+      "role": "index",
+      "sha256": "a9af8edc9547c7ec7bed5c19cc49b4fdc32820e70ff7fca65d8cbc99b2fe07fe",
+      "size": 500,
+      "normalized_sha256": "a9af8edc9547c7ec7bed5c19cc49b4fdc32820e70ff7fca65d8cbc99b2fe07fe"
     },
     "scripts/mac-column-width-harness/Stubs.swift": {
       "role": "index",
@@ -12632,9 +12716,9 @@
     },
     "scripts/run-legacy-cleanup-tests.sh": {
       "role": "index",
-      "sha256": "89b00ee82bab44d17a5c11af2f5968384b9ef703dd33781b72b8a58c4a504568",
-      "size": 1562,
-      "normalized_sha256": "89b00ee82bab44d17a5c11af2f5968384b9ef703dd33781b72b8a58c4a504568"
+      "sha256": "5811945c976a4ecc45e5fa71eeed845486d6b55f2f0ea8540fcdeac92fabd280",
+      "size": 1675,
+      "normalized_sha256": "5811945c976a4ecc45e5fa71eeed845486d6b55f2f0ea8540fcdeac92fabd280"
     },
     "scripts/run-local-sync-tests.sh": {
       "role": "index",
@@ -12644,21 +12728,21 @@
     },
     "scripts/run-mac-column-width-tests.sh": {
       "role": "index",
-      "sha256": "f28aa646616c297c227ca7c34df61dad700dfff7b17d1b03c7e533fc1a9fb32e",
-      "size": 2012,
-      "normalized_sha256": "f28aa646616c297c227ca7c34df61dad700dfff7b17d1b03c7e533fc1a9fb32e"
+      "sha256": "2e837617bc0c1fa7cfe67a5be3595d734248d091020ce8b54f8046d38ecbae96",
+      "size": 2136,
+      "normalized_sha256": "2e837617bc0c1fa7cfe67a5be3595d734248d091020ce8b54f8046d38ecbae96"
     },
     "scripts/run-mac-view-menu-tests.sh": {
       "role": "index",
-      "sha256": "7e06d6e4761aa177b4a42e36dbb63cbc87bcaffb1d1790b04b8153cfa0f52a41",
-      "size": 1668,
-      "normalized_sha256": "7e06d6e4761aa177b4a42e36dbb63cbc87bcaffb1d1790b04b8153cfa0f52a41"
+      "sha256": "d4fb088d5199bfa5aa975c2164d553e259f444ededdd85c84ddc222de0a52a90",
+      "size": 1781,
+      "normalized_sha256": "d4fb088d5199bfa5aa975c2164d553e259f444ededdd85c84ddc222de0a52a90"
     },
     "scripts/run-mac-window-chrome-tests.sh": {
       "role": "index",
-      "sha256": "414e401b763a36818aa0456fcc767d5f7ab555475d01c9003d3fc6e3ebb59276",
-      "size": 3961,
-      "normalized_sha256": "414e401b763a36818aa0456fcc767d5f7ab555475d01c9003d3fc6e3ebb59276"
+      "sha256": "22640afa731e1677d742f95eb60386214128b77dafeb9c18e011a9038f182f4f",
+      "size": 4218,
+      "normalized_sha256": "22640afa731e1677d742f95eb60386214128b77dafeb9c18e011a9038f182f4f"
     },
     "scripts/run-reco-v4-tests.sh": {
       "role": "index",
