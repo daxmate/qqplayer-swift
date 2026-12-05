@@ -199,15 +199,16 @@ enum SyncEntityRegistry {
                 SyncEntityAssemblyPoint(
                     platform: SyncEntityRegistry.platformMac,
                     frame: SyncEntityRegistry.changeLogFrameNumbers.pull,
-                    detail: "发起端：同 A；捕获挂点 = PlayerEngine.savePlayerState → PlaybackPositionCapture.recordIfEnabled",
+                    detail: "发起端：同 A；捕获挂点 = PlayerEngine.savePlayerState（Q7-2 起在 +StatePersistence）→ PlaybackPositionCapture.recordIfEnabled",
                     assertion: SyncEntityAssemblyAssertion(
                         id: "mac-playback-capture-attached",
-                        path: "TingFi/Services/PlayerEngine.swift",
+                        // Q7-2（2026-12-05）：savePlayerState 随状态持久化段搬进 +StatePersistence。
+                        path: "TingFi/Services/PlayerEngine+StatePersistence.swift",
                         requiredMarkers: ["PlaybackPositionCapture.recordIfEnabled("],
                         alternativeMarkers: [],
                         guidance: """
                         跨端续播的**出站捕获挂点**断了：保存播放位置时不再上报（开关开着也永远推不出东西）→ 另一端永远收不到「上次听到哪」。
-                        请检查 PlayerEngine.savePlayerState 里是否仍调用 PlaybackPositionCapture.recordIfEnabled(...)（开关关时该函数自己直接 return，挂点本身必须常驻）。
+                        请检查 PlayerEngine.savePlayerState（TingFi/Services/PlayerEngine+StatePersistence.swift）里是否仍调用 PlaybackPositionCapture.recordIfEnabled(...)（开关关时该函数自己直接 return，挂点本身必须常驻）。
                         """
                     ),
                     probe: nil
