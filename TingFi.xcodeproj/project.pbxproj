@@ -305,6 +305,7 @@
 		014C42A7CAFC4402BA4A5771 /* SyncDataLastRunStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF54F2BD85C54DB2B621DB0B /* SyncDataLastRunStoreTests.swift */; };
 		71DB8CA5AB23403BB129FFA9 /* PlaybackSourceRouteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF39F57B236E42D9821E6071 /* PlaybackSourceRouteTests.swift */; };
 		0A0888E3EC64497CBF2D578A /* SyncMemoryHardeningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD5F43C1FEA41678513101A /* SyncMemoryHardeningTests.swift */; };
+		DC80225169454DF3A3D3127C /* PlaybackTransportPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7714C8C45C549EAA013E3D7 /* PlaybackTransportPlannerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -658,6 +659,7 @@
 		BF54F2BD85C54DB2B621DB0B /* SyncDataLastRunStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncDataLastRunStoreTests.swift; sourceTree = "<group>"; };
 		EF39F57B236E42D9821E6071 /* PlaybackSourceRouteTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlaybackSourceRouteTests.swift; sourceTree = "<group>"; };
 		8FD5F43C1FEA41678513101A /* SyncMemoryHardeningTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncMemoryHardeningTests.swift; sourceTree = "<group>"; };
+		B7714C8C45C549EAA013E3D7 /* PlaybackTransportPlannerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlaybackTransportPlannerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -1855,6 +1857,7 @@
 				BF54F2BD85C54DB2B621DB0B /* SyncDataLastRunStoreTests.swift */,
 				EF39F57B236E42D9821E6071 /* PlaybackSourceRouteTests.swift */,
 				8FD5F43C1FEA41678513101A /* SyncMemoryHardeningTests.swift */,
+				B7714C8C45C549EAA013E3D7 /* PlaybackTransportPlannerTests.swift */,
 			);
 			path = TingFiTests;
 			sourceTree = "<group>";
@@ -2462,6 +2465,7 @@
 				014C42A7CAFC4402BA4A5771 /* SyncDataLastRunStoreTests.swift in Sources */,
 				71DB8CA5AB23403BB129FFA9 /* PlaybackSourceRouteTests.swift in Sources */,
 				0A0888E3EC64497CBF2D578A /* SyncMemoryHardeningTests.swift in Sources */,
+				DC80225169454DF3A3D3127C /* PlaybackTransportPlannerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

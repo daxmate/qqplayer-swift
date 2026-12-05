@@ -36,16 +36,39 @@
         func play() {
             AppLog.info(.general, "▶️ play() called - state: \(playbackState), loading: \(isLoadingTrack), usingSFBEngine: \(usingSFBEngine)")
 
-            // 冷启动收口（2026-11-09）：CarPlay 直接接管屏幕时 App 可能还没恢复出曲目。
-            // 旧逻辑在下面 guard 里只 warn 后 return —— 车机上点播放等于没反应、界面也没提示。
-            // 现在先补一次冷启动装配 + 状态恢复，恢复出曲目再重入；确实没得播才报可见错误。
-            guard currentTrack != nil else {
-                handlePlayWithoutCurrentTrack()
-                return
-            }
+            // 决策上收（Q7）：快照 → 纯函数 plan → 按动作执行原有代码路径。
+            perform(PlaybackTransportPlanner.plan(transportSnapshot()))
+        }
 
-            // Delegate to SFBAudioEngine if it's handling this track
-            if usingSFBEngine {
+        /// play() 决策所需的当前状态快照（只采值，不改状态）。
+        private func transportSnapshot() -> PlaybackTransportPlanner.Snapshot {
+            PlaybackTransportPlanner.Snapshot(
+                hasCurrentTrack: currentTrack != nil,
+                isColdStartPlayPending: AppLaunchBootstrap.isColdStartPlayPending,
+                usingSFBEngine: usingSFBEngine,
+                hasDecodedSource: decodedSource != nil,
+                hasAudioFile: audioFile != nil,
+                isLoadingTrack: isLoadingTrack,
+                playbackState: playbackState,
+                hasRestoredState: hasRestoredState,
+                audioFileFrames: audioFile?.length ?? 0,
+                sampleRate: audioFile?.processingFormat.sampleRate ?? 0
+            )
+        }
+
+        /// 按 planner 的动作执行旧 play() 的对应代码路径。
+        /// 行为零变化：日志文案/顺序、状态写入、return 时机均与拆分前一致。
+        private func perform(_ action: TransportAction) {
+            switch action {
+            case .ensureColdStartAndRestore, .rejectNoTrack:
+                // 冷启动收口（2026-11-09）：CarPlay 直接接管屏幕时 App 可能还没恢复出曲目。
+                // 旧逻辑在 guard 里只 warn 后 return —— 车机上点播放等于没反应、界面也没提示。
+                // 现在先补一次冷启动装配 + 状态恢复，恢复出曲目再重入；确实没得播才报可见错误。
+                // 冷启动已在途时由 handlePlayWithoutCurrentTrack() 内部的 guard 静默返回。
+                handlePlayWithoutCurrentTrack()
+
+            case .playViaSFB:
+                // Delegate to SFBAudioEngine if it's handling this track
                 do {
                     try sfbAudioManager.play()
                     isPlaying = true
@@ -70,53 +93,71 @@
                     audioFile = nil
                     stopPlaybackTimer()
                 }
-            }
+                // 旧代码此处继续向下判定；复位后按新快照重新决策，路径完全等价。
+                perform(PlaybackTransportPlanner.plan(transportSnapshot()))
 
-            // 解码路由（ogg / opus / vorbis …）：没有 audioFile，按解码源起播 / 恢复。
-            if decodedSource != nil, audioFile == nil {
+            case .playDecoded:
+                // 解码路由（ogg / opus / vorbis …）：没有 audioFile，按解码源起播 / 恢复。
                 playDecoded()
-                return
-            }
 
-            // If no audio file is loaded but we have a current track, load it first
-            if audioFile == nil && currentTrack != nil && !isLoadingTrack {
-                Task {
-                    // Task 晚于当前 turn 执行，期间 normalizeIndexAndTrack()（清空队列时
-                    // 置 currentTrack=nil）可能先跑 → 直接强解包会崩溃。先捕获局部值。
-                    guard let track = currentTrack else { return }
-                    var loaded = true
-                    // If state was already restored but audioFile is nil (e.g., after interruption),
-                    // we need to reload the current track with preserved position
-                    if hasRestoredState {
-                        AppLog.info(.general, "🔄 Reloading track after interruption, preserving position: \(playbackTime)s")
-                        let savedPosition = playbackTime
-                        loaded = await loadTrack(track, preservePlaybackTime: true)
+            case .reloadThenPlayPreservingPosition:
+                reloadCurrentTrackThenReplay()
 
-                        // Restore position after reload
-                        if loaded && savedPosition > 0 {
-                            await seek(to: savedPosition)
-                            AppLog.info(.general, "✅ Restored position after reload: \(savedPosition)s")
-                        }
-                    } else {
-                        // First-time state restoration
-                        await ensurePlayerStateRestored()
-                    }
-
-                    // After loading, try to play again
-                    if loaded {
-                        self.play()
-                    }
-                }
-                return
-            }
-
-            guard let audioFile = audioFile,
-                  playbackState != .loading,
-                  !isLoadingTrack else {
+            case .rejectLoading:
                 AppLog.warn(.general, "⚠️ Cannot play: audioFile=\(audioFile != nil), state=\(playbackState), loading=\(isLoadingTrack)")
-                return
-            }
 
+            case .resumeFromPause:
+                guard let audioFile else { return }
+                prepareNativePlayback(with: audioFile)
+                resumeNativePlayback(audioFile: audioFile)
+
+            case .startFresh:
+                guard let audioFile else { return }
+                prepareNativePlayback(with: audioFile)
+                startFreshNativePlayback(audioFile: audioFile)
+
+            case .rejectInvalidFileLength:
+                guard let audioFile else { return }
+                prepareNativePlayback(with: audioFile)
+                beginNativeSchedulingPrologue(audioFile: audioFile)
+                let durationHours = Double(audioFile.length) / audioFile.processingFormat.sampleRate / 3600.0
+                AppLog.error(.general, "❌ Invalid audio file length: \(audioFile.length) frames (\(String(format: "%.1f", durationHours))h)")
+            }
+        }
+
+        /// audioFile 为空但已有曲目：保位重载（中断恢复）或首次状态恢复后重播。
+        private func reloadCurrentTrackThenReplay() {
+            Task {
+                // Task 晚于当前 turn 执行，期间 normalizeIndexAndTrack()（清空队列时
+                // 置 currentTrack=nil）可能先跑 → 直接强解包会崩溃。先捕获局部值。
+                guard let track = currentTrack else { return }
+                var loaded = true
+                // If state was already restored but audioFile is nil (e.g., after interruption),
+                // we need to reload the current track with preserved position
+                if hasRestoredState {
+                    AppLog.info(.general, "🔄 Reloading track after interruption, preserving position: \(playbackTime)s")
+                    let savedPosition = playbackTime
+                    loaded = await loadTrack(track, preservePlaybackTime: true)
+
+                    // Restore position after reload
+                    if loaded && savedPosition > 0 {
+                        await seek(to: savedPosition)
+                        AppLog.info(.general, "✅ Restored position after reload: \(savedPosition)s")
+                    }
+                } else {
+                    // First-time state restoration
+                    await ensurePlayerStateRestored()
+                }
+
+                // After loading, try to play again
+                if loaded {
+                    self.play()
+                }
+            }
+        }
+
+        /// 旧 play() 原生路径的公共前置：引擎/会话装配与激活（激活失败只记日志，继续尝试）。
+        private func prepareNativePlayback(with audioFile: AVAudioFile) {
             // Set up audio engine only when needed (FIRST) with file's format
             // For new tracks, always ensure proper format configuration
             ensureAudioEngineSetup(with: audioFile.processingFormat)
@@ -132,72 +173,72 @@
                 // Try to continue anyway - might still work
             }
             MemoryDiagnostics.log("开始播放:\(currentTrack?.title ?? "nil")")
+        }
 
-            if playbackState == .paused {
-                AppLog.info(.general, "▶️ Resuming from pause at position: \(playbackTime)s")
-
-                // When resuming from pause, we need to re-schedule audio from the correct position
-                // instead of just continuing the engine, because the timing may have drifted
-                cancelPendingCompletions()
-                stopAllCrossfadeDecks()
-
-                // Re-schedule from the stored pause position
-                // Note: audioFile is already unwrapped from the guard statement above
-
-                // CRITICAL: Update seekTimeOffset to match the resume position
-                // This ensures time calculation (seekTimeOffset + nodePlaybackTime) is correct
-                seekTimeOffset = playbackTime
-                nodeTimelineStartSampleTime = 0
-
-                let framePosition = AVAudioFramePosition(playbackTime * audioFile.processingFormat.sampleRate)
-
-                // IMPORTANT: Ensure audio engine is running BEFORE scheduling
-                do {
-                    if !audioEngine.isRunning {
-                        try audioEngine.start()
-                        AppLog.info(.general, "✅ Started audio engine before scheduling (resume)")
-                    }
-                } catch {
-                    AppLog.error(.general, "❌ Failed to start audio engine when resuming: \(error)")
-                    return
-                }
-
-                scheduleSegment(from: framePosition, file: audioFile, track: currentTrack, trackIndex: currentIndex)
-
-                crossfadeActivePlayerNode.play()
-                isPlaying = true
-                playbackState = .playing
-                startPlaybackTimer()
-                PlayHistoryRecorder.shared.playbackBegan(track: currentTrack, at: playbackTime)
-
-                // End paused state monitoring and start regular playing monitoring
-                stopSilentPlaybackForPause()
-                endBackgroundMonitoring()
-                startBackgroundMonitoring()
-
-                AppLog.info(.general, "✅ Resumed playback from position: \(playbackTime)s")
-
-                // Update Now Playing info with enhanced approach
-                updateNowPlayingInfoEnhanced()
-                updateWidgetData()
-                preloadAndScheduleNextIfNeeded()
-                return
-            }
-
+        /// 旧 play() 原生起播的公共前置：作废旧回调、停淡化 deck，并打印格式/长度。
+        private func beginNativeSchedulingPrologue(audioFile: AVAudioFile) {
             cancelPendingCompletions()
             stopAllCrossfadeDecks()
 
             AppLog.info(.general, "🔊 Audio format - Sample Rate: \(audioFile.processingFormat.sampleRate), Channels: \(audioFile.processingFormat.channelCount)")
             AppLog.info(.general, "🔊 Audio file length: \(audioFile.length) frames")
+        }
 
-            // Check if the file length is reasonable: 固定 1e9 帧上限误杀长高解析度曲目
-            // （96kHz≈2.9h、192kHz≈1.45h），按 sampleRate 换算小时数做上限
-            // （2026-08-29 审计 #3）。Int64 + scheduleSegment 已有 AVAudioFrameCount.max 防护。
-            let durationHours = Double(audioFile.length) / audioFile.processingFormat.sampleRate / 3600.0
-            guard audioFile.length > 0, durationHours <= 24.0 else {
-                AppLog.error(.general, "❌ Invalid audio file length: \(audioFile.length) frames (\(String(format: "%.1f", durationHours))h)")
+        /// 暂停恢复：从 playbackTime 重新排段并接续播放态。
+        private func resumeNativePlayback(audioFile: AVAudioFile) {
+            AppLog.info(.general, "▶️ Resuming from pause at position: \(playbackTime)s")
+
+            // When resuming from pause, we need to re-schedule audio from the correct position
+            // instead of just continuing the engine, because the timing may have drifted
+            cancelPendingCompletions()
+            stopAllCrossfadeDecks()
+
+            // Re-schedule from the stored pause position
+            // Note: audioFile 由 planner 的 .resumeFromPause 分支保证非空（此处仅解包）
+
+            // CRITICAL: Update seekTimeOffset to match the resume position
+            // This ensures time calculation (seekTimeOffset + nodePlaybackTime) is correct
+            seekTimeOffset = playbackTime
+            nodeTimelineStartSampleTime = 0
+
+            let framePosition = AVAudioFramePosition(playbackTime * audioFile.processingFormat.sampleRate)
+
+            // IMPORTANT: Ensure audio engine is running BEFORE scheduling
+            do {
+                if !audioEngine.isRunning {
+                    try audioEngine.start()
+                    AppLog.info(.general, "✅ Started audio engine before scheduling (resume)")
+                }
+            } catch {
+                AppLog.error(.general, "❌ Failed to start audio engine when resuming: \(error)")
                 return
             }
+
+            scheduleSegment(from: framePosition, file: audioFile, track: currentTrack, trackIndex: currentIndex)
+
+            crossfadeActivePlayerNode.play()
+            isPlaying = true
+            playbackState = .playing
+            startPlaybackTimer()
+            PlayHistoryRecorder.shared.playbackBegan(track: currentTrack, at: playbackTime)
+
+            // End paused state monitoring and start regular playing monitoring
+            stopSilentPlaybackForPause()
+            endBackgroundMonitoring()
+            startBackgroundMonitoring()
+
+            AppLog.info(.general, "✅ Resumed playback from position: \(playbackTime)s")
+
+            // Update Now Playing info with enhanced approach
+            updateNowPlayingInfoEnhanced()
+            updateWidgetData()
+            preloadAndScheduleNextIfNeeded()
+        }
+
+        /// 从头/当前有效位置起播。长度合法性由 planner 的 .rejectInvalidFileLength 保证
+        /// （快照与执行同一 turn 读取同一 audioFile，无并发窗口）。
+        private func startFreshNativePlayback(audioFile: AVAudioFile) {
+            beginNativeSchedulingPrologue(audioFile: audioFile)
 
             // IMPORTANT: Ensure audio engine is running BEFORE scheduling
             if !audioEngine.isRunning {
