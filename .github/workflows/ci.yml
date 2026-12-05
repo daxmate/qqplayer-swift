@@ -252,6 +252,11 @@ jobs:
             exit 1
           fi
           echo "Using simulator: $DEVICE"
+          # SPM：只用 Package.resolved 版本，禁止联网更新；自托管复用持久包目录（首次从 SwiftPM 全局缓存克隆）
+          SPM_ARGS="-onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates"
+          if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
+            SPM_ARGS="-clonedSourcePackagesDirPath $HOME/spm-cache/tingfi/SourcePackagesShared $SPM_ARGS"
+          fi
           # tee 落盘供下一步零容忍警告检测；pipefail 保证 xcodebuild 失败不被管道吞掉
           xcodebuild test \
             -project TingFi.xcodeproj \
@@ -259,6 +264,7 @@ jobs:
             -destination "platform=iOS Simulator,id=$DEVICE" \
             -derivedDataPath build/DerivedData \
             -only-testing:TingFiTests \
+            $SPM_ARGS \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-ios.log
 
       # 编译警告零容忍（2026-09-08 用户立规矩）：源码警告（路径含 /TingFi/ 或 /TingFiTests/）
@@ -428,12 +434,18 @@ jobs:
       - name: Build TingFiMac
         run: |
           set -o pipefail
+          # SPM：只用 Package.resolved 版本，禁止联网更新；自托管复用持久包目录（首次从 SwiftPM 全局缓存克隆）
+          SPM_ARGS="-onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates"
+          if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
+            SPM_ARGS="-clonedSourcePackagesDirPath $HOME/spm-cache/tingfi/SourcePackagesShared $SPM_ARGS"
+          fi
           # tee 落盘供下一步零容忍警告检测；pipefail 保证 build 失败不被管道吞掉
           xcodebuild build \
             -project TingFi.xcodeproj \
             -scheme TingFiMac \
             -configuration Debug \
             -derivedDataPath build/DerivedDataMac \
+            $SPM_ARGS \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild-macos.log
 
       # 编译警告零容忍（同 swift job）：macOS target 源码同在 TingFi/ 目录，覆盖 TingFi/Mac/*
@@ -648,12 +660,18 @@ jobs:
             exit 1
           fi
           echo "Using simulator: $DEVICE"
+          # SPM：只用 Package.resolved 版本，禁止联网更新；自托管复用持久包目录（首次从 SwiftPM 全局缓存克隆）
+          SPM_ARGS="-onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates"
+          if [ "$RUNNER_ENVIRONMENT" = "self-hosted" ]; then
+            SPM_ARGS="-clonedSourcePackagesDirPath $HOME/spm-cache/tingfi/SourcePackagesShared $SPM_ARGS"
+          fi
           # tee 落盘供下一步零容忍警告检测；pipefail 保证 xcodebuild 失败不被管道吞掉
           xcodebuild test \
             -project TingFi.xcodeproj \
             -scheme TingFiSiri \
             -destination "platform=iOS Simulator,id=$DEVICE" \
             -derivedDataPath build/DerivedDataSiri \
+            $SPM_ARGS \
             2>&1 | tee /tmp/xcodebuild-siri.log   # 不能加 CODE_SIGNING_ALLOWED=NO：跳过重签名会让 AppIntentsTesting 报 803（Customer build）
 
       # 编译警告零容忍：口径与 Swift job 一致，target 名单换成 TingFi / TingFiSiriTests。
