@@ -100,17 +100,47 @@ struct MacIdleLastPlayedTests {
 
     @Test("选择过程不写 TingFiState（无副作用）")
     func doesNotMutateSavedState() {
-        let defaults = UserDefaults.standard
-        let before = defaults.dictionary(forKey: MacIdleLastPlayed.stateDefaultsKey)
+        // ⚠️ 快照必须用独立 suite，不能用 `UserDefaults.standard`：
+        // 测试宿主 App 本身会在启动/切场景时调 PlayerEngine.savePlayerState()
+        // 往 .standard 写 TingFiState（ContentView scenePhase），Swift Testing 默认并行
+        // ⇒ 共享域前后快照天然可能不同，这条会随机变红（2026-12-05 实测唯一红点）。
+        let suiteName = "tingfi.tests.macIdleLastPlayed.\(UUID().uuidString)"
+        guard let defaults = UserDefaults(suiteName: suiteName) else {
+            Issue.record("无法创建测试 UserDefaults suite：\(suiteName)")
+            return
+        }
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        // 预置一条「上次播放」状态：select 若落盘，快照就对不上。
+        defaults.set(
+            [MacIdleLastPlayed.currentTrackStableIdKey: "seeded"],
+            forKey: MacIdleLastPlayed.stateDefaultsKey
+        )
+        let before = defaults.dictionary(forKey: MacIdleLastPlayed.stateDefaultsKey) as NSDictionary?
+
         _ = MacIdleLastPlayed.select(
             currentTrack: nil,
             savedStableId: "x",
             lookupSavedTrack: { _ in nil },
             history: []
         )
-        let after = defaults.dictionary(forKey: MacIdleLastPlayed.stateDefaultsKey)
-        // 逐字段比较（值含 Date / 数组，AnyHashable 转换不可靠）
-        #expect(String(describing: before) == String(describing: after))
+
+        let after = defaults.dictionary(forKey: MacIdleLastPlayed.stateDefaultsKey) as NSDictionary?
+        // 内容比较（值含 Date / 数组，AnyHashable 转换不可靠；字典描述顺序也不该参与）
+        #expect(before == after)
+    }
+
+    /// 上一条只能观测注入的 suite，看不到 `select` 对共享域的写入 —— 这里用源码形状补上：
+    /// `select` 必须保持纯函数（没有 defaults 参数、不出现 UserDefaults），
+    /// 否则「无副作用」的保证就只落在注入域上。
+    @Test("select 保持纯函数：不触达 UserDefaults")
+    func selectHasNoUserDefaultsAccess() throws {
+        let source = try Self.codeOnly(Self.read(relativePath: "TingFi/Services/MacIdleLastPlayed.swift"))
+        let start = try #require(source.range(of: "static func select("))
+        let end = try #require(source.range(of: "static func preservedQueue("))
+        let signatureAndBody = source[start.lowerBound ..< end.lowerBound]
+        #expect(!signatureAndBody.contains("UserDefaults"), "select 不应触达 UserDefaults")
+        #expect(!signatureAndBody.contains("defaults"), "select 不应接收 / 使用 defaults")
     }
 
     // MARK: - 源码契约：兜底模块不得触达播放引擎 / 音频会话 / 落盘
