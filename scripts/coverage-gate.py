@@ -231,6 +231,9 @@ def _xccov_archive_lines(xcresult: str, path: str, rel_path: str) -> dict[int, i
     在不同 Xcode 版本与构建目录下表现不一致，且查不到时返回 0 退出码 + 空结果，
     不会报错。因此依次尝试两种路径形式，仍拿不到再退回整份归档 JSON 按后缀匹配，
     避免把路径形式差异误判成「文件未参与编译」。
+
+    归档 JSON 很大（几千个文件），一次 diff 里可能有多份文件都要走这条路，
+    所以按 xcresult 路径缓存解析结果，避免重复 dump。
     """
     candidates = [path] if path == rel_path else [path, rel_path]
     for candidate in candidates:
@@ -238,32 +241,45 @@ def _xccov_archive_lines(xcresult: str, path: str, rel_path: str) -> dict[int, i
         if counts:
             return counts
 
+    entries = _archive_entries(xcresult)
+    want = "/" + rel_path.lstrip("/")
+    for name, entry in entries:
+        if name and (name == rel_path or name.endswith(want)):
+            counts = normalize_line_counts(entry)
+            if counts:
+                return counts
+    raise GateError(f"xccov 未返回 {rel_path} 的逐行执行次数（文件可能未参与编译）")
+
+
+_ARCHIVE_ENTRIES: dict[str, list[tuple[str, dict]]] = {}
+
+
+def _archive_entries(xcresult: str) -> list[tuple[str, dict]]:
+    """整份归档里所有 (路径, 文件条目)；同一 xcresult 只 dump 一次。"""
+    cached = _ARCHIVE_ENTRIES.get(xcresult)
+    if cached is not None:
+        return cached
     proc = subprocess.run(
         ["xcrun", "xccov", "view", "--archive", "--json", xcresult],
         capture_output=True, text=True,
     )
     if proc.returncode != 0:
         detail = (proc.stderr or proc.stdout).strip().splitlines()[:3]
-        raise GateError(f"xccov 读取归档失败（{rel_path}）：{' / '.join(detail)}")
+        raise GateError(f"xccov 读取归档失败：{' / '.join(detail)}")
     try:
         archive = json.loads(proc.stdout)
     except json.JSONDecodeError as exc:
         raise GateError(f"xccov 的归档输出不是 JSON：{exc}") from exc
-
-    want = "/" + rel_path.lstrip("/")
+    entries: list[tuple[str, dict]] = []
     for target in archive.get("targets") or []:
         if not isinstance(target, dict):
             continue
         for entry in target.get("files") or []:
             if not isinstance(entry, dict):
                 continue
-            name = str(entry.get("path", ""))
-            if name and (name == rel_path or name.endswith(want)):
-                counts = normalize_line_counts(entry)
-                if counts:
-                    return counts
-    raise GateError(f"xccov 未返回 {rel_path} 的逐行执行次数（文件可能未参与编译）")
-
+            entries.append((str(entry.get("path", "")), entry))
+    _ARCHIVE_ENTRIES[xcresult] = entries
+    return entries
 
 def line_counts_for(report: dict, rel_path: str, xcresult: str,
                     cache: dict[str, dict[int, int]]) -> dict[int, int]:
@@ -283,7 +299,7 @@ def line_counts_for(report: dict, rel_path: str, xcresult: str,
                 f"报告没有 {rel_path} 的逐行数据，且未提供 --xcresult；"
                 "diff 覆盖率无法测量（不让它静默通过）"
             )
-        counts = _xcov_archive_lines(
+        counts = _xccov_archive_lines(
             xcresult, str(entry.get("path") or rel_path), rel_path
         )
     cache[rel_path] = counts
@@ -578,6 +594,29 @@ def selftest() -> int:
         _git(repo, "add", "-A")
         _git(repo, "commit", "-qm", "feature")
         rev2 = _git(repo, "rev-parse", "HEAD")
+
+        # 归档后缀回退分支（Q5 修过）：报告里没有 lines 字段时会走 _xccov_archive_lines。
+        # 这里用桩函数把该分支跑通——之前把函数名拼成 _xcov_…，一进分支就 NameError，
+        # 而当时的自测只覆盖了「报告自带 lines」的快路径，所以没兜住。
+        stub_report = _report_json(40, 100, [{
+            "path": str(foo),
+            "coveredLines": 30,
+            "executableLines": 40,
+            "lineCoverage": 0.75,
+        }])
+        original_archive_lines = globals()["_xccov_archive_lines"]
+        globals()["_xccov_archive_lines"] = lambda *a, **k: {1: 1, 2: 0, 3: 5}
+        try:
+            got = line_counts_for(stub_report, str(foo), "/nonexistent.xcresult", {})
+            ok = got == {1: 1, 2: 0, 3: 5}
+            print(("  ✅ " if ok else "  ❌ ") + "归档后缀回退分支：报告缺 lines 时走归档查询")
+            if not ok:
+                failures.append("归档后缀回退分支")
+        except Exception as exc:  # 自测要把异常变成可读失败，不能让它冒泡
+            print(f"  ❌ 归档后缀回退分支抛异常：{type(exc).__name__}: {exc}")
+            failures.append("归档后缀回退分支")
+        finally:
+            globals()["_xccov_archive_lines"] = original_archive_lines
 
         baseline = base / "baseline.json"
         baseline.write_text(json.dumps({
