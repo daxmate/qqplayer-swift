@@ -16,9 +16,14 @@ final class MacEQEditorRefactorTests: XCTestCase {
         var isEnabled = false
         var currentPreset: EQPreset?
         private(set) var clearBuiltinCalls = 0
+        private(set) var applyCalls = 0
 
         func clearBuiltin() {
             clearBuiltinCalls += 1
+        }
+
+        func applyEQSettings() {
+            applyCalls += 1
         }
     }
 
@@ -46,6 +51,21 @@ final class MacEQEditorRefactorTests: XCTestCase {
         XCTAssertEqual(host.clearBuiltinCalls, 1, "必须先清内置态，否则 applyEQSettings 早返回内置曲线")
         XCTAssertTrue(host.isEnabled)
         XCTAssertEqual(host.currentPreset?.id, 42)
+    }
+
+    @MainActor
+    func testReactivatingSamePresetFromBuiltinStillApplies() {
+        // 内置预设 → 切回原来那个 DB 预设：id 相同，currentPreset 的 didSet 不触发，
+        // 只清内置态不会重新下发曲线（UI 显示预设、实际还在播内置）。
+        let host = FakeActivationHost()
+        let preset = makePreset(id: 42)
+        host.currentPreset = preset
+        host.isEnabled = true
+
+        EQActivation.activate(preset, on: host)
+
+        XCTAssertEqual(host.clearBuiltinCalls, 1)
+        XCTAssertEqual(host.applyCalls, 1, "同一预设重选也必须重新应用，否则残留内置曲线")
     }
 
     // MARK: - ① 预设激活路由

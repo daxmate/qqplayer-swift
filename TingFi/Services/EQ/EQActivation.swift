@@ -44,6 +44,7 @@ struct EQActivationState: Equatable {
 @MainActor
 protocol EQActivationHost: AnyObject {
     func clearBuiltin()
+    func applyEQSettings()
     var isEnabled: Bool { get set }
     var currentPreset: EQPreset? { get set }
 }
@@ -54,11 +55,17 @@ enum EQActivation {
     /// clearBuiltin 必须最先执行——否则 applyEQSettings 会在内置分支早返回。
     static func activate(_ preset: EQPreset, on host: some EQActivationHost) {
         host.clearBuiltin()
-        if host.currentPreset?.id != preset.id {
+        // 同一预设重选（典型路径：内置预设 → 切回原来的 DB 预设）时 currentPreset 的
+        // didSet 不会触发，只清内置态不会重新下发曲线，所以必须显式再应用一次。
+        let isSamePreset = host.currentPreset?.id == preset.id
+        if !isSamePreset {
             host.currentPreset = preset
         }
         if !host.isEnabled {
             host.isEnabled = true
+        }
+        if isSamePreset, host.isEnabled {
+            host.applyEQSettings()
         }
     }
 }
