@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-10-05T04:26:56Z",
-  "updated_at": "2026-12-05T07:23:50Z",
+  "updated_at": "2026-12-05T07:32:53Z",
   "files": {
     ".env.template": {
       "role": "index",
@@ -9566,9 +9566,9 @@
     },
     "TingFi/Sync/SyncEntityRegistry.swift": {
       "role": "index",
-      "sha256": "c02af79ccb45e362ea122fb733b26f01e8d53154dd62735560a3bbc9fc6a9773",
-      "size": 22404,
-      "normalized_sha256": "c02af79ccb45e362ea122fb733b26f01e8d53154dd62735560a3bbc9fc6a9773"
+      "sha256": "e802f798010406ce5034254d25eed254b1457a570280eff94037311d3dc64419",
+      "size": 22626,
+      "normalized_sha256": "e802f798010406ce5034254d25eed254b1457a570280eff94037311d3dc64419"
     },
     "TingFi/Sync/SyncEventHandlerChain.swift": {
       "role": "index",
@@ -12272,9 +12272,9 @@
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "92b61e0b858b6dca253b795c57d98a36e3086955ef14d9c5f157ea7389c0a23b",
-      "size": 561810,
-      "normalized_sha256": "92b61e0b858b6dca253b795c57d98a36e3086955ef14d9c5f157ea7389c0a23b"
+      "sha256": "03a74f65601dae0af1c3e82b2f62f34daf5f175f1df2a7020223db190dfb5261",
+      "size": 561957,
+      "normalized_sha256": "03a74f65601dae0af1c3e82b2f62f34daf5f175f1df2a7020223db190dfb5261"
     },
     "aoci.meta.txt": {
       "role": "index",
