@@ -165,6 +165,17 @@ if [ -z "${SHARED_SPM}" ]; then
   exit 2
 fi
 
+# ---- 共享缓存路径自愈（2026-12-05 事故）----
+# 仓库目录改名/迁移后（如 ~/codes/qqplayer-swift → ~/codes/tingfi），共享缓存里的
+# workspace-state.json 仍保留旧绝对路径，xcodebuild 会报
+#   error: There is no XCFramework found at '<旧根>/artifacts/...'
+# 而 artifacts 实体其实就在当前缓存下。改写交给唯一入口脚本（带备份 + 改后校验）；
+# 失败只提醒、绝不阻断构建——自愈失败时 xcodebuild 自己会给出真实错误。
+if [ -f "${SHARED_SPM}/workspace-state.json" ]; then
+  python3 "${ROOT}/scripts/spm-state-heal.py" "${SHARED_SPM}" || \
+    echo "⚠️ SPM 缓存路径自愈失败，继续构建" >&2
+fi
+
 BUILD_DIR="${QQPLAYER_BUILD_DIR:-$ROOT/build}"
 DERIVED_DATA="${QQPLAYER_DD:-$BUILD_DIR/DerivedData}"
 mkdir -p "$DERIVED_DATA"
