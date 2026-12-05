@@ -292,15 +292,15 @@ jobs:
           RESULT="$RUNNER_TEMP/tingfi-tests.xcresult"
           REPORT="$RUNNER_TEMP/coverage-report.json"
           if [ ! -d "$RESULT" ]; then
-            echo "❌ 未生成 xcresult（$RESULT）：覆盖率无法测量，按失败处理"
+            echo "❌ 未生成 xcresult（$RESULT）：覆盖率无法测量，按失败处理" | tee -a /tmp/coverage-gate.log
             exit 1
           fi
-          xcrun xccov view --report --json "$RESULT" > "$REPORT"
+          xcrun xccov view --report --json "$RESULT" > "$REPORT" 2>&1 | tee /tmp/coverage-gate.log
           python3 scripts/coverage-gate.py \
             --report "$REPORT" \
             --baseline scripts/coverage-baseline.json \
             --base "${BASE_SHA:-}" \
-            --xcresult "$RESULT"
+            --xcresult "$RESULT" 2>&1 | tee -a /tmp/coverage-gate.log
 
       # 编译警告零容忍（2026-09-08 用户立规矩）：源码警告（路径含 /TingFi/ 或 /TingFiTests/）
       # + 工程级警告（行尾含 "(in target ...)"，如缺 LSApplicationCategory）一律拦截，当场清零。
